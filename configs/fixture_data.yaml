@@ -1,0 +1,9 @@
+{
+  "database": ".codex-test/research/fixture/lab.db",
+  "owner": "local-synthetic-fixture",
+  "name": "Synthetic software-validation fixture",
+  "records": "research/fixtures/records.jsonl",
+  "output": ".codex-test/research/fixture/dataset-manifest.json",
+  "idempotency_key": "fixture-data-v1",
+  "source": {"url":"authored-synthetic-fixture","revision":"1","license":"synthetic","retrieved_at":"2026-11-28"}
+}

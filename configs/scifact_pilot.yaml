@@ -1,0 +1,14 @@
+{
+  "database": ".codex-test/research/scifact/lab.db",
+  "owner": "local-public-benchmark",
+  "name": "SciFact M1 training-partition pilot",
+  "records": ".codex-test/research/scifact/records.jsonl",
+  "output": ".codex-test/research/scifact/dataset-manifest.json",
+  "idempotency_key": "scifact-m1-pilot-v1",
+  "source": {
+    "url": "https://huggingface.co/datasets/BeIR/scifact",
+    "revision": "b3b5335604bf5ee3c4447671af975ea25143d4f5",
+    "license": "CC-BY-SA-4.0",
+    "retrieved_at": "2026-11-28"
+  }
+}

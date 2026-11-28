@@ -55,6 +55,7 @@ from routes.citation_routes import register_citation_routes
 from routes.github_routes import register_github_routes
 from routes.podcast_routes import register_podcast_routes
 from routes.research_routes import register_research_routes
+from routes.research_lab_routes import register_research_lab_routes
 from utils.validators import IMAGE_EXTENSIONS, validate_extension
 from utils.api import SlidingWindowRateLimiter, api_error
 from utils.artifacts import (
@@ -1800,6 +1801,7 @@ register_citation_routes(app, {"citations": api_citations_handler})
 register_github_routes(app, {"github": api_github_handler})
 register_podcast_routes(app, {"podcast": api_podcast_handler, "generated_audio": api_generated_audio_handler})
 register_research_routes(app, get_active_gemini_engine)
+register_research_lab_routes(app, lambda: db)
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000, debug=FlaskConfig.DEBUG)

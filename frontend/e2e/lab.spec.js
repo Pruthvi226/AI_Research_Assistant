@@ -1,0 +1,52 @@
+import { test, expect } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+
+test.skip(!process.env.E2E_LAB, "Requires isolated API/worker on port 5011 and the corresponding build.");
+
+test("real corpus import, freeze, index, retrieval, measured run and private download", async ({ page }) => {
+  const errors = [];
+  page.on("pageerror", (err) => errors.push(err.message));
+  await page.goto("./#lab");
+  await page.getByRole("button", { name: /Create an account/ }).click();
+  await page.getByLabel("Email").fill(`lab-${Date.now()}@example.test`);
+  await page.getByLabel("Password").fill("local-test-password-12345");
+  await page.getByRole("button", { name: "Create account", exact: true }).click();
+  await page.getByRole("button", { name: "Research Lab", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Corpus Studio" })).toBeVisible();
+  await expect(page.getByText("No measured results yet.", { exact: false })).toBeVisible();
+  await page.getByLabel("New corpus name").fill("Browser synthetic fixture");
+  await page.getByRole("button", { name: "Create corpus", exact: true }).click();
+  await page.getByLabel("Record file").setInputFiles("../research/fixtures/records.jsonl");
+  await page.getByLabel("Source URL or attribution").fill("authored-synthetic-fixture");
+  await page.getByLabel("Source revision or checksum").fill("1");
+  await page.getByLabel("Source license", { exact: true }).selectOption("synthetic");
+  await page.getByRole("checkbox").check();
+  await page.getByRole("button", { name: "Queue import", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Job: succeeded" })).toBeVisible({ timeout: 15000 });
+  await expect(page.getByText(/3 accepted · 0 excluded/)).toBeVisible();
+  await page.getByRole("button", { name: "Freeze version", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Build lexical index", exact: true })).toBeEnabled();
+  await page.getByRole("button", { name: "Build lexical index", exact: true }).click();
+  await expect(page.getByText("State: frozen · Index: ready")).toBeVisible({ timeout: 15000 });
+  await page.getByLabel("Search frozen corpus").fill("BM25 scientific evidence retrieval");
+  await page.getByRole("button", { name: "Retrieve evidence", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "1. Lexical evidence retrieval" })).toBeVisible();
+  await page.getByLabel("Research question or hypothesis").fill("Validate browser plumbing; synthetic data only.");
+  await page.getByLabel("Labeled queries", { exact: true }).setInputFiles("../research/fixtures/queries.json");
+  await page.getByLabel("Data category").selectOption("fixture");
+  await page.getByRole("button", { name: "Queue baseline evaluation" }).click();
+  await expect(page.getByRole("table", { name: "Measured retrieval metrics" })).toBeVisible({ timeout: 15000 });
+  await expect(page.getByRole("heading", { name: "legacy_bm25 · fixture · dev" })).toBeVisible();
+  const downloaded = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download run JSON" }).click();
+  expect((await downloaded).suggestedFilename()).toMatch(/^run-.+\.json$/);
+  await page.reload();
+  await expect(page.getByRole("table", { name: "Measured retrieval metrics" })).toBeVisible();
+  for (const width of [1440, 768, 390]) {
+    await page.setViewportSize({ width, height: 1000 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
+    const audit = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
+    expect(audit.violations).toEqual([]);
+  }
+  expect(errors).toEqual([]);
+});

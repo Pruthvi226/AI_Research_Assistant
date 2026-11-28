@@ -16,6 +16,13 @@ A research assistant for discovering academic publications, organizing evidence,
 
 ## Features
 
+The incremental [Scientia 3 upgrade](docs/upgrade/STATUS.md) adds a lazy-loaded
+Research Lab for private licensed JSONL corpora, frozen manifests, isolated CPU
+lexical retrieval and actual baseline evaluation. [M1 setup and measured
+results](docs/upgrade/M1.md) describe the separate local worker, pilot protocol,
+resource limits and rollback. Neural/vision/production milestones are unfinished;
+the existing workspace and deployment profiles remain available.
+
 | Capability | Static Pages frontend | Connected backend |
 | --- | --- | --- |
 | Academic discovery | Crossref topic, title, author and keyword search | Server evidence retrieval for AI answers |

@@ -46,6 +46,7 @@ import api, {
 import { citation, discover, download, readLocal, safeUrl } from "./research";
 import PaperCard from "./components/PaperCard";
 const Markdown = lazy(() => import("./components/Markdown"));
+const CorpusView = lazy(() => import("./features/research-lab/CorpusView"));
 
 const suggestions = [
   "Retrieval-augmented generation",
@@ -60,6 +61,7 @@ const navigation = [
   { id: "documents", label: "Paper workspace", icon: FileText },
   { id: "review", label: "Literature review", icon: Layers },
   { id: "history", label: "Research history", icon: History },
+  { id: "lab", label: "Research Lab", icon: FlaskConical },
 ];
 function initialTab() {
   return navigation.some((n) => n.id === window.location.hash.slice(1)) ||
@@ -755,6 +757,7 @@ export default function App() {
           </div>
         </header>
         <main id="main-content" tabIndex={-1}>
+          {tab === "lab" && <Suspense fallback={<p role="status">Loading Research Lab…</p>}><CorpusView /></Suspense>}
           {error && (
             <div className="error-banner" role="alert">
               <span>{error}</span>

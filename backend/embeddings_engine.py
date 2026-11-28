@@ -73,7 +73,7 @@ class EmbeddingEngine:
             return np.array([]).reshape(0, 384)
         return self.model.encode(texts, convert_to_numpy=True, normalize_embeddings=True)
 
-    def create_index(self, chunks: List[str]) -> None:
+    def create_index(self, chunks: List[str], *, persist_chunks: bool = True) -> None:
         """Build a searchable index from text chunks."""
         self._chunks = [chunk for chunk in chunks if chunk and chunk.strip()]
         self._index = None
@@ -103,10 +103,11 @@ class EmbeddingEngine:
             for vector in self._lexical_vectors:
                 self._document_frequency.update(vector.keys())
 
-        INDEX_FOLDER.mkdir(parents=True, exist_ok=True)
-        with open(self._chunks_path, "w", encoding="utf-8") as f:
-            for chunk in self._chunks:
-                f.write(chunk.replace("\n", " ").strip() + "\n")
+        if persist_chunks:
+            INDEX_FOLDER.mkdir(parents=True, exist_ok=True)
+            with open(self._chunks_path, "w", encoding="utf-8") as f:
+                for chunk in self._chunks:
+                    f.write(chunk.replace("\n", " ").strip() + "\n")
 
     def save_index(self, doc_id: str, metadata: Optional[List[dict]] = None) -> str:
         """Persist the current index/chunks for faster document reloads."""

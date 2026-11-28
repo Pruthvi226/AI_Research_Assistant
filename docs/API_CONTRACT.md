@@ -2,6 +2,41 @@
 
 Base URL in local development: `http://localhost:5000`.
 
+## Versioned Research Lab
+
+All `/api/v2/lab` routes use existing bearer authentication and request/error
+headers. Ownership always comes from the authenticated session. Client owner
+fields are rejected; inaccessible IDs return 404. Existing routes retain their
+contracts. Optional neural functions are not exposed as completed endpoints.
+
+| Path | M1 behavior |
+| --- | --- |
+| `GET /capabilities` | Actual CPU variant, worker/storage description and limits |
+| `GET/POST /corpora` | Paginated owner-scoped list / create `{name}` |
+| `POST /corpora/{id}/imports` | `{records,source:{url,revision,license,retrieved_at},idempotency_key}`; 202 with job/version IDs |
+| `GET /corpora/{id}/versions/{v}` | State, manifest, index readiness, import/job quality counts |
+| `POST /corpora/{id}/versions/{v}/freeze` | Freeze after successful nonempty import; repeat is idempotent |
+| `POST /corpora/{id}/versions/{v}/index` | 202 persisted CPU index-build job; frozen versions only |
+| `GET /jobs/{id}` | Persisted lab job status, progress counts, safe error and result |
+| `POST /jobs/{id}/cancel` | Idempotent cooperative cancellation |
+| `POST /retrieve` | `{dataset_version_id,query,top_k,variant:"legacy_bm25"}`; ranked evidence and index provenance |
+| `GET/POST /runs` | Last 50 owned run summaries / queue labeled baseline evaluation |
+| `GET /runs/{id}` | Actual immutable result including per-query rankings |
+| `GET /runs/{id}/artifacts/result` | Owned JSON download, checksum header |
+
+Evaluation submission requires `dataset_version_id`, `queries` (each with
+`query_id`, `text`, `judgments` mapping document IDs to grades 0–5), `split`
+(train/dev/test), `kind` (fixture/pilot), `hypothesis`, and `idempotency_key`.
+Only existing labeled documents may be evaluated. Metrics include explicit
+denominators; uncomputed CIs are null. No submitted code is executed.
+
+Input is capped at 4 MiB, 1000 records/version and 100 queries/run. There are
+per-account corpus/version/queued-job quotas. Conflicting state/idempotency
+returns 409, saturation returns 429. A separate `scripts/lab.py worker` must be
+running with the same storage configuration. Queuing does not imply a hosted
+worker is available. The original `/api/jobs` facade is unchanged; lab job IDs
+use the versioned lab job routes. See `docs/upgrade/M1.md` for limitations.
+
 ## Authentication And Ownership
 
 - `POST /api/auth/register`: JSON `{ "email": "...", "password": "..." }`.

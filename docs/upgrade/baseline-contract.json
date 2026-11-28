@@ -1,0 +1,705 @@
+{
+  "python": "3.13.2",
+  "dependencies": {
+    "flask": "3.1.0",
+    "flask-cors": "6.0.2",
+    "waitress": null,
+    "werkzeug": "3.1.3",
+    "pymupdf": "1.27.1",
+    "numpy": "2.2.6",
+    "pillow": "12.2.0",
+    "pytesseract": null
+  },
+  "routes": [
+    {
+      "path": "/api/agent-logs",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "api_agent_logs"
+    },
+    {
+      "path": "/api/auth/login",
+      "methods": [
+        "POST"
+      ],
+      "endpoint": "login"
+    },
+    {
+      "path": "/api/auth/logout",
+      "methods": [
+        "POST"
+      ],
+      "endpoint": "logout"
+    },
+    {
+      "path": "/api/auth/me",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "current_user"
+    },
+    {
+      "path": "/api/auth/register",
+      "methods": [
+        "POST"
+      ],
+      "endpoint": "register"
+    },
+    {
+      "path": "/api/chat",
+      "methods": [
+        "POST"
+      ],
+      "endpoint": "api_chat"
+    },
+    {
+      "path": "/api/citations",
+      "methods": [
+        "POST"
+      ],
+      "endpoint": "api_citations"
+    },
+    {
+      "path": "/api/code",
+      "methods": [
+        "POST"
+      ],
+      "endpoint": "api_code"
+    },
+    {
+      "path": "/api/documents",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "api_documents"
+    },
+    {
+      "path": "/api/documents/<doc_id>",
+      "methods": [
+        "DELETE",
+        "GET"
+      ],
+      "endpoint": "api_manage_document"
+    },
+    {
+      "path": "/api/documents/<doc_id>/export/briefing.pdf",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "api_export_document_briefing_pdf"
+    },
+    {
+      "path": "/api/documents/<doc_id>/export/markdown",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "api_export_document_markdown"
+    },
+    {
+      "path": "/api/documents/<doc_id>/file",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "api_document_file"
+    },
+    {
+      "path": "/api/equation",
+      "methods": [
+        "POST"
+      ],
+      "endpoint": "api_equation"
+    },
+    {
+      "path": "/api/generated-audio/<session_id>.mp3",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "api_generated_audio"
+    },
+    {
+      "path": "/api/generated-outputs",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "api_generated_outputs"
+    },
+    {
+      "path": "/api/generated-outputs/<int:output_id>",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "api_generated_output_detail"
+    },
+    {
+      "path": "/api/generated-outputs/<int:output_id>/download",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "api_generated_output_download"
+    },
+    {
+      "path": "/api/github",
+      "methods": [
+        "POST"
+      ],
+      "endpoint": "api_github"
+    },
+    {
+      "path": "/api/health",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "api_health"
+    },
+    {
+      "path": "/api/history",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "api_history"
+    },
+    {
+      "path": "/api/jobs",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "api_jobs"
+    },
+    {
+      "path": "/api/jobs/<job_id>",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "api_job_detail"
+    },
+    {
+      "path": "/api/podcast",
+      "methods": [
+        "POST"
+      ],
+      "endpoint": "api_podcast"
+    },
+    {
+      "path": "/api/research/answer",
+      "methods": [
+        "POST"
+      ],
+      "endpoint": "research_answer"
+    },
+    {
+      "path": "/api/research/review",
+      "methods": [
+        "POST"
+      ],
+      "endpoint": "literature_review"
+    },
+    {
+      "path": "/api/settings",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "endpoint": "api_settings"
+    },
+    {
+      "path": "/api/synthesis",
+      "methods": [
+        "POST"
+      ],
+      "endpoint": "synthesize_documents"
+    },
+    {
+      "path": "/api/system/health",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "api_system_health"
+    },
+    {
+      "path": "/api/system/metrics",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "api_system_metrics"
+    },
+    {
+      "path": "/api/system/readiness",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "api_system_readiness"
+    },
+    {
+      "path": "/api/upload/image",
+      "methods": [
+        "POST"
+      ],
+      "endpoint": "api_upload_image"
+    },
+    {
+      "path": "/api/upload/pdf",
+      "methods": [
+        "POST"
+      ],
+      "endpoint": "api_upload_pdf"
+    },
+    {
+      "path": "/ask",
+      "methods": [
+        "POST"
+      ],
+      "endpoint": "ask"
+    },
+    {
+      "path": "/citation",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "get_citation"
+    },
+    {
+      "path": "/documents",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "get_documents"
+    },
+    {
+      "path": "/documents/<doc_id>",
+      "methods": [
+        "DELETE",
+        "GET"
+      ],
+      "endpoint": "manage_document"
+    },
+    {
+      "path": "/health",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "health"
+    },
+    {
+      "path": "/history",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "history"
+    },
+    {
+      "path": "/podcast",
+      "methods": [
+        "POST"
+      ],
+      "endpoint": "create_podcast"
+    },
+    {
+      "path": "/podcast/<session_id>.mp3",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "stream_podcast"
+    },
+    {
+      "path": "/settings",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "endpoint": "manage_settings"
+    },
+    {
+      "path": "/static/<path:filename>",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "static"
+    },
+    {
+      "path": "/synthesis",
+      "methods": [
+        "POST"
+      ],
+      "endpoint": "synthesize_documents"
+    },
+    {
+      "path": "/synthesize_code",
+      "methods": [
+        "POST"
+      ],
+      "endpoint": "synthesize_code"
+    },
+    {
+      "path": "/upload",
+      "methods": [
+        "POST"
+      ],
+      "endpoint": "upload"
+    }
+  ],
+  "schema": [
+    {
+      "type": "index",
+      "name": "idx_agent_logs_created_at",
+      "tbl_name": "agent_logs",
+      "sql": "CREATE INDEX idx_agent_logs_created_at ON agent_logs(created_at)"
+    },
+    {
+      "type": "index",
+      "name": "idx_agent_logs_owner",
+      "tbl_name": "agent_logs",
+      "sql": "CREATE INDEX idx_agent_logs_owner ON agent_logs(user_id, id)"
+    },
+    {
+      "type": "index",
+      "name": "idx_auth_sessions_user",
+      "tbl_name": "auth_sessions",
+      "sql": "CREATE INDEX idx_auth_sessions_user ON auth_sessions(user_id, expires_at)"
+    },
+    {
+      "type": "index",
+      "name": "idx_chat_history_owner",
+      "tbl_name": "chat_history",
+      "sql": "CREATE INDEX idx_chat_history_owner ON chat_history(user_id, session_id, id)"
+    },
+    {
+      "type": "index",
+      "name": "idx_chat_history_session",
+      "tbl_name": "chat_history",
+      "sql": "CREATE INDEX idx_chat_history_session ON chat_history(session_id, id)"
+    },
+    {
+      "type": "index",
+      "name": "idx_chats_owner",
+      "tbl_name": "chats",
+      "sql": "CREATE INDEX idx_chats_owner ON chats(user_id, session_id, id)"
+    },
+    {
+      "type": "index",
+      "name": "idx_chats_session",
+      "tbl_name": "chats",
+      "sql": "CREATE INDEX idx_chats_session ON chats(session_id, id)"
+    },
+    {
+      "type": "index",
+      "name": "idx_chunks_document",
+      "tbl_name": "chunks",
+      "sql": "CREATE INDEX idx_chunks_document ON chunks(document_id, chunk_index)"
+    },
+    {
+      "type": "index",
+      "name": "idx_documents_created_at",
+      "tbl_name": "documents",
+      "sql": "CREATE INDEX idx_documents_created_at ON documents(created_at)"
+    },
+    {
+      "type": "index",
+      "name": "idx_documents_owner",
+      "tbl_name": "documents",
+      "sql": "CREATE INDEX idx_documents_owner ON documents(user_id, created_at)"
+    },
+    {
+      "type": "index",
+      "name": "idx_generated_outputs_owner",
+      "tbl_name": "generated_outputs",
+      "sql": "CREATE INDEX idx_generated_outputs_owner ON generated_outputs(user_id, id)"
+    },
+    {
+      "type": "index",
+      "name": "idx_generated_outputs_session",
+      "tbl_name": "generated_outputs",
+      "sql": "CREATE INDEX idx_generated_outputs_session ON generated_outputs(session_id, id)"
+    },
+    {
+      "type": "table",
+      "name": "agent_logs",
+      "tbl_name": "agent_logs",
+      "sql": "CREATE TABLE agent_logs (\n                    id INTEGER PRIMARY KEY AUTOINCREMENT,\n                    user_id TEXT,\n                    selected_agent TEXT NOT NULL,\n                    intent TEXT,\n                    query TEXT,\n                    response_preview TEXT,\n                    status TEXT DEFAULT 'success',\n                    metadata TEXT,\n                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP\n                )"
+    },
+    {
+      "type": "table",
+      "name": "auth_sessions",
+      "tbl_name": "auth_sessions",
+      "sql": "CREATE TABLE auth_sessions (\n                    token_hash TEXT PRIMARY KEY,\n                    user_id TEXT NOT NULL,\n                    expires_at INTEGER NOT NULL,\n                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,\n                    FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE\n                )"
+    },
+    {
+      "type": "table",
+      "name": "chat_history",
+      "tbl_name": "chat_history",
+      "sql": "CREATE TABLE chat_history (\n                    id INTEGER PRIMARY KEY AUTOINCREMENT,\n                    user_id TEXT,\n                    session_id TEXT NOT NULL,\n                    role TEXT NOT NULL,\n                    content TEXT NOT NULL,\n                    sections TEXT,\n                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP\n                )"
+    },
+    {
+      "type": "table",
+      "name": "chats",
+      "tbl_name": "chats",
+      "sql": "CREATE TABLE chats (\n                    id INTEGER PRIMARY KEY AUTOINCREMENT,\n                    user_id TEXT,\n                    session_id TEXT,\n                    user_query TEXT NOT NULL,\n                    selected_agent TEXT NOT NULL,\n                    intent TEXT,\n                    response TEXT NOT NULL,\n                    sources TEXT,\n                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP\n                )"
+    },
+    {
+      "type": "table",
+      "name": "chunks",
+      "tbl_name": "chunks",
+      "sql": "CREATE TABLE chunks (\n                    id INTEGER PRIMARY KEY AUTOINCREMENT,\n                    document_id TEXT NOT NULL,\n                    chunk_index INTEGER NOT NULL,\n                    content TEXT NOT NULL,\n                    metadata TEXT,\n                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,\n                    FOREIGN KEY(document_id) REFERENCES documents(id)\n                )"
+    },
+    {
+      "type": "table",
+      "name": "documents",
+      "tbl_name": "documents",
+      "sql": "CREATE TABLE documents (\n                    id TEXT PRIMARY KEY,\n                    user_id TEXT,\n                    filename TEXT NOT NULL,\n                    filepath TEXT NOT NULL,\n                    text_cache TEXT,\n                    chunks TEXT,\n                    summary TEXT NOT NULL,\n                    key_contributions TEXT,\n                    limitations TEXT,\n                    future_research TEXT,\n                    research_gaps TEXT,\n                    suggested_titles TEXT,\n                    important_sentences TEXT,\n                    \"references\" TEXT,\n                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP\n                , analysis_meta TEXT DEFAULT '{}')"
+    },
+    {
+      "type": "table",
+      "name": "generated_outputs",
+      "tbl_name": "generated_outputs",
+      "sql": "CREATE TABLE generated_outputs (\n                    id INTEGER PRIMARY KEY AUTOINCREMENT,\n                    user_id TEXT,\n                    session_id TEXT,\n                    output_type TEXT NOT NULL,\n                    title TEXT,\n                    content TEXT,\n                    file_path TEXT,\n                    metadata TEXT,\n                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP\n                )"
+    },
+    {
+      "type": "table",
+      "name": "settings",
+      "tbl_name": "settings",
+      "sql": "CREATE TABLE settings (\n                    key TEXT PRIMARY KEY,\n                    value TEXT NOT NULL\n                )"
+    },
+    {
+      "type": "table",
+      "name": "sqlite_sequence",
+      "tbl_name": "sqlite_sequence",
+      "sql": "CREATE TABLE sqlite_sequence(name,seq)"
+    },
+    {
+      "type": "table",
+      "name": "users",
+      "tbl_name": "users",
+      "sql": "CREATE TABLE users (\n                    id TEXT PRIMARY KEY,\n                    email TEXT NOT NULL UNIQUE,\n                    password_hash TEXT NOT NULL,\n                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP\n                )"
+    }
+  ],
+  "responses": [
+    {
+      "path": "/api/health",
+      "status": 200,
+      "shape": {
+        "ai_model": "str",
+        "checks": {
+          "configuration": {
+            "status": "str",
+            "warnings": [
+              "str"
+            ]
+          },
+          "database": {
+            "engine": "str",
+            "latency_ms": "float",
+            "status": "str"
+          },
+          "jobs": {
+            "completed": "int",
+            "failed": "int",
+            "in_flight": "int",
+            "max_in_flight": "int",
+            "max_retained_jobs": "int",
+            "max_workers": "int",
+            "rejected": "int",
+            "retained_jobs": "int",
+            "status": "str",
+            "status_counts": {},
+            "submitted": "int"
+          },
+          "llm": {
+            "mode": "str",
+            "provider": "str",
+            "status": "str"
+          },
+          "retrieval": {
+            "active_chunks": "int",
+            "has_active_index": "bool",
+            "mode": "str",
+            "status": "str"
+          },
+          "storage": {
+            "folders": {
+              "audio": {
+                "exists": "bool",
+                "path": "str"
+              },
+              "data": {
+                "exists": "bool",
+                "path": "str"
+              },
+              "generated_code": {
+                "exists": "bool",
+                "path": "str"
+              },
+              "generated_markdown": {
+                "exists": "bool",
+                "path": "str"
+              },
+              "index": {
+                "exists": "bool",
+                "path": "str"
+              },
+              "uploads": {
+                "exists": "bool",
+                "path": "str"
+              }
+            },
+            "missing": [],
+            "status": "str"
+          }
+        },
+        "environment": "str",
+        "environment_warnings": [
+          "str"
+        ],
+        "hosting_tier": "str",
+        "jobs": "int",
+        "message": "str",
+        "mode": "str",
+        "retrieval": "str",
+        "scale_limits": {
+          "job_max_in_flight": "int",
+          "job_workers": "int",
+          "max_analysis_chars": "int",
+          "max_qa_context_chars": "int",
+          "max_upload_mb": "int"
+        },
+        "service": "str",
+        "slo": {
+          "api_p95_latency_ms_target": "int",
+          "async_upload_p95_accept_ms_target": "int",
+          "availability_target": "str"
+        },
+        "status": "str",
+        "storage_mode": "str",
+        "timestamp": "int",
+        "transformer_fallback": "bool",
+        "version": "str"
+      },
+      "request_id_preserved": true
+    },
+    {
+      "path": "/api/system/readiness",
+      "status": 200,
+      "shape": {
+        "blocking_dependencies": [],
+        "checks": {
+          "configuration": {
+            "status": "str",
+            "warnings": [
+              "str"
+            ]
+          },
+          "database": {
+            "engine": "str",
+            "latency_ms": "float",
+            "status": "str"
+          },
+          "jobs": {
+            "completed": "int",
+            "failed": "int",
+            "in_flight": "int",
+            "max_in_flight": "int",
+            "max_retained_jobs": "int",
+            "max_workers": "int",
+            "rejected": "int",
+            "retained_jobs": "int",
+            "status": "str",
+            "status_counts": {},
+            "submitted": "int"
+          },
+          "llm": {
+            "mode": "str",
+            "provider": "str",
+            "status": "str"
+          },
+          "retrieval": {
+            "active_chunks": "int",
+            "has_active_index": "bool",
+            "mode": "str",
+            "status": "str"
+          },
+          "storage": {
+            "folders": {
+              "audio": {
+                "exists": "bool",
+                "path": "str"
+              },
+              "data": {
+                "exists": "bool",
+                "path": "str"
+              },
+              "generated_code": {
+                "exists": "bool",
+                "path": "str"
+              },
+              "generated_markdown": {
+                "exists": "bool",
+                "path": "str"
+              },
+              "index": {
+                "exists": "bool",
+                "path": "str"
+              },
+              "uploads": {
+                "exists": "bool",
+                "path": "str"
+              }
+            },
+            "missing": [],
+            "status": "str"
+          }
+        },
+        "environment": "str",
+        "ready": "bool",
+        "scale_limits": {
+          "job_max_in_flight": "int",
+          "job_workers": "int",
+          "max_analysis_chars": "int",
+          "max_qa_context_chars": "int",
+          "max_upload_mb": "int"
+        },
+        "service": "str",
+        "slo": {
+          "api_p95_latency_ms_target": "int",
+          "async_upload_p95_accept_ms_target": "int",
+          "availability_target": "str"
+        },
+        "status": "str",
+        "timestamp": "int",
+        "version": "str"
+      },
+      "request_id_preserved": true
+    },
+    {
+      "path": "/api/documents",
+      "status": 401,
+      "shape": {
+        "code": "str",
+        "details": {},
+        "error": "str",
+        "status": "int"
+      },
+      "request_id_preserved": true
+    },
+    {
+      "path": "/api/history",
+      "status": 401,
+      "shape": {
+        "code": "str",
+        "details": {},
+        "error": "str",
+        "status": "int"
+      },
+      "request_id_preserved": true
+    },
+    {
+      "path": "/api/jobs",
+      "status": 401,
+      "shape": {
+        "code": "str",
+        "details": {},
+        "error": "str",
+        "status": "int"
+      },
+      "request_id_preserved": true
+    }
+  ]
+}
