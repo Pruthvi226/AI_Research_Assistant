@@ -4,7 +4,7 @@ import AxeBuilder from "@axe-core/playwright";
 test.skip(!process.env.E2E_LAB, "Requires isolated API/worker on port 5011 and the corresponding build.");
 
 test("real corpus import, freeze, index, retrieval, measured run and private download", async ({ page }) => {
-  if (process.env.E2E_LAB_RESEARCH) test.setTimeout(240000);
+  if (process.env.E2E_LAB_RESEARCH || process.env.E2E_LAB_LIVE_INFERENCE) test.setTimeout(240000);
   const errors = [];
   page.on("pageerror", (err) => errors.push(err.message));
   await page.goto("./#lab");
@@ -32,6 +32,16 @@ test("real corpus import, freeze, index, retrieval, measured run and private dow
   await page.getByLabel("Search frozen corpus").fill("BM25 scientific evidence retrieval");
   await page.getByRole("button", { name: "Retrieve evidence", exact: true }).click();
   await expect(page.getByRole("heading", { name: "1. Lexical evidence retrieval" })).toBeVisible();
+  if (process.env.E2E_LAB_LIVE_INFERENCE) {
+    await expect.poll(async () => {
+      const response = page.waitForResponse((result) =>
+        result.url().endsWith("/retrieve/experimental") && result.request().method() === "POST");
+      await page.getByRole("button", { name: "Try experimental retrieval" }).click();
+      return (await (await response).json()).mode;
+    }, { timeout: 60_000 }).toBe("experimental_dense");
+    await expect(page.getByText(/Experimental model minilm-gpu step2/)).toBeVisible();
+    await expect(page.locator(".lab-hit").first()).toContainText("Unverified evidence");
+  }
   await page.getByRole("button", { name: "Extract an answer", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Extractive answer", exact: true })).toBeVisible();
   await page.getByLabel("Research question or hypothesis").fill("Validate browser plumbing; synthetic data only.");

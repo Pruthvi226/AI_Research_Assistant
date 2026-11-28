@@ -12,3 +12,5 @@ python scripts/upgrade_baseline.py verify
 ```
 
 The [measured smoke](../../research/reports/m4-live-inference-smoke.json) ran actual authenticated Flask HTTP with two authored documents. It verified CPU and GPU ranking, version re-selection, concurrent requests, unavailable-artifact fallback and cross-account access denial. The browser control is experimental. Hosted deployment, representative load, and production promotion are separate gates.
+
+Chromium verified the experimental control and rendered real GPU evidence. During the initial cold browser run the 15-second deadline returned lexical hits. The worker finished loading and the next browser run returned dense hits. Run the opt-in scenario with `E2E_LAB=true E2E_LAB_LIVE_INFERENCE=true npm run test:e2e -- e2e/lab.spec.js -g 'real corpus import'` against the documented staging API configured with the fixture's GPU model.

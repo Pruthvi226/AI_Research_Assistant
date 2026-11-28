@@ -30,9 +30,9 @@
   "checkpoint_locations": [
     {
       "dataset": "pandugapruthviraj/scientia-ai-checkpoints",
-      "verified_version": 7,
+      "verified_version": 8,
       "checkpoint": "training/step2",
-      "verified_files": 71
+      "verified_files": 78
     }
   ],
   "artifact_checksums": {
@@ -47,7 +47,11 @@
     "version_6_archive": "28deaaf5bd07e64b22957053dd2e5e37a3458d77e4bc8a692cc8dfd15f051412",
     "m4_replay_report": "65688c449c761158e6e82ade88c05d18398af5bdbf700897824e772771aed474",
     "version_7_archive": "dbb52d1fd0b8134a0f5161312c4ea8e52508e2c07c31c949f975d5f743847ef8",
-    "mulms_diagnostic_report": "eb947f9ccefff37a4528da1ceed3d9833224ee0fad967154f17894225c59d45b"
+    "mulms_diagnostic_report": "eb947f9ccefff37a4528da1ceed3d9833224ee0fad967154f17894225c59d45b",
+    "version_8_archive": "f7dcb15217ff053ea7775705ca796d4be8b69b796633c64ff56d5c85fa209c25",
+    "m3-pmc-ocr-smoke": "dbf57589d39379ed02e424c7f8a3b0f92454b7016327fd286643cb10d97d9887",
+    "m3-mulms-dense-caption": "fca741738ff185581be2223911cea3c9736707e7c16439760b0b0dc303b885bd",
+    "m4-live-inference-smoke": "33596aacc76812538365d054e8a40792017cf38004523780ed8baff7aadca317"
   },
   "experiment_configurations": "configs/",
   "tracked_reports": "research/reports/",
