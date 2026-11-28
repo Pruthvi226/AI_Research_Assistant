@@ -21,3 +21,7 @@ Nine figures across three papers were frozen and copied to private Kaggle datase
 ## 28 November 2026 — external MuLMS-Img annotation diagnostic
 
 The positive-only test subset contained 43 eligible figures and 76 queries. Caption BM25 achieved known-target Hit@5 0.8684 versus 0.5263 for published human transcriptions. See [external evidence](docs/upgrade/M3_EXTERNAL_JUDGMENTS.md).
+
+## 28 November 2026 — OCR, dense captions and live staging inference
+
+Tesseract produced text on eight of nine PMC images. Dense CUDA caption Hit@5 was 0.934 on the frozen MuLMS secondary association benchmark, versus 0.868 caption BM25. Real Flask loopback verified CPU/GPU loading and tenant checks. See the [manuscript](research/manuscript/SCIENTIA_AI.md).

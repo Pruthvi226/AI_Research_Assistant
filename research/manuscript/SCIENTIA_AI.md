@@ -1,0 +1,39 @@
+# Scientia AI: Evidence-Grounded Scientific Intelligence
+
+**Research and engineering report · 28 November 2026**
+
+## Abstract
+
+Scientific assistants must retrieve useful evidence, preserve its provenance, and distinguish supported answers from speculation. Scientia AI combines owner-scoped PDF and corpus workflows with versioned retrieval experiments and experimental model serving. On 76 published MuLMS-Img queries over 43 eligible test figures, caption BM25 scored 0.868 known-target Hit@5. Dense captions scored 0.934, with an exploratory paired difference of +0.066 (95% interval 0.000 to +0.145). Dense captions scored lower at rank 1 and on MRR@10. Published human transcription BM25 scored 0.526 Hit@5. Independent graded relevance and visual-model evaluation remain open. A separate engineering smoke verified real authenticated CPU and GPU retrieval and lexical fallback.
+
+## Research questions and related work
+
+We ask whether dense caption representations improve known associated-figure retrieval over lexical ranking, whether extraction can yield attributable evidence, and whether the same artifact can be deployed safely for experimental retrieval. We expect visual evidence to help independently authored image-content queries. That hypothesis remains untested. MuLMS-Img supplies domain-expert associations. QASPER covers information-seeking questions over research papers. SciFact-Open's pooled evaluation highlights incomplete evidence coverage and the distinction between expert citation rationales and model-produced pooled highlights. [MuLMS-Img paper](https://openaccess.thecvf.com/content/WACV2024/papers/Tarsi_SciOL_and_MuLMS-Img_Introducing_a_Large-Scale_Multimodal_Scientific_Dataset_and_Models_for_Image-Text_Tasks_in_the_Scientific_Domain_WACV_2024_paper.pdf) · [QASPER](https://aclanthology.org/2021.naacl-main.365/) · [SciFact-Open](https://aclanthology.org/2022.findings-emnlp.347/)
+
+## Data, ethics, and method
+
+The MuLMS diagnostic preserves the publisher's test partition and freezes an annotation-only population with both caption and transcription fields. Known-target metrics record whether any published association appears within a cutoff. Unlisted pairs remain unjudged. The exploratory paired bootstrap resamples queries 2,000 times and does not account for within-paper dependence. It is separate from the preregistered graded-relevance gate. The dense comparison uses the pinned MiniLM encoder, L2-normalized embeddings and cosine ranking, with no tuning. The PMC seed includes nine individually rights-reviewed figures with article attribution, file hashes and paper-disjoint partitions. Source images and blinded review packets are stored privately. [External data audit](../../docs/upgrade/M3_EXTERNAL_JUDGMENTS.md) · [Evaluation protocol](../M3_FIGURE_EVALUATION_PROTOCOL.md) · [PMC data card](../corpora/pmc-figure-pilot/README.md)
+
+## Results and negative findings
+
+| MuLMS method | Hit@1 | Hit@5 | Hit@10 | MRR@10 |
+| --- | ---: | ---: | ---: | ---: |
+| Caption BM25 | 0.553 | 0.868 | 0.934 | 0.706 |
+| Dense caption | 0.539 | 0.934 | 0.934 | 0.685 |
+| Human transcription BM25 | 0.289 | 0.526 | 0.605 | 0.387 |
+
+[Publication figure PDF](mulms-retrieval.pdf) · [Dense report and rankings](../reports/m3-mulms-dense-caption.json)
+
+The dense model's wider cutoff retrieved more known targets, with slightly fewer at rank one and lower reciprocal rank. Its Hit@5 interval touches zero. The data do not establish visual-model underperformance because neither the dense run nor the transcription track processed image pixels. A separate Tesseract run processed all nine PMC figures and returned nonempty text on eight. Some figures yielded very little text. OCR text yield is not evidence of recognition accuracy or retrieval quality. [OCR artifact](../reports/m3-pmc-ocr-smoke.json)
+
+A 30-query SciFact retrieval pilot measured nDCG@10 of 0.616 for expanded BM25, 0.705 for dense, 0.675 for reciprocal rank fusion and 0.738 for reranked fusion. The tracked pilot's intervals do not establish a gain. A separate cited-document classifier measured macro F1 0.430 versus majority 0.192 and multiclass Brier 0.661. Its official partitions shared 181 paper IDs and two exact claim texts. The full QASPER dev run covered 1,005 questions and measured Answer F1 0.113, Evidence F1 0.179 and coverage 0.970. High answer coverage alongside weak evidence accuracy motivates stricter abstention and multi-evidence evaluation. [Retrieval pilot](../reports/m2-retrieval-comparison.json) · [Claim baseline](../reports/m3-scifact-claims.json) · [QA benchmark](../reports/m2-qasper-full-dev.json)
+
+## Computational efficiency and transfer
+
+For 43 captions, the CUDA dense run recorded about 0.41 seconds for index encoding and 136 MB peak allocated GPU memory. In an authenticated two-record loopback smoke, the first CPU HTTP call took 13.0 seconds and the first GPU call 3.0 seconds. Five warm calls per profile had medians of 364 and 24 milliseconds. The CPU and GPU tests ran sequentially, so the first CPU call also paid process initialization costs. Concurrent requests exercised lexical fallback. These are smoke measurements; capacity, representative tail latency and remotely hosted performance remain unmeasured. The current staging feature is operator-selected, checksum-gated and disabled by default. [Live HTTP report](../reports/m4-live-inference-smoke.json) · [Inference operations](../../docs/upgrade/LIVE_INFERENCE.md)
+
+## Limitations and next experiments
+
+Complete independent relevance, figure bounds, caption corrections, factual preservation and negative-page judgments before confirmatory evaluation. Compare actual image OCR, CLIP, SigLIP, native late interaction and fusion on the same rights-reviewed candidates. Use venue and paper lineage checks for a held-out population and paired paper-cluster analysis for promotion. Test calibrated retrieved-evidence verification and unsupported claims under comparable QA coverage. Keep caption BM25 as the default. The recovered checkpoints do not verify the previously reported million-record workload or later DeBERTa results. This report makes no production release or independent-review completion claim. [Recovery report](../../RECOVERY_REPORT.md) · [Final acceptance matrix](../../docs/upgrade/FINAL_ACCEPTANCE_MATRIX.md)
+
+To regenerate the figure from the tracked reports, run `python scripts/plot_research_results.py`.

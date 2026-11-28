@@ -16,3 +16,5 @@ Work resumed from GitHub branch `upgrade/scientia-3-foundation` at `e5bea35f` on
 - M3 acquired nine figures from three PMC papers and added a blinded annotation workflow. The private Kaggle snapshot was verified. M4 has an experimental registry. M5 connected CI and derived figure deletion checks passed. See [acceptance evidence](docs/upgrade/ACCEPTANCE.md).
 
 - M4 verified offline model replay on a restored checkpoint using CPU and GPU. An unavailable candidate preserved the baseline rankings. Production serving remains gated.
+
+- Verified authenticated loopback CPU/GPU retrieval and lexical fallback. Recorded real PMC OCR and exploratory MuLMS dense caption results in the [final acceptance matrix](docs/upgrade/FINAL_ACCEPTANCE_MATRIX.md).

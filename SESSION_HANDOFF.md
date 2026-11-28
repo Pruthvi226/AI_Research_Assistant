@@ -9,3 +9,5 @@ The private Kaggle dataset has verified authored-pair checkpoints. A separate Ka
 See [external judgments](docs/upgrade/M3_EXTERNAL_JUDGMENTS.md) for the measured secondary MuLMS diagnostic and reviewer alias configuration. The primary graded relevance gate still requires compatible independent labels.
 
 Private Kaggle version 7 was verified across 71 files. It also contains the blinded packet bundle under `corpora/pmc-review-v1` and preserves the current step-2 model.
+
+The [final matrix](docs/upgrade/FINAL_ACCEPTANCE_MATRIX.md) records real CPU/GPU loopback inference, Tesseract on the PMC seed and dense MuLMS caption evidence. Run model serving only under the experimental staging flags.

@@ -3,8 +3,8 @@
   "branch": "upgrade/scientia-3-foundation",
   "latest_verified_source_commit_at_audit": "4a77f350b3526cdc8e233e89a1ee0634d74ba680",
   "active_milestone": "M3",
-  "last_completed_task": "Verified the MuLMS-Img secondary positive-only diagnostic and prepared blinded PMC caption packets",
-  "next_pending_task": "Resolve visual corpus rights and collect independent labels for the graded primary benchmark",
+  "last_completed_task": "Measured actual PMC OCR and MuLMS dense captions and verified live authenticated staging inference",
+  "next_pending_task": "Resolve image-level rights for matched visual evaluation and collect independent judgments; verify representative staging load",
   "dataset_locations": {
     "synthetic": "research/fixtures",
     "source_manifests": "research/data_cards",
@@ -24,7 +24,8 @@
       ],
       "adjudicator": "M3-ADJ01",
       "status": "awaiting_human_review"
-    }
+    },
+    "release_matrix": "docs/upgrade/FINAL_ACCEPTANCE_MATRIX.md"
   },
   "checkpoint_locations": [
     {
