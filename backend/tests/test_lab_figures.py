@@ -53,6 +53,13 @@ class FigureExtractionTest(unittest.TestCase):
                 self.assertEqual(200, response.status_code)
                 self.assertEqual("private, no-store", response.headers["Cache-Control"])
                 response.close()
+                assets = figure_folder(folder, account["user"]["id"], "owned")
+                self.assertTrue(assets.is_dir())
+                self.assertEqual(404, client.delete("/api/documents/owned", headers=other_headers).status_code)
+                self.assertTrue(assets.is_dir())
+                self.assertEqual(200, client.delete("/api/documents/owned", headers=owner_headers).status_code)
+                self.assertFalse(assets.exists())
+                self.assertEqual(404, client.get(image_endpoint, headers=owner_headers).status_code)
             import gc
             gc.collect()
 

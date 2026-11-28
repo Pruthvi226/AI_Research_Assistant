@@ -56,6 +56,7 @@ from routes.github_routes import register_github_routes
 from routes.podcast_routes import register_podcast_routes
 from routes.research_routes import register_research_routes
 from routes.research_lab_routes import register_research_lab_routes
+from research_lab.figures import figure_folder, figure_lock, remove_figure_assets
 from utils.validators import IMAGE_EXTENSIONS, validate_extension
 from utils.api import SlidingWindowRateLimiter, api_error
 from utils.artifacts import (
@@ -875,8 +876,16 @@ def manage_document(doc_id):
     global _active_index_key
     if request.method == "DELETE":
         try:
-            if not db.delete_document(doc_id, g.user_id):
-                return jsonify({"error": "Document not found"}), 404
+            with figure_lock(g.user_id, doc_id):
+                if not db.get_document_content(doc_id, g.user_id):
+                    return jsonify({"error": "Document not found"}), 404
+                try:
+                    remove_figure_assets(figure_folder(Path(db.db_path).parent, g.user_id, doc_id))
+                except OSError:
+                    logger.warning("Derived figures could not be removed during document deletion")
+                    return jsonify({"error": "Could not remove derived figures. Retry document deletion."}), 500
+                if not db.delete_document(doc_id, g.user_id):
+                    return jsonify({"error": "Document not found"}), 404
             # If the deleted paper was the active one, clear FAISS index state
             if _active_index_key and doc_id in _active_index_key.split(","):
                 embedding_engine._index = None

@@ -14,7 +14,7 @@ from research_lab.worker import validate_queries
 from research_lab.evidence import extractive_qa
 from research_lab.capabilities import research_capabilities
 from research_lab.model_registry import inventory
-from research_lab.figures import extract_figures, figure_folder
+from research_lab.figures import extract_figures, figure_folder, figure_lock
 from utils.api import api_error
 
 
@@ -75,8 +75,9 @@ def register_research_lab_routes(app, database_provider, jobs_provider=None, upl
             raise LabError("Figure worker unavailable.", "lab_worker_unavailable", 503)
         def task(owner_id, job_id):
             try:
-                owned_pdf(document, owner_id)
-                return extract_figures(path, folder)
+                with figure_lock(owner_id, document):
+                    owned_pdf(document, owner_id)
+                    return extract_figures(path, folder)
             except Exception:
                 raise ValueError("Figure extraction failed; check the PDF and resource limits.") from None
         from services.job_service import JobQueueFull

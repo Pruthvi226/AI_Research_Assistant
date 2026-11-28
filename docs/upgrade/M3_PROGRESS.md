@@ -57,3 +57,7 @@ cleanup/retention of derived crops remains an outstanding production task.
 M3.1 has a fixture-tested validation and freeze command for a rights-reviewed PMC figure corpus. Source curation and independent annotations remain pending. See the [candidate corpus data card](../../research/data_cards/PMC_FIGURE_CORPUS.md).
 
 The caption-only lexical benchmark now checks the frozen corpus and judgment hashes and reports metrics by query origin. Authored-fixture execution passed. Public figure retrieval and the independent evaluation gates remain pending.
+
+The rights-reviewed PMC Cloud acquisition pilot froze nine figures from three papers. The reviewer CLI and evaluation protocol support blinded packets, agreement and adjudication. The independent annotations and larger evaluation corpus remain pending. See the [gate evidence](ACCEPTANCE.md) for individual status entries.
+
+The current single-process Flask deployment now physically removes derived figure assets during owner-authorized document deletion. Extraction staging is cleaned on failure and guarded against concurrent deletion in that process.

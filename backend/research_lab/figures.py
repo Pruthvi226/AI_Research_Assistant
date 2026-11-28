@@ -3,19 +3,42 @@ import hashlib
 import json
 from pathlib import Path
 import re
-import uuid
+import shutil
+from tempfile import TemporaryDirectory
+from threading import Lock
 
 import fitz
 
 from research_lab.schemas import checksum
 
 
+_FIGURE_LOCKS = [Lock() for _ in range(32)]
+
+
+def figure_lock(owner, document):
+    return _FIGURE_LOCKS[int(checksum([owner, document])[:8], 16) % len(_FIGURE_LOCKS)]
+
+
+def remove_figure_assets(output):
+    if output.exists():
+        shutil.rmtree(output)
+    for abandoned in output.parent.glob(output.name + ".pending-*"):
+        if abandoned.is_dir():
+            shutil.rmtree(abandoned)
+
+
 def extract_figures(pdf_path, output, max_pages=12):
     output = Path(output)
     if output.exists():
         return json.loads((output / "manifest.json").read_text(encoding="utf-8"))
-    staging = output.with_name(output.name + ".pending-" + uuid.uuid4().hex)
-    staging.mkdir(parents=True)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(prefix=output.name + ".pending-", dir=output.parent) as directory:
+        staging = Path(directory) / "figures"
+        staging.mkdir()
+        return _extract_to_staging(pdf_path, output, staging, max_pages)
+
+
+def _extract_to_staging(pdf_path, output, staging, max_pages):
     figures = []
     with fitz.open(pdf_path) as document:
         if document.is_encrypted:
@@ -66,8 +89,9 @@ def extract_figures(pdf_path, output, max_pages=12):
     (staging / "manifest.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
     try:
         staging.rename(output)
-    except FileExistsError:
-        # A concurrent immutable publication won. Keep unpublished staging private.
+    except OSError:
+        if not (output / "manifest.json").is_file():
+            raise
         return json.loads((output / "manifest.json").read_text(encoding="utf-8"))
     return result
 
