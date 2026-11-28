@@ -89,6 +89,7 @@ jobs:
           python - <<'PY'
           import json
           import secrets
+          import time
           from urllib.error import HTTPError
           from urllib.request import Request, urlopen
 
@@ -97,7 +98,7 @@ jobs:
               headers = {"Content-Type": "application/json"}
               if token:
                   headers["Authorization"] = "Bearer " + token
-              data = json.dumps(payload).encode() if payload else None
+              data = json.dumps(payload).encode() if payload is not None else None
               try:
                   response = urlopen(Request(base + path, data, headers), timeout=10)
               except HTTPError as error:
@@ -114,7 +115,37 @@ jobs:
           assert call("/api/documents", token=token) == (200, {"documents": []})
           status, capabilities = call("/api/v2/lab/capabilities", token=token)
           assert status == 200 and capabilities["experimental_retrieval"] is False
-          print("CPU Compose, reverse-proxy authentication and default model isolation passed.")
+          prefix = "/api/v2/lab"
+          status, result = call(prefix + "/corpora", {"name": "Compose test corpus"}, token)
+          assert status == 201
+          corpus = result["corpus"]["id"]
+          status, result = call(f"{prefix}/corpora/{corpus}/imports", {
+              "records": [{"record_id": "compose-test", "title": "Fixture", "text": "The worker indexed fixture evidence.",
+                           "license": "synthetic", "source_type": "synthetic"}],
+              "source": {"url": "authored-fixture", "revision": "1", "license": "synthetic", "retrieved_at": "2026-11-28"},
+              "idempotency_key": "compose-smoke",
+          }, token)
+          assert status == 202
+
+          def await_job(job_id):
+              for _ in range(20):
+                  status, state = call(f"{prefix}/jobs/{job_id}", token=token)
+                  assert status == 200
+                  if state["job"]["status"] == "succeeded":
+                      return
+                  assert state["job"]["status"] != "failed", state["job"]["status"]
+                  time.sleep(0.5)
+              raise AssertionError("The separate worker did not finish")
+
+          await_job(result["job_id"])
+          version = result["dataset_version_id"]
+          assert call(f"{prefix}/corpora/{corpus}/versions/{version}/freeze", {}, token)[0] == 200
+          status, result = call(f"{prefix}/corpora/{corpus}/versions/{version}/index", {}, token)
+          assert status == 202
+          await_job(result["job_id"])
+          status, result = call(prefix + "/retrieve", {"dataset_version_id": version, "query": "fixture evidence"}, token)
+          assert status == 200 and result["hits"][0]["document_id"] == "compose-test"
+          print("CPU Compose, reverse-proxy authentication, and durable worker retrieval passed.")
           PY
       - name: Show container diagnostics on failure
         if: failure()
@@ -122,3 +153,24 @@ jobs:
       - name: Stop the isolated runner stack
         if: always()
         run: docker compose down --volumes
+
+
+  research-image:
+    name: Research container verification
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate CPU and GPU Compose profiles
+        run: |
+          cp .env.example .env
+          docker compose --profile research config --quiet
+          docker compose -f docker-compose.yml -f compose.research.yml --profile research config --quiet
+          docker compose -f docker-compose.yml -f compose.research.yml -f compose.gpu.yml --profile research config --quiet
+      - name: Build and verify the CPU research image
+        run: |
+          docker compose --profile research build research
+          docker compose run --rm --no-deps research
+          docker compose run --rm --no-deps research python -c 'import torch, sentence_transformers, faiss, matplotlib; assert torch.version.cuda is None'
+          docker compose run --rm --no-deps research tesseract --version
+          docker compose run --rm --no-deps research python -c 'from importlib.metadata import version; assert version("kaggle") == "2.0.2"'

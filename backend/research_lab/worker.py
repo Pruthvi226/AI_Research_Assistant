@@ -166,3 +166,26 @@ class Worker:
             if not isinstance(exc, LabError):
                 raise
         return True
+
+
+def run_worker(database, once=False, drain=False):
+    """Process leased Lab jobs against the same initialized database as the API."""
+    from pathlib import Path
+    from research_lab.storage import LabStore
+
+    database = Path(database)
+    if not database.is_file():
+        raise ValueError("Database must exist. Use the same storage configuration as the API.")
+    worker = Worker(LabStore(database))
+    while True:
+        worked = worker.once()
+        if once or (drain and not worked):
+            return
+        if not worked:
+            time.sleep(1)
+
+
+if __name__ == "__main__":
+    from config import FlaskConfig
+
+    run_worker(FlaskConfig.DATABASE_URI)

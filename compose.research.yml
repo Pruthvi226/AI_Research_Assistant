@@ -1,0 +1,39 @@
+# Optional ML runtime for both the API and its durable Lab worker.
+x-ml-runtime: &ml-runtime
+  image: scientia-research:cpu
+  build:
+    context: .
+    dockerfile: Dockerfile.research
+  environment: &ml-environment
+    DATA_FOLDER: /app/data
+    UPLOAD_FOLDER: /app/data/uploads
+    INDEX_FOLDER: /app/data/faiss_index
+    AUDIO_FOLDER: /app/data/generated_audio
+    GENERATED_CODE_FOLDER: /app/data/generated_code
+    GENERATED_MARKDOWN_FOLDER: /app/data/generated_markdown
+    DATABASE_URL: sqlite:////app/data/scientia.db
+    LAB_RESEARCH_ENABLED: "${LAB_RESEARCH_ENABLED:-0}"
+  volumes:
+    - scientia-data:/app/data
+    - ${SCIENTIA_RESEARCH_DIR:-./.codex-test/research}:/workspace/.codex-test/research:ro
+
+services:
+  backend:
+    <<: *ml-runtime
+    command: ["python", "backend/start.py"]
+    environment:
+      <<: *ml-environment
+      LAB_LIVE_INFERENCE: "${LAB_LIVE_INFERENCE:-0}"
+      LAB_LIVE_STARTUP_WARMUP: "${LAB_LIVE_STARTUP_WARMUP:-0}"
+      LAB_LIVE_MODEL_ID: "${LAB_LIVE_MODEL_ID:-}"
+      LAB_LIVE_MODEL_VERSION: "${LAB_LIVE_MODEL_VERSION:-}"
+      LAB_LIVE_TIMEOUT_SECONDS: "${LAB_LIVE_TIMEOUT_SECONDS:-15}"
+      LAB_MODEL_REGISTRY: /models/registry.json
+    volumes:
+      - scientia-data:/app/data
+      - ${SCIENTIA_RESEARCH_DIR:-./.codex-test/research}:/workspace/.codex-test/research:ro
+      - ${SCIENTIA_MODEL_DIR:-./.codex-test/models}:/models:ro
+
+  worker:
+    <<: *ml-runtime
+    command: ["python", "scripts/lab.py", "worker"]

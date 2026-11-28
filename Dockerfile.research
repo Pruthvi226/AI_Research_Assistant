@@ -1,0 +1,25 @@
+FROM python:3.11-slim
+
+ARG TORCH_FLAVOR=cpu
+ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 MPLCONFIGDIR=/tmp/matplotlib
+WORKDIR /workspace
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    git libgomp1 tesseract-ocr && rm -rf /var/lib/apt/lists/*
+COPY backend/requirements_docker.txt backend/requirements_ml.txt /tmp/
+RUN set -eu; \
+    case "$TORCH_FLAVOR" in cpu|cu126) ;; *) exit 2 ;; esac; \
+    torch_requirement="$(sed -n '/^torch==/p' /tmp/requirements_ml.txt)"; \
+    test -n "$torch_requirement"; \
+    python -m pip install --no-cache-dir --index-url "https://download.pytorch.org/whl/$TORCH_FLAVOR" "$torch_requirement"; \
+    python -m pip install --no-cache-dir -r /tmp/requirements_docker.txt -r /tmp/requirements_ml.txt \
+      kaggle==2.0.2 matplotlib==3.10.0
+
+COPY backend/ backend/
+COPY scripts/ scripts/
+COPY configs/ configs/
+COPY research/ research/
+COPY RECOVERY_MANIFEST.json CHECKPOINT_MANIFEST.json SESSION_HANDOFF.md ./
+RUN mkdir -p /workspace/.codex-test/research /app/data
+
+CMD ["python", "scripts/lab.py", "doctor"]

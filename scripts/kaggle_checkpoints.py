@@ -5,6 +5,7 @@ from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 import os
+import re
 from pathlib import Path, PurePosixPath
 import shutil
 import subprocess
@@ -154,7 +155,11 @@ def download(bundle):
 
 
 def publish(source, notes, checkpoint=None, create=False, attempts=12):
-    commit = subprocess.check_output(["git", "-C", ROOT, "rev-parse", "HEAD"], text=True).strip()
+    commit = os.environ.get("SCIENTIA_SOURCE_COMMIT") or subprocess.check_output(
+        ["git", "-C", ROOT, "rev-parse", "HEAD"], text=True
+    ).strip()
+    if not re.fullmatch(r"[a-f0-9]{40}", commit):
+        raise ValueError("The Scientia source commit must be a full Git SHA.")
     with tempfile.TemporaryDirectory() as folder:
         work = Path(folder)
         upload = work / "upload"

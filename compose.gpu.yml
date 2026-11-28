@@ -1,0 +1,26 @@
+# Layer after compose.research.yml on a host with NVIDIA Container Toolkit.
+services:
+  backend:
+    image: scientia-research:cuda
+    build:
+      args:
+        TORCH_FLAVOR: cu126
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+  research:
+    image: scientia-research:cuda
+    build:
+      args:
+        TORCH_FLAVOR: cu126
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]

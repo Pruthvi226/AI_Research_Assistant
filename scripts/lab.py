@@ -6,7 +6,6 @@ import importlib.util
 import json
 from pathlib import Path
 import sys
-import time
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "backend"))
@@ -43,7 +42,7 @@ def main():
                           "training": "optional_offline_cpu", "external_provider_calls": False}, indent=2))
         return 0
     from research_lab.storage import LabStore
-    from research_lab.worker import Worker, validate_queries
+    from research_lab.worker import Worker, run_worker, validate_queries
     from research_lab.schemas import canonical_json
     if args.command == "worker":
         if args.database:
@@ -51,15 +50,7 @@ def main():
         else:
             from config import FlaskConfig
             database = Path(FlaskConfig.DATABASE_URI)
-        if not database.is_file():
-            raise ValueError("Database must exist. Use the same storage configuration as the API.")
-        worker = Worker(LabStore(database))
-        while True:
-            worked = worker.once()
-            if args.once or (args.drain and not worked):
-                break
-            if not worked:
-                time.sleep(1)
+        run_worker(database, once=args.once, drain=args.drain)
         return 0
     config = read_config(args.config)
     if args.command == "evaluate" and config.get("task") == "claims":
