@@ -4,7 +4,7 @@
 | --- | --- | --- |
 | M0 safety | Complete | BASELINE.md; private backup and route/schema snapshot |
 | M1 data/baseline | Complete within declared bounded pilot scope | M1.md; fixture/pilot artifacts; real browser and ownership/migration tests |
-| M2 neural retrieval/training/QA | Not complete | Dense/RRF/rerank, real fine-tuning, QASPER and grounded evidence gates remain |
+| M2 neural retrieval/training/QA | Core CPU acceptance complete; broader research program remains bounded | M2.md; actual training, hard negatives, exact optimizer/RNG resume, dev early stopping, comparisons with uncertainty, full QASPER dev, strict provenance and real UI jobs |
 | M3 vision/claims | Not started | No extraction/retrieval/classification study claimed |
 | M4 transfer | Not complete | Local leased jobs foundation only; promotion, rollback, resource enforcement and scale gates remain |
 | M5 release/communication | Not complete | No final white paper/release/production acceptance claimed |
@@ -13,7 +13,7 @@
 | --- | --- |
 | Research methods and reproducibility | Partial: frozen protocol, measured B0 pilot, raw rankings, known-input metrics and bootstrap utility |
 | Data quality and responsible AI | Partial: immutable versions, licensing declarations, exact duplicate quarantine, owner checks and data/model cards |
-| NLP/ML/DL/CV | Partial: lexical retrieval measured; neural training and vision uncompleted |
+| NLP/ML/DL/CV | Partial: lexical/dense/RRF/rerank, real CPU fine-tuning and QA measured; vision uncompleted |
 | Scalable ML | Partial: bounded imports and separate checkpointed worker; no 10k/100k or distributed claim |
 | Research-to-production transfer | Not completed: no approved neural candidate, promotion, shadow traffic or production change |
 | Research communication | Partial: protocol, baseline card, audit, results, reproducibility/rollback notes; white paper pending |

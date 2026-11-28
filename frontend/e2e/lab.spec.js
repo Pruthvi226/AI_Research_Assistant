@@ -4,6 +4,7 @@ import AxeBuilder from "@axe-core/playwright";
 test.skip(!process.env.E2E_LAB, "Requires isolated API/worker on port 5011 and the corresponding build.");
 
 test("real corpus import, freeze, index, retrieval, measured run and private download", async ({ page }) => {
+  if (process.env.E2E_LAB_RESEARCH) test.setTimeout(240000);
   const errors = [];
   page.on("pageerror", (err) => errors.push(err.message));
   await page.goto("./#lab");
@@ -31,6 +32,8 @@ test("real corpus import, freeze, index, retrieval, measured run and private dow
   await page.getByLabel("Search frozen corpus").fill("BM25 scientific evidence retrieval");
   await page.getByRole("button", { name: "Retrieve evidence", exact: true }).click();
   await expect(page.getByRole("heading", { name: "1. Lexical evidence retrieval" })).toBeVisible();
+  await page.getByRole("button", { name: "Extract an answer", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Extractive answer", exact: true })).toBeVisible();
   await page.getByLabel("Research question or hypothesis").fill("Validate browser plumbing; synthetic data only.");
   await page.getByLabel("Labeled queries", { exact: true }).setInputFiles("../research/fixtures/queries.json");
   await page.getByLabel("Data category").selectOption("fixture");
@@ -40,6 +43,12 @@ test("real corpus import, freeze, index, retrieval, measured run and private dow
   const downloaded = page.waitForEvent("download");
   await page.getByRole("button", { name: "Download run JSON" }).click();
   expect((await downloaded).suggestedFilename()).toMatch(/^run-.+\.json$/);
+  if (process.env.E2E_LAB_RESEARCH) {
+    await page.getByRole("checkbox", { name: /Compare dense/ }).check();
+    await page.getByRole("button", { name: "Queue baseline evaluation", exact: true }).click();
+    await expect(page.getByRole("table", { name: "Actual model comparison", exact: true })).toBeVisible({ timeout: 180000 });
+    await expect(page.getByText("rrf_rerank", { exact: true })).toBeVisible();
+  }
   await page.reload();
   await expect(page.getByRole("table", { name: "Measured retrieval metrics" })).toBeVisible();
   for (const width of [1440, 768, 390]) {

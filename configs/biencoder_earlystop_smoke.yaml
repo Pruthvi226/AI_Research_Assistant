@@ -1,0 +1,11 @@
+{
+  "pairs":".codex-test/research/scifact/training-pairs.json",
+  "validation_pairs":"research/fixtures/validation_pairs.json",
+  "early_stopping_patience":1,
+  "steps":4,
+  "seed":42,
+  "hard_negatives":true,
+  "kind":"synthetic_validation_early_stop_software_check",
+  "checkpoint_output":".codex-test/research/biencoder-earlystop-v1",
+  "output":"research/reports/m2-earlystop-validation.json"
+}

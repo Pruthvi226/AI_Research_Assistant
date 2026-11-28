@@ -1,0 +1,4 @@
+[
+  {"query":"Which index retrieves scientific text?","positive":"A lexical BM25 index retrieves scientific text using term frequencies.","split":"dev","license":"synthetic"},
+  {"query":"Which network analyzes cell images?","positive":"A convolutional neural network analyzes microscopy images of cells.","split":"dev","license":"synthetic"}
+]

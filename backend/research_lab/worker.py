@@ -4,6 +4,7 @@ from __future__ import annotations
 from collections import Counter
 import importlib.metadata
 import json
+import os
 from pathlib import Path
 import platform
 import sqlite3
@@ -134,7 +135,19 @@ class Worker:
             elif job["kind"] == "index":
                 result = index_payload(self.store, job["owner_id"], job["version_id"])
             elif job["kind"] == "evaluate":
-                result = self.evaluate(job, payload)
+                if payload.get("variants"):
+                    if os.environ.get("LAB_RESEARCH_ENABLED") != "1":
+                        raise LabError("Enable the optional research worker to evaluate neural variants.")
+                    from research_lab.neural import compare_dataset
+                    def heartbeat():
+                        with self.store.connection() as conn:
+                            self.guard(conn, job)
+                    result = compare_dataset(self.store, job["owner_id"], job["version_id"], payload["queries"], payload, heartbeat)
+                    result.update(run_id=job["id"], hypothesis=payload["hypothesis"])
+                    result.pop("checksum", None)
+                    result["checksum"] = checksum(result)
+                else:
+                    result = self.evaluate(job, payload)
             else:
                 raise LabError("Unsupported job type.")
             with self.store.connection() as conn:

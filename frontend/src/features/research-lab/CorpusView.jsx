@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import api, { backendConfigured, errorMessage } from "../../api";
 import { download } from "../../research";
 import "./lab.css";
+import ComparisonResults from "./ComparisonResults";
 
 const prefix = "/api/v2/lab";
 const jobActive = (job) => ["queued", "running"].includes(job?.status);
@@ -28,6 +29,9 @@ export default function CorpusView() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [loaded, setLoaded] = useState(false);
+  const [capabilities, setCapabilities] = useState(null);
+  const [compareModels, setCompareModels] = useState(false);
+  const [answer, setAnswer] = useState(null);
 
   const refresh = useCallback(async () => {
     const [corpusResponse, runResponse] = await Promise.all([
@@ -39,13 +43,17 @@ export default function CorpusView() {
   }, []);
 
   useEffect(() => {
-    if (backendConfigured) refresh().catch((err) => setError(errorMessage(err)));
+    if (backendConfigured) {
+      refresh().catch((err) => setError(errorMessage(err)));
+      api.get(`${prefix}/capabilities`).then(({ data }) => setCapabilities(data)).catch((err) => setError(errorMessage(err)));
+    }
   }, [refresh]);
 
   useEffect(() => {
     let disposed = false;
     setVersion(null);
     setHits(null);
+    setAnswer(null);
     if (versionId && selected) {
       api.get(`${prefix}/corpora/${selected}/versions/${versionId}`).then(({ data }) => {
         if (!disposed) setVersion(data.version);
@@ -101,7 +109,7 @@ export default function CorpusView() {
       <p className="eyebrow">RESEARCH LAB · CPU BASELINE</p>
       <h1 id="lab-title">Corpus Studio</h1>
       <p>Curate a licensed dataset, freeze its provenance, and measure the existing lexical retriever.</p>
-      <p className="lab-note">Neural training, vision and model promotion are not implemented in M1. No document is sent to an external AI provider by these tools.</p>
+      <p className="lab-note">CPU lexical retrieval works by default. Optional neural comparisons require the research worker; training uses the offline CLI. Vision and model promotion remain unavailable. These tools do not send documents to an external AI provider.</p>
       {!backendConfigured ? <p role="status">Connect the backend in Settings to use owner-scoped corpora and measured runs.</p> : <>
         {error && <p className="error-banner" role="alert">{error}</p>}
         {!loaded && !error && <p role="status">Loading your corpora…</p>}
@@ -188,14 +196,16 @@ export default function CorpusView() {
             <label htmlFor="lab-query">Search frozen corpus</label>
             <input id="lab-query" required maxLength={4000} value={query} onChange={(e) => setQuery(e.target.value)} />
             <button disabled={busy || !version.index_ready}>Retrieve evidence</button>
+            <button type="button" disabled={busy || !version.index_ready || !query.trim()} onClick={() => action(async () => setAnswer((await api.post(`${prefix}/qa`, { dataset_version_id: versionId, question: query })).data))}>Extract an answer</button>
           </form>
+          {answer && <div className="lab-note"><h3>Extractive answer</h3><p>{answer.abstained ? answer.reason : answer.answer}</p><p>Exact extraction with checked source IDs; scientific entailment is unverified.</p></div>}
           {hits?.length === 0 && <p>No matching evidence was returned.</p>}
           {hits?.map((hit) => <article className="lab-hit" key={hit.element_id}><h3>{hit.rank}. {hit.title}</h3><p>{hit.text}</p><small>{hit.source_type} · {hit.license} · Unverified evidence · distance {hit.distance.toFixed(4)}</small></article>)}
           <form onSubmit={(event) => { event.preventDefault(); action(async () => {
             const queries = JSON.parse(await fileText(queriesFile));
-            setJob((await api.post(`${prefix}/runs`, { dataset_version_id: versionId, queries, split, kind, hypothesis, idempotency_key: crypto.randomUUID() })).data.job);
+            setJob((await api.post(`${prefix}/runs`, { dataset_version_id: versionId, queries, split, kind, hypothesis, idempotency_key: crypto.randomUUID(), ...(compareModels ? { variants: capabilities.variants } : {}) })).data.job);
           }); }}>
-            <h2>Measure baseline</h2>
+            <h2>Experiment Studio</h2>
             <p>Upload a JSON array of query_id, text, judgments (document ID → integer relevance 0–5). Use real labels for a pilot. Fixture scores validate software only.</p>
             <label htmlFor="lab-hypothesis">Research question or hypothesis</label>
             <input id="lab-hypothesis" required maxLength={2000} value={hypothesis} onChange={(e) => setHypothesis(e.target.value)} />
@@ -205,6 +215,8 @@ export default function CorpusView() {
             <select id="lab-split" value={split} onChange={(e) => setSplit(e.target.value)}>{["train", "dev", "test"].map((item) => <option key={item}>{item}</option>)}</select>
             <label htmlFor="lab-kind">Data category</label>
             <select id="lab-kind" value={kind} onChange={(e) => setKind(e.target.value)}><option value="pilot">Licensed pilot</option><option value="fixture">Synthetic fixture</option></select>
+            <label className="lab-checkbox"><input type="checkbox" checked={compareModels} disabled={!capabilities?.variants.includes("dense")} onChange={(e) => setCompareModels(e.target.checked)} />Compare dense, RRF and reranking with the lexical baseline</label>
+            {!capabilities?.variants.includes("dense") && <p>Neural comparisons are disabled in this demo profile. Enable a local research API and worker with the optional models to run them.</p>}
             <button className="primary-button" disabled={busy || !version.index_ready || jobActive(job)}>Queue baseline evaluation</button>
           </form>
         </div>}
@@ -212,7 +224,10 @@ export default function CorpusView() {
           <h2>Measured runs</h2>
           <button disabled={busy} onClick={() => action(refresh)}>Refresh results</button>
           {!runs.length && <p>No measured results yet. Build an index and evaluate labeled queries to create a real run.</p>}
-          {runs.map((run) => <article className="lab-run" key={run.run_id}>
+          {runs.map((run) => run.variants ? <ComparisonResults key={run.run_id} run={run} busy={busy} onDownload={() => action(async () => {
+            const { data } = await api.get(`${prefix}/runs/${run.run_id}/artifacts/result`);
+            download(`comparison-${run.run_id}.json`, JSON.stringify(data, null, 2), "application/json");
+          })} /> : <article className="lab-run" key={run.run_id}>
             <h3>{run.variant} · {run.kind} · {run.split}</h3>
             <p>{run.hypothesis}</p>
             <p>{run.corpus_records} documents · {run.query_count ?? run.per_query?.length} queries · paper-level evaluation</p>

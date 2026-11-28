@@ -235,5 +235,8 @@ class LabStore:
                 return json.loads(row["result_json"])
             results = [json.loads(row[0]) for row in conn.execute("SELECT result_json FROM experiment_runs WHERE owner_id=? ORDER BY created_at DESC LIMIT 50", (owner,))]
             for result in results:
-                result["query_count"] = len(result.pop("per_query"))
+                if "per_query" in result:
+                    result["query_count"] = len(result.pop("per_query"))
+                for variant in result.get("variants", {}).values():
+                    variant.pop("per_query", None)
             return results

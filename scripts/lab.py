@@ -33,11 +33,13 @@ def main():
         nested.add_parser("prepare" if command == "data" else "build").add_argument("--config", type=Path, required=True)
     evaluate = sub.add_parser("evaluate")
     evaluate.add_argument("--config", type=Path, required=True)
+    training = sub.add_parser("train", help="Optional offline shared-encoder contrastive training.")
+    training.add_argument("--config", type=Path, required=True)
     args = parser.parse_args()
     if args.command == "doctor":
         print(json.dumps({"python": sys.version.split()[0], "cpu_baseline": True,
                           "optional_modules": {name: importlib.util.find_spec(name) is not None for name in ("torch", "sentence_transformers", "faiss")},
-                          "training": "not_implemented_in_M1", "external_provider_calls": False}, indent=2))
+                          "training": "optional_offline_cpu", "external_provider_calls": False}, indent=2))
         return 0
     from research_lab.storage import LabStore
     from research_lab.worker import Worker, validate_queries
@@ -59,6 +61,26 @@ def main():
                 time.sleep(1)
         return 0
     config = read_config(args.config)
+    if args.command == "evaluate" and config.get("task") == "qasper":
+        from research_lab.qa_benchmark import evaluate_qasper
+        output = Path(config["output"]).resolve()
+        if output.exists():
+            raise ValueError("Output exists; choose a fresh research run path.")
+        result = evaluate_qasper(config)
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(canonical_json(result) + "\n", encoding="utf-8")
+        print(f"QASPER evaluation complete: {output}")
+        return 0
+    if args.command == "train" or (args.command == "evaluate" and config.get("variants")):
+        from research_lab.neural import train, compare
+        result = train(config) if args.command == "train" else compare(config)
+        output = Path(config["output"]).resolve()
+        if output.exists():
+            raise ValueError("Research result output exists; choose a fresh run path.")
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(canonical_json(result) + "\n", encoding="utf-8")
+        print(f"{args.command} complete: {output}")
+        return 0
     database = Path(config["database"]).resolve()
     output_name = config.get("outputs", {}).get(args.command, config.get("output"))
     if not output_name:

@@ -8,6 +8,8 @@ from research_lab.retrieval import retrieve
 from research_lab.schemas import LabError, integer, text
 from research_lab.storage import LabStore
 from research_lab.worker import validate_queries
+from research_lab.evidence import extractive_qa
+from research_lab.capabilities import research_capabilities
 from utils.api import api_error
 
 
@@ -45,12 +47,13 @@ def register_research_lab_routes(app, database_provider):
     @app.get(prefix + "/capabilities")
     @endpoint
     def lab_capabilities():
-        return jsonify(profile="demo", variants=["legacy_bm25"], training_available=False,
-                       training_reason="Neural training is not implemented in M1.",
+        capabilities = research_capabilities()
+        return jsonify(profile="research" if capabilities["enabled"] else "demo", variants=capabilities["variants"], installed_models=capabilities["models"], training_available=False,
+                       training_reason="Training runs through the explicit offline CLI; HTTP training is disabled.",
                        worker="separate_local_process", worker_command="python scripts/lab.py worker",
                        storage_durability=os.environ.get("STORAGE_MODE", "local_files_not_managed_backups"),
                        limits={"records_per_version": 1000, "queries_per_run": 100, "input_bytes": 4194304},
-                       provider_transmission=False, milestone="M1")
+                       provider_transmission=False, milestone="M2")
 
     @app.route(prefix + "/corpora", methods=["GET", "POST"])
     @endpoint
@@ -121,8 +124,26 @@ def register_research_lab_routes(app, database_provider):
             raise LabError("Specify split=train/dev/test and kind=fixture/pilot.")
         payload = {"queries": validate_queries(data.get("queries")), "split": data["split"], "kind": data["kind"],
                    "hypothesis": text(data.get("hypothesis"), "hypothesis", 2000)}
+        variants = data.get("variants")
+        if variants is not None:
+            allowed = {"legacy_bm25", "dense", "rrf", "rrf_rerank"}
+            if not isinstance(variants, list) or not variants or any(not isinstance(variant, str) or variant not in allowed for variant in variants) or len(variants) != len(set(variants)):
+                raise LabError("Invalid retrieval variants.")
+            if os.environ.get("LAB_RESEARCH_ENABLED") != "1":
+                raise LabError("Neural comparisons require the optional research API/worker profile.", "lab_research_disabled", 503)
+            if set(variants) - set(research_capabilities()["variants"]):
+                raise LabError("Optional model weights or ML dependencies are missing.", "lab_model_unavailable", 503)
+            payload["variants"] = variants
         job = store().enqueue(g.user_id, text(data.get("dataset_version_id"), "dataset_version_id", 100), "evaluate", payload, data.get("idempotency_key"))
         return jsonify(run_id=job["id"], job_id=job["id"], job=job, status=job["status"], request_id=g.request_id), 202
+
+    @app.post(prefix + "/qa")
+    @endpoint
+    def lab_qa():
+        data = body()
+        question = text(data.get("question"), "question", 4000)
+        result = retrieve(store(), g.user_id, text(data.get("dataset_version_id"), "dataset_version_id", 100), question, 5)
+        return jsonify(extractive_qa(question, result["hits"]))
 
     @app.get(prefix + "/runs/<run>")
     @endpoint

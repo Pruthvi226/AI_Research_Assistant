@@ -1,0 +1,10 @@
+{
+  "database":".codex-test/research/scifact/lab.db",
+  "owner":"local-public-benchmark",
+  "dataset_manifest":".codex-test/research/scifact/dataset-manifest.json",
+  "queries":".codex-test/research/scifact/queries.json",
+  "split":"train",
+  "variants":["legacy_bm25","dense","rrf","rrf_finetuned"],
+  "checkpoint":".codex-test/research/biencoder-research-v1",
+  "output":"research/reports/m2-finetuned-comparison.json"
+}

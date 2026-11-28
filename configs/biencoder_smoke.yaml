@@ -1,0 +1,8 @@
+{
+  "pairs":"research/fixtures/training_pairs.json",
+  "steps":1,
+  "seed":42,
+  "kind":"synthetic_training_smoke",
+  "checkpoint_output":".codex-test/research/biencoder-smoke-v1",
+  "output":"research/reports/m2-training-smoke.json"
+}

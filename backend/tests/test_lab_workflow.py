@@ -182,3 +182,6 @@ class LabWorkflowTest(unittest.TestCase):
             self.assertEqual("succeeded", client.get("/api/v2/lab/jobs/" + job["id"]).get_json()["job"]["status"])
             self.assertEqual(404, client.get("/api/v2/lab/runs/nope/artifacts/result").status_code)
             self.assertEqual(400, client.post("/api/v2/lab/retrieve", json={"variant": "invented"}).status_code)
+            with patch.dict("os.environ", {"LAB_RESEARCH_ENABLED": "0"}):
+                response = client.post("/api/v2/lab/runs", json={"dataset_version_id": job["version_id"], "kind": "fixture", "split": "dev", "hypothesis": "Test explicit disabled state", "queries": [{"query_id":"q", "text":"evidence", "judgments":{"a":1}}], "variants":["dense"], "idempotency_key":"disabled"})
+                self.assertEqual(503, response.status_code)

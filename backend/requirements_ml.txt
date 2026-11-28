@@ -1,0 +1,9 @@
+# Optional offline research environment tested on Python 3.13 CPU.
+# Keep this separate from requirements_docker.txt and the lightweight API image.
+torch==2.13.0
+sentence-transformers==5.2.3
+transformers==5.19.0
+faiss-cpu==1.13.2
+safetensors==0.8.0
+numpy==2.2.6
+pyarrow==24.0.0

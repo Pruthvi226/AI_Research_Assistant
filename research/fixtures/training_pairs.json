@@ -1,0 +1,6 @@
+[
+  {"query":"How does BM25 find evidence?","positive":"BM25 ranks scientific text by lexical term frequencies and inverse document frequency.","split":"train","license":"synthetic"},
+  {"query":"What analyzes microscopy cells?","positive":"Convolutional neural networks analyze microscopy images of cells.","split":"train","license":"synthetic"},
+  {"query":"What protects dataset privacy?","positive":"Dataset consent and licensing reviews help protect privacy.","split":"train","license":"synthetic"},
+  {"query":"How are retrieval methods compared?","positive":"Retrieval experiments compare labeled relevance rankings with nDCG and recall.","split":"train","license":"synthetic"}
+]

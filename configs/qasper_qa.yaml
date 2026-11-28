@@ -1,0 +1,8 @@
+{
+  "task":"qasper",
+  "output":"research/reports/m2-qasper-qa.json",
+  "selection":"first_20_official_dev_questions_numeric_paper_order",
+  "generator":"keyless_exact_sentence_extraction",
+  "distance_threshold":0.78,
+  "overlap_threshold":0.2
+}
