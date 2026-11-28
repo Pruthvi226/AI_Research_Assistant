@@ -46,9 +46,14 @@ def load_encoder():
 
 def runtime():
     import torch
+    dependencies = {}
+    for name in ("torch", "sentence-transformers", "transformers", "faiss-cpu", "safetensors", "numpy"):
+        try:
+            dependencies[name] = importlib.metadata.version(name)
+        except importlib.metadata.PackageNotFoundError:
+            dependencies[name] = None
     return {"python": sys.version.split()[0], "device": "cpu", "threads": torch.get_num_threads(),
-            "dependencies": {name: importlib.metadata.version(name) for name in
-                             ("torch", "sentence-transformers", "transformers", "faiss-cpu", "safetensors", "numpy")}}
+            "dependencies": dependencies}
 
 
 def train(config):
