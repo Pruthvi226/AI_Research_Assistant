@@ -16,3 +16,5 @@ Restore persistent artifacts with `python scripts/kaggle_checkpoints.py restore 
 ## Demo
 
 Start the isolated API with `python scripts/upgrade_baseline.py serve`; run the React app against the local API. Sign in with a test account, upload a PDF, retrieve cited evidence, then import the authored corpus fixture in Research Lab. Freeze and index it and run the lexical baseline. If the experimental profile is configured, use **Try experimental retrieval** and inspect the model or fallback status. The [application screenshots](../screenshots/) show the workspace and responsive layout. Hosted staging is a separate authorization and validation step.
+
+For model serving, use an isolated copy of the restored `training/step2` directory. Keep the snapshot's added `run/` metrics folder outside the serving model directory so the runtime matches the training file manifest. Preserve both in the private snapshot.

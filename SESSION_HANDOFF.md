@@ -15,3 +15,5 @@ The [final matrix](docs/upgrade/FINAL_ACCEPTANCE_MATRIX.md) records real CPU/GPU
 Private snapshot 8 was verified across 78 files. The experimental GPU evidence control passed a real Chromium test against the isolated application API.
 
 Resume with `git fetch origin && git switch upgrade/scientia-3-foundation && git merge --ff-only origin/upgrade/scientia-3-foundation`. Recover privately with `python scripts/kaggle_checkpoints.py restore .codex-test/research/recovered`. Use [the reproducibility package](docs/upgrade/REPRODUCIBILITY.md) and the [Level A candidate notes](docs/upgrade/RELEASE_CANDIDATE.md).
+
+Private Kaggle version 9 passed SHA-256 readback for 83 files. It contains the current step-2 checkpoint, the three startup and load controls, and the Level A release documentation.
