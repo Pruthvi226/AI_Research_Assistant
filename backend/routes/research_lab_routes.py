@@ -22,6 +22,8 @@ from utils.api import api_error
 def register_research_lab_routes(app, database_provider, jobs_provider=None, uploads_provider=None):
     stores = {}
     live_inference = LiveInference()
+    if os.environ.get("LAB_LIVE_STARTUP_WARMUP") == "1":
+        live_inference.warm_up()
 
     def store():
         path = database_provider().db_path
@@ -173,6 +175,12 @@ def register_research_lab_routes(app, database_provider, jobs_provider=None, upl
         return jsonify(retrieve(store(), g.user_id, text(data.get("dataset_version_id"), "dataset_version_id", 100),
                                 text(data.get("query"), "query", 4000), integer(data.get("top_k", 10), "top_k", 1, 50)))
 
+    @app.get(prefix + "/models/readiness")
+    @endpoint
+    def lab_model_readiness():
+        state = live_inference.readiness()
+        return jsonify(state), 200 if state["state"] in {"ready", "disabled"} else 503
+
     @app.post(prefix + "/retrieve/experimental")
     @endpoint
     def lab_retrieve_experimental():
@@ -183,7 +191,9 @@ def register_research_lab_routes(app, database_provider, jobs_provider=None, upl
         query = text(data.get("query"), "query", 2000)
         top_k = integer(data.get("top_k", 5), "top_k", 1, 10)
         engine, records, manifest = handle(store(), g.user_id, version)
-        candidate, reason = live_inference.retrieve(query, records, top_k)
+        candidate, reason = live_inference.retrieve(
+            query, records, top_k, corpus_key=(g.user_id, version, manifest["records_checksum"])
+        )
         if not candidate:
             return jsonify(hits=ranked_hits(engine, records, query, top_k), index=manifest,
                            mode="legacy_bm25", fallback_reason=reason)

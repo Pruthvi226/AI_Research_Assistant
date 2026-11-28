@@ -291,3 +291,9 @@ does not claim to reproduce the paper.
 | `GET` | `/api/generated-outputs` | List generated code/audio/markdown/equation outputs. |
 | `GET` | `/api/generated-outputs/{id}` | Get generated output metadata and content. |
 | `GET` | `/api/generated-outputs/{id}/download` | Download saved artifact or content fallback. |
+
+## Experimental model readiness
+
+`GET /api/v2/lab/models/readiness` requires the normal bearer session. It reports `ready` or `disabled` with HTTP 200, or `cold`, `warming`, or `unavailable` with HTTP 503. The ready response includes the model version, profile and initialization timing components. The generic liveness and readiness endpoints continue to describe the base application.
+
+`POST /api/v2/lab/retrieve/experimental` accepts an owned frozen, indexed `dataset_version_id`, a nonempty `query` up to 2,000 characters and optional `top_k` from 1 through 10. With the staging flag enabled, an HTTP 200 response contains either experimental dense evidence and the model version, or lexical evidence and `fallback_reason`. Startup work can produce `model_warming`. Disabled access returns 503 and cross-owner access returns 404. [Operator configuration](upgrade/LIVE_INFERENCE.md)

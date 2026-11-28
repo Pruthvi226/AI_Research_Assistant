@@ -60,9 +60,11 @@ def sha256(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def verify_registry(path):
+def verify_registry(path, selection=None):
     reports = []
     for row in read_registry(path):
+        if selection is not None and (row["id"], row["version"]) != selection:
+            continue
         directory = contained(path.parent.resolve(), row["directory"])
         manifest = contained(directory, "training-manifest.json")
         if sha256(manifest) != row["manifest_sha256"]:
