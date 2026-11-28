@@ -3,14 +3,21 @@
   "branch": "upgrade/scientia-3-foundation",
   "latest_verified_source_commit_at_audit": "4a77f350b3526cdc8e233e89a1ee0634d74ba680",
   "active_milestone": "M3",
-  "last_completed_task": "Added and fixture-tested rights-reviewed PMC figure corpus validation",
+  "last_completed_task": "Configured private Kaggle storage and verified bootstrap artifact readback",
   "next_pending_task": "Curate permitted PMC figures and freeze paper partitions and independent judgments",
   "dataset_locations": {
     "synthetic": "research/fixtures",
     "source_manifests": "research/data_cards",
     "figure_source_protocol": "research/data_cards/PMC_FIGURE_CORPUS.md"
   },
-  "checkpoint_locations": [],
+  "checkpoint_locations": [
+    {
+      "dataset": "pandugapruthviraj/scientia-ai-checkpoints",
+      "verified_version": 1,
+      "checkpoint": null,
+      "verified_files": 20
+    }
+  ],
   "artifact_checksums": {},
   "experiment_configurations": "configs/",
   "tracked_reports": "research/reports/",
@@ -23,7 +30,7 @@
     "gpu": "2 x Tesla T4"
   },
   "outstanding_blockers": [
-    "Approved private artifact destination and cross-session restore",
+    "Separate-session model restoration and continuation",
     "Missing later historical run artifacts"
   ],
   "resume_commands": [

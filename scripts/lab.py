@@ -35,6 +35,7 @@ def main():
     evaluate.add_argument("--config", type=Path, required=True)
     training = sub.add_parser("train", help="Optional offline shared-encoder contrastive training.")
     training.add_argument("--config", type=Path, required=True)
+    training.add_argument("--kaggle", action="store_true", help="Resume from and publish to the private Kaggle checkpoint dataset.")
     args = parser.parse_args()
     if args.command == "doctor":
         print(json.dumps({"python": sys.version.split()[0], "cpu_baseline": True,
@@ -83,6 +84,11 @@ def main():
         return 0
     if args.command == "train" or (args.command == "evaluate" and config.get("variants")):
         from research_lab.neural import train, compare
+        if args.command == "train" and args.kaggle:
+            from kaggle_checkpoints import train_and_publish
+            manifest = train_and_publish(config, train, canonical_json)
+            print(f"Kaggle checkpoint verified: {manifest['training_checkpoint']}")
+            return 0
         result = train(config) if args.command == "train" else compare(config)
         output = Path(config["output"]).resolve()
         if output.exists():
@@ -149,6 +155,6 @@ def main():
 if __name__ == "__main__":
     try:
         raise SystemExit(main())
-    except (ValueError, KeyError, OSError) as exc:
+    except (ValueError, KeyError, OSError, RuntimeError) as exc:
         print(f"Lab failed: {exc}", file=sys.stderr)
         raise SystemExit(1)

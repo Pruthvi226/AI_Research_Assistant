@@ -9,6 +9,7 @@ from pathlib import Path
 import random
 import statistics
 import sys
+import tempfile
 import time
 import uuid
 
@@ -180,44 +181,49 @@ def train(config):
     probe = [pairs[0]["query"], pairs[0]["positive"]]
     prediction = model.encode(probe, normalize_embeddings=True, show_progress_bar=False)
     # Publish only after training succeeds. Never save optimizer pickle.
-    output.mkdir(parents=True)
-    model.save_pretrained(str(output), safe_serialization=True)
-    from safetensors.torch import save_file
-    optimizer_state = optimizer.state_dict()
-    optimizer_tensors = {"rng_state": torch.get_rng_state()}
-    scalars = {}
-    for index, values in optimizer_state["state"].items():
-        scalars[str(index)] = {}
-        for name, value in values.items():
-            if torch.is_tensor(value):
-                optimizer_tensors[f"state.{index}.{name}"] = value.detach().cpu().contiguous()
-            else:
-                scalars[str(index)][name] = value
-    save_file(optimizer_tensors, str(output / "optimizer.safetensors"))
-    (output / "optimizer.json").write_text(canonical_json({"param_groups": optimizer_state["param_groups"], "scalars": scalars}), encoding="utf-8")
-    reloaded = SentenceTransformer(str(output), device="cpu", local_files_only=True, trust_remote_code=False,
-                                   model_kwargs={"use_safetensors": True})
-    reloaded_prediction = reloaded.encode(probe, normalize_embeddings=True, show_progress_bar=False)
-    error = float(np.max(np.abs(prediction - reloaded_prediction)))
-    if error > 1e-5:
-        raise ValueError("Reloaded checkpoint prediction differs beyond tolerance.")
-    files = {}
-    for path in sorted(output.rglob("*")):
-        if path.is_file():
-            with path.open("rb") as stream:
-                files[path.relative_to(output).as_posix()] = hashlib.file_digest(stream, "sha256").hexdigest()
-    result = {"kind": config.get("kind", "training_smoke"), "base_model": ENCODER, "base_revision": ENCODER_REVISION,
-              "model_license": "Apache-2.0", "pairs_checksum": checksum(pairs), "config_hash": checksum(config),
-              "pair_count": len(pairs), "steps": len(losses), "checkpoint_step": checkpoint_step,
-              "resumed_from_step": start_step, "hard_negatives": bool(negative_engine), "validation_mrr": validation_scores,
-              "mined_negative_count": mined_negative_count,
-              "early_stopped": len(losses) < steps, "seed": seed, "batch_size": min(4, len(pairs)),
-              "max_length": 128, "learning_rate": 2e-5, "temperature": .05, "losses": losses,
-              "max_parameter_delta": delta, "reload_max_abs_error": error, "reload_tolerance": 1e-5,
-              "training_seconds": time.perf_counter() - start, "runtime": runtime(), "files": files,
-              "limitations": ["CPU smoke/pilot; no convergence, quality gain or held-out model selection claimed.",
-                               "Single seed; mined negatives can contain unlabeled relevant evidence."]}
-    (output / "training-manifest.json").write_text(canonical_json(result), encoding="utf-8")
+    destination = output
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=destination.parent) as directory:
+        output = Path(directory) / "checkpoint"
+        output.mkdir()
+        model.save_pretrained(str(output), safe_serialization=True)
+        from safetensors.torch import save_file
+        optimizer_state = optimizer.state_dict()
+        optimizer_tensors = {"rng_state": torch.get_rng_state()}
+        scalars = {}
+        for index, values in optimizer_state["state"].items():
+            scalars[str(index)] = {}
+            for name, value in values.items():
+                if torch.is_tensor(value):
+                    optimizer_tensors[f"state.{index}.{name}"] = value.detach().cpu().contiguous()
+                else:
+                    scalars[str(index)][name] = value
+        save_file(optimizer_tensors, str(output / "optimizer.safetensors"))
+        (output / "optimizer.json").write_text(canonical_json({"param_groups": optimizer_state["param_groups"], "scalars": scalars}), encoding="utf-8")
+        reloaded = SentenceTransformer(str(output), device="cpu", local_files_only=True, trust_remote_code=False,
+                                       model_kwargs={"use_safetensors": True})
+        reloaded_prediction = reloaded.encode(probe, normalize_embeddings=True, show_progress_bar=False)
+        error = float(np.max(np.abs(prediction - reloaded_prediction)))
+        if error > 1e-5:
+            raise ValueError("Reloaded checkpoint prediction differs beyond tolerance.")
+        files = {}
+        for path in sorted(output.rglob("*")):
+            if path.is_file():
+                with path.open("rb") as stream:
+                    files[path.relative_to(output).as_posix()] = hashlib.file_digest(stream, "sha256").hexdigest()
+        result = {"kind": config.get("kind", "training_smoke"), "base_model": ENCODER, "base_revision": ENCODER_REVISION,
+                  "model_license": "Apache-2.0", "pairs_checksum": checksum(pairs), "config_hash": checksum(config),
+                  "pair_count": len(pairs), "steps": len(losses), "checkpoint_step": checkpoint_step,
+                  "resumed_from_step": start_step, "hard_negatives": bool(negative_engine), "validation_mrr": validation_scores,
+                  "mined_negative_count": mined_negative_count,
+                  "early_stopped": len(losses) < steps, "seed": seed, "batch_size": min(4, len(pairs)),
+                  "max_length": 128, "learning_rate": 2e-5, "temperature": .05, "losses": losses,
+                  "max_parameter_delta": delta, "reload_max_abs_error": error, "reload_tolerance": 1e-5,
+                  "training_seconds": time.perf_counter() - start, "runtime": runtime(), "files": files,
+                  "limitations": ["CPU smoke/pilot; no convergence, quality gain or held-out model selection claimed.",
+                                   "Single seed; mined negatives can contain unlabeled relevant evidence."]}
+        (output / "training-manifest.json").write_text(canonical_json(result), encoding="utf-8")
+        output.rename(destination)
     return result
 
 
