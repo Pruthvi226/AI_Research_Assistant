@@ -61,3 +61,5 @@ The caption-only lexical benchmark now checks the frozen corpus and judgment has
 The rights-reviewed PMC Cloud acquisition pilot froze nine figures from three papers. The reviewer CLI and evaluation protocol support blinded packets, agreement and adjudication. The independent annotations and larger evaluation corpus remain pending. See the [gate evidence](ACCEPTANCE.md) for individual status entries.
 
 The current single-process Flask deployment now physically removes derived figure assets during owner-authorized document deletion. Extraction staging is cleaned on failure and guarded against concurrent deletion in that process.
+
+MuLMS-Img external annotation verification scored a frozen official-test subset of 43 figures and 76 published domain-expert queries. Known-target Hit@5 was 0.8684 with captions and 0.5263 with published human transcriptions. The comparison is positive-only. It leaves the graded relevance, machine OCR and visual retrieval gates open. Blinded caption review packets were prepared for the two placeholder aliases. See [external judgments](M3_EXTERNAL_JUDGMENTS.md).

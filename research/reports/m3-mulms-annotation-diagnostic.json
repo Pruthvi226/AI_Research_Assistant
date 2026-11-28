@@ -1,0 +1,3316 @@
+{
+  "freeze": {
+    "revision": "22b093f1981a68a2ddbc531f5076549071f02441",
+    "annotation_files_sha256": "651efbbe190799949e7f6f731510eba3e15212264c6af39fcc94b98d92efddd7",
+    "split_file_counts": {
+      "train": 729,
+      "dev": 184,
+      "test": 161
+    },
+    "paper_prefix_overlap": {},
+    "candidate_ids": [
+      "imageselectrolysis_02-Figure2-1a",
+      "imageselectrolysis_02-Figure2-1d",
+      "imageselectrolysis_02-Figure3-1c",
+      "imageselectrolysis_02-Figure5-1g",
+      "imageselectrolysis_02-Figure6-1a",
+      "imageselectrolysis_02-FigureS1-1",
+      "imagesgraphene_02-Figure1-1",
+      "imagesgraphene_02-Figure2-1b",
+      "imagesgraphene_02-Figure3-1a",
+      "imagesgraphene_02-Figure4-1e",
+      "imagesgraphene_02-Figure4-1i",
+      "imagesgraphene_02-Figure5-1a",
+      "imagespemfc_03-Figure1-1a",
+      "imagespemfc_03-Figure10-1",
+      "imagespemfc_03-Figure2-1b",
+      "imagespemfc_03-Figure4-1a",
+      "imagespemfc_03-Figure5-1d",
+      "imagespemfc_03-Figure7-1",
+      "imagespemfc_03-Figure8-1c",
+      "imagespoly_09-Figure1-1",
+      "imagespoly_09-Figure2-1",
+      "imagespoly_09-Figure3-1",
+      "imagespoly_09-Figure4-1",
+      "imagespoly_09-Figure5-1",
+      "imagessemi_08-Figure2-1b",
+      "imagessemi_08-Figure2-1c",
+      "imagessemi_08-Figure3-1a",
+      "imagessemi_08-Figure3-1b",
+      "imagessofc_01-Figure1-1g",
+      "imagessofc_01-Figure3-1b",
+      "imagessofc_01-Figure4-1a",
+      "imagessofc_01-Figure4-1b",
+      "imagessofc_01-FigureS3-1",
+      "imagessteel_04-Figure1-1",
+      "imagessteel_04-Figure12-1",
+      "imagessteel_04-Figure14-1",
+      "imagessteel_04-Figure2-1b",
+      "imagessteel_04-Figure3-1",
+      "imagessteel_04-Figure4-1b",
+      "imagessteel_04-Figure5-1a",
+      "imagessteel_04-Figure6-1",
+      "imagessteel_04-Figure7-1",
+      "imagessteel_04-Figure8-1"
+    ],
+    "paired_payload_sha256": "9af21f391041a071cc9495c220281296c1c150256da11813d869075feb92a3ea",
+    "query_count": 76
+  },
+  "metrics": {
+    "known_hit@1": {
+      "caption_bm25": 0.5526315789473685,
+      "human_transcription_bm25": 0.2894736842105263,
+      "exploratory_transcription_minus_caption": {
+        "difference": -0.2631578947368421,
+        "ci95": [
+          -0.40789473684210525,
+          -0.11842105263157894
+        ],
+        "denominator": 76,
+        "resamples": 2000,
+        "seed": 42,
+        "method": "paired_query_bootstrap"
+      }
+    },
+    "known_hit@5": {
+      "caption_bm25": 0.868421052631579,
+      "human_transcription_bm25": 0.5263157894736842,
+      "exploratory_transcription_minus_caption": {
+        "difference": -0.34210526315789475,
+        "ci95": [
+          -0.47368421052631576,
+          -0.19736842105263158
+        ],
+        "denominator": 76,
+        "resamples": 2000,
+        "seed": 42,
+        "method": "paired_query_bootstrap"
+      }
+    },
+    "known_hit@10": {
+      "caption_bm25": 0.9342105263157895,
+      "human_transcription_bm25": 0.6052631578947368,
+      "exploratory_transcription_minus_caption": {
+        "difference": -0.32894736842105265,
+        "ci95": [
+          -0.4473684210526316,
+          -0.21052631578947367
+        ],
+        "denominator": 76,
+        "resamples": 2000,
+        "seed": 42,
+        "method": "paired_query_bootstrap"
+      }
+    },
+    "known_mrr@10": {
+      "caption_bm25": 0.706062030075188,
+      "human_transcription_bm25": 0.38663847117794486,
+      "exploratory_transcription_minus_caption": {
+        "difference": -0.3194235588972431,
+        "ci95": [
+          -0.4388105680868839,
+          -0.19533208020050125
+        ],
+        "denominator": 76,
+        "resamples": 2000,
+        "seed": 42,
+        "method": "paired_query_bootstrap"
+      }
+    }
+  },
+  "per_query": [
+    {
+      "query_id": "906d38fd46dfa0639744697991c012b38f7744acf98d59f73fac4a36e05a98a1",
+      "known_targets": [
+        "imagessemi_08-Figure2-1c"
+      ],
+      "caption": {
+        "ranking": [
+          "imagessemi_08-Figure2-1b",
+          "imagessemi_08-Figure2-1c",
+          "imagessemi_08-Figure3-1a",
+          "imagessemi_08-Figure3-1b",
+          "imagesgraphene_02-Figure4-1e",
+          "imagesgraphene_02-Figure4-1i",
+          "imagesgraphene_02-Figure5-1a",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 0.5
+      },
+      "transcription": {
+        "ranking": [
+          "imagessemi_08-Figure3-1a",
+          "imagessteel_04-Figure3-1",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1",
+          "imagesgraphene_02-Figure2-1b"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 0,
+        "known_hit@10": 0,
+        "known_mrr@10": 0
+      }
+    },
+    {
+      "query_id": "609e2d64783898d13f1f3bea5891315a736979b15b8cb59c6d621627ce69e4af",
+      "known_targets": [
+        "imagespoly_09-Figure4-1"
+      ],
+      "caption": {
+        "ranking": [
+          "imagespoly_09-Figure2-1",
+          "imagespoly_09-Figure3-1",
+          "imagesgraphene_02-Figure5-1a",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 0,
+        "known_hit@10": 0,
+        "known_mrr@10": 0
+      },
+      "transcription": {
+        "ranking": [
+          "imagespoly_09-Figure4-1",
+          "imagespoly_09-Figure3-1",
+          "imagespoly_09-Figure2-1",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1"
+        ],
+        "known_hit@1": 1,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 1.0
+      }
+    },
+    {
+      "query_id": "65a2fbb5704afb6594a0e330bd6b03c931ee3007b76169e88a52f0ec3d10b0dd",
+      "known_targets": [
+        "imagessteel_04-Figure4-1b"
+      ],
+      "caption": {
+        "ranking": [
+          "imagessteel_04-Figure4-1b",
+          "imagessteel_04-Figure8-1",
+          "imagessteel_04-Figure5-1a",
+          "imagessteel_04-Figure6-1",
+          "imagesgraphene_02-Figure5-1a",
+          "imagespemfc_03-Figure5-1d",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g"
+        ],
+        "known_hit@1": 1,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 1.0
+      },
+      "transcription": {
+        "ranking": [
+          "imagessteel_04-Figure8-1",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1",
+          "imagesgraphene_02-Figure2-1b",
+          "imagessemi_08-Figure2-1b"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 0,
+        "known_hit@10": 0,
+        "known_mrr@10": 0
+      }
+    },
+    {
+      "query_id": "b2220123f4787bbd4a7e832b449a8a00d90b9d96da857bd2d3570a1b1c443e44",
+      "known_targets": [
+        "imagessemi_08-Figure2-1c"
+      ],
+      "caption": {
+        "ranking": [
+          "imagessemi_08-Figure2-1b",
+          "imagessemi_08-Figure2-1c",
+          "imagesgraphene_02-Figure4-1e",
+          "imagesgraphene_02-Figure4-1i",
+          "imagesgraphene_02-Figure5-1a",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 0.5
+      },
+      "transcription": {
+        "ranking": [
+          "imagessteel_04-Figure3-1",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1",
+          "imagesgraphene_02-Figure2-1b",
+          "imagessemi_08-Figure2-1b"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 0,
+        "known_hit@10": 0,
+        "known_mrr@10": 0
+      }
+    },
+    {
+      "query_id": "e46e36db5a3c3f5aa3d23691cade6044cdd8716ecf8d1e9adfbe26849a12e332",
+      "known_targets": [
+        "imageselectrolysis_02-Figure3-1c"
+      ],
+      "caption": {
+        "ranking": [
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1",
+          "imagesgraphene_02-Figure2-1b",
+          "imagesgraphene_02-Figure3-1a",
+          "imagesgraphene_02-Figure4-1e"
+        ],
+        "known_hit@1": 1,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 1.0
+      },
+      "transcription": {
+        "ranking": [
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1",
+          "imagesgraphene_02-Figure2-1b",
+          "imagessemi_08-Figure2-1b",
+          "imagesgraphene_02-Figure3-1a"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 0.3333333333333333
+      }
+    },
+    {
+      "query_id": "b8c0a0af1e725f86d2ba05f29dd12fa7526b1f2d0638d3c68d1d18705af46424",
+      "known_targets": [
+        "imageselectrolysis_02-Figure3-1c"
+      ],
+      "caption": {
+        "ranking": [
+          "imageselectrolysis_02-FigureS1-1",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imagesgraphene_02-Figure3-1a",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imagesgraphene_02-Figure2-1b",
+          "imagespemfc_03-Figure4-1a",
+          "imagespemfc_03-Figure5-1d",
+          "imageselectrolysis_02-Figure6-1a"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 0.5
+      },
+      "transcription": {
+        "ranking": [
+          "imagessemi_08-Figure3-1a",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1",
+          "imagesgraphene_02-Figure2-1b",
+          "imagessemi_08-Figure2-1b"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 0.2
+      }
+    },
+    {
+      "query_id": "fe21ff742fce482d709c7a16a35fdbbf3e5d70128db3b58995ca2bb2365bdb0f",
+      "known_targets": [
+        "imagessofc_01-FigureS3-1"
+      ],
+      "caption": {
+        "ranking": [
+          "imagessofc_01-FigureS3-1",
+          "imagessofc_01-Figure1-1g",
+          "imagespemfc_03-Figure7-1",
+          "imagespemfc_03-Figure8-1c",
+          "imagespemfc_03-Figure4-1a",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a"
+        ],
+        "known_hit@1": 1,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 1.0
+      },
+      "transcription": {
+        "ranking": [
+          "imagessofc_01-FigureS3-1",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1",
+          "imagesgraphene_02-Figure2-1b",
+          "imagessemi_08-Figure2-1b"
+        ],
+        "known_hit@1": 1,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 1.0
+      }
+    },
+    {
+      "query_id": "2ceaee7ebb08f3d6b7d7fd2d106d5110760b9005a2561de59097a5d55f900ed9",
+      "known_targets": [
+        "imagesgraphene_02-Figure5-1a"
+      ],
+      "caption": {
+        "ranking": [
+          "imagesgraphene_02-Figure1-1",
+          "imagespoly_09-Figure3-1",
+          "imagesgraphene_02-Figure5-1a",
+          "imagesgraphene_02-Figure4-1e",
+          "imagesgraphene_02-Figure4-1i",
+          "imagessemi_08-Figure3-1a",
+          "imagessemi_08-Figure3-1b",
+          "imagespemfc_03-Figure10-1",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 0.3333333333333333
+      },
+      "transcription": {
+        "ranking": [
+          "imagesgraphene_02-Figure5-1a",
+          "imagespoly_09-Figure3-1",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1",
+          "imagesgraphene_02-Figure2-1b"
+        ],
+        "known_hit@1": 1,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 1.0
+      }
+    },
+    {
+      "query_id": "e2d3bf2f304ce27cf1d76459ae8cf62a161e5dc6eabf720d1d357ae1091de451",
+      "known_targets": [
+        "imagessemi_08-Figure3-1b"
+      ],
+      "caption": {
+        "ranking": [
+          "imagesgraphene_02-Figure2-1b",
+          "imagessemi_08-Figure3-1a",
+          "imagessemi_08-Figure3-1b",
+          "imagessofc_01-Figure1-1g",
+          "imagespemfc_03-Figure5-1d",
+          "imagessemi_08-Figure2-1b",
+          "imagessemi_08-Figure2-1c",
+          "imagessofc_01-FigureS3-1",
+          "imagessteel_04-Figure4-1b",
+          "imagesgraphene_02-Figure3-1a"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 0.3333333333333333
+      },
+      "transcription": {
+        "ranking": [
+          "imagessemi_08-Figure3-1a",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1",
+          "imagesgraphene_02-Figure2-1b",
+          "imagessemi_08-Figure2-1b"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 0,
+        "known_hit@10": 0,
+        "known_mrr@10": 0
+      }
+    },
+    {
+      "query_id": "63151f91c266891ef536ba71c5edd1e14b067bef53a43af36b5b4dd6b1d0ec90",
+      "known_targets": [
+        "imagespemfc_03-Figure1-1a"
+      ],
+      "caption": {
+        "ranking": [
+          "imagessteel_04-Figure3-1",
+          "imagespemfc_03-Figure1-1a",
+          "imagessteel_04-Figure2-1b",
+          "imagespoly_09-Figure3-1",
+          "imagesgraphene_02-Figure4-1e",
+          "imagesgraphene_02-Figure4-1i",
+          "imagespemfc_03-Figure2-1b",
+          "imagessteel_04-Figure5-1a",
+          "imagessofc_01-Figure3-1b",
+          "imageselectrolysis_02-Figure2-1a"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 0.5
+      },
+      "transcription": {
+        "ranking": [
+          "imagespemfc_03-Figure7-1",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1",
+          "imagesgraphene_02-Figure2-1b",
+          "imagessemi_08-Figure2-1b"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 0,
+        "known_hit@10": 0,
+        "known_mrr@10": 0
+      }
+    },
+    {
+      "query_id": "09e5164ec596fb0a085665a08efc61e75ee7ae5a39dea8254f43c06ab54b3758",
+      "known_targets": [
+        "imagessemi_08-Figure2-1b"
+      ],
+      "caption": {
+        "ranking": [
+          "imagessemi_08-Figure2-1b",
+          "imagessemi_08-Figure2-1c",
+          "imagessemi_08-Figure3-1a",
+          "imagessemi_08-Figure3-1b",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1"
+        ],
+        "known_hit@1": 1,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 1.0
+      },
+      "transcription": {
+        "ranking": [
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1",
+          "imagesgraphene_02-Figure2-1b",
+          "imagessemi_08-Figure2-1b",
+          "imagesgraphene_02-Figure3-1a"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 0,
+        "known_hit@10": 1,
+        "known_mrr@10": 0.1111111111111111
+      }
+    },
+    {
+      "query_id": "d9d19c017fa6897678689a50d8599702a56bdc8d7bd5ae0711f7c6c7c64b5d3c",
+      "known_targets": [
+        "imagespoly_09-Figure1-1"
+      ],
+      "caption": {
+        "ranking": [
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1",
+          "imagesgraphene_02-Figure2-1b",
+          "imagesgraphene_02-Figure3-1a",
+          "imagesgraphene_02-Figure4-1e"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 0,
+        "known_hit@10": 0,
+        "known_mrr@10": 0
+      },
+      "transcription": {
+        "ranking": [
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1",
+          "imagesgraphene_02-Figure2-1b",
+          "imagessemi_08-Figure2-1b",
+          "imagesgraphene_02-Figure3-1a"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 0,
+        "known_hit@10": 0,
+        "known_mrr@10": 0
+      }
+    },
+    {
+      "query_id": "ad068387903e146bb0c54d4870329974e8f131806f89d022d6a2111bc5d9579f",
+      "known_targets": [
+        "imagespoly_09-Figure1-1"
+      ],
+      "caption": {
+        "ranking": [
+          "imagespoly_09-Figure2-1",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1",
+          "imagesgraphene_02-Figure2-1b",
+          "imagesgraphene_02-Figure3-1a"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 0,
+        "known_hit@10": 0,
+        "known_mrr@10": 0
+      },
+      "transcription": {
+        "ranking": [
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1",
+          "imagesgraphene_02-Figure2-1b",
+          "imagessemi_08-Figure2-1b",
+          "imagesgraphene_02-Figure3-1a"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 0,
+        "known_hit@10": 0,
+        "known_mrr@10": 0
+      }
+    },
+    {
+      "query_id": "836292a55f378b61c2d88fa7d13abf30052c052ebd353d563d74d6a0d757ab5a",
+      "known_targets": [
+        "imagespemfc_03-Figure7-1"
+      ],
+      "caption": {
+        "ranking": [
+          "imagespemfc_03-Figure7-1",
+          "imagespemfc_03-Figure8-1c",
+          "imagespemfc_03-Figure4-1a",
+          "imagespemfc_03-Figure2-1b",
+          "imagespemfc_03-Figure1-1a",
+          "imagespemfc_03-Figure5-1d",
+          "imagesgraphene_02-Figure4-1e",
+          "imagesgraphene_02-Figure4-1i",
+          "imagespemfc_03-Figure10-1",
+          "imageselectrolysis_02-Figure2-1a"
+        ],
+        "known_hit@1": 1,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 1.0
+      },
+      "transcription": {
+        "ranking": [
+          "imagespemfc_03-Figure7-1",
+          "imagespoly_09-Figure4-1",
+          "imagespemfc_03-Figure4-1a",
+          "imagespoly_09-Figure2-1",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1"
+        ],
+        "known_hit@1": 1,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 1.0
+      }
+    },
+    {
+      "query_id": "4b265485464183410dbf46115eae002f89e571da1660a5f39b603872e3e89b1c",
+      "known_targets": [
+        "imagessteel_04-Figure3-1"
+      ],
+      "caption": {
+        "ranking": [
+          "imagessteel_04-Figure2-1b",
+          "imagessteel_04-Figure3-1",
+          "imagessteel_04-Figure1-1",
+          "imagespoly_09-Figure3-1",
+          "imagessteel_04-Figure5-1a",
+          "imagessofc_01-Figure3-1b",
+          "imagespemfc_03-Figure1-1a",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 0.5
+      },
+      "transcription": {
+        "ranking": [
+          "imagessteel_04-Figure3-1",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1",
+          "imagesgraphene_02-Figure2-1b",
+          "imagessemi_08-Figure2-1b"
+        ],
+        "known_hit@1": 1,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 1.0
+      }
+    },
+    {
+      "query_id": "0d84b6b7dda71614bc1ded9c0c65a7a8fb6ff175f06f6464f82a79407a03294e",
+      "known_targets": [
+        "imagessteel_04-Figure2-1b"
+      ],
+      "caption": {
+        "ranking": [
+          "imagessteel_04-Figure2-1b",
+          "imagesgraphene_02-Figure4-1e",
+          "imagesgraphene_02-Figure4-1i",
+          "imagessteel_04-Figure1-1",
+          "imagesgraphene_02-Figure5-1a",
+          "imagessteel_04-Figure3-1",
+          "imagessemi_08-Figure2-1b",
+          "imagessemi_08-Figure2-1c",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d"
+        ],
+        "known_hit@1": 1,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 1.0
+      },
+      "transcription": {
+        "ranking": [
+          "imagessteel_04-Figure3-1",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1",
+          "imagesgraphene_02-Figure2-1b",
+          "imagessemi_08-Figure2-1b"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 0,
+        "known_hit@10": 0,
+        "known_mrr@10": 0
+      }
+    },
+    {
+      "query_id": "d379a8736cf874de7b1f8aba94c2775054c82ad76f20ba07daa03e4e3335c9e3",
+      "known_targets": [
+        "imagessteel_04-Figure3-1"
+      ],
+      "caption": {
+        "ranking": [
+          "imagessteel_04-Figure2-1b",
+          "imagessteel_04-Figure1-1",
+          "imagessteel_04-Figure3-1",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 0.3333333333333333
+      },
+      "transcription": {
+        "ranking": [
+          "imagessteel_04-Figure3-1",
+          "imageselectrolysis_02-Figure6-1a",
+          "imagessteel_04-Figure14-1",
+          "imagessteel_04-Figure7-1",
+          "imagessteel_04-Figure8-1",
+          "imagessteel_04-Figure12-1",
+          "imagessteel_04-Figure2-1b",
+          "imagessteel_04-Figure6-1",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d"
+        ],
+        "known_hit@1": 1,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 1.0
+      }
+    },
+    {
+      "query_id": "f5da785069fccd1393c636c1b77f2ba0c03c7591dedab721ce0c0b0c41e23e89",
+      "known_targets": [
+        "imagessemi_08-Figure2-1b"
+      ],
+      "caption": {
+        "ranking": [
+          "imagessemi_08-Figure2-1b",
+          "imagessemi_08-Figure2-1c",
+          "imagessemi_08-Figure3-1a",
+          "imagessemi_08-Figure3-1b",
+          "imagessteel_04-Figure7-1",
+          "imagessteel_04-Figure5-1a",
+          "imagessteel_04-Figure6-1",
+          "imagessteel_04-Figure4-1b",
+          "imagesgraphene_02-Figure4-1e",
+          "imagesgraphene_02-Figure4-1i"
+        ],
+        "known_hit@1": 1,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 1.0
+      },
+      "transcription": {
+        "ranking": [
+          "imagessemi_08-Figure3-1a",
+          "imagessofc_01-Figure3-1b",
+          "imagesgraphene_02-Figure5-1a",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 0,
+        "known_hit@10": 0,
+        "known_mrr@10": 0
+      }
+    },
+    {
+      "query_id": "426612d3817bc6a33e28636adb8f0901d52767481deb7f2b96b1bac2f66775cb",
+      "known_targets": [
+        "imagessofc_01-Figure1-1g"
+      ],
+      "caption": {
+        "ranking": [
+          "imagessofc_01-Figure1-1g",
+          "imagessofc_01-Figure3-1b",
+          "imagessofc_01-Figure4-1a",
+          "imagessofc_01-Figure4-1b",
+          "imagespemfc_03-Figure2-1b",
+          "imagespemfc_03-Figure1-1a",
+          "imagessteel_04-Figure5-1a",
+          "imagessteel_04-Figure6-1",
+          "imagessteel_04-Figure3-1",
+          "imageselectrolysis_02-Figure3-1c"
+        ],
+        "known_hit@1": 1,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 1.0
+      },
+      "transcription": {
+        "ranking": [
+          "imagessofc_01-Figure3-1b",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1",
+          "imagesgraphene_02-Figure2-1b",
+          "imagessemi_08-Figure2-1b"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 0,
+        "known_hit@10": 0,
+        "known_mrr@10": 0
+      }
+    },
+    {
+      "query_id": "e3dd0b30a0c5187c7ba7e93414c1ae3c10e686ed89b65f1b66eeb979cf41a7ff",
+      "known_targets": [
+        "imagespemfc_03-Figure10-1"
+      ],
+      "caption": {
+        "ranking": [
+          "imagespemfc_03-Figure10-1",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1",
+          "imagesgraphene_02-Figure2-1b",
+          "imagesgraphene_02-Figure3-1a"
+        ],
+        "known_hit@1": 1,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 1.0
+      },
+      "transcription": {
+        "ranking": [
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1",
+          "imagesgraphene_02-Figure2-1b",
+          "imagessemi_08-Figure2-1b",
+          "imagesgraphene_02-Figure3-1a"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 0,
+        "known_hit@10": 0,
+        "known_mrr@10": 0
+      }
+    },
+    {
+      "query_id": "f0e8a85e17f87621f7f1a266b01c7a1965a4b3658c5f5462f04081f7a1fe62c5",
+      "known_targets": [
+        "imagespemfc_03-Figure2-1b"
+      ],
+      "caption": {
+        "ranking": [
+          "imagespemfc_03-Figure1-1a",
+          "imagessteel_04-Figure2-1b",
+          "imagessteel_04-Figure3-1",
+          "imagespoly_09-Figure3-1",
+          "imagessteel_04-Figure5-1a",
+          "imagessofc_01-Figure3-1b",
+          "imagespemfc_03-Figure2-1b",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 0,
+        "known_hit@10": 1,
+        "known_mrr@10": 0.14285714285714285
+      },
+      "transcription": {
+        "ranking": [
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1",
+          "imagesgraphene_02-Figure2-1b",
+          "imagessemi_08-Figure2-1b",
+          "imagesgraphene_02-Figure3-1a"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 0,
+        "known_hit@10": 0,
+        "known_mrr@10": 0
+      }
+    },
+    {
+      "query_id": "c9ff93a1174d0677a2ea2eda7e78027d9fee7a4639e9d1afe52f150b5073a35a",
+      "known_targets": [
+        "imageselectrolysis_02-Figure2-1a"
+      ],
+      "caption": {
+        "ranking": [
+          "imagesgraphene_02-Figure3-1a",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagessteel_04-Figure7-1",
+          "imagespemfc_03-Figure4-1a",
+          "imagessofc_01-FigureS3-1",
+          "imagessofc_01-Figure4-1a"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 0.5
+      },
+      "transcription": {
+        "ranking": [
+          "imagesgraphene_02-Figure3-1a",
+          "imageselectrolysis_02-Figure2-1a",
+          "imagessemi_08-Figure3-1a",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1",
+          "imagesgraphene_02-Figure2-1b"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 0.5
+      }
+    },
+    {
+      "query_id": "4751cc66d7ea9feb0d7bce2d2b209bfab40ae11d3f86649313f35c8882864a30",
+      "known_targets": [
+        "imagesgraphene_02-Figure1-1"
+      ],
+      "caption": {
+        "ranking": [
+          "imagesgraphene_02-Figure1-1",
+          "imagessemi_08-Figure3-1a",
+          "imagessemi_08-Figure3-1b",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure2-1b"
+        ],
+        "known_hit@1": 1,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 1.0
+      },
+      "transcription": {
+        "ranking": [
+          "imagesgraphene_02-Figure1-1",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure2-1b",
+          "imagessemi_08-Figure2-1b",
+          "imagesgraphene_02-Figure3-1a"
+        ],
+        "known_hit@1": 1,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 1.0
+      }
+    },
+    {
+      "query_id": "51572fc777fb8dd64a69921257625abca590541764527ef7033286e31f3231be",
+      "known_targets": [
+        "imagespoly_09-Figure5-1"
+      ],
+      "caption": {
+        "ranking": [
+          "imagespoly_09-Figure5-1",
+          "imagespoly_09-Figure2-1",
+          "imagesgraphene_02-Figure5-1a",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1"
+        ],
+        "known_hit@1": 1,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 1.0
+      },
+      "transcription": {
+        "ranking": [
+          "imagessteel_04-Figure3-1",
+          "imagessteel_04-Figure2-1b",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1",
+          "imagesgraphene_02-Figure2-1b"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 0,
+        "known_hit@10": 0,
+        "known_mrr@10": 0
+      }
+    },
+    {
+      "query_id": "12b385f478429e4ab44773a27e6fa4fb19853cadca5804e040888fb0e3a3d142",
+      "known_targets": [
+        "imageselectrolysis_02-Figure2-1d"
+      ],
+      "caption": {
+        "ranking": [
+          "imagesgraphene_02-Figure2-1b",
+          "imagespemfc_03-Figure4-1a",
+          "imagessofc_01-FigureS3-1",
+          "imagessofc_01-Figure4-1a",
+          "imagessofc_01-Figure4-1b",
+          "imageselectrolysis_02-FigureS1-1",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imagesgraphene_02-Figure3-1a",
+          "imageselectrolysis_02-Figure5-1g"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 0,
+        "known_hit@10": 1,
+        "known_mrr@10": 0.125
+      },
+      "transcription": {
+        "ranking": [
+          "imagespemfc_03-Figure8-1c",
+          "imagessemi_08-Figure3-1a",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1",
+          "imagesgraphene_02-Figure2-1b"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 0.2
+      }
+    },
+    {
+      "query_id": "63efe819452f09438d911fbd589a115cb9a700a6153526bdd7900ab7b93f859b",
+      "known_targets": [
+        "imagesgraphene_02-Figure4-1e"
+      ],
+      "caption": {
+        "ranking": [
+          "imagesgraphene_02-Figure4-1e",
+          "imagesgraphene_02-Figure4-1i",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1",
+          "imagesgraphene_02-Figure2-1b"
+        ],
+        "known_hit@1": 1,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 1.0
+      },
+      "transcription": {
+        "ranking": [
+          "imagesgraphene_02-Figure1-1",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure2-1b",
+          "imagessemi_08-Figure2-1b",
+          "imagesgraphene_02-Figure3-1a"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 0,
+        "known_hit@10": 0,
+        "known_mrr@10": 0
+      }
+    },
+    {
+      "query_id": "085b5270e2c7b5df476e87ac9f7bf1a3de65cbe579706a477e2e60f465fa68d5",
+      "known_targets": [
+        "imagesgraphene_02-Figure4-1e"
+      ],
+      "caption": {
+        "ranking": [
+          "imagesgraphene_02-Figure4-1e",
+          "imagesgraphene_02-Figure4-1i",
+          "imagesgraphene_02-Figure1-1",
+          "imagespemfc_03-Figure1-1a",
+          "imagespemfc_03-Figure4-1a",
+          "imagesgraphene_02-Figure3-1a",
+          "imagesgraphene_02-Figure2-1b",
+          "imagessteel_04-Figure5-1a",
+          "imagessteel_04-Figure6-1",
+          "imagessteel_04-Figure3-1"
+        ],
+        "known_hit@1": 1,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 1.0
+      },
+      "transcription": {
+        "ranking": [
+          "imagessemi_08-Figure3-1a",
+          "imageselectrolysis_02-Figure5-1g",
+          "imagessofc_01-Figure3-1b",
+          "imagesgraphene_02-Figure5-1a",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 0,
+        "known_hit@10": 0,
+        "known_mrr@10": 0
+      }
+    },
+    {
+      "query_id": "69c67f075cb3618b580c54905ebef3c569dbc822949a7364128c1e52b165b9da",
+      "known_targets": [
+        "imagessofc_01-Figure4-1a"
+      ],
+      "caption": {
+        "ranking": [
+          "imagessofc_01-Figure4-1a",
+          "imagessofc_01-Figure4-1b",
+          "imagessofc_01-Figure1-1g",
+          "imagespemfc_03-Figure4-1a",
+          "imagessofc_01-FigureS3-1",
+          "imagessemi_08-Figure3-1a",
+          "imagessemi_08-Figure3-1b",
+          "imagespemfc_03-Figure2-1b",
+          "imagespemfc_03-Figure1-1a",
+          "imageselectrolysis_02-Figure2-1a"
+        ],
+        "known_hit@1": 1,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 1.0
+      },
+      "transcription": {
+        "ranking": [
+          "imagessofc_01-Figure1-1g",
+          "imagessofc_01-Figure4-1a",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1",
+          "imagesgraphene_02-Figure2-1b"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 0.5
+      }
+    },
+    {
+      "query_id": "bcee77109dda60c28b4f4c0b4956d3c67f30561713fd776e045777a92cdcdc4a",
+      "known_targets": [
+        "imagessofc_01-Figure3-1b"
+      ],
+      "caption": {
+        "ranking": [
+          "imagessofc_01-Figure3-1b",
+          "imagessteel_04-Figure3-1",
+          "imagessteel_04-Figure5-1a",
+          "imagessofc_01-Figure1-1g",
+          "imagessteel_04-Figure2-1b",
+          "imagespoly_09-Figure3-1",
+          "imagespemfc_03-Figure1-1a",
+          "imagessteel_04-Figure6-1",
+          "imageselectrolysis_02-Figure3-1c",
+          "imagespemfc_03-Figure4-1a"
+        ],
+        "known_hit@1": 1,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 1.0
+      },
+      "transcription": {
+        "ranking": [
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1",
+          "imagesgraphene_02-Figure2-1b",
+          "imagessemi_08-Figure2-1b",
+          "imagesgraphene_02-Figure3-1a"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 0,
+        "known_hit@10": 0,
+        "known_mrr@10": 0
+      }
+    },
+    {
+      "query_id": "7665ed87f2686e850d98086de15e1d80ffb37c5cf85f9a0cb5f9b3f28584ae04",
+      "known_targets": [
+        "imagespemfc_03-Figure4-1a"
+      ],
+      "caption": {
+        "ranking": [
+          "imagespemfc_03-Figure2-1b",
+          "imagespemfc_03-Figure1-1a",
+          "imagespemfc_03-Figure4-1a",
+          "imagespemfc_03-Figure7-1",
+          "imagespemfc_03-Figure8-1c",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 0.3333333333333333
+      },
+      "transcription": {
+        "ranking": [
+          "imagespemfc_03-Figure4-1a",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1",
+          "imagesgraphene_02-Figure2-1b",
+          "imagessemi_08-Figure2-1b"
+        ],
+        "known_hit@1": 1,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 1.0
+      }
+    },
+    {
+      "query_id": "ea7395b7c4e1b10b662c60478b54883d010d04a02cc5ee4524acf9792505fbf7",
+      "known_targets": [
+        "imagessteel_04-Figure6-1"
+      ],
+      "caption": {
+        "ranking": [
+          "imagessteel_04-Figure6-1",
+          "imagessteel_04-Figure8-1",
+          "imagessteel_04-Figure14-1",
+          "imagessteel_04-Figure7-1",
+          "imagessteel_04-Figure5-1a",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a"
+        ],
+        "known_hit@1": 1,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 1.0
+      },
+      "transcription": {
+        "ranking": [
+          "imagessteel_04-Figure7-1",
+          "imagessteel_04-Figure12-1",
+          "imagessteel_04-Figure6-1",
+          "imageselectrolysis_02-Figure6-1a",
+          "imagessteel_04-Figure14-1",
+          "imagessteel_04-Figure8-1",
+          "imagessteel_04-Figure2-1b",
+          "imagessteel_04-Figure3-1",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 0.3333333333333333
+      }
+    },
+    {
+      "query_id": "7a64bb564af498cbab2cb7060ebb890aae9771294ab348a51aebccc4143555f6",
+      "known_targets": [
+        "imagesgraphene_02-Figure4-1i"
+      ],
+      "caption": {
+        "ranking": [
+          "imagesgraphene_02-Figure5-1a",
+          "imagesgraphene_02-Figure4-1e",
+          "imagesgraphene_02-Figure4-1i",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 0.3333333333333333
+      },
+      "transcription": {
+        "ranking": [
+          "imagespoly_09-Figure4-1",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1",
+          "imagesgraphene_02-Figure2-1b",
+          "imagessemi_08-Figure2-1b"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 0,
+        "known_hit@10": 0,
+        "known_mrr@10": 0
+      }
+    },
+    {
+      "query_id": "37da3e2e87e702fc90603de013f0532472d42729d5c68424487d4b2f6b884a66",
+      "known_targets": [
+        "imagespoly_09-Figure2-1"
+      ],
+      "caption": {
+        "ranking": [
+          "imagespoly_09-Figure2-1",
+          "imagespoly_09-Figure5-1",
+          "imagespoly_09-Figure3-1",
+          "imagesgraphene_02-Figure5-1a",
+          "imagessteel_04-Figure5-1a",
+          "imagessteel_04-Figure6-1",
+          "imagessteel_04-Figure3-1",
+          "imagessofc_01-Figure3-1b",
+          "imageselectrolysis_02-Figure3-1c",
+          "imagespemfc_03-Figure1-1a"
+        ],
+        "known_hit@1": 1,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 1.0
+      },
+      "transcription": {
+        "ranking": [
+          "imagespoly_09-Figure3-1",
+          "imagessteel_04-Figure3-1",
+          "imagessteel_04-Figure2-1b",
+          "imagespoly_09-Figure2-1",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 0.25
+      }
+    },
+    {
+      "query_id": "8e8ccf4607e33135e5bdc5d469e5185768f1ed0a1241e9d35a40dc6cc0176052",
+      "known_targets": [
+        "imagespemfc_03-Figure10-1"
+      ],
+      "caption": {
+        "ranking": [
+          "imagespemfc_03-Figure10-1",
+          "imagessteel_04-Figure8-1",
+          "imagespemfc_03-Figure4-1a",
+          "imagespemfc_03-Figure7-1",
+          "imagespemfc_03-Figure8-1c",
+          "imagespemfc_03-Figure5-1d",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g"
+        ],
+        "known_hit@1": 1,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 1.0
+      },
+      "transcription": {
+        "ranking": [
+          "imagespemfc_03-Figure10-1",
+          "imagespemfc_03-Figure7-1",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1",
+          "imagesgraphene_02-Figure2-1b"
+        ],
+        "known_hit@1": 1,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 1.0
+      }
+    },
+    {
+      "query_id": "df2077e7dae25b42ebf5dbe7137bce629ce111dc9e8b8430411d90de0a2fa848",
+      "known_targets": [
+        "imagespemfc_03-Figure4-1a"
+      ],
+      "caption": {
+        "ranking": [
+          "imagespemfc_03-Figure5-1d",
+          "imagespemfc_03-Figure4-1a",
+          "imagespemfc_03-Figure7-1",
+          "imagespemfc_03-Figure8-1c",
+          "imagespemfc_03-Figure10-1",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 0.5
+      },
+      "transcription": {
+        "ranking": [
+          "imagespemfc_03-Figure7-1",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1",
+          "imagesgraphene_02-Figure2-1b",
+          "imagessemi_08-Figure2-1b"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 0,
+        "known_hit@10": 0,
+        "known_mrr@10": 0
+      }
+    },
+    {
+      "query_id": "a45f5f56e85885be6e0709ace3d344f25ce9ed4cbf1dd8ca808debf32e6de8b3",
+      "known_targets": [
+        "imageselectrolysis_02-Figure2-1d"
+      ],
+      "caption": {
+        "ranking": [
+          "imagesgraphene_02-Figure3-1a",
+          "imagesgraphene_02-Figure2-1b",
+          "imageselectrolysis_02-FigureS1-1",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imagespemfc_03-Figure4-1a",
+          "imagespemfc_03-Figure5-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure6-1a"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 0,
+        "known_hit@10": 1,
+        "known_mrr@10": 0.16666666666666666
+      },
+      "transcription": {
+        "ranking": [
+          "imagesgraphene_02-Figure3-1a",
+          "imageselectrolysis_02-Figure2-1a",
+          "imagessemi_08-Figure3-1a",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1",
+          "imagesgraphene_02-Figure2-1b"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 0.2
+      }
+    },
+    {
+      "query_id": "aea65ac655ae4bf39099b96a1e1bf6678fd00cdfe1c1adeb1034dc544c03abdd",
+      "known_targets": [
+        "imagespoly_09-Figure3-1"
+      ],
+      "caption": {
+        "ranking": [
+          "imagespoly_09-Figure3-1",
+          "imagespoly_09-Figure4-1",
+          "imagespoly_09-Figure5-1",
+          "imagesgraphene_02-Figure5-1a",
+          "imagesgraphene_02-Figure4-1e",
+          "imagesgraphene_02-Figure4-1i",
+          "imagessemi_08-Figure3-1a",
+          "imagessemi_08-Figure3-1b",
+          "imagespemfc_03-Figure7-1",
+          "imagespemfc_03-Figure8-1c"
+        ],
+        "known_hit@1": 1,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 1.0
+      },
+      "transcription": {
+        "ranking": [
+          "imagespoly_09-Figure3-1",
+          "imagespoly_09-Figure2-1",
+          "imagessteel_04-Figure3-1",
+          "imagessteel_04-Figure2-1b",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1"
+        ],
+        "known_hit@1": 1,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 1.0
+      }
+    },
+    {
+      "query_id": "711a8ec9d8c0d74037e62d88c0b8e7cf4b86e9b8a14497f20bd2cc5d1f2132dd",
+      "known_targets": [
+        "imagessteel_04-Figure5-1a"
+      ],
+      "caption": {
+        "ranking": [
+          "imagespoly_09-Figure3-1",
+          "imagessteel_04-Figure2-1b",
+          "imagessteel_04-Figure3-1",
+          "imagessteel_04-Figure5-1a",
+          "imagessofc_01-Figure3-1b",
+          "imagessemi_08-Figure3-1a",
+          "imagessemi_08-Figure3-1b",
+          "imagespemfc_03-Figure1-1a",
+          "imagespemfc_03-Figure10-1",
+          "imageselectrolysis_02-Figure2-1a"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 0.25
+      },
+      "transcription": {
+        "ranking": [
+          "imagespoly_09-Figure3-1",
+          "imageselectrolysis_02-Figure6-1a",
+          "imagessteel_04-Figure14-1",
+          "imagessteel_04-Figure7-1",
+          "imagessteel_04-Figure8-1",
+          "imagessteel_04-Figure12-1",
+          "imagessteel_04-Figure2-1b",
+          "imagessteel_04-Figure6-1",
+          "imagessteel_04-Figure3-1",
+          "imageselectrolysis_02-Figure2-1a"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 0,
+        "known_hit@10": 0,
+        "known_mrr@10": 0
+      }
+    },
+    {
+      "query_id": "5c91883963fd927071c7b07caa4776cbb2e0307c2a6153f4b78ee3ca19f2339a",
+      "known_targets": [
+        "imagessemi_08-Figure2-1b"
+      ],
+      "caption": {
+        "ranking": [
+          "imagessemi_08-Figure2-1b",
+          "imagessemi_08-Figure2-1c",
+          "imagessemi_08-Figure3-1a",
+          "imagessemi_08-Figure3-1b",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1"
+        ],
+        "known_hit@1": 1,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 1.0
+      },
+      "transcription": {
+        "ranking": [
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1",
+          "imagesgraphene_02-Figure2-1b",
+          "imagessemi_08-Figure2-1b",
+          "imagesgraphene_02-Figure3-1a"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 0,
+        "known_hit@10": 1,
+        "known_mrr@10": 0.1111111111111111
+      }
+    },
+    {
+      "query_id": "2bd6d4e7d418fded758ac75068e054fbc20c51d8f4da818fb73848ea5fd53f82",
+      "known_targets": [
+        "imagesgraphene_02-Figure2-1b"
+      ],
+      "caption": {
+        "ranking": [
+          "imagesgraphene_02-Figure3-1a",
+          "imagesgraphene_02-Figure2-1b",
+          "imagessemi_08-Figure3-1a",
+          "imagessemi_08-Figure3-1b",
+          "imagessemi_08-Figure2-1b",
+          "imagessemi_08-Figure2-1c",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 0.5
+      },
+      "transcription": {
+        "ranking": [
+          "imagesgraphene_02-Figure1-1",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure2-1b",
+          "imagessemi_08-Figure2-1b",
+          "imagesgraphene_02-Figure3-1a"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 0,
+        "known_hit@10": 1,
+        "known_mrr@10": 0.125
+      }
+    },
+    {
+      "query_id": "3a630296777c76442a4f714e9adce3723cbf88b4ac542ec83e0b8d2683a6820c",
+      "known_targets": [
+        "imagessteel_04-Figure4-1b"
+      ],
+      "caption": {
+        "ranking": [
+          "imagessteel_04-Figure4-1b",
+          "imagessteel_04-Figure5-1a",
+          "imagessteel_04-Figure6-1",
+          "imagesgraphene_02-Figure5-1a",
+          "imagespemfc_03-Figure5-1d",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a"
+        ],
+        "known_hit@1": 1,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 1.0
+      },
+      "transcription": {
+        "ranking": [
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1",
+          "imagesgraphene_02-Figure2-1b",
+          "imagessemi_08-Figure2-1b",
+          "imagesgraphene_02-Figure3-1a"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 0,
+        "known_hit@10": 0,
+        "known_mrr@10": 0
+      }
+    },
+    {
+      "query_id": "f39be67f16354861fb829e557e9cc9e6ec57bbfbf551a90a6f43fa05740a0892",
+      "known_targets": [
+        "imagesgraphene_02-Figure4-1i"
+      ],
+      "caption": {
+        "ranking": [
+          "imagessofc_01-Figure3-1b",
+          "imagesgraphene_02-Figure5-1a",
+          "imagesgraphene_02-Figure3-1a",
+          "imagesgraphene_02-Figure2-1b",
+          "imagesgraphene_02-Figure4-1e",
+          "imagesgraphene_02-Figure4-1i",
+          "imagespemfc_03-Figure10-1",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imagessteel_04-Figure5-1a"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 0,
+        "known_hit@10": 1,
+        "known_mrr@10": 0.16666666666666666
+      },
+      "transcription": {
+        "ranking": [
+          "imagespoly_09-Figure4-1",
+          "imagesgraphene_02-Figure1-1",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure2-1b",
+          "imagessemi_08-Figure2-1b"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 0,
+        "known_hit@10": 0,
+        "known_mrr@10": 0
+      }
+    },
+    {
+      "query_id": "de3629caa098116feb0873b739396445cb3ba74525e8ee33129b4c7ff14e1fd0",
+      "known_targets": [
+        "imagespemfc_03-Figure4-1a"
+      ],
+      "caption": {
+        "ranking": [
+          "imagespemfc_03-Figure2-1b",
+          "imagespemfc_03-Figure1-1a",
+          "imagespemfc_03-Figure7-1",
+          "imagespemfc_03-Figure8-1c",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 0,
+        "known_hit@10": 0,
+        "known_mrr@10": 0
+      },
+      "transcription": {
+        "ranking": [
+          "imagespemfc_03-Figure4-1a",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1",
+          "imagesgraphene_02-Figure2-1b",
+          "imagessemi_08-Figure2-1b"
+        ],
+        "known_hit@1": 1,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 1.0
+      }
+    },
+    {
+      "query_id": "9e9c145a5f6e21b5ae2972847642b550ece67e2e0fabc31f37e470d75cb3d1ee",
+      "known_targets": [
+        "imagessofc_01-Figure1-1g"
+      ],
+      "caption": {
+        "ranking": [
+          "imagessofc_01-Figure1-1g",
+          "imagessofc_01-Figure4-1a",
+          "imagessofc_01-Figure4-1b",
+          "imagespemfc_03-Figure2-1b",
+          "imagespemfc_03-Figure1-1a",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a"
+        ],
+        "known_hit@1": 1,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 1.0
+      },
+      "transcription": {
+        "ranking": [
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1",
+          "imagesgraphene_02-Figure2-1b",
+          "imagessemi_08-Figure2-1b",
+          "imagesgraphene_02-Figure3-1a"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 0,
+        "known_hit@10": 0,
+        "known_mrr@10": 0
+      }
+    },
+    {
+      "query_id": "069a5025ee2bbf8765834f941da30052f726e0a6661a46cd7b1fb8617efa532a",
+      "known_targets": [
+        "imagespemfc_03-Figure8-1c"
+      ],
+      "caption": {
+        "ranking": [
+          "imagespemfc_03-Figure7-1",
+          "imagespemfc_03-Figure8-1c",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imagespemfc_03-Figure4-1a",
+          "imagespemfc_03-Figure5-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 0.5
+      },
+      "transcription": {
+        "ranking": [
+          "imagespemfc_03-Figure8-1c",
+          "imagespoly_09-Figure4-1",
+          "imagespemfc_03-Figure7-1",
+          "imagespoly_09-Figure2-1",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1"
+        ],
+        "known_hit@1": 1,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 1.0
+      }
+    },
+    {
+      "query_id": "1951f013c7112d89c712aa6b6eddc0520e40436f2e4128ea22820b11ccf1c7fd",
+      "known_targets": [
+        "imagessemi_08-Figure2-1b"
+      ],
+      "caption": {
+        "ranking": [
+          "imagessemi_08-Figure2-1b",
+          "imagessemi_08-Figure2-1c",
+          "imagessteel_04-Figure4-1b",
+          "imagesgraphene_02-Figure4-1e",
+          "imagesgraphene_02-Figure4-1i",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imagespemfc_03-Figure7-1",
+          "imagespemfc_03-Figure8-1c",
+          "imagespemfc_03-Figure1-1a"
+        ],
+        "known_hit@1": 1,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 1.0
+      },
+      "transcription": {
+        "ranking": [
+          "imagessofc_01-Figure3-1b",
+          "imagesgraphene_02-Figure5-1a",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1",
+          "imagesgraphene_02-Figure2-1b"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 0,
+        "known_hit@10": 0,
+        "known_mrr@10": 0
+      }
+    },
+    {
+      "query_id": "6a398b9202ea03fed4c5c2052e629accabb1e99663d262c1394b92fe99224514",
+      "known_targets": [
+        "imagesgraphene_02-Figure3-1a"
+      ],
+      "caption": {
+        "ranking": [
+          "imagesgraphene_02-Figure3-1a",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imagessteel_04-Figure4-1b",
+          "imagesgraphene_02-Figure2-1b",
+          "imagessteel_04-Figure5-1a",
+          "imagessteel_04-Figure6-1",
+          "imagessofc_01-Figure1-1g",
+          "imagesgraphene_02-Figure5-1a",
+          "imagespemfc_03-Figure5-1d"
+        ],
+        "known_hit@1": 1,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 1.0
+      },
+      "transcription": {
+        "ranking": [
+          "imagesgraphene_02-Figure1-1",
+          "imagesgraphene_02-Figure3-1a",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure2-1b",
+          "imagessemi_08-Figure2-1b"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 0.5
+      }
+    },
+    {
+      "query_id": "3cd1c74960a75ba7258ad4b224633b95a8c18ad51d15f39ff25ac898c7326095",
+      "known_targets": [
+        "imagesgraphene_02-Figure3-1a"
+      ],
+      "caption": {
+        "ranking": [
+          "imagesgraphene_02-Figure3-1a",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imagesgraphene_02-Figure2-1b",
+          "imagessofc_01-Figure3-1b",
+          "imagessofc_01-Figure1-1g",
+          "imagespemfc_03-Figure4-1a",
+          "imagespemfc_03-Figure10-1",
+          "imagespemfc_03-Figure5-1d",
+          "imageselectrolysis_02-Figure3-1c"
+        ],
+        "known_hit@1": 1,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 1.0
+      },
+      "transcription": {
+        "ranking": [
+          "imagesgraphene_02-Figure3-1a",
+          "imageselectrolysis_02-Figure2-1a",
+          "imagessemi_08-Figure3-1a",
+          "imageselectrolysis_02-Figure5-1g",
+          "imagesgraphene_02-Figure1-1",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure2-1b"
+        ],
+        "known_hit@1": 1,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 1.0
+      }
+    },
+    {
+      "query_id": "a0d0eaeaa4411ae07d29c1a4c36d55040b11a49b2ed5c85d0b8181451815a5be",
+      "known_targets": [
+        "imageselectrolysis_02-Figure2-1a"
+      ],
+      "caption": {
+        "ranking": [
+          "imagesgraphene_02-Figure3-1a",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-FigureS1-1",
+          "imageselectrolysis_02-Figure5-1g",
+          "imagessofc_01-Figure1-1g",
+          "imagesgraphene_02-Figure2-1b",
+          "imagespemfc_03-Figure4-1a",
+          "imagespemfc_03-Figure5-1d",
+          "imageselectrolysis_02-Figure3-1c"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 0.5
+      },
+      "transcription": {
+        "ranking": [
+          "imagesgraphene_02-Figure3-1a",
+          "imageselectrolysis_02-Figure2-1a",
+          "imagessemi_08-Figure3-1a",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1",
+          "imagesgraphene_02-Figure2-1b"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 0.5
+      }
+    },
+    {
+      "query_id": "56d0c7966cfcf0db80f3ff195e2361d4d427dd4b7b4cb9fcde76082ef380014e",
+      "known_targets": [
+        "imagesgraphene_02-Figure3-1a"
+      ],
+      "caption": {
+        "ranking": [
+          "imagesgraphene_02-Figure3-1a",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imagessofc_01-Figure1-1g",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1",
+          "imagesgraphene_02-Figure2-1b"
+        ],
+        "known_hit@1": 1,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 1.0
+      },
+      "transcription": {
+        "ranking": [
+          "imagesgraphene_02-Figure3-1a",
+          "imageselectrolysis_02-Figure2-1a",
+          "imagesgraphene_02-Figure1-1",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure2-1b",
+          "imagessemi_08-Figure2-1b"
+        ],
+        "known_hit@1": 1,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 1.0
+      }
+    },
+    {
+      "query_id": "4ec0cbe109048eb1d0e44ddec3a7c953fcfadb6ca3158315d27ad83a75329df3",
+      "known_targets": [
+        "imageselectrolysis_02-Figure2-1a"
+      ],
+      "caption": {
+        "ranking": [
+          "imagesgraphene_02-Figure3-1a",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imagessteel_04-Figure7-1",
+          "imageselectrolysis_02-Figure6-1a",
+          "imagessofc_01-Figure1-1g",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 0.5
+      },
+      "transcription": {
+        "ranking": [
+          "imagesgraphene_02-Figure3-1a",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1",
+          "imagesgraphene_02-Figure2-1b",
+          "imagessemi_08-Figure2-1b"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 0.5
+      }
+    },
+    {
+      "query_id": "a69f23869f823ef2bd05f47142ff1ca1205a07bbc0ce3f0304e24948ca2d35f9",
+      "known_targets": [
+        "imagespemfc_03-Figure4-1a"
+      ],
+      "caption": {
+        "ranking": [
+          "imagespemfc_03-Figure1-1a",
+          "imagespemfc_03-Figure2-1b",
+          "imagespemfc_03-Figure7-1",
+          "imagespemfc_03-Figure8-1c",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 0,
+        "known_hit@10": 0,
+        "known_mrr@10": 0
+      },
+      "transcription": {
+        "ranking": [
+          "imagespemfc_03-Figure4-1a",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1",
+          "imagesgraphene_02-Figure2-1b",
+          "imagessemi_08-Figure2-1b"
+        ],
+        "known_hit@1": 1,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 1.0
+      }
+    },
+    {
+      "query_id": "ad27e39af5c9899936cc59ce8793f6e8da462eecb6f4271d9b11973bf30543d4",
+      "known_targets": [
+        "imageselectrolysis_02-FigureS1-1"
+      ],
+      "caption": {
+        "ranking": [
+          "imagesgraphene_02-Figure1-1",
+          "imageselectrolysis_02-FigureS1-1",
+          "imageselectrolysis_02-Figure5-1g",
+          "imagessemi_08-Figure3-1a",
+          "imagessemi_08-Figure3-1b",
+          "imagespemfc_03-Figure4-1a",
+          "imageselectrolysis_02-Figure3-1c",
+          "imagesgraphene_02-Figure3-1a",
+          "imagesgraphene_02-Figure2-1b",
+          "imagespemfc_03-Figure5-1d"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 0.5
+      },
+      "transcription": {
+        "ranking": [
+          "imagessemi_08-Figure3-1a",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1",
+          "imagesgraphene_02-Figure2-1b",
+          "imagessemi_08-Figure2-1b"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 0,
+        "known_hit@10": 1,
+        "known_mrr@10": 0.14285714285714285
+      }
+    },
+    {
+      "query_id": "d98f6a532770e4ff67a9469c1321b5a44453ee2c3836931488d56b388e01f666",
+      "known_targets": [
+        "imagesgraphene_02-Figure1-1"
+      ],
+      "caption": {
+        "ranking": [
+          "imagesgraphene_02-Figure1-1",
+          "imagessemi_08-Figure3-1a",
+          "imagessemi_08-Figure3-1b",
+          "imagesgraphene_02-Figure3-1a",
+          "imagesgraphene_02-Figure2-1b",
+          "imagespemfc_03-Figure4-1a",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g"
+        ],
+        "known_hit@1": 1,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 1.0
+      },
+      "transcription": {
+        "ranking": [
+          "imagesgraphene_02-Figure1-1",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure2-1b",
+          "imagessemi_08-Figure2-1b",
+          "imagesgraphene_02-Figure3-1a"
+        ],
+        "known_hit@1": 1,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 1.0
+      }
+    },
+    {
+      "query_id": "fc66a2f43cfa453a8d197ef0700ffb5162c1b2b301a0f522f88bec599f8df591",
+      "known_targets": [
+        "imageselectrolysis_02-Figure5-1g"
+      ],
+      "caption": {
+        "ranking": [
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-Figure5-1g",
+          "imagessteel_04-Figure7-1",
+          "imagessemi_08-Figure3-1a",
+          "imagessemi_08-Figure3-1b",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 0.5
+      },
+      "transcription": {
+        "ranking": [
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1",
+          "imagesgraphene_02-Figure2-1b",
+          "imagessemi_08-Figure2-1b",
+          "imagesgraphene_02-Figure3-1a"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 0.25
+      }
+    },
+    {
+      "query_id": "9ed2d42027b70665abc9d9c2a47e6e402ee240ce2f61798c8061301a9759dd6d",
+      "known_targets": [
+        "imageselectrolysis_02-Figure5-1g"
+      ],
+      "caption": {
+        "ranking": [
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imagessofc_01-FigureS3-1",
+          "imagessemi_08-Figure3-1a",
+          "imagessemi_08-Figure3-1b",
+          "imagesgraphene_02-Figure2-1b",
+          "imagespemfc_03-Figure4-1a",
+          "imagessofc_01-Figure4-1a",
+          "imagessofc_01-Figure4-1b",
+          "imageselectrolysis_02-FigureS1-1"
+        ],
+        "known_hit@1": 1,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 1.0
+      },
+      "transcription": {
+        "ranking": [
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagessemi_08-Figure3-1a",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure6-1a",
+          "imagesgraphene_02-Figure1-1",
+          "imagesgraphene_02-Figure2-1b",
+          "imagessemi_08-Figure2-1b"
+        ],
+        "known_hit@1": 1,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 1.0
+      }
+    },
+    {
+      "query_id": "1d8391998c35dc3d7052660067e5b69cc18dd0a80e4e638acc19056108bf9f1c",
+      "known_targets": [
+        "imageselectrolysis_02-FigureS1-1"
+      ],
+      "caption": {
+        "ranking": [
+          "imageselectrolysis_02-Figure5-1g",
+          "imagespemfc_03-Figure4-1a",
+          "imageselectrolysis_02-Figure6-1a",
+          "imagessofc_01-FigureS3-1",
+          "imagessofc_01-Figure4-1a",
+          "imagessofc_01-Figure4-1b",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure3-1a",
+          "imagesgraphene_02-Figure2-1b",
+          "imagespemfc_03-Figure5-1d"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 0,
+        "known_hit@10": 1,
+        "known_mrr@10": 0.14285714285714285
+      },
+      "transcription": {
+        "ranking": [
+          "imageselectrolysis_02-FigureS1-1",
+          "imagessemi_08-Figure3-1a",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure6-1a",
+          "imagesgraphene_02-Figure1-1",
+          "imagesgraphene_02-Figure2-1b",
+          "imagessemi_08-Figure2-1b"
+        ],
+        "known_hit@1": 1,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 1.0
+      }
+    },
+    {
+      "query_id": "a88eab3838fdf5cb1359492adbb14ddeaa2ed16938e2f18b7f3b9e35e63c9b74",
+      "known_targets": [
+        "imagessofc_01-Figure4-1b"
+      ],
+      "caption": {
+        "ranking": [
+          "imagessofc_01-Figure4-1a",
+          "imagessofc_01-Figure4-1b",
+          "imagessofc_01-Figure3-1b",
+          "imagessofc_01-Figure1-1g",
+          "imagessofc_01-FigureS3-1",
+          "imagespemfc_03-Figure4-1a",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 0.5
+      },
+      "transcription": {
+        "ranking": [
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1",
+          "imagesgraphene_02-Figure2-1b",
+          "imagessemi_08-Figure2-1b",
+          "imagesgraphene_02-Figure3-1a"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 0,
+        "known_hit@10": 0,
+        "known_mrr@10": 0
+      }
+    },
+    {
+      "query_id": "cdb60cfcf244ac39ef91c28cb769e881670efb1d70b6fa5233f7ee124df456ed",
+      "known_targets": [
+        "imagessemi_08-Figure3-1a"
+      ],
+      "caption": {
+        "ranking": [
+          "imagessemi_08-Figure3-1a",
+          "imagessemi_08-Figure3-1b",
+          "imagessemi_08-Figure2-1b",
+          "imagessemi_08-Figure2-1c",
+          "imagespemfc_03-Figure4-1a",
+          "imagespemfc_03-Figure5-1d",
+          "imagessofc_01-Figure3-1b",
+          "imagesgraphene_02-Figure3-1a",
+          "imagesgraphene_02-Figure2-1b",
+          "imagespemfc_03-Figure2-1b"
+        ],
+        "known_hit@1": 1,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 1.0
+      },
+      "transcription": {
+        "ranking": [
+          "imagessemi_08-Figure3-1a",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1",
+          "imagesgraphene_02-Figure2-1b",
+          "imagessemi_08-Figure2-1b"
+        ],
+        "known_hit@1": 1,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 1.0
+      }
+    },
+    {
+      "query_id": "fb36adf2e25d53cc12a00adf1d725fca74442bab364e247db92d9b65c62f0e2c",
+      "known_targets": [
+        "imagessemi_08-Figure3-1a"
+      ],
+      "caption": {
+        "ranking": [
+          "imagessemi_08-Figure3-1a",
+          "imagessemi_08-Figure3-1b",
+          "imagessemi_08-Figure2-1b",
+          "imagessemi_08-Figure2-1c",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1"
+        ],
+        "known_hit@1": 1,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 1.0
+      },
+      "transcription": {
+        "ranking": [
+          "imagessemi_08-Figure3-1a",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1",
+          "imagesgraphene_02-Figure2-1b",
+          "imagessemi_08-Figure2-1b"
+        ],
+        "known_hit@1": 1,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 1.0
+      }
+    },
+    {
+      "query_id": "6ed6675ea70c2783fb3a290ecb219df60ba64e564b172241899af9a51295f22e",
+      "known_targets": [
+        "imagesgraphene_02-Figure2-1b"
+      ],
+      "caption": {
+        "ranking": [
+          "imagesgraphene_02-Figure2-1b",
+          "imagessofc_01-FigureS3-1",
+          "imagessemi_08-Figure3-1a",
+          "imagessemi_08-Figure3-1b",
+          "imagesgraphene_02-Figure1-1",
+          "imagesgraphene_02-Figure4-1e",
+          "imagesgraphene_02-Figure4-1i",
+          "imagessemi_08-Figure2-1b",
+          "imagessemi_08-Figure2-1c",
+          "imagesgraphene_02-Figure5-1a"
+        ],
+        "known_hit@1": 1,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 1.0
+      },
+      "transcription": {
+        "ranking": [
+          "imagesgraphene_02-Figure4-1i",
+          "imagesgraphene_02-Figure3-1a",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1",
+          "imagesgraphene_02-Figure2-1b"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 0,
+        "known_hit@10": 1,
+        "known_mrr@10": 0.1
+      }
+    },
+    {
+      "query_id": "11840962f573e90d1036f76d00624a6bf0b7d027a6f46f6bc166d032796245fc",
+      "known_targets": [
+        "imagesgraphene_02-Figure2-1b"
+      ],
+      "caption": {
+        "ranking": [
+          "imagesgraphene_02-Figure3-1a",
+          "imagesgraphene_02-Figure2-1b",
+          "imagessemi_08-Figure3-1a",
+          "imagessemi_08-Figure3-1b",
+          "imagespemfc_03-Figure5-1d",
+          "imagessofc_01-FigureS3-1",
+          "imagessemi_08-Figure2-1b",
+          "imagessemi_08-Figure2-1c",
+          "imagespemfc_03-Figure7-1",
+          "imagespemfc_03-Figure8-1c"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 0.5
+      },
+      "transcription": {
+        "ranking": [
+          "imagessemi_08-Figure3-1a",
+          "imageselectrolysis_02-Figure5-1g",
+          "imagesgraphene_02-Figure1-1",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure2-1b",
+          "imagessemi_08-Figure2-1b"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 0,
+        "known_hit@10": 1,
+        "known_mrr@10": 0.1111111111111111
+      }
+    },
+    {
+      "query_id": "5f260857c0ee164e4bb4380964f27c8a3960264b1d4346aca357f9a1f4a2e91d",
+      "known_targets": [
+        "imagespemfc_03-Figure5-1d"
+      ],
+      "caption": {
+        "ranking": [
+          "imagespemfc_03-Figure5-1d",
+          "imagessemi_08-Figure3-1a",
+          "imagessemi_08-Figure3-1b",
+          "imagessofc_01-FigureS3-1",
+          "imagessemi_08-Figure2-1b",
+          "imagessemi_08-Figure2-1c",
+          "imagespemfc_03-Figure4-1a",
+          "imagesgraphene_02-Figure2-1b",
+          "imagessofc_01-Figure1-1g",
+          "imageselectrolysis_02-Figure2-1a"
+        ],
+        "known_hit@1": 1,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 1.0
+      },
+      "transcription": {
+        "ranking": [
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1",
+          "imagesgraphene_02-Figure2-1b",
+          "imagessemi_08-Figure2-1b",
+          "imagesgraphene_02-Figure3-1a"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 0,
+        "known_hit@10": 0,
+        "known_mrr@10": 0
+      }
+    },
+    {
+      "query_id": "cdff7e53acc182467390de2a20315e92aebb6fecddba8d2f6a5fb0a4cb48594b",
+      "known_targets": [
+        "imagessemi_08-Figure3-1b"
+      ],
+      "caption": {
+        "ranking": [
+          "imagessemi_08-Figure3-1a",
+          "imagessemi_08-Figure3-1b",
+          "imagessemi_08-Figure2-1b",
+          "imagessemi_08-Figure2-1c",
+          "imagessofc_01-Figure1-1g",
+          "imagespemfc_03-Figure4-1a",
+          "imagesgraphene_02-Figure2-1b",
+          "imagessofc_01-FigureS3-1",
+          "imagespemfc_03-Figure5-1d",
+          "imagesgraphene_02-Figure3-1a"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 0.5
+      },
+      "transcription": {
+        "ranking": [
+          "imagessemi_08-Figure3-1a",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1",
+          "imagesgraphene_02-Figure2-1b",
+          "imagessemi_08-Figure2-1b"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 0,
+        "known_hit@10": 0,
+        "known_mrr@10": 0
+      }
+    },
+    {
+      "query_id": "94aad505fd6139da68b7186025a680adde521fa34508b073675e71c62ede1652",
+      "known_targets": [
+        "imagespoly_09-Figure5-1"
+      ],
+      "caption": {
+        "ranking": [
+          "imagespoly_09-Figure5-1",
+          "imagespoly_09-Figure2-1",
+          "imagesgraphene_02-Figure5-1a",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1"
+        ],
+        "known_hit@1": 1,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 1.0
+      },
+      "transcription": {
+        "ranking": [
+          "imagessteel_04-Figure3-1",
+          "imagessteel_04-Figure2-1b",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1",
+          "imagesgraphene_02-Figure2-1b"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 0,
+        "known_hit@10": 0,
+        "known_mrr@10": 0
+      }
+    },
+    {
+      "query_id": "e1ac7461be2aaeec77c16d68a8282c9215197d469673baf1f7b5e6adca2ef8e2",
+      "known_targets": [
+        "imagespoly_09-Figure5-1"
+      ],
+      "caption": {
+        "ranking": [
+          "imagespoly_09-Figure5-1",
+          "imagespoly_09-Figure2-1",
+          "imagesgraphene_02-Figure5-1a",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1"
+        ],
+        "known_hit@1": 1,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 1.0
+      },
+      "transcription": {
+        "ranking": [
+          "imagessteel_04-Figure3-1",
+          "imagessteel_04-Figure2-1b",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1",
+          "imagesgraphene_02-Figure2-1b"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 0,
+        "known_hit@10": 0,
+        "known_mrr@10": 0
+      }
+    },
+    {
+      "query_id": "b3fd04e3027f6d7989419956d4aef842c402e88e78987d348914d9db274c36f6",
+      "known_targets": [
+        "imagespemfc_03-Figure7-1"
+      ],
+      "caption": {
+        "ranking": [
+          "imagespemfc_03-Figure7-1",
+          "imagespemfc_03-Figure8-1c",
+          "imagespemfc_03-Figure4-1a",
+          "imagessofc_01-FigureS3-1",
+          "imagespemfc_03-Figure1-1a",
+          "imagespemfc_03-Figure2-1b",
+          "imagespemfc_03-Figure5-1d",
+          "imagespemfc_03-Figure10-1",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d"
+        ],
+        "known_hit@1": 1,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 1.0
+      },
+      "transcription": {
+        "ranking": [
+          "imagessofc_01-FigureS3-1",
+          "imagespemfc_03-Figure4-1a",
+          "imagespemfc_03-Figure7-1",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 0.3333333333333333
+      }
+    },
+    {
+      "query_id": "4f32cd8131b8cef68a3cc00e7a7aeb4b941a83d7043271cdff4549695dda3dff",
+      "known_targets": [
+        "imagessofc_01-Figure4-1a"
+      ],
+      "caption": {
+        "ranking": [
+          "imagessofc_01-Figure4-1a",
+          "imagessofc_01-Figure4-1b",
+          "imagessofc_01-FigureS3-1",
+          "imagespemfc_03-Figure2-1b",
+          "imagespemfc_03-Figure10-1",
+          "imagespemfc_03-Figure1-1a",
+          "imagessofc_01-Figure1-1g",
+          "imagespemfc_03-Figure4-1a",
+          "imagespemfc_03-Figure7-1",
+          "imagespemfc_03-Figure8-1c"
+        ],
+        "known_hit@1": 1,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 1.0
+      },
+      "transcription": {
+        "ranking": [
+          "imagessofc_01-Figure1-1g",
+          "imagessofc_01-Figure4-1a",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1",
+          "imagesgraphene_02-Figure2-1b"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 0.5
+      }
+    },
+    {
+      "query_id": "b89efd77949be2f7661bd7cc4864be1f3103a5634746c34b78b9e8de075e5ebd",
+      "known_targets": [
+        "imagessteel_04-Figure1-1"
+      ],
+      "caption": {
+        "ranking": [
+          "imagessteel_04-Figure1-1",
+          "imagessteel_04-Figure3-1",
+          "imagespoly_09-Figure4-1",
+          "imagessteel_04-Figure2-1b",
+          "imagessteel_04-Figure4-1b",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g"
+        ],
+        "known_hit@1": 1,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 1.0
+      },
+      "transcription": {
+        "ranking": [
+          "imagessteel_04-Figure3-1",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1",
+          "imagesgraphene_02-Figure2-1b",
+          "imagessemi_08-Figure2-1b"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 0,
+        "known_hit@10": 0,
+        "known_mrr@10": 0
+      }
+    },
+    {
+      "query_id": "b7a1295d3b846391e0e71240c71fe472541a99b07e813edaac81e2aeb9293df6",
+      "known_targets": [
+        "imageselectrolysis_02-Figure6-1a"
+      ],
+      "caption": {
+        "ranking": [
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-Figure5-1g",
+          "imagespemfc_03-Figure4-1a",
+          "imagessofc_01-FigureS3-1",
+          "imagessofc_01-Figure4-1a",
+          "imagessofc_01-Figure4-1b",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure3-1a",
+          "imagesgraphene_02-Figure2-1b",
+          "imagessemi_08-Figure3-1a"
+        ],
+        "known_hit@1": 1,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 1.0
+      },
+      "transcription": {
+        "ranking": [
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagessemi_08-Figure3-1a",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imagesgraphene_02-Figure1-1",
+          "imagesgraphene_02-Figure2-1b",
+          "imagessemi_08-Figure2-1b"
+        ],
+        "known_hit@1": 1,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 1.0
+      }
+    },
+    {
+      "query_id": "d741f11ed32e0173b07499ca3b6af9e27f994cd55b8ffc6eebea3dda85ac7bee",
+      "known_targets": [
+        "imagessteel_04-Figure6-1"
+      ],
+      "caption": {
+        "ranking": [
+          "imagessteel_04-Figure6-1",
+          "imagessteel_04-Figure8-1",
+          "imagessteel_04-Figure14-1",
+          "imagessteel_04-Figure7-1",
+          "imagessteel_04-Figure5-1a",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a"
+        ],
+        "known_hit@1": 1,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 1.0
+      },
+      "transcription": {
+        "ranking": [
+          "imagessteel_04-Figure7-1",
+          "imagessteel_04-Figure12-1",
+          "imagessteel_04-Figure6-1",
+          "imageselectrolysis_02-Figure6-1a",
+          "imagessteel_04-Figure14-1",
+          "imagessteel_04-Figure8-1",
+          "imagessteel_04-Figure2-1b",
+          "imagessteel_04-Figure3-1",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 0.3333333333333333
+      }
+    },
+    {
+      "query_id": "130c2bbf7fde5d9782a60f120d5876eceaa662e06802eacceb553adffccfaafa",
+      "known_targets": [
+        "imagessteel_04-Figure7-1"
+      ],
+      "caption": {
+        "ranking": [
+          "imagessteel_04-Figure14-1",
+          "imagessteel_04-Figure7-1",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1",
+          "imagesgraphene_02-Figure2-1b"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 0.5
+      },
+      "transcription": {
+        "ranking": [
+          "imagessteel_04-Figure14-1",
+          "imagessteel_04-Figure7-1",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1",
+          "imagesgraphene_02-Figure2-1b"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 0.5
+      }
+    },
+    {
+      "query_id": "961846baef03224370051cb4c460f8aa8e512cf700242ea917bc73ce73ed6340",
+      "known_targets": [
+        "imagessteel_04-Figure14-1"
+      ],
+      "caption": {
+        "ranking": [
+          "imagessteel_04-Figure14-1",
+          "imagessteel_04-Figure7-1",
+          "imagessteel_04-Figure8-1",
+          "imagessteel_04-Figure5-1a",
+          "imagessteel_04-Figure6-1",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a"
+        ],
+        "known_hit@1": 1,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 1.0
+      },
+      "transcription": {
+        "ranking": [
+          "imagessteel_04-Figure7-1",
+          "imagessteel_04-Figure14-1",
+          "imagessteel_04-Figure12-1",
+          "imagessteel_04-Figure6-1",
+          "imageselectrolysis_02-Figure6-1a",
+          "imagessteel_04-Figure8-1",
+          "imagessteel_04-Figure2-1b",
+          "imagessteel_04-Figure3-1",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 0.5
+      }
+    },
+    {
+      "query_id": "207af20050da978864266138910e8f9da48e4e8aa36e74bf0cc81556d31c6687",
+      "known_targets": [
+        "imagespoly_09-Figure2-1"
+      ],
+      "caption": {
+        "ranking": [
+          "imagespoly_09-Figure2-1",
+          "imagespoly_09-Figure5-1",
+          "imagessteel_04-Figure5-1a",
+          "imagessteel_04-Figure6-1",
+          "imagespoly_09-Figure3-1",
+          "imagessteel_04-Figure8-1",
+          "imagesgraphene_02-Figure5-1a",
+          "imagessteel_04-Figure3-1",
+          "imagessofc_01-Figure3-1b",
+          "imageselectrolysis_02-Figure3-1c"
+        ],
+        "known_hit@1": 1,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 1.0
+      },
+      "transcription": {
+        "ranking": [
+          "imagespoly_09-Figure3-1",
+          "imagessteel_04-Figure3-1",
+          "imagessteel_04-Figure2-1b",
+          "imagespoly_09-Figure2-1",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 0.25
+      }
+    },
+    {
+      "query_id": "02ef7a8a209a6074307e41dd33f298571b00de76dccc62eb86855732b17f9cdd",
+      "known_targets": [
+        "imagessteel_04-Figure8-1"
+      ],
+      "caption": {
+        "ranking": [
+          "imagessteel_04-Figure8-1",
+          "imagessteel_04-Figure14-1",
+          "imagessteel_04-Figure7-1",
+          "imagessteel_04-Figure5-1a",
+          "imagessteel_04-Figure6-1",
+          "imagespemfc_03-Figure7-1",
+          "imagespemfc_03-Figure8-1c",
+          "imagespemfc_03-Figure10-1",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d"
+        ],
+        "known_hit@1": 1,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 1.0
+      },
+      "transcription": {
+        "ranking": [
+          "imagessteel_04-Figure8-1",
+          "imagessteel_04-Figure7-1",
+          "imagessteel_04-Figure12-1",
+          "imagessteel_04-Figure6-1",
+          "imageselectrolysis_02-Figure6-1a",
+          "imagessteel_04-Figure14-1",
+          "imagessteel_04-Figure2-1b",
+          "imagessteel_04-Figure3-1",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d"
+        ],
+        "known_hit@1": 1,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 1.0
+      }
+    },
+    {
+      "query_id": "4def66ffe0a1177d8de26b1b5b8b433aa1362a7aa4856648ee22a2839581a705",
+      "known_targets": [
+        "imagessteel_04-Figure12-1"
+      ],
+      "caption": {
+        "ranking": [
+          "imagessteel_04-Figure6-1",
+          "imagessteel_04-Figure12-1",
+          "imagessteel_04-Figure7-1",
+          "imagessteel_04-Figure14-1",
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 1,
+        "known_hit@10": 1,
+        "known_mrr@10": 0.5
+      },
+      "transcription": {
+        "ranking": [
+          "imageselectrolysis_02-Figure2-1a",
+          "imageselectrolysis_02-Figure2-1d",
+          "imageselectrolysis_02-Figure3-1c",
+          "imageselectrolysis_02-Figure5-1g",
+          "imageselectrolysis_02-Figure6-1a",
+          "imageselectrolysis_02-FigureS1-1",
+          "imagesgraphene_02-Figure1-1",
+          "imagesgraphene_02-Figure2-1b",
+          "imagessemi_08-Figure2-1b",
+          "imagesgraphene_02-Figure3-1a"
+        ],
+        "known_hit@1": 0,
+        "known_hit@5": 0,
+        "known_hit@10": 0,
+        "known_mrr@10": 0
+      }
+    }
+  ],
+  "scope": "positive-only association diagnostic; all unlisted pairs are unjudged"
+}

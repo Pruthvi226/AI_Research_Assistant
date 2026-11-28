@@ -3,8 +3,8 @@
   "branch": "upgrade/scientia-3-foundation",
   "latest_verified_source_commit_at_audit": "4a77f350b3526cdc8e233e89a1ee0634d74ba680",
   "active_milestone": "M3",
-  "last_completed_task": "Verified the PMC pilot, hosted CI, and the restored model in CPU/GPU offline replay",
-  "next_pending_task": "Expand the reviewed corpus and collect independent judgments before held-out scoring",
+  "last_completed_task": "Verified the MuLMS-Img secondary positive-only diagnostic and prepared blinded PMC caption packets",
+  "next_pending_task": "Resolve visual corpus rights and collect independent labels for the graded primary benchmark",
   "dataset_locations": {
     "synthetic": "research/fixtures",
     "source_manifests": "research/data_cards",
@@ -14,14 +14,15 @@
       "private_snapshot": "corpora/pmc-figure-pilot",
       "figures": 9,
       "papers": 3
-    }
+    },
+    "mulms_diagnostic": "research/corpora/mulms-annotations/diagnostic-freeze.json"
   },
   "checkpoint_locations": [
     {
       "dataset": "pandugapruthviraj/scientia-ai-checkpoints",
-      "verified_version": 5,
+      "verified_version": 6,
       "checkpoint": "training/step2",
-      "verified_files": 54
+      "verified_files": 57
     }
   ],
   "artifact_checksums": {
@@ -32,7 +33,9 @@
     "version_4_archive": "b1524e379933e82d8f0b19d72f948a49db194f1a6dbc15b692bf56f37a444c30",
     "independent_restore_report": "1183ac92bf749ce42f18a34d43db6b479473b9ef120b290efe35118ddad130e0",
     "version_5_archive": "f81f7b0734b1d156dd9cb6a7c6718493b5a43096a98279c2063de82b8eebdf97",
-    "pmc_pilot_manifest": "755841aea7fc469b62563d2b25f32e7c868f704fbf0becb2893b646ff550c275"
+    "pmc_pilot_manifest": "755841aea7fc469b62563d2b25f32e7c868f704fbf0becb2893b646ff550c275",
+    "version_6_archive": "28deaaf5bd07e64b22957053dd2e5e37a3458d77e4bc8a692cc8dfd15f051412",
+    "m4_replay_report": "65688c449c761158e6e82ade88c05d18398af5bdbf700897824e772771aed474"
   },
   "experiment_configurations": "configs/",
   "tracked_reports": "research/reports/",

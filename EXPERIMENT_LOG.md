@@ -17,3 +17,7 @@ The private dataset preserved an actual CPU model and optimizer checkpoint train
 ## 28 November 2026 — rights-reviewed PMC acquisition
 
 Nine figures across three papers were frozen and copied to private Kaggle dataset version 5. All 54 snapshot files passed readback. Reviewer agreement and adjudication were tested on authored inputs. No independent labels or held-out rankings were obtained.
+
+## 28 November 2026 — external MuLMS-Img annotation diagnostic
+
+The positive-only test subset contained 43 eligible figures and 76 queries. Caption BM25 achieved known-target Hit@5 0.8684 versus 0.5263 for published human transcriptions. See [external evidence](docs/upgrade/M3_EXTERNAL_JUDGMENTS.md).

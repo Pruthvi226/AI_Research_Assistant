@@ -1,0 +1,24 @@
+{
+  "pdffigures_conference": {
+    "url": "https://raw.githubusercontent.com/allenai/pdffigures2/3d7ad46753d4a315cccd1c2bcab398380e88c534/evaluation/datasets/conference/annotations.json",
+    "sha256": "1611797d9b07966d7df195e9aa4c8453e7142af221d4764568511dfe06a9aaf7",
+    "documents": 150,
+    "document_entry_fields": [
+      "figures",
+      "pages_annotated"
+    ]
+  },
+  "pdffigures_s2": {
+    "url": "https://raw.githubusercontent.com/allenai/pdffigures2/3d7ad46753d4a315cccd1c2bcab398380e88c534/evaluation/datasets/s2/annotations.json",
+    "sha256": "3dc9e81c614754d387c54cc3f9dbc040eff498b9d3fb354d3e12af745e9ab4e9",
+    "documents": 349,
+    "document_entry_fields": [
+      "figures",
+      "pages_annotated"
+    ]
+  },
+  "scifact_schema": {
+    "url": "https://raw.githubusercontent.com/dwadden/scifact-open/6fc2e2f2f97001f2fadb882600beb3e984d77aad/doc/data.md",
+    "sha256": "250d4535a018e2b13db3b9f97b484fa621a48df29960fb5e26761b0cf35dbcde"
+  }
+}
