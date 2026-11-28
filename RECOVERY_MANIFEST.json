@@ -13,16 +13,18 @@
   "checkpoint_locations": [
     {
       "dataset": "pandugapruthviraj/scientia-ai-checkpoints",
-      "verified_version": 3,
+      "verified_version": 4,
       "checkpoint": "training/step2",
-      "verified_files": 37
+      "verified_files": 38
     }
   ],
   "artifact_checksums": {
     "training/step2/model.safetensors": "5de0788cdd624e8470f90cf3c7ba2357f50600f3e9037ef7130c86da07350143",
     "training/step2/optimizer.safetensors": "5a8aea731813b85ee3f4481d4a6174f09b467da338ba3958337781a639b366fb",
     "training/step2/training-manifest.json": "38235a5c7fe44e861aad537a00cfa4d1140a6696784cd0d4322df6a03e763f6c",
-    "version_3_archive": "7c73184f4f68d0a24c2fddcde322d05c1b347dff0ea2e49146316e5899abd2ef"
+    "version_3_archive": "7c73184f4f68d0a24c2fddcde322d05c1b347dff0ea2e49146316e5899abd2ef",
+    "version_4_archive": "b1524e379933e82d8f0b19d72f948a49db194f1a6dbc15b692bf56f37a444c30",
+    "independent_restore_report": "1183ac92bf749ce42f18a34d43db6b479473b9ef120b290efe35118ddad130e0"
   },
   "experiment_configurations": "configs/",
   "tracked_reports": "research/reports/",

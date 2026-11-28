@@ -35,3 +35,5 @@ The separate-session smoke check requires successful inference and optimizer con
 Version 2 held the first trained CPU smoke checkpoint. The [separate private Kaggle run](https://www.kaggle.com/code/pandugapruthviraj/scientia-checkpoint-restore-smoke) verified 34 files, loaded the model, produced two finite normalized 384-dimensional vectors, and advanced from step 1 to 2 with a reload maximum absolute error of 0.0. The [verification report](../../research/reports/kaggle-restore-smoke.json) records the snapshot hash and run environment.
 
 The automatic CLI also resumed from step 1, published step 2 in version 3, and verified its downloaded files before returning success. It selects the newest compatible checkpoint using the effective training configuration and training data. Matching checkpoints superseded in a current snapshot remain in prior versions. Training metrics are retained in the latest snapshot. The smoke used authored examples and CPU compute.
+
+Version 4 carries the same step-2 checkpoint, the independent restore result and updated recovery documents. All 38 files matched on readback and Kaggle reported the dataset as private.
