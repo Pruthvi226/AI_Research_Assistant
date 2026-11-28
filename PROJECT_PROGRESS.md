@@ -18,3 +18,5 @@ Work resumed from GitHub branch `upgrade/scientia-3-foundation` at `e5bea35f` on
 - M4 verified offline model replay on a restored checkpoint using CPU and GPU. An unavailable candidate preserved the baseline rankings. Production serving remains gated.
 
 - Verified authenticated loopback CPU/GPU retrieval and lexical fallback. Recorded real PMC OCR and exploratory MuLMS dense caption results in the [final acceptance matrix](docs/upgrade/FINAL_ACCEPTANCE_MATRIX.md).
+
+- The Level A candidate adds experimental readiness, startup warm-up, owner-scoped embedding caching and the measured local load harness. [Release disposition](docs/upgrade/RELEASE_CANDIDATE.md).

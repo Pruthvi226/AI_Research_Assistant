@@ -13,3 +13,5 @@ Private Kaggle version 7 was verified across 71 files. It also contains the blin
 The [final matrix](docs/upgrade/FINAL_ACCEPTANCE_MATRIX.md) records real CPU/GPU loopback inference, Tesseract on the PMC seed and dense MuLMS caption evidence. Run model serving only under the experimental staging flags.
 
 Private snapshot 8 was verified across 78 files. The experimental GPU evidence control passed a real Chromium test against the isolated application API.
+
+Resume with `git fetch origin && git switch upgrade/scientia-3-foundation && git merge --ff-only origin/upgrade/scientia-3-foundation`. Recover privately with `python scripts/kaggle_checkpoints.py restore .codex-test/research/recovered`. Use [the reproducibility package](docs/upgrade/REPRODUCIBILITY.md) and the [Level A candidate notes](docs/upgrade/RELEASE_CANDIDATE.md).

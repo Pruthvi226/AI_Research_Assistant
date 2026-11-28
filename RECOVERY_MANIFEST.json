@@ -3,8 +3,8 @@
   "branch": "upgrade/scientia-3-foundation",
   "latest_verified_source_commit_at_audit": "4a77f350b3526cdc8e233e89a1ee0634d74ba680",
   "active_milestone": "M3",
-  "last_completed_task": "Measured actual PMC OCR and MuLMS dense captions and verified live authenticated staging inference",
-  "next_pending_task": "Resolve image-level rights for matched visual evaluation and collect independent judgments; verify representative staging load",
+  "last_completed_task": "Prepared Level A candidate after same-workload cold-start and authenticated load measurements",
+  "next_pending_task": "Verify matched figure rights and independent judgments for Level B, and obtain authorized staging for Level C",
   "dataset_locations": {
     "synthetic": "research/fixtures",
     "source_manifests": "research/data_cards",
@@ -64,9 +64,9 @@
     "gpu": "2 x Tesla T4"
   },
   "outstanding_blockers": [
-    "Independent query authors and reviewers for M3 validation",
-    "Missing later historical run artifacts",
-    "Unpassed model promotion and production release gates"
+    "Matched figure rights and independent relevance, factual and extractive judgments",
+    "Missing historical DeBERTa, QA and million-record artifacts",
+    "Authorized staging, production workload, security and rollback verification"
   ],
   "resume_commands": [
     "git fetch origin",

@@ -25,3 +25,7 @@ The positive-only test subset contained 43 eligible figures and 76 queries. Capt
 ## 28 November 2026 — OCR, dense captions and live staging inference
 
 Tesseract produced text on eight of nine PMC images. Dense CUDA caption Hit@5 was 0.934 on the frozen MuLMS secondary association benchmark, versus 0.868 caption BM25. Real Flask loopback verified CPU/GPU loading and tenant checks. See the [manuscript](research/manuscript/SCIENTIA_AI.md).
+
+## 28 November 2026 — live warm-up, caching and load
+
+The 80-record loopback evaluation measured startup and 300 authenticated calls over three concurrency levels. Warm-up returned lexical results while the GPU initialized. Document embedding caching reduced dedicated warm GPU latency. Mixed responses made high concurrency an inconclusive capacity result. [Measured load](research/reports/m4-startup-warmup-load.json).

@@ -14,6 +14,17 @@ A research assistant for discovering academic publications, organizing evidence,
 
 </details>
 
+## Scientia AI 3.0 engineering release candidate
+
+The upgrade branch contains the authenticated research workspace, frozen experiments and a CPU-compatible engineering preview. The optional GPU staging profile serves an operator-selected experimental checkpoint. Default retrieval remains lexical.
+
+- [Research manuscript and experiment figure](research/manuscript/SCIENTIA_AI.md)
+- [Reproducibility package and demo](docs/upgrade/REPRODUCIBILITY.md)
+- [Final acceptance matrix and release levels](docs/upgrade/FINAL_ACCEPTANCE_MATRIX.md)
+- [CPU preview and deployment verification](docs/upgrade/M5_PREVIEW.md)
+- [Experimental inference, warm-up and rollback](docs/upgrade/LIVE_INFERENCE.md)
+- [Release candidate changelog](docs/upgrade/RELEASE_CANDIDATE.md)
+
 ## Features
 
 The incremental [Scientia 3 upgrade](docs/upgrade/STATUS.md) adds a lazy-loaded
