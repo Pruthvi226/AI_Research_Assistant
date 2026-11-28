@@ -26,3 +26,19 @@ The report includes paired exploratory query-bootstrap intervals. Query clusteri
 ## Reviewer packets
 
 Prepared separate blinded packets with twelve caption association, correctness and factual-consistency items per reviewer using the four held-out PMC acquisition figures. Files use neutral image names and per-reviewer random item IDs. The placeholders are `M3-R01` and `M3-R02`. `M3-ADJ01` has a coordinator-side configuration. An adjudication queue is generated only if two real reviewer exports are available. Bounding boxes, negative pages, independent region relevance, and claim items need eligible documents and independently authored input. No reviewer identity, label, agreement score, or adjudication was generated.
+
+## Reproduce the annotation-only diagnostic
+
+```sh
+mkdir -p .codex-test/research/mulms-source
+git -C .codex-test/research/mulms-source init -q
+GIT_LFS_SKIP_SMUDGE=1 git -C .codex-test/research/mulms-source fetch --depth 1 \
+  https://huggingface.co/datasets/Timbrt/MuLMS-Img 22b093f1981a68a2ddbc531f5076549071f02441
+GIT_LFS_SKIP_SMUDGE=1 git -C .codex-test/research/mulms-source restore --source FETCH_HEAD -- annotations
+python scripts/benchmark_mulms_annotations.py score .codex-test/research/mulms-source/annotations \
+  research/corpora/mulms-annotations/diagnostic-freeze.json --output .codex-test/research/mulms-rerun.json
+```
+
+To restore the reviewer packets, use a new directory and the authenticated [checkpoint restore command](KAGGLE_CHECKPOINTS.md). Keep the coordinator key and item mapping private. Share each reviewer only their own packet and neutral assets after a human accepts the assignment. The adjudicator receives disagreement items only after both reviews are complete.
+
+Kaggle version 7 preserves both reviewer packets, neutral assets, the private coordinator mapping, the diagnostic report and protocol. All 71 files passed SHA-256 verification after download. The packet bundle is under `corpora/pmc-review-v1`.

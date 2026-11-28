@@ -7,3 +7,5 @@ Nine PMC figures from three rights-reviewed papers and the annotation protocol w
 The private Kaggle dataset has verified authored-pair checkpoints. A separate Kaggle session loaded version 2 and resumed training. The automatic CLI then verified version 3. The latest version preserves the model and independent restore report. See [Kaggle checkpoint operations](docs/upgrade/KAGGLE_CHECKPOINTS.md). Continue with dataset provenance and fixture-tested code before starting a long training job.
 
 See [external judgments](docs/upgrade/M3_EXTERNAL_JUDGMENTS.md) for the measured secondary MuLMS diagnostic and reviewer alias configuration. The primary graded relevance gate still requires compatible independent labels.
+
+Private Kaggle version 7 was verified across 71 files. It also contains the blinded packet bundle under `corpora/pmc-review-v1` and preserves the current step-2 model.

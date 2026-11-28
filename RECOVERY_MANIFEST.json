@@ -15,14 +15,23 @@
       "figures": 9,
       "papers": 3
     },
-    "mulms_diagnostic": "research/corpora/mulms-annotations/diagnostic-freeze.json"
+    "mulms_diagnostic": "research/corpora/mulms-annotations/diagnostic-freeze.json",
+    "pmc_blinded_packets": {
+      "private_snapshot": "corpora/pmc-review-v1",
+      "reviewers": [
+        "M3-R01",
+        "M3-R02"
+      ],
+      "adjudicator": "M3-ADJ01",
+      "status": "awaiting_human_review"
+    }
   },
   "checkpoint_locations": [
     {
       "dataset": "pandugapruthviraj/scientia-ai-checkpoints",
-      "verified_version": 6,
+      "verified_version": 7,
       "checkpoint": "training/step2",
-      "verified_files": 57
+      "verified_files": 71
     }
   ],
   "artifact_checksums": {
@@ -35,7 +44,9 @@
     "version_5_archive": "f81f7b0734b1d156dd9cb6a7c6718493b5a43096a98279c2063de82b8eebdf97",
     "pmc_pilot_manifest": "755841aea7fc469b62563d2b25f32e7c868f704fbf0becb2893b646ff550c275",
     "version_6_archive": "28deaaf5bd07e64b22957053dd2e5e37a3458d77e4bc8a692cc8dfd15f051412",
-    "m4_replay_report": "65688c449c761158e6e82ade88c05d18398af5bdbf700897824e772771aed474"
+    "m4_replay_report": "65688c449c761158e6e82ade88c05d18398af5bdbf700897824e772771aed474",
+    "version_7_archive": "dbb52d1fd0b8134a0f5161312c4ea8e52508e2c07c31c949f975d5f743847ef8",
+    "mulms_diagnostic_report": "eb947f9ccefff37a4528da1ceed3d9833224ee0fad967154f17894225c59d45b"
   },
   "experiment_configurations": "configs/",
   "tracked_reports": "research/reports/",
