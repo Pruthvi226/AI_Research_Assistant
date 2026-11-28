@@ -70,3 +70,55 @@ jobs:
           trap 'kill "$api_pid" 2>/dev/null || true' EXIT
           curl --fail --silent --retry 20 --retry-all-errors --retry-delay 1 http://127.0.0.1:5011/api/system/readiness
           npm run test:e2e
+
+  containers:
+    name: CPU Compose verification
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and start the keyless stack
+        run: |
+          cp .env.example .env
+          sed -i '/^SECRET_KEY=/d' .env
+          docker compose config --quiet
+          docker compose up --build --detach --wait --wait-timeout 120
+      - name: Verify the frontend and authenticated reverse proxy
+        run: |
+          curl --fail --silent --show-error http://127.0.0.1:3000/ -o /tmp/scientia-index.html
+          python - <<'PY'
+          import json
+          import secrets
+          from urllib.error import HTTPError
+          from urllib.request import Request, urlopen
+
+          base = "http://127.0.0.1:3000"
+          def call(path, payload=None, token=None):
+              headers = {"Content-Type": "application/json"}
+              if token:
+                  headers["Authorization"] = "Bearer " + token
+              data = json.dumps(payload).encode() if payload else None
+              try:
+                  response = urlopen(Request(base + path, data, headers), timeout=10)
+              except HTTPError as error:
+                  response = error
+              with response:
+                  return response.status, json.load(response)
+
+          assert call("/api/system/readiness")[0] == 200
+          assert call("/api/documents")[0] == 401
+          status, account = call("/api/auth/register", {"email": "compose-ci@example.test",
+                                                         "password": secrets.token_urlsafe(24)})
+          assert status == 201
+          token = account["token"]
+          assert call("/api/documents", token=token) == (200, {"documents": []})
+          status, capabilities = call("/api/v2/lab/capabilities", token=token)
+          assert status == 200 and capabilities["experimental_retrieval"] is False
+          print("CPU Compose, reverse-proxy authentication and default model isolation passed.")
+          PY
+      - name: Show container diagnostics on failure
+        if: failure()
+        run: docker compose ps --all
+      - name: Stop the isolated runner stack
+        if: always()
+        run: docker compose down --volumes
