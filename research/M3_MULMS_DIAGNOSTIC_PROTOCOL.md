@@ -1,0 +1,5 @@
+# MuLMS-Img positive-only diagnostic
+
+Freeze the annotations at Hugging Face revision `22b093f1981a68a2ddbc531f5076549071f02441` before scoring. Preserve the official test split. Compare the existing lexical ranker on released captions versus the published human image-text transcriptions. Use identical candidates with both fields, and only the published domain-expert queries whose associated figure is in that population. Merge identical normalized queries and retain all published associated targets in the eligible population. Every other query/figure pair is unjudged.
+
+Report known-target Hit@1/5/10 and reciprocal rank at 10. These association diagnostics do not estimate fully judged relevance or satisfy the preregistered primary nDCG endpoint. Report paired query-bootstrap intervals as exploratory and retain score denominators. OCR transcriptions are an oracle diagnostic, not a measurement of an OCR engine. Keep source text and annotation bytes local. Report IDs, counts, digests and ranks. No candidate tuning or promotion is authorized by this diagnostic.
