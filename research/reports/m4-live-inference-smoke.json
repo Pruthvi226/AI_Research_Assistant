@@ -1,0 +1,94 @@
+{
+  "scope": "authenticated loopback Flask smoke, two authored documents",
+  "profiles": {
+    "cpu": {
+      "cold_http_ms": 13019.931518999329,
+      "warm_http_ms": [
+        98.4384660005162,
+        434.7976170001857,
+        363.54230899996764,
+        465.29546699912316,
+        217.33570600008534
+      ],
+      "concurrent_http_ms": [
+        26.68512800028111,
+        72.73054300003423,
+        32.16599099960149,
+        30.65492399946379
+      ],
+      "concurrent_modes": [
+        "legacy_bm25",
+        "experimental_dense",
+        "legacy_bm25",
+        "legacy_bm25"
+      ],
+      "model": {
+        "id": "minilm-cpu",
+        "manifest_sha256": "38235a5c7fe44e861aad537a00cfa4d1140a6696784cd0d4322df6a03e763f6c",
+        "profile": "cpu",
+        "version": "step2"
+      }
+    },
+    "gpu": {
+      "cold_http_ms": 3013.3673540003656,
+      "warm_http_ms": [
+        27.427781000369578,
+        34.36477400009608,
+        23.92604500073503,
+        19.743708000532934,
+        20.023754999783705
+      ],
+      "concurrent_http_ms": [
+        29.168359000323107,
+        31.442662000699784,
+        23.723358000097505,
+        40.710805999879085
+      ],
+      "concurrent_modes": [
+        "legacy_bm25",
+        "legacy_bm25",
+        "legacy_bm25",
+        "experimental_dense"
+      ],
+      "model": {
+        "id": "minilm-gpu",
+        "manifest_sha256": "38235a5c7fe44e861aad537a00cfa4d1140a6696784cd0d4322df6a03e763f6c",
+        "profile": "gpu",
+        "version": "step2"
+      }
+    },
+    "rollback_cpu": {
+      "cold_http_ms": 2148.2144350002272,
+      "warm_http_ms": [
+        181.06461000024865,
+        28.652106999288662,
+        28.892791000544094,
+        26.99472499989497,
+        25.41065199966397
+      ],
+      "concurrent_http_ms": [
+        33.406956999897375,
+        56.6403500006345,
+        27.1922120000454,
+        21.47919799972442
+      ],
+      "concurrent_modes": [
+        "legacy_bm25",
+        "experimental_dense",
+        "legacy_bm25",
+        "legacy_bm25"
+      ],
+      "model": {
+        "id": "minilm-cpu",
+        "manifest_sha256": "38235a5c7fe44e861aad537a00cfa4d1140a6696784cd0d4322df6a03e763f6c",
+        "profile": "cpu",
+        "version": "step2"
+      }
+    }
+  },
+  "anonymous_denied": true,
+  "other_owner_denied": true,
+  "disabled_denied": true,
+  "invalid_input_denied": true,
+  "fallback": "model_unavailable"
+}

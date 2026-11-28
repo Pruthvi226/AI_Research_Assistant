@@ -30,6 +30,7 @@ export default function CorpusView() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [loaded, setLoaded] = useState(false);
+  const [retrievalMode, setRetrievalMode] = useState("");
   const [capabilities, setCapabilities] = useState(null);
   const [compareModels, setCompareModels] = useState(false);
   const [answer, setAnswer] = useState(null);
@@ -54,6 +55,7 @@ export default function CorpusView() {
     let disposed = false;
     setVersion(null);
     setHits(null);
+    setRetrievalMode("");
     setAnswer(null);
     if (versionId && selected) {
       api.get(`${prefix}/corpora/${selected}/versions/${versionId}`).then(({ data }) => {
@@ -98,6 +100,7 @@ export default function CorpusView() {
     setVersion(null);
     setJob(null);
     setHits(null);
+    setRetrievalMode("");
   }
 
   async function fileText(input) {
@@ -193,15 +196,21 @@ export default function CorpusView() {
               setJob((await api.post(`${prefix}/corpora/${selected}/versions/${versionId}/index`)).data.job);
             })}>Build lexical index</button>
           </div>
-          <form onSubmit={(event) => { event.preventDefault(); action(async () => setHits((await api.post(`${prefix}/retrieve`, { dataset_version_id: versionId, query, top_k: 5 })).data.hits)); }}>
+          <form onSubmit={(event) => { event.preventDefault(); action(async () => { setRetrievalMode(""); setHits((await api.post(`${prefix}/retrieve`, { dataset_version_id: versionId, query, top_k: 5 })).data.hits); }); }}>
             <label htmlFor="lab-query">Search frozen corpus</label>
             <input id="lab-query" required maxLength={4000} value={query} onChange={(e) => setQuery(e.target.value)} />
             <button disabled={busy || !version.index_ready}>Retrieve evidence</button>
             <button type="button" disabled={busy || !version.index_ready || !query.trim()} onClick={() => action(async () => setAnswer((await api.post(`${prefix}/qa`, { dataset_version_id: versionId, question: query })).data))}>Extract an answer</button>
           </form>
+          {capabilities?.experimental_retrieval && <button type="button" disabled={busy || !version.index_ready || !query.trim()} onClick={() => action(async () => {
+            const { data } = await api.post(`${prefix}/retrieve/experimental`, { dataset_version_id: versionId, query, top_k: 5 });
+            setHits(data.hits);
+            setRetrievalMode(data.model ? `Experimental model ${data.model.id} ${data.model.version}` : `Lexical fallback (${data.fallback_reason})`);
+          })}>Try experimental retrieval</button>}
+          {retrievalMode && <p role="status">{retrievalMode}</p>}
           {answer && <div className="lab-note"><h3>Extractive answer</h3><p>{answer.abstained ? answer.reason : answer.answer}</p><p>Exact extraction with checked source IDs; scientific entailment is unverified.</p></div>}
           {hits?.length === 0 && <p>No matching evidence was returned.</p>}
-          {hits?.map((hit) => <article className="lab-hit" key={hit.element_id}><h3>{hit.rank}. {hit.title}</h3><p>{hit.text}</p><small>{hit.source_type} · {hit.license} · Unverified evidence · distance {hit.distance.toFixed(4)}</small></article>)}
+          {hits?.map((hit) => <article className="lab-hit" key={hit.element_id}><h3>{hit.rank}. {hit.title}</h3><p>{hit.text}</p><small>{hit.source_type} · {hit.license} · Unverified evidence · distance {hit.distance.toFixed(4)}{hit.page && ` · Page ${hit.page}`}</small></article>)}
           <form onSubmit={(event) => { event.preventDefault(); action(async () => {
             const queries = JSON.parse(await fileText(queriesFile));
             setJob((await api.post(`${prefix}/runs`, { dataset_version_id: versionId, queries, split, kind, hypothesis, idempotency_key: crypto.randomUUID(), ...(compareModels ? { variants: capabilities.variants } : {}) })).data.job);

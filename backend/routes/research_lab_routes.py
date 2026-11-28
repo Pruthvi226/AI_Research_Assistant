@@ -7,7 +7,8 @@ import re
 
 from flask import g, jsonify, request, send_file
 
-from research_lab.retrieval import retrieve
+from research_lab.retrieval import handle, ranked_hits, retrieve
+from research_lab.live_inference import LiveInference, configured
 from research_lab.schemas import LabError, integer, text
 from research_lab.storage import LabStore
 from research_lab.worker import validate_queries
@@ -20,6 +21,7 @@ from utils.api import api_error
 
 def register_research_lab_routes(app, database_provider, jobs_provider=None, uploads_provider=None):
     stores = {}
+    live_inference = LiveInference()
 
     def store():
         path = database_provider().db_path
@@ -110,6 +112,7 @@ def register_research_lab_routes(app, database_provider, jobs_provider=None, upl
                        worker="separate_local_process", worker_command="python scripts/lab.py worker",
                        storage_durability=os.environ.get("STORAGE_MODE", "local_files_not_managed_backups"),
                        limits={"records_per_version": 1000, "queries_per_run": 100, "input_bytes": 4194304},
+                       experimental_retrieval=configured(),
                        model_registry=inventory(os.environ.get("LAB_MODEL_REGISTRY")),
                        provider_transmission=False, milestone="M2")
 
@@ -169,6 +172,23 @@ def register_research_lab_routes(app, database_provider, jobs_provider=None, upl
             raise LabError("Only legacy_bm25 without filters is supported in M1.")
         return jsonify(retrieve(store(), g.user_id, text(data.get("dataset_version_id"), "dataset_version_id", 100),
                                 text(data.get("query"), "query", 4000), integer(data.get("top_k", 10), "top_k", 1, 50)))
+
+    @app.post(prefix + "/retrieve/experimental")
+    @endpoint
+    def lab_retrieve_experimental():
+        if not configured():
+            raise LabError("Experimental retrieval is disabled.", "lab_experimental_disabled", 503)
+        data = body()
+        version = text(data.get("dataset_version_id"), "dataset_version_id", 100)
+        query = text(data.get("query"), "query", 2000)
+        top_k = integer(data.get("top_k", 5), "top_k", 1, 10)
+        engine, records, manifest = handle(store(), g.user_id, version)
+        candidate, reason = live_inference.retrieve(query, records, top_k)
+        if not candidate:
+            return jsonify(hits=ranked_hits(engine, records, query, top_k), index=manifest,
+                           mode="legacy_bm25", fallback_reason=reason)
+        hits, model = candidate
+        return jsonify(hits=hits, mode="experimental_dense", model=model)
 
     @app.route(prefix + "/runs", methods=["GET", "POST"])
     @endpoint
