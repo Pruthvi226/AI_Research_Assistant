@@ -1,6 +1,7 @@
 """Publish and restore Scientia snapshots in the approved private Kaggle dataset."""
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 import os
@@ -114,11 +115,11 @@ def restore(bundle, destination, expected=None):
                 name = artifact_name(path.relative_to(expanded).as_posix())
                 if not path.is_file() or name.as_posix() not in remaining:
                     raise ValueError("Unexpected downloaded checkpoint entry")
-                if sha256(path) != remaining.pop(name.as_posix()):
-                    raise ValueError(f"Checkpoint file checksum mismatch: {name}")
                 target = staged / name
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(path, target)
+                if sha256(target) != remaining.pop(name.as_posix()):
+                    raise ValueError(f"Checkpoint file checksum mismatch: {name}")
         if remaining:
             raise ValueError("Checkpoint archive is missing listed files")
         checkpoint = manifest["training_checkpoint"]
@@ -130,7 +131,26 @@ def restore(bundle, destination, expected=None):
 
 
 def download(bundle):
-    kaggle("download", DATASET, "-p", bundle, "--unzip", "--force", "--quiet")
+    try:
+        kaggle("download", DATASET, "-p", bundle, "--unzip", "--force", "--quiet")
+        return
+    except RuntimeError:
+        # Kaggle can expose indexed artifacts before generating the bulk ZIP.
+        kaggle("download", DATASET, "-p", bundle, "-f", MANIFEST, "--force", "--quiet")
+    manifest = json.loads((bundle / MANIFEST).read_text())
+    if manifest.get("schema_version") != 1 or manifest.get("dataset") != DATASET:
+        raise ValueError("Incompatible checkpoint manifest")
+
+    def fetch(name):
+        relative = artifact_name(name)
+        with tempfile.TemporaryDirectory(dir=bundle) as folder:
+            kaggle("download", DATASET, "-p", folder, "-f", f"{EXPANDED}/{name}", "--force", "--quiet")
+            target = bundle / EXPANDED / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            (Path(folder) / relative.name).replace(target)
+
+    with ThreadPoolExecutor(max_workers=4) as executor:
+        list(executor.map(fetch, manifest["files"]))
 
 
 def publish(source, notes, checkpoint=None, create=False, attempts=12):
@@ -180,10 +200,34 @@ def train_and_publish(config, train, canonical_json):
         snapshot = work / "snapshot"
         previous = restore(downloaded, snapshot)
         (snapshot / MANIFEST).unlink()
-        previous_checkpoint = previous["training_checkpoint"]
+        def identity(settings):
+            identity = {key: value for key, value in settings.items()
+                        if key not in {"output", "checkpoint_output", "steps"}}
+            for key in ("pairs", "validation_pairs"):
+                if key in identity:
+                    identity[key] = json.loads(Path(identity[key]).read_text())
+            return hashlib.sha256(canonical_json(identity).encode()).hexdigest()
+
+        stream = identity(config)
+        compatible = []
+        for path in (snapshot / "training").glob("*/training-manifest.json"):
+            fingerprint = path.parent / "run" / "stream.json"
+            if fingerprint.is_file():
+                matches = json.loads(fingerprint.read_text())["sha256"] == stream
+            else:
+                prior_config = path.parent / "run" / "config.json"
+                try:
+                    matches = prior_config.is_file() and identity(json.loads(prior_config.read_text())) == stream
+                except FileNotFoundError:
+                    matches = False
+            if matches:
+                compatible.append((json.loads(path.read_text())["checkpoint_step"], path.parent))
         resolved_config = dict(config)
-        if previous_checkpoint:
-            resolved_config["resume_from"] = str(snapshot / previous_checkpoint)
+        if compatible:
+            _, latest = max(compatible)
+            resolved_config["resume_from"] = str(latest)
+        elif previous["training_checkpoint"] and not any((snapshot / "training").glob("*/training-manifest.json")):
+            raise ValueError("The dataset checkpoint is outside the automatic training layout.")
         result = train(resolved_config)
         report.parent.mkdir(parents=True, exist_ok=True)
         report.write_text(canonical_json(result) + "\n", encoding="utf-8")
@@ -193,6 +237,11 @@ def train_and_publish(config, train, canonical_json):
         reports.mkdir()
         shutil.copyfile(report, reports / "metrics.json")
         (reports / "config.json").write_text(canonical_json(config) + "\n", encoding="utf-8")
+        (reports / "stream.json").write_text(canonical_json({"sha256": stream}) + "\n", encoding="utf-8")
+        for _, replaced in compatible:
+            prior_reports = snapshot / "reports" / "training" / replaced.name
+            shutil.copytree(replaced / "run", prior_reports)
+            shutil.rmtree(replaced)
         for source in ("RECOVERY_MANIFEST.json", "SESSION_HANDOFF.md", "CHECKPOINT_MANIFEST.json"):
             shutil.copyfile(ROOT / source, snapshot / source)
         return publish(snapshot, f"Scientia checkpoint: {checkpoint.name}", relative)
