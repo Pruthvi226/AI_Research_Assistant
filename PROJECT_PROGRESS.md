@@ -12,3 +12,7 @@ Work resumed from GitHub branch `upgrade/scientia-3-foundation` at `e5bea35f` on
 - M3.1 has a fixture-tested figure corpus freeze command. Public figure curation, independent judgments, and measured baselines are pending.
 
 - Checkpoint persistence now uses the approved private Kaggle dataset. The separate Kaggle session verified model inference and continuation. M3 caption benchmarking is implemented and fixture-tested.
+
+- M3 acquired nine figures from three PMC papers and added a blinded annotation workflow. The private Kaggle snapshot was verified. M4 has an experimental registry. M5 connected CI and derived figure deletion checks passed. See [acceptance evidence](docs/upgrade/ACCEPTANCE.md).
+
+- M4 verified offline model replay on a restored checkpoint using CPU and GPU. An unavailable candidate preserved the baseline rankings. Production serving remains gated.

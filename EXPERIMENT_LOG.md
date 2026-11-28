@@ -13,3 +13,7 @@ An authored three-image corpus passed a paper-disjoint freeze. Invalid rights, p
 ## 28 November 2026 — Kaggle checkpoint and caption baseline verification
 
 The private dataset preserved an actual CPU model and optimizer checkpoint trained on authored pairs. A separate session restored and advanced the optimizer from step 1 to 2. The automatic training command also resumed and verified version 3. The [restore report](research/reports/kaggle-restore-smoke.json) contains the independent result. The M3 caption runner verified provenance and scored an authored held-out split with separate query origin groups.
+
+## 28 November 2026 — rights-reviewed PMC acquisition
+
+Nine figures across three papers were frozen and copied to private Kaggle dataset version 5. All 54 snapshot files passed readback. Reviewer agreement and adjudication were tested on authored inputs. No independent labels or held-out rankings were obtained.

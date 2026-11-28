@@ -9,4 +9,14 @@ python scripts/verify_model_registry.py /path/to/local/registry.json
 python scripts/upgrade_baseline.py verify
 ```
 
-The API reports declared metadata. Use the offline verification command before trial inference. The registry does not activate models. Inference loaders, shadow serving, runtime monitoring, resource enforcement, promotion and rollback are still open.
+The API reports declared metadata. Use the offline verification command before trial inference. The registry does not activate models. Live shadow serving, runtime monitoring, resource enforcement, promotion and rollback are still open.
+
+
+## Offline shadow replay
+
+```sh
+python scripts/replay_experimental_model.py registry.json model-id model-version \
+  research/fixtures/m4-replay-documents.json research/fixtures/m4-replay-queries.json replay.json
+```
+
+The runner loads an integrity-verified local sentence-transformer artifact for the selected CPU or GPU profile, bounds input counts and text length, and releases the process after replay. Lexical rankings are computed first and preserved if the candidate fails. The report contains timing, peak GPU allocation, input hashes and IDs. Use approved offline data. The [smoke report](../../research/reports/m4-experimental-replay-smoke.json) records real CPU and GPU execution on three authored texts and two queries. It establishes software behavior only.

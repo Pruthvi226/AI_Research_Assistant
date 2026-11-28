@@ -3,19 +3,25 @@
   "branch": "upgrade/scientia-3-foundation",
   "latest_verified_source_commit_at_audit": "4a77f350b3526cdc8e233e89a1ee0634d74ba680",
   "active_milestone": "M3",
-  "last_completed_task": "Verified private Kaggle upload, separate-session model restoration, automatic continuation, and the fixture caption baseline",
-  "next_pending_task": "Curate permitted PMC figures and freeze paper partitions and independent judgments",
+  "last_completed_task": "Verified the PMC pilot, hosted CI, and the restored model in CPU/GPU offline replay",
+  "next_pending_task": "Expand the reviewed corpus and collect independent judgments before held-out scoring",
   "dataset_locations": {
     "synthetic": "research/fixtures",
     "source_manifests": "research/data_cards",
-    "figure_source_protocol": "research/data_cards/PMC_FIGURE_CORPUS.md"
+    "figure_source_protocol": "research/data_cards/PMC_FIGURE_CORPUS.md",
+    "pmc_figure_pilot": {
+      "manifest": "research/corpora/pmc-figure-pilot/frozen.json",
+      "private_snapshot": "corpora/pmc-figure-pilot",
+      "figures": 9,
+      "papers": 3
+    }
   },
   "checkpoint_locations": [
     {
       "dataset": "pandugapruthviraj/scientia-ai-checkpoints",
-      "verified_version": 4,
+      "verified_version": 5,
       "checkpoint": "training/step2",
-      "verified_files": 38
+      "verified_files": 54
     }
   ],
   "artifact_checksums": {
@@ -24,7 +30,9 @@
     "training/step2/training-manifest.json": "38235a5c7fe44e861aad537a00cfa4d1140a6696784cd0d4322df6a03e763f6c",
     "version_3_archive": "7c73184f4f68d0a24c2fddcde322d05c1b347dff0ea2e49146316e5899abd2ef",
     "version_4_archive": "b1524e379933e82d8f0b19d72f948a49db194f1a6dbc15b692bf56f37a444c30",
-    "independent_restore_report": "1183ac92bf749ce42f18a34d43db6b479473b9ef120b290efe35118ddad130e0"
+    "independent_restore_report": "1183ac92bf749ce42f18a34d43db6b479473b9ef120b290efe35118ddad130e0",
+    "version_5_archive": "f81f7b0734b1d156dd9cb6a7c6718493b5a43096a98279c2063de82b8eebdf97",
+    "pmc_pilot_manifest": "755841aea7fc469b62563d2b25f32e7c868f704fbf0becb2893b646ff550c275"
   },
   "experiment_configurations": "configs/",
   "tracked_reports": "research/reports/",
@@ -37,8 +45,9 @@
     "gpu": "2 x Tesla T4"
   },
   "outstanding_blockers": [
-    "Rights-reviewed public figure corpus and independent annotations",
-    "Missing later historical run artifacts"
+    "Independent query authors and reviewers for M3 validation",
+    "Missing later historical run artifacts",
+    "Unpassed model promotion and production release gates"
   ],
   "resume_commands": [
     "git fetch origin",
