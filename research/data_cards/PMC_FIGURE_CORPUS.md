@@ -20,7 +20,7 @@ python scripts/freeze_figure_corpus.py .codex-test/research/pmc-reviewed.jsonl \
   .codex-test/research/pmc-images .codex-test/research/pmc-freeze.json
 ```
 
-The manifest records the input checksum, paper and figure counts, asset and caption hashes, and source provenance. Exact image and normalized caption duplicates are rejected even within one split. Review near-duplicate images and versions of the same paper separately, then freeze independent visual and caption-derived query judgments. This increment validates synthetic fixture data. No public corpus or independent annotations have yet been frozen.
+The manifest records the input checksum, paper and figure counts, asset and caption hashes, and source provenance. Exact image and normalized caption duplicates are rejected even within one split. Review near-duplicate images and versions of the same paper separately, then freeze independent visual and caption-derived query judgments. This increment validates synthetic fixture data. A [nine-figure public-source acquisition pilot](../corpora/pmc-figure-pilot/README.md) is frozen. Independent annotations have yet to be collected.
 
 ## Caption retrieval baseline
 

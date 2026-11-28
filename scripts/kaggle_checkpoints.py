@@ -17,7 +17,7 @@ DATASET = "pandugapruthviraj/scientia-ai-checkpoints"
 ARCHIVE = "scientia-checkpoint.tar.gz"
 EXPANDED = "scientia-checkpoint"
 MANIFEST = "scientia-checkpoint.json"
-EXTENSIONS = {".json", ".jsonl", ".md", ".safetensors", ".yaml", ".yml", ".csv", ".tsv", ".parquet", ".svg", ".png", ".txt", ".model"}
+EXTENSIONS = {".json", ".jsonl", ".md", ".safetensors", ".yaml", ".yml", ".csv", ".tsv", ".parquet", ".svg", ".png", ".jpg", ".jpeg", ".tif", ".tiff", ".webp", ".txt", ".model"}
 
 
 def sha256(path):

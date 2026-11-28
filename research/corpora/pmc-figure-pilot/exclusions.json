@@ -1,0 +1,32 @@
+[
+  {
+    "figure_id": "pcbi-1003833-g001",
+    "paper_id": "PMC4161295",
+    "reason": "Remake of a New York Times figure."
+  },
+  {
+    "figure_id": "pcbi-1003833-g002",
+    "paper_id": "PMC4161295",
+    "reason": "Figure was outside the reviewed pilot selection."
+  },
+  {
+    "figure_id": "pcbi-1003833-g005",
+    "paper_id": "PMC4161295",
+    "reason": "Caption credits an adaptation."
+  },
+  {
+    "figure_id": "pcbi-1003833-g008",
+    "paper_id": "PMC4161295",
+    "reason": "Figure was outside the reviewed pilot selection."
+  },
+  {
+    "figure_id": "pcbi.1007434.g001",
+    "paper_id": "PMC6922315",
+    "reason": "Underlying network is externally sourced and credit provenance was not resolved."
+  },
+  {
+    "figure_id": "F4",
+    "paper_id": "PMC12306815",
+    "reason": "Underlying sample networks include external sources."
+  }
+]
