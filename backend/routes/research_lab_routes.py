@@ -13,6 +13,7 @@ from research_lab.storage import LabStore
 from research_lab.worker import validate_queries
 from research_lab.evidence import extractive_qa
 from research_lab.capabilities import research_capabilities
+from research_lab.model_registry import inventory
 from research_lab.figures import extract_figures, figure_folder
 from utils.api import api_error
 
@@ -108,6 +109,7 @@ def register_research_lab_routes(app, database_provider, jobs_provider=None, upl
                        worker="separate_local_process", worker_command="python scripts/lab.py worker",
                        storage_durability=os.environ.get("STORAGE_MODE", "local_files_not_managed_backups"),
                        limits={"records_per_version": 1000, "queries_per_run": 100, "input_bytes": 4194304},
+                       model_registry=inventory(os.environ.get("LAB_MODEL_REGISTRY")),
                        provider_transmission=False, milestone="M2")
 
     @app.route(prefix + "/corpora", methods=["GET", "POST"])

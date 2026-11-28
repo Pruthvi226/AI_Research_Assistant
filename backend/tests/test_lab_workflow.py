@@ -37,6 +37,42 @@ class LabWorkflowTest(unittest.TestCase):
         gc.collect()  # Legacy DBManager connection contexts close on collection.
         self.temp.cleanup()
 
+    def test_registry_verification_and_authenticated_metadata(self):
+        from research_lab.model_registry import inventory, sha256, verify_registry
+
+        root = self.path.parent
+        directory = root / "model"
+        directory.mkdir()
+        weights = directory / "model.safetensors"
+        weights.write_bytes(b"authored hash fixture")
+        artifact_manifest = directory / "training-manifest.json"
+        artifact_manifest.write_text(json.dumps({"files": {weights.name: sha256(weights)}}))
+        path = root / "registry.json"
+        path.write_text(json.dumps({"schema_version": 1, "models": [
+            {"id": "fixture", "version": "v1", "profile": "cpu", "directory": "model",
+             "manifest_sha256": sha256(artifact_manifest)}
+        ]}))
+        self.assertEqual(1, verify_registry(path)[0]["verified_files"])
+        self.assertEqual("disabled", inventory(None)["state"])
+        with patch.object(module, "db", self.db), patch.object(module.auth_service, "database", self.db), patch.dict("os.environ", {"LAB_MODEL_REGISTRY": str(path)}):
+            module.auth_rate_limiter._hits.clear()
+            client = module.app.test_client()
+            endpoint = "/api/v2/lab/capabilities"
+            self.assertEqual(401, client.get(endpoint).status_code)
+            login = client.post("/api/auth/register", json={"email": "registry@example.test", "password": "registry-test-password"})
+            headers = {"Authorization": "Bearer " + login.get_json()["token"]}
+            response = client.get(endpoint, headers=headers)
+            self.assertEqual({"state": "experimental", "models": [{"id": "fixture", "version": "v1", "profile": "cpu"}]},
+                             response.get_json()["model_registry"])
+        weights.write_bytes(b"modified fixture")
+        with self.assertRaisesRegex(ValueError, "checksum mismatch"):
+            verify_registry(path)
+        weights.unlink()
+        (root / "external.safetensors").write_bytes(b"authored hash fixture")
+        weights.symlink_to(root / "external.safetensors")
+        with self.assertRaisesRegex(ValueError, "symlinks"):
+            verify_registry(path)
+
     def prepare(self, owner="alice", rows=None):
         corpus = self.store.create_corpus(owner, "Fixture")
         job = self.store.enqueue_import(owner, corpus["id"], rows or [record()], SOURCE, "import:" + corpus["id"])

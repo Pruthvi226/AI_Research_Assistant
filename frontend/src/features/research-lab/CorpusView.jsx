@@ -218,6 +218,14 @@ export default function CorpusView() {
             <select id="lab-kind" value={kind} onChange={(e) => setKind(e.target.value)}><option value="pilot">Licensed pilot</option><option value="fixture">Synthetic fixture</option></select>
             <label className="lab-checkbox"><input type="checkbox" checked={compareModels} disabled={!capabilities?.variants.includes("dense")} onChange={(e) => setCompareModels(e.target.checked)} />Compare dense, RRF and reranking with the lexical baseline</label>
             {!capabilities?.variants.includes("dense") && <p>Neural comparisons are disabled in this demo profile. Enable a local research API and worker with the optional models to run them.</p>}
+            {capabilities?.model_registry?.models.length > 0 && (
+              <details>
+                <summary>Experimental model inventory</summary>
+                <ul>{capabilities.model_registry.models.map((model) => (
+                  <li key={`${model.id}/${model.version}`}>{model.id} {model.version} · {model.profile.toUpperCase()}</li>
+                ))}</ul>
+              </details>
+            )}
             <button className="primary-button" disabled={busy || !version.index_ready || jobActive(job)}>Queue baseline evaluation</button>
           </form>
         </div>}
