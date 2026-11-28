@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "branch": "upgrade/scientia-3-foundation",
+  "latest_verified_source_commit_at_audit": "4a77f350b3526cdc8e233e89a1ee0634d74ba680",
+  "active_milestone": "M3",
+  "last_completed_task": "Recovery audit and historical result preservation",
+  "next_pending_task": "Validate and freeze a rights-reviewed scientific figure corpus",
+  "dataset_locations": {
+    "synthetic": "research/fixtures",
+    "source_manifests": "research/data_cards"
+  },
+  "checkpoint_locations": [],
+  "artifact_checksums": {},
+  "experiment_configurations": "configs/",
+  "tracked_reports": "research/reports/",
+  "environment": {
+    "python": "3.13.16",
+    "node": "22.23.4",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2",
+    "datasets": "4.8.5",
+    "gpu": "2 x Tesla T4"
+  },
+  "outstanding_blockers": ["Approved private artifact destination and cross-session restore", "Missing later historical run artifacts"],
+  "resume_commands": ["git fetch origin", "git switch upgrade/scientia-3-foundation", "git merge --ff-only origin/upgrade/scientia-3-foundation", "python scripts/upgrade_baseline.py verify"]
+}
