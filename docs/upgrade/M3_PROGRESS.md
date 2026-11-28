@@ -55,3 +55,5 @@ Figure assets become inaccessible when their source document is deleted; physica
 cleanup/retention of derived crops remains an outstanding production task.
 
 M3.1 has a fixture-tested validation and freeze command for a rights-reviewed PMC figure corpus. Source curation and independent annotations remain pending. See the [candidate corpus data card](../../research/data_cards/PMC_FIGURE_CORPUS.md).
+
+The caption-only lexical benchmark now checks the frozen corpus and judgment hashes and reports metrics by query origin. Authored-fixture execution passed. Public figure retrieval and the independent evaluation gates remain pending.

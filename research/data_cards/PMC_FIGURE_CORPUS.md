@@ -21,3 +21,14 @@ python scripts/freeze_figure_corpus.py .codex-test/research/pmc-reviewed.jsonl \
 ```
 
 The manifest records the input checksum, paper and figure counts, asset and caption hashes, and source provenance. Exact image and normalized caption duplicates are rejected even within one split. Review near-duplicate images and versions of the same paper separately, then freeze independent visual and caption-derived query judgments. This increment validates synthetic fixture data. No public corpus or independent annotations have yet been frozen.
+
+## Caption retrieval baseline
+
+Freeze judgments before model selection. Use a JSON array whose records contain a unique `id`, query `text`, `origin` (`caption_derived` or `independent_visual`), and a `relevant` object mapping `PMC_ID/figure_id` to integer grades from 1 to 3. Supply the SHA-256 recorded at the judgment freeze. Candidate figures are restricted to the chosen partition.
+
+```sh
+python scripts/evaluate_figure_captions.py reviewed.jsonl frozen.json judgments.json report.json \
+  --queries-sha256 FROZEN_JUDGMENT_SHA256 --split test
+```
+
+The report keeps per-query rankings, relevance grades and latency, with Recall@1/5/10, MRR@10 and nDCG@10 grouped by query origin. The runner was checked on authored fixtures. Public measurements still require reviewed figures and independent judgments.

@@ -9,3 +9,7 @@ Verification passed with 70 backend tests, four smoke endpoints, seven frontend 
 ## 28 November 2026 — M3.1 corpus validation
 
 An authored three-image corpus passed a paper-disjoint freeze. Invalid rights, paper overlap, path traversal, checksum mismatch, and duplicate captions or images were rejected. A repeat freeze preserved the existing manifest. These are software checks.
+
+## 28 November 2026 — Kaggle checkpoint and caption baseline verification
+
+The private dataset preserved an actual CPU model and optimizer checkpoint trained on authored pairs. A separate session restored and advanced the optimizer from step 1 to 2. The automatic training command also resumed and verified version 3. The [restore report](research/reports/kaggle-restore-smoke.json) contains the independent result. The M3 caption runner verified provenance and scored an authored held-out split with separate query origin groups.

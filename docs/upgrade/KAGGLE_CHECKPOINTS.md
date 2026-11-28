@@ -28,4 +28,10 @@ python scripts/kaggle_checkpoints.py publish path/to/stage \
 
 Publishing preserves old Kaggle versions. The manifest captures the source Git commit, logical checkpoint path, and per-file hashes. Kaggle expands uploaded tar bundles and the restore checks the expanded files individually. Automatic training publication occurs after each successful configured run. Long trainers still need their own periodic checkpoint cadence and equivalent continuation checks.
 
-A separate Kaggle session must verify checkpoint inference and continuation before cross-session model recovery is marked complete.
+The separate-session smoke check requires successful inference and optimizer continuation.
+
+## Verified recovery run
+
+Version 2 held the first trained CPU smoke checkpoint. The [separate private Kaggle run](https://www.kaggle.com/code/pandugapruthviraj/scientia-checkpoint-restore-smoke) verified 34 files, loaded the model, produced two finite normalized 384-dimensional vectors, and advanced from step 1 to 2 with a reload maximum absolute error of 0.0. The [verification report](../../research/reports/kaggle-restore-smoke.json) records the snapshot hash and run environment.
+
+The automatic CLI also resumed from step 1, published step 2 in version 3, and verified its downloaded files before returning success. It selects the newest compatible checkpoint using the effective training configuration and training data. Matching checkpoints superseded in a current snapshot remain in prior versions. Training metrics are retained in the latest snapshot. The smoke used authored examples and CPU compute.

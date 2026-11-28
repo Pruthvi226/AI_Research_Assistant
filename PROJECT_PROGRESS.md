@@ -10,3 +10,5 @@ Work resumed from GitHub branch `upgrade/scientia-3-foundation` at `e5bea35f` on
 - The recovery audit and previously reported metrics are recorded in [RECOVERY_REPORT.md](RECOVERY_REPORT.md).
 
 - M3.1 has a fixture-tested figure corpus freeze command. Public figure curation, independent judgments, and measured baselines are pending.
+
+- Checkpoint persistence now uses the approved private Kaggle dataset. The separate Kaggle session verified model inference and continuation. M3 caption benchmarking is implemented and fixture-tested.

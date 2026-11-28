@@ -1,0 +1,28 @@
+{
+  "snapshot_git_commit": "2b066a4c8ff9fce10f00217d3cc62bb1ae86d82a",
+  "snapshot_archive_sha256": "4bd4aa35368948951104af3979508e89dba01c3d1ed8cc600a9b1a034d46f6cc",
+  "verified_files": 34,
+  "checkpoint": "training/step1",
+  "probe_shape": [
+    2,
+    384
+  ],
+  "probe_cosine_similarity": 0.5406209230422974,
+  "resumed_from_step": 1,
+  "final_step": 2,
+  "max_parameter_delta": 2.0056962966918945e-05,
+  "reload_max_abs_error": 0.0,
+  "runtime": {
+    "python": "3.13.18",
+    "device": "cpu",
+    "threads": 4,
+    "dependencies": {
+      "torch": "2.11.0+cpu",
+      "sentence-transformers": "5.7.0",
+      "transformers": "5.20.2",
+      "faiss-cpu": null,
+      "safetensors": "0.8.0",
+      "numpy": "2.1.3"
+    }
+  }
+}
