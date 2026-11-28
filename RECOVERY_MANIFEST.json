@@ -3,11 +3,12 @@
   "branch": "upgrade/scientia-3-foundation",
   "latest_verified_source_commit_at_audit": "4a77f350b3526cdc8e233e89a1ee0634d74ba680",
   "active_milestone": "M3",
-  "last_completed_task": "Recovery audit and historical result preservation",
-  "next_pending_task": "Validate and freeze a rights-reviewed scientific figure corpus",
+  "last_completed_task": "Added and fixture-tested rights-reviewed PMC figure corpus validation",
+  "next_pending_task": "Curate permitted PMC figures and freeze paper partitions and independent judgments",
   "dataset_locations": {
     "synthetic": "research/fixtures",
-    "source_manifests": "research/data_cards"
+    "source_manifests": "research/data_cards",
+    "figure_source_protocol": "research/data_cards/PMC_FIGURE_CORPUS.md"
   },
   "checkpoint_locations": [],
   "artifact_checksums": {},
@@ -21,6 +22,14 @@
     "datasets": "4.8.5",
     "gpu": "2 x Tesla T4"
   },
-  "outstanding_blockers": ["Approved private artifact destination and cross-session restore", "Missing later historical run artifacts"],
-  "resume_commands": ["git fetch origin", "git switch upgrade/scientia-3-foundation", "git merge --ff-only origin/upgrade/scientia-3-foundation", "python scripts/upgrade_baseline.py verify"]
+  "outstanding_blockers": [
+    "Approved private artifact destination and cross-session restore",
+    "Missing later historical run artifacts"
+  ],
+  "resume_commands": [
+    "git fetch origin",
+    "git switch upgrade/scientia-3-foundation",
+    "git merge --ff-only origin/upgrade/scientia-3-foundation",
+    "python scripts/upgrade_baseline.py verify"
+  ]
 }

@@ -53,3 +53,5 @@ weights are ignored and excluded from the GitHub push. Rollback code to the M2
 commit `5fa8f4e6`; additive data remains local and original records are preserved.
 Figure assets become inaccessible when their source document is deleted; physical
 cleanup/retention of derived crops remains an outstanding production task.
+
+M3.1 has a fixture-tested validation and freeze command for a rights-reviewed PMC figure corpus. Source curation and independent annotations remain pending. See the [candidate corpus data card](../../research/data_cards/PMC_FIGURE_CORPUS.md).

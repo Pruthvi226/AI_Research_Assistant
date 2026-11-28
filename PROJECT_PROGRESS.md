@@ -8,3 +8,5 @@ Work resumed from GitHub branch `upgrade/scientia-3-foundation` at `e5bea35f` on
 - See [next steps](NEXT_STEPS.md), the [experiment log](EXPERIMENT_LOG.md), and the [checkpoint manifest](CHECKPOINT_MANIFEST.json).
 
 - The recovery audit and previously reported metrics are recorded in [RECOVERY_REPORT.md](RECOVERY_REPORT.md).
+
+- M3.1 has a fixture-tested figure corpus freeze command. Public figure curation, independent judgments, and measured baselines are pending.
