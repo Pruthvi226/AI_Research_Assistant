@@ -174,3 +174,10 @@ jobs:
           docker compose run --rm --no-deps research python -c 'import torch, sentence_transformers, faiss, matplotlib; assert torch.version.cuda is None'
           docker compose run --rm --no-deps research tesseract --version
           docker compose run --rm --no-deps research python -c 'from importlib.metadata import version; assert version("kaggle") == "2.0.2"'
+      - name: Verify experimental CPU API and worker configuration
+        run: |
+          docker compose -f docker-compose.yml -f compose.research.yml up --no-build --detach --wait --wait-timeout 120 backend worker
+          curl --fail --silent --show-error http://127.0.0.1:5000/api/system/readiness
+      - name: Stop the isolated research stack
+        if: always()
+        run: docker compose -f docker-compose.yml -f compose.research.yml down --volumes
