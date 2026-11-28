@@ -61,6 +61,16 @@ def main():
                 time.sleep(1)
         return 0
     config = read_config(args.config)
+    if args.command == "evaluate" and config.get("task") == "claims":
+        from research_lab.claims import benchmark
+        output = Path(config["output"]).resolve()
+        if output.exists():
+            raise ValueError("Output exists; choose a fresh run.")
+        result = benchmark(config)
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(canonical_json(result) + "\n", encoding="utf-8")
+        print(f"Claim evaluation complete: {output}")
+        return 0
     if args.command == "evaluate" and config.get("task") == "qasper":
         from research_lab.qa_benchmark import evaluate_qasper
         output = Path(config["output"]).resolve()

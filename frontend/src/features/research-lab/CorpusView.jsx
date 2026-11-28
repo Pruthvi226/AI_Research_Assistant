@@ -3,6 +3,7 @@ import api, { backendConfigured, errorMessage } from "../../api";
 import { download } from "../../research";
 import "./lab.css";
 import ComparisonResults from "./ComparisonResults";
+import FigureView from "./FigureView";
 
 const prefix = "/api/v2/lab";
 const jobActive = (job) => ["queued", "running"].includes(job?.status);
@@ -242,6 +243,7 @@ export default function CorpusView() {
             })}>Download run JSON</button>
           </article>)}
         </div>
+        <FigureView />
       </>}
     </section>
   );

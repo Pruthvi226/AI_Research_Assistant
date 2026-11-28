@@ -1,8 +1,11 @@
 """Versioned lab endpoints; existing authentication supplies every owner ID."""
 from functools import wraps
 import os
+from pathlib import Path
+import json
+import re
 
-from flask import g, jsonify, request
+from flask import g, jsonify, request, send_file
 
 from research_lab.retrieval import retrieve
 from research_lab.schemas import LabError, integer, text
@@ -10,10 +13,11 @@ from research_lab.storage import LabStore
 from research_lab.worker import validate_queries
 from research_lab.evidence import extractive_qa
 from research_lab.capabilities import research_capabilities
+from research_lab.figures import extract_figures, figure_folder
 from utils.api import api_error
 
 
-def register_research_lab_routes(app, database_provider):
+def register_research_lab_routes(app, database_provider, jobs_provider=None, uploads_provider=None):
     stores = {}
 
     def store():
@@ -43,6 +47,57 @@ def register_research_lab_routes(app, database_provider):
         return wrapped
 
     prefix = "/api/v2/lab"
+
+    def owned_pdf(document, owner):
+        record = database_provider().get_document(document, owner)
+        if not record:
+            raise LabError("Document not found.", "lab_not_found", 404)
+        path = Path(record["filepath"]).resolve()
+        if not uploads_provider or not path.is_relative_to(uploads_provider().resolve()) or not path.is_file() or path.suffix.lower() != ".pdf":
+            raise LabError("Original PDF unavailable.", "lab_not_found", 404)
+        return path
+
+    def assets(document, owner):
+        return figure_folder(Path(database_provider().db_path).parent, owner, document)
+
+    @app.route(prefix + "/documents/<document>/figures", methods=["GET", "POST"])
+    @endpoint
+    def lab_figures(document):
+        owner = g.user_id
+        path = owned_pdf(document, owner)
+        folder = assets(document, owner)
+        if request.method == "GET":
+            if not (folder / "manifest.json").exists():
+                return jsonify(figures=[], state="not_extracted")
+            return jsonify(json.loads((folder / "manifest.json").read_text(encoding="utf-8")))
+        if jobs_provider is None:
+            raise LabError("Figure worker unavailable.", "lab_worker_unavailable", 503)
+        def task(owner_id, job_id):
+            try:
+                owned_pdf(document, owner_id)
+                return extract_figures(path, folder)
+            except Exception:
+                raise ValueError("Figure extraction failed; check the PDF and resource limits.") from None
+        from services.job_service import JobQueueFull
+        try:
+            job = jobs_provider().submit("figure_extraction", task, owner_id=owner)
+        except JobQueueFull:
+            raise LabError("Job queue is full.", "lab_queue_full", 429)
+        return jsonify(job_id=job, status="queued", status_url="/api/jobs/" + job), 202
+
+    @app.get(prefix + "/documents/<document>/figures/<figure>/image")
+    @endpoint
+    def lab_figure_image(document, figure):
+        owned_pdf(document, g.user_id)
+        if not re.fullmatch(r"[a-f0-9]{64}", figure):
+            raise LabError("Figure not found.", "lab_not_found", 404)
+        folder = assets(document, g.user_id)
+        path = folder / (figure + ".png")
+        if not path.is_file() or not (folder / "manifest.json").is_file():
+            raise LabError("Figure not found.", "lab_not_found", 404)
+        response = send_file(path, mimetype="image/png", max_age=0)
+        response.headers["Cache-Control"] = "private, no-store"
+        return response
 
     @app.get(prefix + "/capabilities")
     @endpoint

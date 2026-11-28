@@ -1,0 +1,7 @@
+{
+  "task":"claims",
+  "output":"research/reports/m3-scifact-claims.json",
+  "features":"tfidf_1_2_ngrams_max20000_min_df2",
+  "classifier":"balanced_logistic_regression_seed42_maxiter500",
+  "evidence":"five_lexically_selected_abstract_sentences_per_cited_document"
+}

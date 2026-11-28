@@ -20,8 +20,10 @@ The incremental [Scientia 3 upgrade](docs/upgrade/STATUS.md) adds a lazy-loaded
 Research Lab for private licensed JSONL corpora, frozen manifests, isolated CPU
 lexical retrieval and actual baseline evaluation. [M1 setup and measured
 results](docs/upgrade/M1.md) describe the separate local worker, pilot protocol,
-resource limits and rollback. Neural/vision/production milestones are unfinished;
-the existing workspace and deployment profiles remain available.
+resource limits and rollback. [Optional CPU neural experiments](docs/upgrade/M2.md)
+include real training, comparisons and QASPER evaluation. [Vision/claim work is
+partial](docs/upgrade/M3_PROGRESS.md), and production-transfer/release milestones
+remain unfinished. The existing workspace and deployment profiles remain available.
 
 | Capability | Static Pages frontend | Connected backend |
 | --- | --- | --- |

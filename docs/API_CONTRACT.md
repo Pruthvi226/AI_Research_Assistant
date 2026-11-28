@@ -37,6 +37,20 @@ running with the same storage configuration. Queuing does not imply a hosted
 worker is available. The original `/api/jobs` facade is unchanged; lab job IDs
 use the versioned lab job routes. See `docs/upgrade/M1.md` for limitations.
 
+Optional M2 research mode (`LAB_RESEARCH_ENABLED=1` on API and worker) enables
+allowlisted dense/RRF/rerank comparison variants in `POST /runs` when dependencies
+and weights are present. Missing optional resources return 503. `GET /capabilities`
+reports actual local weight presence. Training remains an explicit offline CLI.
+`POST /qa` takes `{dataset_version_id,question}` and returns exact-source claims,
+checked evidence IDs and quotes, or abstention; scientific entailment is unverified.
+
+M3 adds `GET/POST /documents/{id}/figures`: GET reads the owned manifest or a
+not-extracted empty state; POST returns 202 with an existing `/api/jobs/{id}` job.
+`GET /documents/{id}/figures/{figure_id}/image` serves owned PNG regions with
+private/no-store caching. All paths are relative to `/api/v2/lab`. This extracts
+embedded image regions and heuristic native captions only; visual search, vector
+plot detection and structured table extraction are not implemented.
+
 ## Authentication And Ownership
 
 - `POST /api/auth/register`: JSON `{ "email": "...", "password": "..." }`.

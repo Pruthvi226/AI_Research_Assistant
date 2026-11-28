@@ -1801,7 +1801,7 @@ register_citation_routes(app, {"citations": api_citations_handler})
 register_github_routes(app, {"github": api_github_handler})
 register_podcast_routes(app, {"podcast": api_podcast_handler, "generated_audio": api_generated_audio_handler})
 register_research_routes(app, get_active_gemini_engine)
-register_research_lab_routes(app, lambda: db)
+register_research_lab_routes(app, lambda: db, lambda: job_manager, lambda: UPLOAD_FOLDER)
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000, debug=FlaskConfig.DEBUG)
