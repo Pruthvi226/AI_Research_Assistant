@@ -1,0 +1,8 @@
+# Scientia AI 3.0 project progress
+
+Work resumed from GitHub branch `upgrade/scientia-3-foundation` at `e5bea35f` on 28 November 2026. The milestone table and evidence links are in [upgrade status](docs/upgrade/STATUS.md).
+
+- M0–M2 have recorded acceptance within their documented scope.
+- M3 now supports case-insensitive caption filtering and reopening saved figure regions for the selected owned PDF. The browser uses the existing authenticated manifest and image endpoints.
+- The current Kaggle session exposes two Tesla T4 GPUs. No GPU runs were required for this increment. The Kaggle input directory was empty and no local model or dataset checkpoint was recovered. Tracked experiment reports remain available.
+- See [next steps](NEXT_STEPS.md), the [experiment log](EXPERIMENT_LOG.md), and the [checkpoint manifest](CHECKPOINT_MANIFEST.json).

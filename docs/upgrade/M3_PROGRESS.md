@@ -35,9 +35,15 @@ neural jobs and three-size accessibility. The new Figure Explorer has backend
 integration coverage and build/lint validation; its complete browser workflow
 has not yet been run. Historical screenshots were restored after browser tests.
 
-Still required for M3: vector-region/structured-table extraction, caption search,
+The follow-up increment adds case-insensitive caption filtering within the selected
+document and reopens the saved manifest without a new extraction job. The browser
+test exercises real upload, extraction, private crops, search and reopening using
+an authored two-caption PDF. It caught and verified a fix for the figure selector
+using the filename in place of the document ID returned by the list API.
+
+Still required for M3: vector-region/structured-table extraction,
 visual embeddings/fusion, a licensed public figure evaluation, an evaluated NLI
-model, figure correction controls and complete browser coverage. No placeholder
+model, and figure correction controls. No placeholder
 metrics or model success states stand in for those capabilities. M4 model
 promotion/rollback/serving/resource gates and M5 final white paper/release remain
 unfinished. No paid infrastructure was provisioned or production deployment run.

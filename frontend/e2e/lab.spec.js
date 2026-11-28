@@ -59,3 +59,33 @@ test("real corpus import, freeze, index, retrieval, measured run and private dow
   }
   expect(errors).toEqual([]);
 });
+
+test("extracts, searches and reopens captions from a real uploaded PDF", async ({ page }) => {
+  await page.goto("./#documents");
+  await page.getByRole("button", { name: /Create an account/ }).click();
+  await page.getByLabel("Email").fill(`figures-${Date.now()}@example.test`);
+  await page.getByLabel("Password").fill("local-test-password-12345");
+  await page.getByRole("button", { name: "Create account", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Upload PDF", exact: true })).toBeEnabled();
+  await page.locator("input[type=file]").setInputFiles("../.codex-test/workflow-fixture.pdf");
+  await expect(page.getByRole("heading", { name: "workflow-fixture.pdf", exact: true })).toBeVisible({ timeout: 30_000 });
+
+  await page.getByRole("button", { name: "Research Lab", exact: true }).click();
+  await page.getByLabel("Uploaded PDF for figures").selectOption({ label: "workflow-fixture.pdf" });
+  await page.getByRole("button", { name: "Extract figure regions" }).click();
+  const search = page.getByRole("searchbox", { name: "Search figure captions" });
+  await expect(page.getByRole("img", { name: /Blue validation region/ })).toBeVisible();
+  await expect(page.getByRole("img", { name: /Green training region/ })).toBeVisible();
+  await search.fill("VALIDATION blue");
+  await expect(page.getByRole("img", { name: /Blue validation region/ })).toBeVisible();
+  await expect(page.getByRole("img", { name: /Green training region/ })).toHaveCount(0);
+  await search.fill("missing caption");
+  await expect(page.getByText("No captions match.")).toBeVisible();
+  await search.clear();
+  await expect(page.getByRole("img", { name: /Green training region/ })).toBeVisible();
+
+  await page.reload();
+  await page.getByLabel("Uploaded PDF for figures").selectOption({ label: "workflow-fixture.pdf" });
+  await expect(page.getByRole("img", { name: /Blue validation region/ })).toBeVisible();
+  await expect(page.getByRole("img", { name: /Green training region/ })).toBeVisible();
+});

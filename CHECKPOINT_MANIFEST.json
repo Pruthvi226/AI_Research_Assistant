@@ -1,0 +1,9 @@
+{
+  "branch": "upgrade/scientia-3-foundation",
+  "resumed_from": "e5bea35fd6ed83caf4295fc809c09973ed9b0511",
+  "milestone": "M3",
+  "status": "in_progress",
+  "increment": "Authenticated figure manifest reopening and in-document caption search",
+  "tracked_measurements": "research/reports",
+  "local_training_checkpoints": []
+}
