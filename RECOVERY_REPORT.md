@@ -49,3 +49,7 @@ npm --prefix frontend run build
 Use [M2 commands](docs/upgrade/M2.md) and its data cards to reproduce a tracked training or evaluation when downstream work requires it. Reconstructed weights require matching checksums before claiming equivalence. Reconstruct the later runs only if their original protocols become available or they are required for an outstanding gate. Start M3.1 by verifying document and figure rights, then freeze paper-disjoint partitions and judgments before scoring.
 
 Verified source and reports persist on GitHub. Private artifact persistence requires an approved destination and a checksum-verified separate-session restore. No matching private artifact destination was identified in the audit.
+
+## Portfolio closure recheck
+
+The closure verified the remote upgrade ref, local reflog and stash, GitHub Actions artifact count, available cache and mounted locations, and the version-specific manifests for private Kaggle versions 1–9. The current snapshot restored all 83 files. The offline serving registry then verified the recovered MiniLM model's 11 listed artifacts. No original DeBERTa, calibrated QA, million-record or historical retrieval run package was identified. Earlier QASPER development and claim baselines remain distinct, tracked experiments. [Closure report](FINAL_PROJECT_REPORT.md)

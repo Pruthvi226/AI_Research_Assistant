@@ -24,6 +24,8 @@ The upgrade branch contains the authenticated research workspace, frozen experim
 - [CPU preview and deployment verification](docs/upgrade/M5_PREVIEW.md)
 - [Experimental inference, warm-up and rollback](docs/upgrade/LIVE_INFERENCE.md)
 - [Release candidate changelog](docs/upgrade/RELEASE_CANDIDATE.md)
+- [Final project report](FINAL_PROJECT_REPORT.md)
+- [Portfolio case study and interview guide](docs/INTERNSHIP_REVIEW.md)
 
 ## Features
 

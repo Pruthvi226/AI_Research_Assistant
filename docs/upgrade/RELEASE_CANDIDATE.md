@@ -17,3 +17,5 @@ The clean upgrade-branch commit is the Level A candidate. The existing Flask and
 - **Level C · production.** Blocked on authorized staging and deployment, representative service benchmarks, monitoring and complete retention and identity checks, security approval and production rollback verification.
 
 The Git commit is the reviewable candidate. No tagged release or hosted production deployment is included. [Final acceptance matrix](FINAL_ACCEPTANCE_MATRIX.md)
+
+The [closure report](../../FINAL_PROJECT_REPORT.md) records the final test scope and external requirements. The separate [portfolio reviewer guide](../INTERNSHIP_REVIEW.md) contains the case study, resume bullets, presentations, interview questions and demo. The [CPU Compose CI job](https://github.com/Pruthvi226/AI_Research_Assistant/actions/runs/46194345857) built and verified both images in a disposable runner.
