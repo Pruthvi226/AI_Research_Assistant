@@ -1,6 +1,6 @@
 # M5 CPU engineering preview
 
-Use the existing Flask API and React build. Optional research code and external model weights stay outside the API container. The upgrade branch runs both backend CI and a connected production build against isolated, keyless storage. [Hosted CI verification](https://github.com/Pruthvi226/AI_Research_Assistant/actions/runs/46190243347)
+Use the existing Flask API and React build. Optional research code and external model weights stay outside the API container. The upgrade branch runs both backend CI and a connected production build against isolated, keyless storage. [Hosted CI verification](https://github.com/Pruthvi226/AI_Research_Assistant/actions/runs/46194345857)
 
 ## Reproduce the verification
 
@@ -32,4 +32,4 @@ Use the existing supported environment described in [production operations](../.
 
 The registry is experimental and off by default. Omit `LAB_MODEL_REGISTRY` and keep `LAB_RESEARCH_ENABLED` disabled in the CPU preview. Roll back by redeploying the last verified application revision with the same persistent volume. Verify health, authenticated document access and known-answer retrieval afterward. Storage restore requires an operator to verify a previously saved backup in isolation before replacing any active data.
 
-Docker runtime, hosted deployment, complete retention, multi-process deletion, full monitoring and final scientific sign-off remain outside the verified preview.
+The CPU Compose images and keyless reverse-proxy smoke passed in disposable hosted CI. Hosted deployment, complete retention, multi-process deletion, full monitoring and final scientific sign-off remain outside the verified preview.

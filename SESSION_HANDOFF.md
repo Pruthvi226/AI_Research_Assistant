@@ -19,3 +19,5 @@ Resume with `git fetch origin && git switch upgrade/scientia-3-foundation && git
 Private Kaggle version 9 passed SHA-256 readback for 83 files. It contains the current step-2 checkpoint, the three startup and load controls, and the Level A release documentation.
 
 Level A closure is documented in [FINAL_PROJECT_REPORT.md](FINAL_PROJECT_REPORT.md). No further work is scheduled. Resume only if an identified external dependency is resolved.
+
+Verified private Kaggle version 10 contains 86 files and the current step-2 checkpoint. Restore with `python scripts/kaggle_checkpoints.py restore .codex-test/research/recovered` in a fresh destination. The [closure CI run](https://github.com/Pruthvi226/AI_Research_Assistant/actions/runs/46194345857) includes the hosted CPU Compose build and smoke.

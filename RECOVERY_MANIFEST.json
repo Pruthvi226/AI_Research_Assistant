@@ -2,9 +2,9 @@
   "schema_version": 1,
   "branch": "upgrade/scientia-3-foundation",
   "latest_verified_source_commit_at_audit": "4a77f350b3526cdc8e233e89a1ee0634d74ba680",
-  "active_milestone": "M3",
-  "last_completed_task": "Prepared Level A candidate after same-workload cold-start and authenticated load measurements",
-  "next_pending_task": "Verify matched figure rights and independent judgments for Level B, and obtain authorized staging for Level C",
+  "active_milestone": "Level A closed",
+  "last_completed_task": "Verified Level A closure with hosted CPU Compose CI, career portfolio and private artifact readback",
+  "next_pending_task": null,
   "dataset_locations": {
     "synthetic": "research/fixtures",
     "source_manifests": "research/data_cards",
@@ -30,9 +30,9 @@
   "checkpoint_locations": [
     {
       "dataset": "pandugapruthviraj/scientia-ai-checkpoints",
-      "verified_version": 9,
+      "verified_version": 10,
       "checkpoint": "training/step2",
-      "verified_files": 83
+      "verified_files": 86
     }
   ],
   "artifact_checksums": {
@@ -55,7 +55,10 @@
     "version_9_archive": "4d5852315bb3f75f56f768926770182620b9299272feb598693cc696a42e9f03",
     "m4-startup-on-demand": "cc385917b6d0dd25b8b6368c36bc51ed3d0e6875c73011a8a373042abc70ae41",
     "m4-startup-warmup-load": "3dad3d4f92fadf40373c9f4911d853596422b673a538e1c08ca19086a32a13ee",
-    "m4-startup-warmup-uncached": "11f46460a16737fbf3b78b980f077a1c51c59a1a5f874369c295e2e38ff3b430"
+    "m4-startup-warmup-uncached": "11f46460a16737fbf3b78b980f077a1c51c59a1a5f874369c295e2e38ff3b430",
+    "version_10_archive": "63026061851a54ee65fb877fedd0566f9fd8f44738f9a45e01979e9c65f4ed13",
+    "snapshot_closure_report": "e8229c6c552edee949bdeaea5c00fb3921fe0eed413a70f3fae7b6cff0365bd3",
+    "snapshot_portfolio_case_study": "1c6c14d83f3c13cf9d0ab707125f6881e6d68a30093339d603874f9af0651d47"
   },
   "experiment_configurations": "configs/",
   "tracked_reports": "research/reports/",
@@ -78,5 +81,6 @@
     "git merge --ff-only origin/upgrade/scientia-3-foundation",
     "python scripts/upgrade_baseline.py verify"
   ],
-  "separate_session_restore": "research/reports/kaggle-restore-smoke.json"
+  "separate_session_restore": "research/reports/kaggle-restore-smoke.json",
+  "closure_report": "FINAL_PROJECT_REPORT.md"
 }
