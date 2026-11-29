@@ -37,5 +37,5 @@ The current branch qualifies for the verified **engineering preview** checks lis
 | Area | Verified continuation evidence | Acceptance status |
 | --- | --- | --- |
 | B scientific | Paper-disjoint retrospective SciFact lexical diagnostic, full QASPER dev rerun with answerability strata, rights-reviewed PMC OCR rerun, paired MuLMS rank changes. | Open. Independent judgments, compatible matched visual comparison, held-out neural claim models and semantic QA evidence remain outstanding. [Level B report](../../LEVEL_B_FINAL_REPORT.md) |
-| C engineering | Backend and frontend verification, local WAL and file restoration drill, and prepared Compose/Nginx staging configuration. | Local checks passed. Production security, monitoring, hosted capacity and rollback gates remain open. [Level C report](../../LEVEL_C_FINAL_REPORT.md) |
+| C engineering | Backend and frontend verification, local WAL and authenticated application restore drills, local dependency audits, and prepared Compose/Nginx staging configuration. | Local checks passed. Production security, monitoring, hosted capacity and rollback gates remain open. [Level C report](../../LEVEL_C_FINAL_REPORT.md) |
 | C authorization | Level A source remains at its verified reference. The continuation uses a new branch. | Authorized staging target and deployment and release approvals remain outstanding. |
