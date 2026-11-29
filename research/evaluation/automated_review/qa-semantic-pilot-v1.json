@@ -1,0 +1,223 @@
+{
+  "adjudication": {
+    "adjudicated_records": 8,
+    "alias": "AI-M3-ADJ01",
+    "disagreement_rule": "At least one rubric label differs or unsupported/contradiction claim sets differ after case and whitespace normalization.",
+    "locked_sha256": "b7ab88630ffe99fac1c3ae814ec5997c47bb5b1fd88a70a5a5541154ed4641ca",
+    "output_modified_utc": "2026-11-29T14:28:39.818697+00:00"
+  },
+  "adjudication_candidates": 8,
+  "adjudication_input_sha256": "1eaa5969242520878a94c1fdaf8a2c1a53604ef0365610fdb61c5804b18e2408",
+  "comparison": {
+    "abstention_appropriateness": {
+      "all_rows": 12,
+      "exact_all": 12,
+      "exact_jointly_judged": 0,
+      "jointly_judged": 0,
+      "unweighted_cohen_kappa_jointly_judged": null
+    },
+    "answer_correctness": {
+      "all_rows": 12,
+      "exact_all": 10,
+      "exact_jointly_judged": 10,
+      "jointly_judged": 12,
+      "unweighted_cohen_kappa_jointly_judged": 0.5714285714285715
+    },
+    "citation_completeness": {
+      "all_rows": 12,
+      "exact_all": 11,
+      "exact_jointly_judged": 11,
+      "jointly_judged": 12,
+      "unweighted_cohen_kappa_jointly_judged": 0.7599999999999999
+    },
+    "citation_relevance": {
+      "all_rows": 12,
+      "exact_all": 9,
+      "exact_jointly_judged": 9,
+      "jointly_judged": 12,
+      "unweighted_cohen_kappa_jointly_judged": 0.625
+    },
+    "citation_sufficiency": {
+      "all_rows": 12,
+      "exact_all": 11,
+      "exact_jointly_judged": 11,
+      "jointly_judged": 12,
+      "unweighted_cohen_kappa_jointly_judged": 0.7599999999999999
+    },
+    "source_consistency": {
+      "all_rows": 12,
+      "exact_all": 11,
+      "exact_jointly_judged": 11,
+      "jointly_judged": 12,
+      "unweighted_cohen_kappa_jointly_judged": 0.764705882352941
+    }
+  },
+  "development_check": "One QASPER dev example with insufficient supplied text was correctly left unjudged. A controlled numeric-ablation example separated a supported answer from its explicit contradiction. Both checks used a separate review context.",
+  "evaluation_assignment_sha256": "11838b2498d483173f25f7cc1fa24493dd092a5817df548e045c3046064b246f",
+  "final_by_method": {
+    "extraction": {
+      "candidates": 6,
+      "candidates_with_reported_contradictions": 0,
+      "candidates_with_reported_unsupported_claims": 0,
+      "labels": {
+        "abstention_appropriateness": {
+          "NA": 6
+        },
+        "answer_correctness": {
+          "incorrect": 5,
+          "partial": 1
+        },
+        "citation_completeness": {
+          "complete": 6
+        },
+        "citation_relevance": {
+          "all_relevant": 3,
+          "none_relevant": 3
+        },
+        "citation_sufficiency": {
+          "sufficient": 6
+        },
+        "source_consistency": {
+          "consistent": 6
+        }
+      }
+    },
+    "generation": {
+      "candidates": 6,
+      "candidates_with_reported_contradictions": 1,
+      "candidates_with_reported_unsupported_claims": 1,
+      "labels": {
+        "abstention_appropriateness": {
+          "NA": 6
+        },
+        "answer_correctness": {
+          "incorrect": 4,
+          "partial": 2
+        },
+        "citation_completeness": {
+          "complete": 4,
+          "missing": 2
+        },
+        "citation_relevance": {
+          "all_relevant": 1,
+          "some_relevant": 5
+        },
+        "citation_sufficiency": {
+          "insufficient": 2,
+          "sufficient": 4
+        },
+        "source_consistency": {
+          "consistent": 4,
+          "contradicted": 1,
+          "unsupported": 1
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Small one-question-per-paper pilot with an excerpt shortlist.",
+    "No immutable automated model identity, version, or sampling settings were exposed.",
+    "Separate contexts give procedural isolation. Shared-model error correlation remains possible.",
+    "Published answerability annotations support limited abstention comparison. Reference F1 and semantic labels use different constructs.",
+    "No QA excerpts, candidates, reviewer rationales or mapping keys are included."
+  ],
+  "model_identifier": null,
+  "model_version": null,
+  "reference_alignment": {
+    "abstentions": 0,
+    "comparable_abstentions": 0,
+    "matches": {
+      "AI-M3-R01": 0,
+      "AI-M3-R02": 0,
+      "adjudicated": 0
+    },
+    "published_unanimity_by_question": {
+      "answerable": 5,
+      "mixed": 1
+    }
+  },
+  "reviewer_exports": {
+    "AI-M3-R01": {
+      "input_sha256": "4674429ecb3eaedf0e0f58b7d88a86ce787de996b74ad64cec90f138d2e13e88",
+      "output_modified_utc": "2026-11-29T14:26:50.864383+00:00",
+      "output_sha256": "d52d553d60275f67f434c611f1013aa867a707132d7a2f7a96ef41fa81081a61",
+      "records": 12
+    },
+    "AI-M3-R02": {
+      "input_sha256": "37ab62c839815e5b6e1eada4eb640a9c48e7aa7c56a0d24dfe17031b0bcca72d",
+      "output_modified_utc": "2026-11-29T14:26:57.439782+00:00",
+      "output_sha256": "b72bfb9ccb69e6be62f354a1b44d872c1802b2521375cdc4269c757afe9ddbdb",
+      "records": 12
+    }
+  },
+  "reviewer_label_counts": {
+    "AI-M3-R01": {
+      "candidates": 12,
+      "candidates_with_reported_contradictions": 1,
+      "candidates_with_reported_unsupported_claims": 1,
+      "labels": {
+        "abstention_appropriateness": {
+          "NA": 12
+        },
+        "answer_correctness": {
+          "incorrect": 8,
+          "partial": 4
+        },
+        "citation_completeness": {
+          "complete": 10,
+          "missing": 2
+        },
+        "citation_relevance": {
+          "all_relevant": 3,
+          "none_relevant": 4,
+          "some_relevant": 5
+        },
+        "citation_sufficiency": {
+          "insufficient": 2,
+          "sufficient": 10
+        },
+        "source_consistency": {
+          "consistent": 10,
+          "contradicted": 1,
+          "unsupported": 1
+        }
+      }
+    },
+    "AI-M3-R02": {
+      "candidates": 12,
+      "candidates_with_reported_contradictions": 1,
+      "candidates_with_reported_unsupported_claims": 2,
+      "labels": {
+        "abstention_appropriateness": {
+          "NA": 12
+        },
+        "answer_correctness": {
+          "incorrect": 10,
+          "partial": 2
+        },
+        "citation_completeness": {
+          "complete": 9,
+          "missing": 2,
+          "partial": 1
+        },
+        "citation_relevance": {
+          "all_relevant": 5,
+          "none_relevant": 2,
+          "some_relevant": 5
+        },
+        "citation_sufficiency": {
+          "insufficient": 2,
+          "partial": 1,
+          "sufficient": 9
+        },
+        "source_consistency": {
+          "consistent": 9,
+          "contradicted": 1,
+          "unsupported": 2
+        }
+      }
+    }
+  },
+  "rubric_sha256": "644cf996b0616d991cc9f272b14d784d1df087d086a2d3a285fbcb7a5ce83a04",
+  "scope": "Exploratory semantic review of two candidate responses per question on six pre-frozen official QASPER cases from distinct test papers."
+}

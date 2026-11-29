@@ -119,3 +119,59 @@ The published test archive provided 1,451 questions from 416 papers. Paper IDs w
 At the shared 87.5% mask, generation scored 0.233 Answer F1 and 0.297 Evidence F1 versus 0.130 and 0.218 for extraction. Generation Answer F1 was 0.202 for unanimous extractive, 0.097 for abstractive, 0.594 for Boolean and 0.177 for unanswerable references. It scored 0.215 on the 570 questions with a reference containing at least two text passages.
 
 Calibration selected an NLI cutoff of 0.0, so the gate produced the same answers and evidence as generation alone. At a diagnostic 0.5 entailment cutoff, 339 of 1,295 generated answers had no selected passage scoring at or above the cutoff. This proxy combines question-to-claim rewriting and model entailment. It leaves human unsupported-claim rates and cross-passage entailment unverified. Citation overlap measures agreement with the reference evidence set. Keep the NLI gate and generator out of the default serving profile until independent evidence is available.
+
+## Isolated automated figure review
+
+An exploratory four-figure pilot used two isolated automated sessions and a third adjudication session. The reviewers agreed on 13 of 16 figure relevance pairs (Cohen's κ 0.739), all four caption-link and all four caption-correctness items, and three of four factual-consistency items. The adjudicator reexamined all four disputes against the figures. Tesseract yielded nonempty output for all four figures. No compatible human OCR references were available. The pilot used one paper, caption-informed queries and unrecoverable model version metadata. Level B remains open pending independent human judgments, semantic QA review and a genuinely held-out three-class confidence study. [Automated pilot methodology and artifacts](research/evaluation/automated_review/README.md)
+
+## Checkpoint metrics readback
+
+The four archived logit exports matched their checkpoint SHA-256 hashes. Replaying the stored SciFact logits and frozen groups reproduced the recorded three-class retrospective cited-pair confusion matrices, Macro F1, 2,000-resample clustered confidence intervals, and calibration metrics. The retrospective cohort contains 339 pairs, including 130 constructed cited-document neutral examples. The calibration split contains 59 pairs, including seven contradictions. Exact paper and claim IDs were disjoint across the four frozen partitions. The audit did not repeat text-level near-duplicate review. [Readback results](research/reports/level-b-artifact-readback.json)
+
+| Retrospective method | Macro F1 | Micro F1 | 95% clustered Macro F1 interval |
+| --- | ---: | ---: | ---: |
+| Frozen DeBERTa | 0.521 | 0.540 | 0.461–0.572 |
+| Fine-tuned seed 13 | 0.693 | 0.720 | 0.631–0.745 |
+| Fine-tuned seed 29 | 0.671 | 0.693 | 0.606–0.727 |
+| Fine-tuned seed 41 | 0.681 | 0.711 | 0.620–0.734 |
+
+The separately reported SciFact-Open cited-evidence Macro F1 of 0.713–0.741 averages support and contradiction. The retrospective three-class results above use a different cohort and labeling protocol. No verified held-out neutral cohort was recovered, and full-corpus evidence verification remains open.
+
+Recalculating Hit@1/3/5 and MRR from the stored target ranks reproduced all five matched 13-figure mode results. The official QASPER report contains the exact grounded-generation scores 0.2326205104 Answer F1 and 0.2895449146 Evidence F1 for 1,451 questions. The selected NLI threshold remains zero and both output modes have identical recorded metrics. The earlier report's 0.289 Evidence F1 is retained as its historical display value. No new generation, model selection, or test-data tuning was performed during this readback.
+
+### Remaining evaluation inputs
+
+| Requirement | Status | Dependency |
+| --- | --- | --- |
+| QA semantic correctness, citation sufficiency, and unsupported atomic claims | PASS for exploratory pilot. BLOCKED_EXTERNAL for confirmatory validation. | Version 13 preserves question-level diagnostics. The exact archived candidate text remains unavailable. The official protocol replay froze fresh candidates for a six-question blinded automated pilot. A broader, independent human judgment study is still required. |
+| Held-out three-class cited-evidence calibration | BLOCKED_EXTERNAL | The published SciFact-Open freeze contains evidence-bearing support and contradiction pairs. The held-out confusion matrices contain zero gold neutral pairs. Add rights-cleared, explicitly judged insufficient-evidence pairs in claim- and paper-disjoint partitions with independent annotation and near-duplicate review. Unjudged retrieved papers cannot serve as neutral examples. |
+| Full-corpus claim retrieval | NOT_IMPLEMENTED in this continuation | The recorded SciFact-Open corpus contains 11,622 pooled candidate papers. A full-corpus result needs the authorized full collection, retrieval configuration, and the published pooled-assessment protocol. |
+| OCR CER, WER, number and symbol preservation | BLOCKED_EXTERNAL | Compatible independent transcriptions for the rights-reviewed figures are absent. Actual OCR coverage and retrieval metrics are available. |
+| Independent human relevance and factual review | BLOCKED_EXTERNAL | Lock exports from human M3-R01 and M3-R02 reviewers and use a separate M3-ADJ01 adjudicator. The automated pilot has its own aliases and provenance. |
+
+For official QASPER reproduction, the existing runner requires these local inputs and a CUDA environment. Preserve the runner and configuration checksums from the official report. Export predictions and citation passages to private storage before reference access if conducting a new blinded audit. The current runner keeps those values in memory and writes only scored diagnostics.
+
+| Input | Required digest or revision |
+| --- | --- |
+| QASPER train/development archive | SHA-256 `a28fdf966db827bcee3d873107d6b6669864fb7ca8fbf73a192f5e39191bdb5a` |
+| QASPER official test archive | SHA-256 `72a52a41193e2838b8074f80ac074b94f956b84886c36a61c58a7df4171bdd72` |
+| QASPER official evaluator | SHA-256 `781aba7cd8e524bef4f0a1b4bf3504e5b02cb1d8d5bf32a8f0a89dfa83e86bfe` |
+| MiniLM reranker local snapshot | Revision `233902d25c440f23af6f7d6e94d2946bac0bee0a` |
+| FLAN-T5-small local snapshot | Revision `0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab` |
+| Restored DeBERTa seed-13 NLI snapshot | Weights SHA-256 `baeaac8708f0b0a77e52fae11068360490804b6a1a56720e259062b29baefb1b` |
+
+[Official QA runner](scripts/level_b_qa_test.py) · [Pinned QA artifacts](research/reports/level-b-qasper-grounded-dev.json) · [Held-out claims protocol](scripts/level_b_scifact_open.py)
+
+The same Tesseract configuration was rerun against all 13 SHA-256-verified gallery images. Twelve produced text and one produced an empty output, for an empty-output rate of 7.7%. The raw recognition output was not retained in the repository. [Gallery OCR readback](research/reports/level-b-ocr-gallery-readback.json)
+
+An independent statistical audit re-derived the partition counts, claim metrics and reviewer agreements from raw exports. The three fine-tuned seeds averaged 0.6817 retrospective Macro F1 with a sample standard deviation of 0.0109. Using shared clustered bootstrap draws, Macro F1 differences versus frozen DeBERTa were 0.1721 (95% interval 0.1170–0.2303), 0.1504 (0.0968–0.2043) and 0.1602 (0.1050–0.2174) for seeds 13, 29 and 41. These are descriptive uncertainty estimates for the retrospective cited-evidence cohort. The independent audit also confirmed all four adjudications corresponded to actual disagreements and calculated a quadratic weighted relevance κ of 0.9255 on the same 16 pairs. This statistic credits agreement between adjacent relevance grades.
+
+The independent QASPER audit matched the official archive and evaluator hashes and reconciled all 1,451 test question IDs with the archived report. No paper ID, normalized paper title or question ID crossed the frozen source partitions. Identical normalized question strings did cross partitions, including 66 fit–test strings, so the paper-disjoint split does not establish text-level uniqueness. The report's common answer mask forces abstention outside the shared set before computing scores over all 1,451 questions. It does not condition scores on only the common answered items.
+
+The independent statistical reviewer also downloaded the original AI2 SciFact archive, matched its pinned SHA-256, regenerated the lexical freeze, and reproduced 0.4064 Macro F1 (95% interval 0.3515–0.4603). Exact normalized claims, titles and abstracts were disjoint across the retrospective partitions. A separate casefolded Unicode token-set Jaccard screen at 0.80 found one train/development pair, claims 782 and 783, with similarity 0.8333. The claims cite different papers and differ in susceptibility versus resistance wording. The finding establishes lexical overlap. Its effect on the reported metrics has not been measured. [SciFact source and protocol](https://github.com/allenai/scifact)
+
+### Official QASPER GPU replay
+
+The exact archived test protocol ran again on one Tesla T4 with SHA-256-verified QASPER archives, evaluator, MiniLM ranker, FLAN-T5-small generator and seed-13 DeBERTa checkpoint. The runner and dependency hashes matched the archive. An export hook froze the replayed candidates and selected passages before official reference scoring. Both extraction and grounded generation outputs covered all 1,451 questions. Metrics, common-mask results, subtype scores, calibration, support counts and all per-question entailment diagnostics exactly matched the archived report. Generation and verification took 252.25 seconds. The historical candidate strings were unavailable for a byte-for-byte text comparison. The tracked replay report contains metrics and checksums, while paper excerpts and candidate text remain outside the repository and release snapshot. [Replay results and checksums](research/reports/level-b-qasper-official-replay.json) · [Official QASPER download hashes](https://huggingface.co/datasets/allenai/qasper/blob/main/dataset_infos.json)
+
+The replay supplied 12 anonymous candidates for a pre-frozen six-question semantic pilot, one question per test paper. Two isolated automated reviewers agreed on 10 of 12 answer-correctness ratings, 9 of 12 citation-relevance ratings, and 11 of 12 ratings each for citation sufficiency, citation completeness and source consistency. A third isolated agent adjudicated eight candidates with label or atomic-claim disagreements. Final correctness ratings were one partial and five incorrect for extraction, and two partial and four incorrect for generation. The six generation candidates included one contradicted and one unsupported source-consistency judgment. The sample contained zero abstentions, so no published-reference agreement was calculable for that dimension. This small exploratory result leaves broader semantic and human judgments open. [Semantic pilot results and checksum metadata](research/evaluation/automated_review/qa-semantic-pilot-v1.json)

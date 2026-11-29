@@ -1,0 +1,74 @@
+{
+  "input_inventory": "private Kaggle v13 rights-reviewed matched figure gallery",
+  "engine": "tesseract 5.3.4",
+  "language": "eng",
+  "page_segmentation_mode": 11,
+  "figures": [
+    {
+      "sha256": "6deeb053e1950830ef9eae643d5378adf84d13dce5a80648ed30e9e11912f457",
+      "nonempty": true,
+      "word_count": 76
+    },
+    {
+      "sha256": "dd3fcb125d5dd15d61834c2cee6a521b6a814f525846e8caba55452e90fe20ed",
+      "nonempty": true,
+      "word_count": 41
+    },
+    {
+      "sha256": "a8d1635a042342c089f8d1ee209b2407bb8f4e3dce20e246b5f7a82808f8be23",
+      "nonempty": true,
+      "word_count": 27
+    },
+    {
+      "sha256": "322d9564a68f07f02916b0a1adfbadd88d0257e6ac740bef6a5efd79a3f9bee9",
+      "nonempty": true,
+      "word_count": 3
+    },
+    {
+      "sha256": "b83568a9b16f1cd3e5b9b8414a955d41af2876091a909dd079fff162472ef959",
+      "nonempty": true,
+      "word_count": 1
+    },
+    {
+      "sha256": "f42cfe1a56a975e6e2f8f606608cbae6f265865ca25afbe5e2ec855df62db0da",
+      "nonempty": true,
+      "word_count": 12
+    },
+    {
+      "sha256": "21f3e61443f2a4c53c08776582dc2f454e91e07a215168f537a02b6aedfb2c13",
+      "nonempty": true,
+      "word_count": 13
+    },
+    {
+      "sha256": "28943ce7af0b013bc0ea129bf852e060e87ae04774c7383d246ecc640d09c69b",
+      "nonempty": false,
+      "word_count": 0
+    },
+    {
+      "sha256": "3bffaf70ddf0677dbe96021ac94721d0fcb438568b578aa3e86feacdaf8db2b0",
+      "nonempty": true,
+      "word_count": 39
+    },
+    {
+      "sha256": "691c94bccc67b89c1c683d0cbd21a23120870bb48fcea637c50602fd9d9828a4",
+      "nonempty": true,
+      "word_count": 17
+    },
+    {
+      "sha256": "05adce9a3c854674691c5320094eb2feedcd5c5fa5546d8bff53f1768ea1beee",
+      "nonempty": true,
+      "word_count": 4
+    },
+    {
+      "sha256": "78caab598234ffe8a7f8a4575ca0b4d0832a18faa819752b500b22d1125ef937",
+      "nonempty": true,
+      "word_count": 26
+    },
+    {
+      "sha256": "792df542abebffc35c5608ebed2d76c7b3d376bf55d7c17c8fba3082ce345e74",
+      "nonempty": true,
+      "word_count": 27
+    }
+  ],
+  "compatible_reference_transcriptions": false
+}
