@@ -77,3 +77,5 @@ Earlier rows describe their original milestone evidence. The following statuses 
 | Local PostgreSQL and vector comparison | PASS | Auth, document and history reads and writes across two client levels, plus 10K matched vector results. [Workspace DB benchmark](../../research/benchmarks/SQLITE_VS_POSTGRESQL.md) · [Vector benchmark](../../research/benchmarks/FAISS_VS_PGVECTOR.md) |
 | PostgreSQL backup and restore | PASS | Disposable `pg_dump` and `pg_restore` recovered accounts, document, and schema revision. |
 | Automated reviewer pilots and official QA replay | PASS | Blinded figure and QA ratings, separate adjudication and an exact 1,451-question GPU replay. [Level B evidence](../../LEVEL_B_FINAL_REPORT.md) |
+| Immutable release checkpoint | PASS | Private Kaggle v14, all 211 files verified by SHA-256 readback. v13 manifest remained byte-identical. [Receipt](../../CHECKPOINT_MANIFEST.json) |
+| GitHub synchronization | BLOCKED_EXTERNAL | Write authentication is unavailable, the remote continuation ref is absent and hosted CI is pending. The private recovery patch reproduces the release source. [Push and recovery](../../SESSION_HANDOFF.md) |

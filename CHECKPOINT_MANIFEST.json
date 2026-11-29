@@ -17,5 +17,16 @@
       "continuation-neural/claims/seed-29/checkpoint",
       "continuation-neural/claims/seed-41/checkpoint"
     ]
+  },
+  "fastapi_postgres_release": {
+    "dataset": "pandugapruthviraj/scientia-ai-checkpoints",
+    "verified_version": 14,
+    "verified_files": 211,
+    "release_source_commit": "f14c7ce491b716414460ff9bad038c30c13967d6",
+    "snapshot_manifest_sha256": "926cee0115ea835be5570d9f4d4780c93a7f8fec8bc6d152d1cdb6195f1502af",
+    "archive_sha256": "0444e6f2c6f7875017bbe31185b0a388a641e760c98838360702deae99cfb169",
+    "source_patch": "fastapi-postgres-release/source.patch.txt",
+    "source_patch_sha256": "634d0f48272a2d22f200439adb30a214929466665b0e9a08609c1d23e8bb6437",
+    "version_13_manifest_preserved": true
   }
 }
