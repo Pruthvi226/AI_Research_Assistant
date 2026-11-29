@@ -41,3 +41,31 @@ ownership, document and artifact access, and job handling. Store reviewed
 image references with the snapshot metadata. Start a planned application
 rollback using the previous image and its compatible data snapshot, then
 verify health and account isolation before reconnecting staging traffic.
+
+## Authenticated hosted load profile
+
+Use the existing indexed fixture corpus in a disposable staging tenant with a
+short-lived bearer token. Provide `SCIENTIA_STAGING_ORIGIN` with the approved
+HTTPS origin, `SCIENTIA_STAGING_TOKEN` from the secret manager,
+`SCIENTIA_CORPUS_VERSION` with the tenant's indexed version,
+`SCIENTIA_QUESTION` with a fixture-specific question, and
+`SCIENTIA_FIXTURE_PDF` with an authored PDF. The workload disables redirects
+and removes each processed fixture document after its job completes. Sweep
+any leftovers using the disposable tenant's approved retention procedure.
+
+```sh
+SCIENTIA_PHASE=cold k6 run --out json=cold-k6.json scripts/staging_load.js
+SCIENTIA_PHASE=warm SCIENTIA_VUS=4 SCIENTIA_ITERATIONS=40 \
+  k6 run --out json=warm-k6.json scripts/staging_load.js
+```
+
+Run the cold profile from a freshly restarted instance and repeat independent
+cold starts for quantiles. Prime the fixture and model before the warm profile.
+Set `SCIENTIA_MODEL_MODE=experimental` only on the separately authorized
+experimental profile. Its fallback rate uses successful experimental responses
+as the denominator. The k6 output includes request timings, tagged operation
+failures and upload-to-job-completion latency. Capture CPU, GPU, memory and
+readiness during the same time windows with the host collector. The application
+does not expose a production neural claim-verification endpoint. The QA load
+covers the current authenticated extraction endpoint. Research generation and
+claim diagnostics run offline.

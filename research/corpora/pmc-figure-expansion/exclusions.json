@@ -1,0 +1,72 @@
+[
+  {
+    "figure_id": "pcbi-1003833-g001",
+    "paper_id": "PMC4161295",
+    "reason": "Remake of a New York Times figure."
+  },
+  {
+    "figure_id": "pcbi-1003833-g002",
+    "paper_id": "PMC4161295",
+    "reason": "Figure was outside the reviewed pilot selection."
+  },
+  {
+    "figure_id": "pcbi-1003833-g005",
+    "paper_id": "PMC4161295",
+    "reason": "Caption credits an adaptation."
+  },
+  {
+    "figure_id": "pcbi-1003833-g008",
+    "paper_id": "PMC4161295",
+    "reason": "Figure was outside the reviewed pilot selection."
+  },
+  {
+    "figure_id": "pcbi.1007434.g001",
+    "paper_id": "PMC6922315",
+    "reason": "Underlying network is externally sourced and credit provenance was not resolved."
+  },
+  {
+    "figure_id": "F4",
+    "paper_id": "PMC12306815",
+    "reason": "Underlying sample networks include external sources."
+  },
+  {
+    "figure_id": "pcbi.1008259.g001",
+    "paper_id": "PMC7561171",
+    "reason": "External color tool used."
+  },
+  {
+    "figure_id": "pcbi.1008259.g002",
+    "paper_id": "PMC7561171",
+    "reason": "External palette scheme examples."
+  },
+  {
+    "figure_id": "pcbi.1008259.g006",
+    "paper_id": "PMC7561171",
+    "reason": "Caption explicitly credits an external adaptation."
+  },
+  {
+    "figure_id": "pcbi.1008259.g007",
+    "paper_id": "PMC7561171",
+    "reason": "Underlying source provenance outside this scope."
+  },
+  {
+    "figure_id": "pcbi.1008259.g008",
+    "paper_id": "PMC7561171",
+    "reason": "External tools and palettes used."
+  },
+  {
+    "figure_id": "pcbi.1008259.g009",
+    "paper_id": "PMC7561171",
+    "reason": "Derived figure of an existing example excluded from this cohort."
+  },
+  {
+    "figure_id": "pcbi.1008259.g010",
+    "paper_id": "PMC7561171",
+    "reason": "Derived figure excluded to avoid near duplicates."
+  },
+  {
+    "figure_id": "pcbi.1011689.g002",
+    "paper_id": "PMC10734976",
+    "reason": "Bibliometric figure outside this pilot."
+  }
+]

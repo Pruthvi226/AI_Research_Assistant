@@ -1,0 +1,12 @@
+{
+  "compared_pairs": 78,
+  "doi_aliases": {},
+  "figure_count": 13,
+  "flag_threshold": 6,
+  "flagged_pairs": [],
+  "method": "64-bit grayscale difference hash",
+  "missing_dois": [
+    "PMC12306815.1"
+  ],
+  "source_index_sha256": "a451762c00e261f5fa8f35ba15fbdb1b8f9d30c6bf6aa200d5817a0010b12c7d"
+}

@@ -39,3 +39,18 @@ The current branch qualifies for the verified **engineering preview** checks lis
 | B scientific | Paper-disjoint retrospective SciFact lexical diagnostic, full QASPER dev rerun with answerability strata, rights-reviewed PMC OCR rerun, paired MuLMS rank changes. | Open. Independent judgments, compatible matched visual comparison, held-out neural claim models and semantic QA evidence remain outstanding. [Level B report](../../LEVEL_B_FINAL_REPORT.md) |
 | C engineering | Backend and frontend verification, local WAL and authenticated application restore drills, local dependency audits, and prepared Compose/Nginx staging configuration. | Local checks passed. Production security, monitoring, hosted capacity and rollback gates remain open. [Level C report](../../LEVEL_C_FINAL_REPORT.md) |
 | C authorization | Level A source remains at its verified reference. The continuation uses a new branch. | Authorized staging target and deployment and release approvals remain outstanding. |
+
+## Neural and multimodal continuation evidence
+
+| Gate | Verified evidence | Status and remaining dependency |
+| --- | --- | --- |
+| Source persistence | Version 12 readback verified all 99 files and the continuation source commit `4d5787fe`. | Prior snapshot verified. GitHub synchronization requires an authenticated identity with repository write access and authorization to publish the continuation branch. |
+| B claim verifier | Frozen DeBERTa and three fine-tuned seeds measured on SciFact dev and a frozen, overlap-screened SciFact-Open evidence cohort. New lexical comparison uses the same SciFact-Open candidate/label scope. | Evidence recorded. Three-class held-out confidence and full-corpus retrieval acceptance remain open. [Level B report](../../LEVEL_B_FINAL_REPORT.md) |
+| B calibration | Raw, temperature-scaled and regularized logistic scores with calibration-only fitting, Brier, ECE, NLL and risk–coverage. | Neural dev improvements recorded. Deployment settings remain unchanged pending held-out confidence verification. |
+| B scientific QA | QASPER reranking and evidence-conditioned generation improve retrospective dev at matched answer coverage. On 1,451 official test questions, generation scored 0.233 Answer F1 and 0.289 Evidence F1. The NLI gate selected threshold 0 on calibration and preserved the same test output. | Human semantic support and unsupported-claim judgment gate is blocked on genuine independent review. |
+| B visual | Expanded rights-reviewed 13-figure replay across five papers. All five modalities used the same frozen query and gallery. | Experimental measurements recorded. Independent benchmark and OCR references remain open. BM25 remains default. |
+| B reviewer assignments | Existing M3-R01, M3-R02 and M3-ADJ01 materials preserved. | BLOCKED_EXTERNAL. Two named independent reviewers, an adjudicator and locked initial exports are needed. |
+| C hosted load | Authenticated k6 workload prepared for corpus retrieval, QA, processing and experimental serving profile. Local k6 inspection passed for cold and warm profiles. | BLOCKED_EXTERNAL. Approved private HTTPS target, tenant credentials and host telemetry are required. |
+| C hosted operations | Historical local tests and recovery evidence remain intact. | BLOCKED_EXTERNAL. Approved staging environment, identity provider, secret store, backup and rollback permissions, and release approval are required. [Level C report](../../LEVEL_C_FINAL_REPORT.md) |
+
+Level A remains verified. Level B and Level C remain open. No research candidate is approved for promotion.

@@ -1,0 +1,182 @@
+{
+  "frozen_gallery_sha256": "9a47c241db29ca2518cff14b0d02a293b6e895c6ac02c6e28afd532c9528accb",
+  "gallery": [
+    "PMC10734976/pcbi.1011689.g001",
+    "PMC12306815/F1",
+    "PMC12306815/F2",
+    "PMC12306815/F3",
+    "PMC12306815/F5",
+    "PMC4161295/pcbi-1003833-g003",
+    "PMC4161295/pcbi-1003833-g004",
+    "PMC4161295/pcbi-1003833-g006",
+    "PMC4161295/pcbi-1003833-g007",
+    "PMC6922315/pcbi.1007434.g002",
+    "PMC7561171/pcbi.1008259.g003",
+    "PMC7561171/pcbi.1008259.g004",
+    "PMC7561171/pcbi.1008259.g005"
+  ],
+  "hardware": "Tesla T4",
+  "limitations": [
+    "Only three papers and nine author-derived queries.",
+    "Zero-score ties retain fixed gallery order; incidental known-target hits are possible.",
+    "The batch timing includes model load or OCR extraction. It is not online serving latency.",
+    "No independent OCR reference transcripts or graded relevance judgments."
+  ],
+  "methods": {
+    "caption_bm25": {
+      "cold_gallery_and_query_batch_ms": 3.5310560001562408,
+      "hit_at_1": 0.9230769230769231,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "mrr": 0.9615384615384616,
+      "mrr_delta_vs_bm25_paper_bootstrap_ci95": [
+        0.0,
+        0.0
+      ],
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2
+      ]
+    },
+    "dense_captions": {
+      "cold_gallery_and_query_batch_ms": 565.2503179999258,
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "mrr": 1.0,
+      "mrr_delta_vs_bm25_paper_bootstrap_ci95": [
+        0.0,
+        0.1875
+      ],
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "equal_rrf": {
+      "cold_gallery_and_query_batch_ms": 0.08333699997820077,
+      "hit_at_1": 0.7692307692307693,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "mrr": 0.8846153846153846,
+      "mrr_delta_vs_bm25_paper_bootstrap_ci95": [
+        -0.21428571428571427,
+        0.1
+      ],
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        2,
+        2,
+        1,
+        1,
+        1
+      ]
+    },
+    "ocr_bm25": {
+      "cold_gallery_and_query_batch_ms": 9220.429045999936,
+      "hit_at_1": 0.3076923076923077,
+      "hit_at_3": 0.38461538461538464,
+      "hit_at_5": 0.38461538461538464,
+      "mrr": 0.4169977458438997,
+      "mrr_delta_vs_bm25_paper_bootstrap_ci95": [
+        -0.7919413919413921,
+        -0.2197023809523839
+      ],
+      "ranks": [
+        1,
+        7,
+        8,
+        1,
+        10,
+        2,
+        1,
+        6,
+        7,
+        12,
+        12,
+        13,
+        1
+      ]
+    },
+    "visual_clip": {
+      "cold_gallery_and_query_batch_ms": 1142.8906090000055,
+      "hit_at_1": 0.6153846153846154,
+      "hit_at_3": 0.8461538461538461,
+      "hit_at_5": 1.0,
+      "mrr": 0.7525641025641026,
+      "mrr_delta_vs_bm25_paper_bootstrap_ci95": [
+        -0.3622222222222222,
+        0.0625
+      ],
+      "ranks": [
+        2,
+        1,
+        4,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        5,
+        3,
+        1
+      ]
+    }
+  },
+  "model_file_sha256": {
+    "clip": {
+      "config.json": "1284cbff35169abb23a1c5525a8b0f543c7bd191d4b9aed63880c1571bc4191c",
+      "merges.txt": "f1cd414c2d113a28b296afc0fd66ae854c0e0c34d5de373a2f5b7f62e0c02344",
+      "model.safetensors": "74813fbcdc750f235c9784c367ca1394d2a5c25eb0aac92761752ac239db7cff",
+      "preprocessor_config.json": "910e70b3956ac9879ebc90b22fb3bc8a75b6a0677814500101a4c072bd7857bd",
+      "special_tokens_map.json": "f8c0d6c39aee3f8431078ef6646567b0aba7f2246e9c54b8b99d55c22b707cbf",
+      "tokenizer.json": "b556ac8c99757ffb677208af34bc8c6721572114111a6e0aaf5fa69ff0b8d842",
+      "tokenizer_config.json": "e19f34ef773563fb695f96cfcae1e4c7b112ab6ad532f6962061df5242d924f0",
+      "vocab.json": "5047b556ce86ccaf6aa22b3ffccfc52d391ea4accdab9c2f2407da5b742d4363"
+    },
+    "dense": {
+      "config.json": "953f9c0d463486b10a6871cc2fd59f223b2c70184f49815e7efbcab5d8908b41",
+      "model.safetensors": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db",
+      "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+      "tokenizer.json": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+      "tokenizer_config.json": "acb92769e8195aabd29b7b2137a9e6d6e25c476a4f15aa4355c233426c61576b",
+      "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+    }
+  },
+  "ocr_version": "tesseract 5.3.4",
+  "paper_clusters": 5,
+  "peak_cuda_allocated_bytes": 650150912,
+  "queries_sha256": "cae1799673beb486478a44a4fc928c9f824d614b91c8476346955d3af840b62d",
+  "scope": "Caption-informed replay queries written by the experimenter. One known source target per query."
+}

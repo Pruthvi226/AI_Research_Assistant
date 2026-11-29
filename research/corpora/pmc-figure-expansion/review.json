@@ -1,0 +1,77 @@
+[
+  {
+    "version": "PMC4161295.1",
+    "split": "train",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "credit": "Nicolas P. Rougier, Michael Droettboom and Philip E. Bourne",
+    "include": {
+      "pcbi-1003833-g003": "Author-generated simulation plots.",
+      "pcbi-1003833-g004": "Author-generated sine and cosine plots.",
+      "pcbi-1003833-g006": "Author-generated charts from illustrative values.",
+      "pcbi-1003833-g007": "Author-generated illustrative time series."
+    },
+    "exclude": {
+      "pcbi-1003833-g001": "Remake of a New York Times figure.",
+      "pcbi-1003833-g005": "Caption credits an adaptation."
+    }
+  },
+  {
+    "version": "PMC6922315.1",
+    "split": "validation",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "credit": "Vincent Miele, Catherine Matias, Stéphane Robin and Stéphane Dray",
+    "include": {
+      "pcbi.1007434.g002": "Caption and article identify an author-generated synthetic network."
+    },
+    "exclude": {
+      "pcbi.1007434.g001": "Underlying network is externally sourced and credit provenance was not resolved."
+    }
+  },
+  {
+    "version": "PMC12306815.1",
+    "split": "test",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "credit": "Hasan Balci and Augustin Luna",
+    "include": {
+      "F1": "Original method illustration.",
+      "F2": "Original method overview.",
+      "F3": "Original sketch and extracted polyline demonstration.",
+      "F5": "Original incremental-layout demonstration."
+    },
+    "exclude": {
+      "F4": "Underlying sample networks include external sources."
+    }
+  },
+  {
+    "version": "PMC7561171.1",
+    "split": "test",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "credit": "Georges Hattab, Theresa-Marie Rhyne and Dominik Heider",
+    "include": {
+      "pcbi.1008259.g003": "Authors' illustrative heatmap instances with named palettes; no external figure credit.",
+      "pcbi.1008259.g004": "Authors' illustrative background/line encoding panels with no external figure credit.",
+      "pcbi.1008259.g005": "Authors' correlation-matrix visualization examples with no external figure credit."
+    },
+    "exclude": {
+      "pcbi.1008259.g001": "External color tool used.",
+      "pcbi.1008259.g002": "External palette scheme examples.",
+      "pcbi.1008259.g006": "Caption explicitly credits an external adaptation.",
+      "pcbi.1008259.g007": "Underlying source provenance outside this scope.",
+      "pcbi.1008259.g008": "External tools and palettes used.",
+      "pcbi.1008259.g009": "Derived figure of an existing example excluded from this cohort.",
+      "pcbi.1008259.g010": "Derived figure excluded to avoid near duplicates."
+    }
+  },
+  {
+    "version": "PMC10734976.1",
+    "split": "test",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "credit": "Patricia M. Palagi, Russell Schwartz, Scott Markel, B. F. Francis Ouellette and Feilim Mac Gabhann",
+    "include": {
+      "pcbi.1011689.g001": "Original diagram summarizing rules presented in the same paper."
+    },
+    "exclude": {
+      "pcbi.1011689.g002": "Bibliometric figure outside this pilot."
+    }
+  }
+]

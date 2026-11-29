@@ -1,0 +1,192 @@
+{
+  "inference_seconds": 0.1601033839997399,
+  "manifest_sha256": "975192ac2f6e628c70726794833aae904faba933900cc87862a3a8a69ef61ba7",
+  "metrics": {
+    "cited_evidence": {
+      "clusters": 40,
+      "confusion_matrix": [
+        [
+          2,
+          9,
+          7
+        ],
+        [
+          2,
+          18,
+          16
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "macro_f1": 0.37662337662337664,
+      "macro_f1_ci95": [
+        0.2536111111111111,
+        0.49453551912568305
+      ],
+      "neutral_predictions": 23,
+      "pairs": 54,
+      "per_class": {
+        "CONTRADICT": {
+          "f1-score": 0.18181818181818182,
+          "precision": 0.5,
+          "recall": 0.1111111111111111,
+          "support": 18.0
+        },
+        "SUPPORT": {
+          "f1-score": 0.5714285714285714,
+          "precision": 0.6666666666666666,
+          "recall": 0.5,
+          "support": 36.0
+        },
+        "macro avg": {
+          "f1-score": 0.37662337662337664,
+          "precision": 0.5833333333333333,
+          "recall": 0.3055555555555556,
+          "support": 54.0
+        },
+        "micro avg": {
+          "f1-score": 0.47058823529411764,
+          "precision": 0.6451612903225806,
+          "recall": 0.37037037037037035,
+          "support": 54.0
+        },
+        "weighted avg": {
+          "f1-score": 0.44155844155844154,
+          "precision": 0.6111111111111112,
+          "recall": 0.37037037037037035,
+          "support": 54.0
+        }
+      }
+    },
+    "pooled_evidence": {
+      "clusters": 70,
+      "confusion_matrix": [
+        [
+          22,
+          55,
+          29
+        ],
+        [
+          23,
+          63,
+          53
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "macro_f1": 0.3908315510088386,
+      "macro_f1_ci95": [
+        0.2689542405890817,
+        0.5184392328150742
+      ],
+      "neutral_predictions": 82,
+      "pairs": 245,
+      "per_class": {
+        "CONTRADICT": {
+          "f1-score": 0.2913907284768212,
+          "precision": 0.4888888888888889,
+          "recall": 0.20754716981132076,
+          "support": 106.0
+        },
+        "SUPPORT": {
+          "f1-score": 0.490272373540856,
+          "precision": 0.5338983050847458,
+          "recall": 0.45323741007194246,
+          "support": 139.0
+        },
+        "macro avg": {
+          "f1-score": 0.3908315510088386,
+          "precision": 0.5113935969868173,
+          "recall": 0.3303922899416316,
+          "support": 245.0
+        },
+        "micro avg": {
+          "f1-score": 0.4166666666666667,
+          "precision": 0.5214723926380368,
+          "recall": 0.3469387755102041,
+          "support": 245.0
+        },
+        "weighted avg": {
+          "f1-score": 0.4042256209825389,
+          "precision": 0.5144248433836812,
+          "recall": 0.3469387755102041,
+          "support": 245.0
+        }
+      }
+    },
+    "retrieved_known_evidence": {
+      "clusters": 66,
+      "confusion_matrix": [
+        [
+          4,
+          29,
+          14
+        ],
+        [
+          8,
+          25,
+          30
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "macro_f1": 0.2814718238447052,
+      "macro_f1_ci95": [
+        0.184740140058782,
+        0.378803287916368
+      ],
+      "neutral_predictions": 44,
+      "pairs": 110,
+      "per_class": {
+        "CONTRADICT": {
+          "f1-score": 0.13559322033898305,
+          "precision": 0.3333333333333333,
+          "recall": 0.0851063829787234,
+          "support": 47.0
+        },
+        "SUPPORT": {
+          "f1-score": 0.42735042735042733,
+          "precision": 0.46296296296296297,
+          "recall": 0.3968253968253968,
+          "support": 63.0
+        },
+        "macro avg": {
+          "f1-score": 0.2814718238447052,
+          "precision": 0.39814814814814814,
+          "recall": 0.2409658899020601,
+          "support": 110.0
+        },
+        "micro avg": {
+          "f1-score": 0.32954545454545453,
+          "precision": 0.4393939393939394,
+          "recall": 0.2636363636363636,
+          "support": 110.0
+        },
+        "weighted avg": {
+          "f1-score": 0.3026905298091739,
+          "precision": 0.4075757575757576,
+          "recall": 0.2636363636363636,
+          "support": 110.0
+        }
+      }
+    }
+  },
+  "retrieval": {
+    "judged_retrieved_pairs": 110,
+    "k": 10,
+    "known_evidence_hits": 75,
+    "known_evidence_queries": 118,
+    "retrieved_pairs": 1180
+  },
+  "scope": "Existing lexical procedure applied to the new held-out evidence-bearing cohort.",
+  "source_sha256": "45f92dac1b91c590647458a3f7d53a3786518c62731f1fc7249bd97bce090201"
+}

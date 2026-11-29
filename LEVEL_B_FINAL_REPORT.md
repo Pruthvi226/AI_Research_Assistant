@@ -4,11 +4,11 @@
 
 | Workstream | Verified evidence | Remaining gate |
 | --- | --- | --- |
-| B1 · Data rights and sampling | Restored the nine-figure, three-paper PMC seed with frozen rights and image hashes. It contains 4 train, 1 validation, and 4 test figures and no calibration partition. SciFact source checksum matched the original distribution. The new split manifest freezes claim and paper IDs. | Expand the rights-reviewed figure sample and audit third-party credits, attribution, paper lineage and transformed duplicates. Freeze paper-disjoint development, calibration and final evaluation for the intended modality comparisons. |
+| B1 · Data rights and sampling | Restored the nine-figure, three-paper PMC seed with frozen rights and image hashes. It contains 4 train, 1 validation, and 4 test figures and no calibration partition. SciFact source checksum matched the original distribution. The new split manifest freezes claim and paper IDs. | The pilot now covers 13 figures across five papers. Expand independent coverage and continue the per-figure rights and lineage audit. Freeze paper-disjoint development, calibration and final evaluation for the intended modality comparisons. |
 | B2 · Independent review | Restored the existing M3-R01 and M3-R02 blinded packets and M3-ADJ01 adjudicator configuration. The MuLMS analysis reuses published known-target associations. | Assign both reviewers and an adjudicator. Lock independent returns before adjudication and calculate agreement on the locked exports. Primary graded relevance, OCR reference transcription, extraction bounds and QA semantic judgments remain open. |
-| B3 · Multimodal retrieval | Reran Tesseract 5.3.4 on all 9 checksum-verified figures. Eight yielded text. Paired analysis of the existing MuLMS caption runs gives the rank transitions below. | Collect matching rights-cleared images, independent frozen queries and reference transcriptions. Measure OCR CER/WER, matched OCR retrieval, visual embeddings, fusion, resource usage and graded relevance where judged. |
-| B4 · Claims | Ran a new paper-disjoint lexical cited-document diagnostic. Macro F1 was 0.4064, with a 95% cluster bootstrap interval of 0.3515–0.4603. Majority baseline was 0.1925. Temperature scaling worsened Brier score from 0.6436 to 0.6662 and ECE from 0.0483 to 0.0826. | Freeze a genuinely untouched labeled test. Evaluate retrieved evidence separately with suitable judgments. Frozen NLI, SciBERT, fine-tuned DeBERTa and repeated training seeds remain outstanding. The original DeBERTa result remains historical. |
-| B5 · Scientific QA | Reproduced the official QASPER development extractive baseline on 1,005 questions across 281 papers. Answer F1 was 0.1130, Evidence F1 0.1792, and coverage 97.0%. | Evaluate grounded and claim-verified generation on frozen splits and score independently reviewed semantic correctness, citation precision, unsupported claims and calibration. Multi-evidence and multi-hop claims remain unsupported by this baseline. |
+| B3 · Multimodal retrieval | Reran Tesseract 5.3.4 on all 9 checksum-verified figures. Eight yielded text. Paired analysis of the existing MuLMS caption runs gives the rank transitions below. | Five matched modes ran on the 9- and 13-figure galleries. A powered independent query set, reference transcriptions, OCR CER/WER and graded relevance remain open. |
+| B4 · Claims | Ran a new paper-disjoint lexical cited-document diagnostic. Macro F1 was 0.4064, with a 95% cluster bootstrap interval of 0.3515–0.4603. Majority baseline was 0.1925. Temperature scaling worsened Brier score from 0.6436 to 0.6662 and ECE from 0.0483 to 0.0826. | A new three-seed DeBERTa campaign and two-class held-out SciFact-Open evidence evaluation are recorded below. Three-class held-out and full-corpus retrieval verification remain open. The original DeBERTa results remain historical. |
+| B5 · Scientific QA | Reproduced the official QASPER development extractive baseline on 1,005 questions across 281 papers. Answer F1 was 0.1130, Evidence F1 0.1792, and coverage 97.0%. | Grounded generation and model-scored citation alignment are evaluated below. Independent semantic and unsupported-claim judgments remain open. |
 | B6 · Manuscript | Added the measured results, negative findings and limitations to the manuscript. | Complete the independent research gates before a scientific release. |
 
 ## Interpretation
@@ -51,3 +51,71 @@ curl -fL https://raw.githubusercontent.com/allenai/qasper-led-baseline/main/scri
 ```
 
 Use scikit-learn 1.6.1 for the lexical rerun. For QASPER copy `configs/qasper_level_b.yaml`, change only `output` to a fresh path, and run `python scripts/lab.py evaluate --config <copy>`. The runners verify the input hashes. The QA config hash records the output setting, and timing fields vary by run.
+
+## GPU claim verification and calibration
+
+Three seeds fine-tuned the 142-million-parameter DeBERTa-v3-small NLI model on Tesla T4 GPUs. The training protocol used 488 cited-document pairs, 42 validation pairs and 59 separate calibration pairs. The selector ranked abstract sentences by claim overlap and concatenated up to three for scoring. Training positives could use annotated rationale sentences. Class-weighted loss and the hardest cited neutral per claim dropped 20 lower-overlap neutral pairs. The audit excludes conflicting annotations and keeps unjudged retrieved candidates out of training. No independent false-negative review was available. The released model was pinned at revision `fa2804872c3b4bd748f38c0185cc85775361e735`. [Pretrained model card](https://huggingface.co/cross-encoder/nli-deberta-v3-small)
+
+| Method | SciFact dev cited macro F1 (95% CI) | SciFact dev retrieved judged macro F1 | SciFact-Open cited macro F1 | SciFact-Open pooled macro F1 | SciFact-Open retrieved known-evidence macro F1 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Existing lexical classifier | 0.406 (0.351–0.460) | — | 0.377 | 0.391 | 0.281 |
+| Frozen DeBERTa | 0.521 (0.461–0.572) | 0.476 | 0.453 | 0.637 | 0.630 |
+| Fine-tuned seed 13 | 0.693 (0.631–0.745) | 0.660 | 0.713 | 0.836 | 0.796 |
+| Fine-tuned seed 29 | 0.671 (0.606–0.727) | 0.622 | 0.741 | 0.816 | 0.802 |
+| Fine-tuned seed 41 | 0.681 (0.620–0.734) | 0.687 | 0.725 | 0.825 | 0.783 |
+
+The dev lexical reference was 0.406 on 340 cited pairs. The NLI run deduplicated one repeated cited pair and scored 339. Dev retrieval found known evidence for 153 of 188 evidence-bearing claims and scored 229 judged candidate pairs. Fine-tuning took 26–28 seconds per seed. Warm model-forward median/p95 was approximately 2.6–2.7/3.3–3.4 milliseconds per pair in batches of 16. The reports record per-class precision, recall, confusion matrices, clustered intervals, CUDA memory and source/checkpoint hashes. [Frozen report](research/reports/level-b-scifact-nli-frozen.json) · [Seed 13](research/reports/level-b-scifact-nli-seed-13.json) · [Seed 29](research/reports/level-b-scifact-nli-seed-29.json) · [Seed 41](research/reports/level-b-scifact-nli-seed-41.json)
+
+The separate SciFact-Open cohort (118 claims, 299 evidence pairs) freezes claim IDs, evidence provenance and paper groups. It filters overlaps with fitting, calibration and retrospective evaluation by claim ID or normalized text, and paper ID, title or abstract. The candidate index contains 11,622 papers. It retrieved known evidence for 75 of 118 claims and recovered 110 judged evidence pairs in 1,180 candidates. This is a pooled-candidate experiment. SciFact-Open supplies positive and negative *stance* evidence for this cohort, with unjudged document pairs excluded from classification. The score averages support and contradiction; neutral predictions count as misses and true-neutral recall remains unmeasured. The full 500,000-paper retrieval benchmark and non-exact paper alias review remain open. [Publisher protocol](https://github.com/dwadden/scifact-open/blob/main/doc/data.md) · [Frozen cohort](research/corpora/scifact-open-level-b-test.json) · [Held-out neural results](research/reports/level-b-scifact-open-neural.json) · [Held-out lexical comparison](research/reports/level-b-scifact-open-lexical.json)
+
+The prior lexical temperature was 0.361, which sharpened confidence on the small calibration split and worsened Brier and ECE on retrospective dev. This suggests a confidence mismatch between the fit and evaluation partitions. The calibration set had just seven contradiction examples, limiting class-specific diagnosis. The neural checkpoints had the opposite pattern. Temperature scaling reduced ECE from 0.216–0.264 to 0.040–0.058 across the three seeds, Brier from 0.479–0.543 to 0.398–0.424 and NLL from 1.129–1.373 to 0.693–0.732. Regularized logistic calibration also improved the fine-tuned checkpoints over raw probabilities but trailed scalar temperature scaling on these three metrics. Each calibrator was fit only on the calibration set. Risk–coverage curves are in the seed reports. Keep current deployment and abstention settings pending held-out confidence evaluation.
+
+## Matched figure retrieval
+
+The gallery expanded to 13 individually reviewed figures from five PMC papers. Four additional figures came from PMC7561171 and PMC10734976. The manifest preserves source URLs, hashes, credit and figure-level inclusion decisions. Attribution and license details accompany the assets in the private checkpoint. The experimenter wrote one caption-informed query per figure before ranking. All five modes used the same query and gallery bytes. [Rights review](research/corpora/pmc-figure-expansion/review.json) · [Source provenance](research/corpora/pmc-figure-expansion/sources.json) · [Expanded report](research/reports/level-b-figure-expanded-replay.json)
+
+| Mode | Expanded Hit@1 | Expanded MRR |
+| --- | ---: | ---: |
+| Caption BM25 | 0.923 | 0.962 |
+| Dense caption MiniLM | 1.000 | 1.000 |
+| OCR BM25, actual Tesseract | 0.308 | 0.417 |
+| LAION CLIP | 0.615 | 0.753 |
+| Equal reciprocal-rank fusion | 0.769 | 0.885 |
+
+The report includes Hit@3/5, timings and paired paper-bootstrap MRR differences. Caption wording informed the questions, and five paper clusters provide weak precision. OCR CER/WER and semantic relevance remain pending an independent query and judgment set with matching transcriptions. BM25 remains the default.
+
+## Grounded QASPER development diagnostic
+
+An answer-type classifier and section-aware lexical shortlist fed a MiniLM cross-encoder. FLAN-T5-small generated answers from the top three reranked paragraphs. On the previously scored 1,005-question dev split, generation reached **0.179 Answer F1** and **0.260 Evidence F1** at **90.1% coverage**. At the same 87.4% question mask, generation scored 0.181/0.273 against extraction at 0.128/0.196. The dev answer-type classifier was 38.2% accurate across unanimous reference types and the mixed category. The confidence model fit on separate training papers yielded ECE 0.027 and Brier 0.126 for best-reference answer F1 ≥0.5. A threshold of 0.25 cut coverage to 7.6%, so the heuristic is unsuitable for default use. [Dev results and strata](research/reports/level-b-qasper-grounded-dev.json) · [Generator card](https://huggingface.co/google/flan-t5-small) · [Reranker card](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2)
+
+## Reproduction and remaining inputs
+
+The new runners use Torch with CUDA, Transformers, NumPy, SciPy and scikit-learn. Download the original SciFact and QASPER archives as above. For SciFact-Open, use the publisher's archive with SHA-256 `8f4dc238b2eff422bab5c7918fcbddb6996b29d37cb887942ef6ee1a16fb3415`. The QASPER official test archive has SHA-256 `72a52a41193e2838b8074f80ac074b94f956b84886c36a61c58a7df4171bdd72`. [SciFact-Open download procedure](https://github.com/dwadden/scifact-open/blob/main/script/get_data.sh) · [QASPER test source](https://huggingface.co/datasets/allenai/qasper/blob/main/dataset_infos.json)
+
+Restore base model artefacts from the pinned repositories and verify the file hashes recorded in the experiment reports. The grounded QA generator and reranker revisions are `0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab` and `233902d25c440f23af6f7d6e94d2946bac0bee0a`. The figure MiniLM and CLIP revisions are `1110a243fdf4706b3f48f1d95db1a4f5529b4d41` and `1a25a446712ba5ee05982a381eed697ef9b435cf`.
+
+```sh
+python scripts/level_b_neural_claims.py SCIFACT_TAR research/corpora/scifact-level-b-splits.json BASE_NLI OUTPUT --seed 13
+python scripts/level_b_scifact_open.py SCIFACT_TAR OPEN_TAR research/corpora/scifact-open-level-b-test.json --report REPORT --models BASE_NLI SEED13 SEED29 SEED41
+python scripts/level_b_scifact_open_lexical.py SCIFACT_TAR OPEN_TAR research/corpora/scifact-open-level-b-test.json REPORT
+python scripts/level_b_grounded_qa.py QASPER_TRAIN_DEV EVALUATOR research/reports/level-b-qasper-dev.json RANKER FLAN REPORT
+python scripts/level_b_qa_test.py QASPER_TRAIN_DEV QASPER_TEST EVALUATOR RANKER FLAN SEED13 REPORT
+python scripts/acquire_pmc_figures.py research/corpora/pmc-figure-expansion/review.json EXPANDED_CORPUS
+python scripts/level_b_figure_replay.py EXPANDED_CORPUS research/corpora/pmc-figure-expansion/replay-queries.json MINILM CLIP REPORT
+```
+
+Repeat the neural training command with seeds 29 and 41 and fresh output directories. Omit `--seed` for frozen inference. `SEED13`, `SEED29` and `SEED41` denote the respective `checkpoint` directories. Keep source-paper text and raw outputs in the authorized environment. For the independent gates, provide two distinct reviewers for M3-R01 and M3-R02, an adjudicator for M3-ADJ01, and locked exports after initial assignments. A powered figure benchmark needs independent queries over a rights-cleared gallery and human reference transcripts for OCR. A release-quality claim confidence test needs genuinely held-out, paper-disjoint support, contradiction and explicitly reviewed insufficient-evidence pairs. A generated QA semantic audit needs blinded answer, citation and unsupported-claim judgments.
+
+## Official QASPER test
+
+The published test archive provided 1,451 questions from 416 papers. Paper IDs were disjoint from official train and dev. The answer-type classifier fit on 2,087 training questions, and the NLI citation threshold was selected on 108 separate calibration questions. [Split IDs](research/corpora/qasper-level-b-paper-splits.json) · [Test report](research/reports/level-b-qasper-grounded-test.json)
+
+| Method | Answer F1 | Evidence F1 | Coverage | Citation reference overlap |
+| --- | ---: | ---: | ---: | ---: |
+| Extraction | 0.115 | 0.194 | 97.9% | 0.220 |
+| Grounded generation | 0.233 | 0.289 | 89.2% | 0.232 |
+| Generation with the calibration-selected NLI gate | 0.233 | 0.289 | 89.2% | 0.232 |
+
+At the shared 87.5% mask, generation scored 0.233 Answer F1 and 0.297 Evidence F1 versus 0.130 and 0.218 for extraction. Generation Answer F1 was 0.202 for unanimous extractive, 0.097 for abstractive, 0.594 for Boolean and 0.177 for unanswerable references. It scored 0.215 on the 570 questions with a reference containing at least two text passages.
+
+Calibration selected an NLI cutoff of 0.0, so the gate produced the same answers and evidence as generation alone. At a diagnostic 0.5 entailment cutoff, 339 of 1,295 generated answers had no selected passage scoring at or above the cutoff. This proxy combines question-to-claim rewriting and model entailment. It leaves human unsupported-claim rates and cross-passage entailment unverified. Citation overlap measures agreement with the reference evidence set. Keep the NLI gate and generator out of the default serving profile until independent evidence is available.
