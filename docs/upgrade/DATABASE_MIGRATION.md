@@ -51,3 +51,5 @@ For an authorized Render API instance, configure `DATABASE_URL` and `DATABASE_RE
 Render Free's local filesystem remains ephemeral even if local database state is replaced by managed PostgreSQL. The verified local profile uses a volume for binary documents and artifacts. Hosted production still requires durable binary storage, a verified identity provider, monitoring and authorized deployment. Optional S3-compatible storage, Redis, and hosted failover remain outside the verified profile.
 
 [Migration regression](../../backend/tests/test_postgres_profile.py) · [Render guide](../../RENDER_DEPLOYMENT.md)
+
+An isolated PostgreSQL integration test transferred a frozen authored corpus, old users, sessions, legacy document and artifact metadata. The counter check confirmed that newly inserted IDs follow imported IDs. PostgreSQL backup and restore were also exercised with `pg_dump` and `pg_restore`, recovering both accounts, the document and Alembic revision `0002_search`. The validated local engine was PostgreSQL 16.15 with Ubuntu's pgvector 0.6.0 package. The Compose and CI image pins pgvector 0.8.1 on PostgreSQL 16 and awaits execution.

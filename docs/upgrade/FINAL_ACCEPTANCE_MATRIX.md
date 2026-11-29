@@ -74,3 +74,6 @@ Earlier rows describe their original milestone evidence. The following statuses 
 
 | PostgreSQL profile and copied database migration | PASS | Disposable PostgreSQL 16 with pgvector passed Alembic, idempotent SQLite copy, rollback, old sessions, tenant scope, Lab indexing, full-text, exact and HNSW retrieval and vector deletion. [Database migration](DATABASE_MIGRATION.md) |
 | PostgreSQL Compose and hosted provider verification | BLOCKED_EXTERNAL | Requires Docker-capable CI and authorized database, binary storage, TLS and deployment configuration. |
+| Local PostgreSQL and vector comparison | PASS | Auth, document and history reads and writes across two client levels, plus 10K matched vector results. [Workspace DB benchmark](../../research/benchmarks/SQLITE_VS_POSTGRESQL.md) · [Vector benchmark](../../research/benchmarks/FAISS_VS_PGVECTOR.md) |
+| PostgreSQL backup and restore | PASS | Disposable `pg_dump` and `pg_restore` recovered accounts, document, and schema revision. |
+| Automated reviewer pilots and official QA replay | PASS | Blinded figure and QA ratings, separate adjudication and an exact 1,451-question GPU replay. [Level B evidence](../../LEVEL_B_FINAL_REPORT.md) |
