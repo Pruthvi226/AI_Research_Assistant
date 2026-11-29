@@ -6,14 +6,14 @@ WORKDIR /workspace
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     git libgomp1 tesseract-ocr && rm -rf /var/lib/apt/lists/*
-COPY backend/requirements_docker.txt backend/requirements_ml.txt /tmp/
+COPY backend/requirements_docker.txt backend/requirements_ml.txt backend/requirements_postgres.txt /tmp/
 RUN set -eu; \
     case "$TORCH_FLAVOR" in cpu|cu126) ;; *) exit 2 ;; esac; \
     torch_requirement="$(sed -n '/^torch==/p' /tmp/requirements_ml.txt)"; \
     test -n "$torch_requirement"; \
     python -m pip install --no-cache-dir --index-url "https://download.pytorch.org/whl/$TORCH_FLAVOR" "$torch_requirement"; \
     sed -E '/^(transformers|sentence-transformers)==/d' /tmp/requirements_ml.txt > /tmp/research-container.txt; \
-    python -m pip install --no-cache-dir -r /tmp/requirements_docker.txt -r /tmp/research-container.txt \
+    python -m pip install --no-cache-dir -r /tmp/requirements_docker.txt -r /tmp/research-container.txt -r /tmp/requirements_postgres.txt \
       transformers==5.16.0 sentence-transformers==5.7.0 huggingface-hub==1.15.0 \
       kaggle==2.0.2 matplotlib==3.10.0; \
     python -m pip check

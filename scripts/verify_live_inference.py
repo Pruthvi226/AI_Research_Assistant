@@ -30,8 +30,7 @@ def verify(registry, cpu, gpu, warmup=False, load_requests=0, record_count=2):
         started = perf_counter()
         sys.path.insert(0, str(ROOT / "backend"))
         from app import app, db, rate_limiter
-        if load_requests:
-            rate_limiter.limit = load_requests * 4 + 100
+        rate_limiter.limit = max(1000, load_requests * 4 + 100)
         from research_lab.storage import LabStore
         from research_lab.worker import Worker
         import uvicorn
@@ -124,10 +123,10 @@ def verify(registry, cpu, gpu, warmup=False, load_requests=0, record_count=2):
                 assert cold[0] == 200, cold
                 probe = cold
                 deadline = perf_counter() + 45
-                while probe[1]["mode"] != "experimental_dense" and perf_counter() < deadline:
+                while probe[1].get("mode") != "experimental_dense" and perf_counter() < deadline:
                     sleep(.2)
                     probe = send()
-                assert probe[1]["mode"] == "experimental_dense", probe
+                assert probe[1].get("mode") == "experimental_dense", probe
                 assert probe[1]["model"]["id"] == model
                 assert probe[1]["hits"][0]["element_id"] and probe[1]["hits"][0]["text"]
                 warm = [send() for _ in range(5)]

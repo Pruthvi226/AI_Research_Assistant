@@ -49,7 +49,7 @@ def main():
             database = args.database.resolve()
         else:
             from config import RuntimeConfig
-            database = Path(RuntimeConfig.DATABASE_URI)
+            database = RuntimeConfig.DATABASE_URI
         run_worker(database, once=args.once, drain=args.drain)
         return 0
     config = read_config(args.config)

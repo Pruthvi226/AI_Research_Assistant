@@ -76,14 +76,16 @@ class Worker:
                     try:
                         record = canonical_record(raw, owner, payload["corpus_id"], version)
                         record["ingested_at"] = job["created_at"]
-                        conn.execute("INSERT INTO records VALUES(?,?,?,?,?,?,?)", (owner, version, record["record_id"], record["doi"], record["content_hash"], record["split"], canonical_json(record)))
+                        inserted = conn.execute("INSERT INTO records VALUES(?,?,?,?,?,?,?) ON CONFLICT DO NOTHING", (owner, version, record["record_id"], record["doi"], record["content_hash"], record["split"], canonical_json(record)))
+                        if inserted.rowcount == 0:
+                            raise LabError("duplicate_id_doi_or_content")
                         accepted += 1
                     except (LabError, sqlite3.IntegrityError) as exc:
                         reason = str(exc) if isinstance(exc, LabError) else "duplicate_id_doi_or_content"
                         reasons[reason] += 1
                         rejected += 1
                         conn.execute("INSERT INTO lab_import_errors VALUES(?,?,?,?,?)", (owner, version, offset, reason, checksum(raw)))
-                conn.execute("UPDATE lab_jobs SET offset=?,accepted=?,rejected=?,reasons_json=? WHERE owner_id=? AND id=?", (min(start + self.batch_size, len(rows)), accepted, rejected, canonical_json(dict(reasons)), owner, job["id"]))
+                conn.execute('UPDATE lab_jobs SET "offset"=?,accepted=?,rejected=?,reasons_json=? WHERE owner_id=? AND id=?', (min(start + self.batch_size, len(rows)), accepted, rejected, canonical_json(dict(reasons)), owner, job["id"]))
         return {"version_id": version, "input_checksum": checksum(rows)}
 
     def evaluate(self, job, payload):
@@ -154,7 +156,7 @@ class Worker:
                 conn.execute("BEGIN IMMEDIATE")
                 self.guard(conn, job)
                 if job["kind"] == "index":
-                    conn.execute("INSERT OR IGNORE INTO index_manifests VALUES(?,?,?)", (job["owner_id"], job["version_id"], canonical_json(result)))
+                    conn.execute("INSERT INTO index_manifests VALUES(?,?,?) ON CONFLICT DO NOTHING", (job["owner_id"], job["version_id"], canonical_json(result)))
                 if job["kind"] == "evaluate":
                     conn.execute("INSERT INTO experiment_runs VALUES(?,?,?,?,?)", (job["id"], job["owner_id"], job["version_id"], canonical_json(result), time.time()))
                 conn.execute("UPDATE lab_jobs SET status='succeeded',result_json=?,updated_at=? WHERE owner_id=? AND id=?", (canonical_json(result), time.time(), job["owner_id"], job["id"]))
@@ -173,8 +175,12 @@ def run_worker(database, once=False, drain=False):
     from pathlib import Path
     from research_lab.storage import LabStore
 
-    database = Path(database)
-    if not database.is_file():
+    from persistence import is_postgres
+
+    if is_postgres(database):
+        from database import DBManager
+        DBManager(database).verify_schema()
+    elif not Path(database).is_file():
         raise ValueError("Database must exist. Use the same storage configuration as the API.")
     worker = Worker(LabStore(database))
     while True:

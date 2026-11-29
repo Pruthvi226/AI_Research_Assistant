@@ -17,3 +17,7 @@ Use the Render events and service logs for failed startup, and verify the expect
 A private deployment requires an authorized host, persistent storage and recovery drills. Local Compose currently supports SQLite and persistent managed files. Hosted PostgreSQL, private object storage, identity-provider configuration, monitoring and restart recovery remain production gates. Avoid pointing production at the free SQLite demo configuration.
 
 [Render Docker](https://render.com/docs/docker) · [Blueprint reference](https://render.com/docs/blueprint-spec) · [Loopback measurements](research/benchmarks/FLASK_VS_FASTAPI.md)
+
+## PostgreSQL-backed profile
+
+The [database migration guide](docs/upgrade/DATABASE_MIGRATION.md) describes the PostgreSQL and pgvector profile, connection limits and migration commands. For approved hosted database testing, set `DATABASE_URL` and `DATABASE_REQUIRED=postgresql` on the Docker web service and apply Alembic separately. Keep `VECTOR_BACKEND=bm25` unless testing the explicit pgvector endpoints. Managed PostgreSQL alone leaves PDFs and generated files on Render's ephemeral filesystem. Use the local persistent Compose overlay to test the full relational and file lifecycle, and provision approved durable binary storage before hosting confidential data.

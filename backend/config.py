@@ -5,6 +5,7 @@ Centralizes all configurable parameters for the application.
 
 import os
 from pathlib import Path
+from persistence import is_postgres
 
 
 def _bool_env(name: str, default: bool = False) -> bool:
@@ -46,6 +47,8 @@ def _sqlite_path_from_url(value: str) -> str:
         if not path.is_absolute():
             path = BASE_DIR / path
         return str(path.resolve())
+    if is_postgres(value):
+        return value
     if "://" in value:
         raise ValueError("DATABASE_URL must point to an existing supported SQLite storage profile.")
     return value
@@ -78,6 +81,8 @@ class RuntimeConfig:
     DATABASE_URI = _sqlite_path_from_url(
         os.environ.get("DATABASE_URL", os.environ.get("DATABASE_URI", str(DATA_FOLDER / "scientia.db")))
     )
+    if os.environ.get("DATABASE_REQUIRED", "").lower() == "postgresql" and not is_postgres(DATABASE_URI):
+        raise ValueError("PostgreSQL is required. Set DATABASE_URL to the authorized PostgreSQL instance.")
     MAX_ANALYSIS_CHARS = _int_env("MAX_ANALYSIS_CHARS", 300000)
     MAX_QA_CONTEXT_CHARS = _int_env("MAX_QA_CONTEXT_CHARS", 12000)
     RATE_LIMIT_PER_MINUTE = _int_env("RATE_LIMIT_PER_MINUTE", 120)

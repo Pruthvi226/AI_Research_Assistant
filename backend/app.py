@@ -87,13 +87,17 @@ async def lifespan(application):
     global job_manager
     previous_manager = job_manager
     job_manager = make_job_manager()
+    system_health.job_manager = job_manager
     try:
+        await to_thread.run_sync(db.verify_schema)
         if os.environ.get("LAB_LIVE_STARTUP_WARMUP") == "1":
             await to_thread.run_sync(warm_lab_inference)
         yield
     finally:
         await to_thread.run_sync(job_manager.shutdown)
+        await to_thread.run_sync(db.close)
         job_manager = previous_manager
+        system_health.job_manager = previous_manager
 
 
 production = RuntimeConfig.ENVIRONMENT.lower() == "production"
@@ -972,7 +976,7 @@ def manage_document(doc_id):
                 if not db.get_document_content(doc_id, g.user_id):
                     return jsonify({"error": "Document not found"}), 404
                 try:
-                    remove_figure_assets(figure_folder(Path(db.db_path).parent, g.user_id, doc_id))
+                    remove_figure_assets(figure_folder(db.asset_root, g.user_id, doc_id))
                 except OSError:
                     logger.warning("Derived figures could not be removed during document deletion")
                     return jsonify({"error": "Could not remove derived figures. Retry document deletion."}), 500

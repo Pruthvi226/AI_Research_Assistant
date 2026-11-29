@@ -1,12 +1,11 @@
 """Additive SQLite migration and owner-scoped immutable corpus metadata."""
 from __future__ import annotations
 
-from contextlib import contextmanager
 import json
-import sqlite3
 import time
 import uuid
 
+from persistence import connect, is_postgres
 from research_lab.schemas import LabError, canonical_json, checksum, text
 
 SCHEMA = """
@@ -66,20 +65,13 @@ CREATE TRIGGER IF NOT EXISTS lab_run_immutable BEFORE UPDATE ON experiment_runs
 class LabStore:
     def __init__(self, path):
         self.path = str(path)
-        with self.connection() as conn:
-            conn.executescript("BEGIN IMMEDIATE;" + SCHEMA)
-            conn.execute("INSERT OR IGNORE INTO lab_schema_versions VALUES(1,?)", (time.time(),))
+        if not is_postgres(self.path):
+            with self.connection() as conn:
+                conn.executescript("BEGIN IMMEDIATE;" + SCHEMA)
+                conn.execute("INSERT OR IGNORE INTO lab_schema_versions VALUES(1,?)", (time.time(),))
 
-    @contextmanager
     def connection(self):
-        conn = sqlite3.connect(self.path, timeout=30)
-        conn.row_factory = sqlite3.Row
-        conn.execute("PRAGMA foreign_keys=ON")
-        try:
-            with conn:
-                yield conn
-        finally:
-            conn.close()
+        return connect(self.path, foreign_keys=True)
 
     @staticmethod
     def required(row):

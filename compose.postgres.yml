@@ -1,0 +1,50 @@
+# Apply after docker-compose.yml for the persistent local PostgreSQL profile.
+services:
+  postgres:
+    image: pgvector/pgvector:0.8.1-pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: scientia
+      POSTGRES_USER: scientia
+      POSTGRES_PASSWORD: "${SCIENTIA_POSTGRES_PASSWORD:?Set SCIENTIA_POSTGRES_PASSWORD}"
+    volumes:
+      - scientia-postgres:/var/lib/postgresql/data
+    networks: [scientia-network]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U scientia -d scientia"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+
+  migrate:
+    image: scientia-api:local
+    pull_policy: never
+    command: ["python", "-m", "alembic", "-c", "alembic.ini", "upgrade", "head"]
+    env_file: .env
+    environment:
+      DATABASE_URL: "${SCIENTIA_POSTGRES_URL:?Set a PostgreSQL URL pointing to the postgres service}"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks: [scientia-network]
+
+  backend:
+    environment: &postgres_runtime
+      DATABASE_URL: "${SCIENTIA_POSTGRES_URL:?Set a PostgreSQL URL pointing to the postgres service}"
+      STORAGE_MODE: persistent
+      DATABASE_REQUIRED: postgresql
+      VECTOR_BACKEND: "${VECTOR_BACKEND:-bm25}"
+      DATABASE_POOL_SIZE: "${DATABASE_POOL_SIZE:-3}"
+      DATABASE_MAX_OVERFLOW: "${DATABASE_MAX_OVERFLOW:-0}"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  worker:
+    environment: *postgres_runtime
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+volumes:
+  scientia-postgres:

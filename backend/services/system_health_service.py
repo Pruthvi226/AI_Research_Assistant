@@ -100,10 +100,10 @@ class SystemHealthService:
             return {
                 "status": "ok",
                 "latency_ms": round((time.perf_counter() - started) * 1000, 2),
-                "engine": "sqlite",
+                "engine": "postgresql" if getattr(self.db, "postgres", False) is True else "sqlite",
             }
-        except Exception as exc:
-            return {"status": "down", "error": str(exc), "engine": "sqlite"}
+        except Exception:
+            return {"status": "down", "error": "Database connection unavailable.", "engine": "postgresql" if getattr(self.db, "postgres", False) is True else "sqlite"}
 
     def _storage_check(self) -> Dict[str, Any]:
         folders = {

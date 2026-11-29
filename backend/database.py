@@ -1,9 +1,10 @@
-﻿import sqlite3
+import sqlite3
 import json
 import os
 from pathlib import Path
 from typing import Dict, Any, List, Optional
-from config import RuntimeConfig
+from config import DATA_FOLDER, RuntimeConfig
+from persistence import connect, is_postgres, postgres_engine
 
 class DBManager:
     """
@@ -13,14 +14,25 @@ class DBManager:
 
     def __init__(self, db_path: Optional[str] = None):
         self.db_path = db_path or RuntimeConfig.DATABASE_URI
-        # Ensure parent directory exists
-        Path(self.db_path).parent.mkdir(parents=True, exist_ok=True)
-        self.init_db()
+        self.postgres = is_postgres(self.db_path)
+        self.asset_root = DATA_FOLDER if self.postgres else Path(self.db_path).parent
+        if not self.postgres:
+            self.asset_root.mkdir(parents=True, exist_ok=True)
+            self.init_db()
 
     def get_connection(self):
-        conn = sqlite3.connect(self.db_path, timeout=30)
-        conn.row_factory = sqlite3.Row
-        return conn
+        return connect(self.db_path)
+
+    def verify_schema(self):
+        if self.postgres:
+            with self.get_connection() as conn:
+                row = conn.execute("SELECT version_num FROM alembic_version").fetchone()
+                if row is None or row[0] != "0002_search":
+                    raise RuntimeError("PostgreSQL schema requires Alembic upgrade head.")
+
+    def close(self):
+        if self.postgres:
+            postgres_engine(self.db_path).dispose()
 
     def init_db(self):
         """Initialize SQLite tables for documents, chunks, chats, logs, outputs, and settings."""
@@ -172,15 +184,11 @@ class DBManager:
 
     def create_user(self, user_id: str, email: str, password_hash: str) -> bool:
         with self.get_connection() as conn:
-            try:
-                conn.execute(
-                    "INSERT INTO users (id, email, password_hash) VALUES (?, ?, ?)",
-                    (user_id, email, password_hash),
-                )
-                conn.commit()
-                return True
-            except sqlite3.IntegrityError:
-                return False
+            cursor = conn.execute(
+                "INSERT INTO users (id, email, password_hash) VALUES (?, ?, ?) ON CONFLICT DO NOTHING",
+                (user_id, email, password_hash),
+            )
+            return cursor.rowcount == 1
 
     def get_user_by_email(self, email: str) -> Optional[Dict[str, Any]]:
         with self.get_connection() as conn:
@@ -243,13 +251,21 @@ class DBManager:
             {"content": chunk, "metadata": {"chars": len(chunk)}} for chunk in (chunks or [])
         ]
         with self.get_connection() as conn:
-            conn.execute(
+            result = conn.execute(
                 """
-                INSERT OR REPLACE INTO documents (
+                INSERT INTO documents (
                     id, user_id, filename, filepath, text_cache, chunks, summary, key_contributions,
                     limitations, future_research, research_gaps,
                     suggested_titles, important_sentences, "references"
                 ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT (id) DO UPDATE SET
+                    filename=excluded.filename, filepath=excluded.filepath, text_cache=excluded.text_cache,
+                    chunks=excluded.chunks, summary=excluded.summary, key_contributions=excluded.key_contributions,
+                    limitations=excluded.limitations, future_research=excluded.future_research,
+                    research_gaps=excluded.research_gaps, suggested_titles=excluded.suggested_titles,
+                    important_sentences=excluded.important_sentences, "references"=excluded."references",
+                    created_at=excluded.created_at
+                WHERE documents.user_id=excluded.user_id
                 """,
                 (
                     doc_id,
@@ -268,6 +284,8 @@ class DBManager:
                     json.dumps(data.get("references", {}))
                 )
             )
+            if result.rowcount != 1:
+                raise ValueError("Document ID already exists for another account.")
             conn.execute('UPDATE documents SET analysis_meta = ? WHERE id = ?',
                          (json.dumps({key: data[key] for key in ('agent_analysis', 'performance', 'selected_agent') if key in data}), doc_id))
             conn.execute("DELETE FROM chunks WHERE document_id = ?", (doc_id,))
@@ -537,7 +555,7 @@ class DBManager:
             cur = conn.execute(
                 """
                 INSERT INTO generated_outputs (user_id, session_id, output_type, title, content, file_path, metadata)
-                VALUES (?, ?, ?, ?, ?, ?, ?)
+                VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING id
                 """,
                 (
                     owner_id,
@@ -549,8 +567,7 @@ class DBManager:
                     json.dumps(metadata or {}),
                 ),
             )
-            conn.commit()
-            return int(cur.lastrowid)
+            return int(cur.fetchone()[0])
 
     def list_agent_logs(self, owner_id: str, limit: int = 100) -> List[Dict[str, Any]]:
         with self.get_connection() as conn:
@@ -630,7 +647,7 @@ class DBManager:
     # Settings APIs
     def save_setting(self, key: str, value: str) -> None:
         with self.get_connection() as conn:
-            conn.execute("INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)", (key, value))
+            conn.execute("INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT (key) DO UPDATE SET value=excluded.value", (key, value))
             conn.commit()
 
     def get_setting(self, key: str, default: str = "") -> str:

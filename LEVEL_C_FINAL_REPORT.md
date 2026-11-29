@@ -25,3 +25,7 @@ The authenticated k6 profile covers frozen-corpus retrieval, extraction QA, asyn
 Level C still requires the authorized private staging instance and actual identity provider configuration, approved traffic and monitoring windows, the persistent store and backup destination, rollback permissions and the named release approver. These dependencies gate hosted evidence. Prior local security and recovery evidence was retained.
 
 The [FastAPI migration audit](docs/upgrade/FASTAPI_MIGRATION.md) compares 69 existing operations and the SQLite schema with the recovered Flask reference. The [loopback benchmark](research/benchmarks/FLASK_VS_FASTAPI.md) and [Render instructions](RENDER_DEPLOYMENT.md) record the scope of verification. Container builds and hosted enforcement remain pending.
+
+### PostgreSQL continuation
+
+A disposable PostgreSQL 16 and pgvector instance passed Alembic initialization, two identical imports of a consistent SQLite fixture, preserved session and ownership checks, transaction rollback, real Lab indexing, full-text retrieval, and exact and HNSW vector lifecycle checks. The Compose PostgreSQL overlay and GitHub Actions PostgreSQL service are prepared. Production binary storage, hosted database and identity-provider rehearsals, image and Compose execution, and public release authorization remain open. [Database migration](docs/upgrade/DATABASE_MIGRATION.md)

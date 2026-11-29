@@ -71,3 +71,6 @@ Earlier rows describe their original milestone evidence. The following statuses 
 | Private checkpoint restoration | PASS | Existing dataset v13 restored with 163 SHA-256 matches, including all three trained DeBERTa checkpoints. |
 | Level B primary scientific validation | BLOCKED_EXTERNAL | Independent human judgments, three-class gold including insufficient evidence, and representative full-corpus validation are still required. See [Level B report](../../LEVEL_B_FINAL_REPORT.md). |
 | Level C full production operation | BLOCKED_EXTERNAL | Authorized hosted staging, container verification, identity provider, durable database and storage, representative load, monitoring, rollback and release approval. |
+
+| PostgreSQL profile and copied database migration | PASS | Disposable PostgreSQL 16 with pgvector passed Alembic, idempotent SQLite copy, rollback, old sessions, tenant scope, Lab indexing, full-text, exact and HNSW retrieval and vector deletion. [Database migration](DATABASE_MIGRATION.md) |
+| PostgreSQL Compose and hosted provider verification | BLOCKED_EXTERNAL | Requires Docker-capable CI and authorized database, binary storage, TLS and deployment configuration. |

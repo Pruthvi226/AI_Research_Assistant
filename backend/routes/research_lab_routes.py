@@ -6,6 +6,7 @@ import json
 import re
 
 from http_transport import g, jsonify, request, send_file
+from pydantic import ValidationError
 
 from research_lab.retrieval import handle, ranked_hits, retrieve
 from research_lab.live_inference import LiveInference, configured
@@ -61,7 +62,7 @@ def register_research_lab_routes(app, database_provider, jobs_provider=None, upl
         return path
 
     def assets(document, owner):
-        return figure_folder(Path(database_provider().db_path).parent, owner, document)
+        return figure_folder(database_provider().asset_root, owner, document)
 
     @app.route(prefix + "/documents/<document>/figures", methods=["GET", "POST"])
     @endpoint
@@ -244,5 +245,66 @@ def register_research_lab_routes(app, database_provider, jobs_provider=None, upl
         response.headers["Content-Disposition"] = 'attachment; filename="research-run.json"'
         response.headers["X-Artifact-Checksum"] = result["checksum"]
         return response
+
+    def postgres_connection(semantic=False):
+        database = database_provider()
+        if not database.postgres or (semantic and os.environ.get("VECTOR_BACKEND", "bm25") != "pgvector"):
+            raise LabError("The PostgreSQL search profile is disabled.", "lab_unavailable", 503)
+        return database.get_connection()
+
+    @app.post(prefix + "/vectors")
+    @endpoint
+    def save_vector():
+        from research_lab.postgres_search import Embedding, put
+
+        try:
+            item = Embedding.model_validate(body())
+            with postgres_connection(semantic=True) as connection:
+                put(connection, g.user_id, item)
+        except (ValidationError, ValueError):
+            return api_error("Invalid embedding metadata or vector.", 400, "invalid_embedding")
+        except LookupError:
+            return api_error("Document not found.", 404, "lab_not_found")
+        return jsonify(status="stored"), 201
+
+    @app.post(prefix + "/vectors/search")
+    @endpoint
+    def search_vectors():
+        from research_lab.postgres_search import VectorQuery, search
+
+        try:
+            query = VectorQuery.model_validate(body())
+            with postgres_connection(semantic=True) as connection:
+                hits = search(connection, g.user_id, query)
+        except (ValidationError, ValueError):
+            return api_error("Invalid vector search request.", 400, "invalid_embedding")
+        return jsonify(hits=hits, mode="pgvector", method=query.method, metric=query.metric)
+
+    @app.post(prefix + "/vectors/delete")
+    @endpoint
+    def delete_vector():
+        from research_lab.postgres_search import EmbeddingKey, delete
+
+        try:
+            item = EmbeddingKey.model_validate(body())
+            with postgres_connection(semantic=True) as connection:
+                deleted = delete(connection, g.user_id, item)
+        except ValidationError:
+            return api_error("Invalid embedding key.", 400, "invalid_embedding")
+        if not deleted:
+            return api_error("Embedding not found.", 404, "lab_not_found")
+        return jsonify(status="deleted")
+
+    @app.post(prefix + "/retrieve/full-text")
+    @endpoint
+    def postgres_text():
+        from research_lab.postgres_search import full_text
+
+        data = body()
+        query = text(data.get("query"), "query", 4000)
+        top_k = integer(data.get("top_k", 5), "top_k", 1, 100)
+        with postgres_connection() as connection:
+            hits = full_text(connection, g.user_id, query, top_k)
+        return jsonify(hits=hits, mode="postgres_full_text")
 
     return live_inference.warm_up
