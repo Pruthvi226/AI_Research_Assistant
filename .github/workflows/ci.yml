@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [main, master, 'upgrade/**']
+    branches: [main, master, 'upgrade/**', 'continuation/**']
   pull_request:
-    branches: [main, master, 'upgrade/**']
+    branches: [main, master, 'upgrade/**', 'continuation/**']
 
 jobs:
   backend:
@@ -20,7 +20,7 @@ jobs:
           GEMINI_API_KEY: ''
           DATA_FOLDER: /tmp/scientia-ci
         run: |
-          pip install -r backend/requirements_docker.txt
+          pip install -r backend/requirements_docker.lock.txt httpx
           python scripts/verify_backend.py --smoke
 
   frontend:
@@ -57,7 +57,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install isolated API dependencies
-        run: python -m pip install -r ../backend/requirements_docker.txt
+        run: python -m pip install -r ../backend/requirements_docker.lock.txt
       - name: Connected production browser and accessibility checks
         env:
           CI: 'true'
@@ -147,6 +147,17 @@ jobs:
           assert status == 200 and result["hits"][0]["document_id"] == "compose-test"
           print("CPU Compose, reverse-proxy authentication, and durable worker retrieval passed.")
           PY
+      - name: Verify the lightweight image under Render free-instance limits
+        run: |
+          docker run -d --name scientia-render-smoke --cpus=0.1 --memory=512m \
+            -p 127.0.0.1:5012:5000 -e HOSTING_TIER=render-free -e STORAGE_MODE=ephemeral \
+            -e API_MAX_CONCURRENT_REQUESTS=2 -e JOB_WORKERS=1 scientia-api:local
+          trap 'docker logs scientia-render-smoke; docker rm -f scientia-render-smoke' EXIT
+          curl --fail --silent --show-error --retry 30 --retry-all-errors --retry-delay 2 \
+            http://127.0.0.1:5012/api/system/readiness
+          docker exec scientia-render-smoke python -c 'import importlib.util as u; assert not any(u.find_spec(p) for p in ("torch", "transformers", "flask", "waitress"))'
+          docker image inspect scientia-api:local --format '{{.Size}}'
+          docker stats --no-stream scientia-render-smoke
       - name: Show container diagnostics on failure
         if: failure()
         run: docker compose ps --all

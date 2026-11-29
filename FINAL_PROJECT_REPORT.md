@@ -53,3 +53,9 @@ The original weights, exact configurations, split and calibration manifests, and
 | Production environment | Authorize a named staging target and approve deployment and data access. Supply representative hosted workloads, configured identity and retention policies, monitoring access, security sign-off, and an operator-approved rollback rehearsal. | Level C blocked. |
 
 Private Kaggle version 10 retains the authorized step-2 checkpoint, closure report, portfolio guide and recovery audit. All 86 files matched their SHA-256 digests after download. [Private checkpoint dataset](https://www.kaggle.com/datasets/pandugapruthviraj/scientia-ai-checkpoints) See the [current checkpoint version](RECOVERY_MANIFEST.json). Unapproved models remain off by default. Future work requires the external inputs above. The Level A candidate is the project closure deliverable.
+
+## FastAPI continuation release
+
+The version 13 checkpoint recovered the continuation source, research evidence and three DeBERTa checkpoints. The FastAPI service preserves the existing API paths, SQLite records, opaque bearer sessions, research and frontend workflows. The independent Flask reference remains suitable for rollback. Release checks reproduced the API inventory, copied-database authentication and tenancy, connected browser scenarios, and keyless BM25 workflow comparisons. The Render Blueprint passed published schema validation. Docker execution and hosted GitHub CI require a Docker-capable runner with authenticated repository access. Live production requires separate approval and operational evidence.
+
+[Migration and release evidence](docs/upgrade/FASTAPI_MIGRATION.md) · [Research findings](LEVEL_B_FINAL_REPORT.md) · [Hosting status](LEVEL_C_FINAL_REPORT.md) · [Render setup](RENDER_DEPLOYMENT.md)

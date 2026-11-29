@@ -1,4 +1,4 @@
-// Run only against an authorized staging environment, using a disposable tenant and PDF.
+// Use an authorized staging environment or an explicitly enabled loopback test, with a disposable tenant and PDF.
 import http from 'k6/http';
 import { sleep } from 'k6';
 import { Rate, Trend } from 'k6/metrics';
@@ -10,8 +10,10 @@ const question = __ENV.SCIENTIA_QUESTION;
 const phase = __ENV.SCIENTIA_PHASE;
 const mode = __ENV.SCIENTIA_MODEL_MODE || 'default';
 
-if (!/^https:\/\/[^/@?#]+$/.test(origin) || !token || !version || !question) {
-  throw new Error('Configure the staging HTTPS origin, token, corpus version, and fixture question.');
+const secureStaging = /^https:\/\/[^/@?#]+$/.test(origin);
+const loopbackTest = __ENV.SCIENTIA_ALLOW_LOCAL_HTTP === '1' && /^http:\/\/127\.0\.0\.1:\d+$/.test(origin);
+if ((!secureStaging && !loopbackTest) || !token || !version || !question) {
+  throw new Error('Configure an authorized origin, token, corpus version, and fixture question.');
 }
 if (!['cold', 'warm'].includes(phase) || !['default', 'experimental'].includes(mode)) {
   throw new Error('Choose cold or warm and default or experimental.');

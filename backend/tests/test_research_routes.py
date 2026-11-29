@@ -1,6 +1,7 @@
+from fastapi.testclient import TestClient
 import unittest
 from unittest.mock import Mock, patch
-from flask import Flask
+import app as module
 from routes.research_routes import register_research_routes
 from services.research_service import normalize, paper_by_doi
 from gemini_engine import GeminiProviderError
@@ -10,9 +11,17 @@ class ResearchRoutesTest(unittest.TestCase):
     def setUp(self):
         self.engine = Mock(is_available=True)
         self.engine.generate_text.return_value = 'Evidence-backed analysis [1].'
-        app = Flask(__name__)
-        register_research_routes(app, lambda: self.engine)
-        self.client = app.test_client()
+        auth = patch.object(module, 'enforce_user_auth', return_value=None)
+        auth.start()
+        self.addCleanup(auth.stop)
+        from fastapi import FastAPI
+        from http_transport import ServiceRouter
+        test_app = FastAPI()
+        test_app.middleware("http")(module.operational_request)
+        router = ServiceRouter()
+        register_research_routes(router, lambda: self.engine)
+        test_app.include_router(router)
+        self.client = TestClient(test_app)
 
     def test_question_validation_rejects_wrong_types_and_excess_history(self):
         for data in ([], {'question': 9}, {'question': 'x'}, {'question': 'a' * 4001}, {'question': 'valid', 'history': [None] * 11}):
@@ -23,7 +32,7 @@ class ResearchRoutesTest(unittest.TestCase):
         self.engine.is_available = False
         response = self.client.post('/api/research/answer', json={'question': 'retrieval augmented generation'})
         self.assertEqual(503, response.status_code)
-        self.assertNotIn('response', response.get_json())
+        self.assertNotIn('response', response.json())
 
     @patch('routes.research_routes.search_papers')
     def test_answer_uses_server_retrieved_sources_and_follow_up_context(self, search):
@@ -33,7 +42,7 @@ class ResearchRoutesTest(unittest.TestCase):
             'history': [{'role': 'user', 'content': 'retrieval augmented generation'}],
         })
         self.assertEqual(200, response.status_code)
-        self.assertEqual(search.return_value, response.get_json()['sources'])
+        self.assertEqual(search.return_value, response.json()['sources'])
         self.assertIn('retrieval augmented generation', search.call_args.args[0])
         self.assertNotIn('UNTRUSTED CLIENT RESULT', self.engine.generate_text.call_args.args[0])
 
@@ -58,14 +67,14 @@ class ResearchRoutesTest(unittest.TestCase):
         self.engine.generate_text.side_effect = ValueError('private-provider-secret')
         response = self.client.post('/api/research/answer', json={'question': 'a valid question'})
         self.assertEqual(502, response.status_code)
-        self.assertNotIn('private-provider-secret', response.get_data(as_text=True))
+        self.assertNotIn('private-provider-secret', response.text)
 
     @patch('routes.research_routes.search_papers', return_value=[{'title': 'Real paper'}])
     def test_quota_errors_keep_actionable_public_status_and_code(self, search):
         self.engine.generate_text.side_effect = GeminiProviderError('Gemini quota is exhausted.', 'ai_rate_limited', 429)
         response = self.client.post('/api/research/answer', json={'question': 'a valid question'})
         self.assertEqual(429, response.status_code)
-        self.assertEqual('ai_rate_limited', response.get_json()['code'])
+        self.assertEqual('ai_rate_limited', response.json()['code'])
 
 
 class ResearchMetadataTest(unittest.TestCase):

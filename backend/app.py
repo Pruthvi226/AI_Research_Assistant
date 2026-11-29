@@ -5,15 +5,28 @@ import time
 import json
 import re
 import threading
+import shutil
 from functools import wraps
 from pathlib import Path
-from flask import Flask, jsonify, request, send_file, send_from_directory, g
-from flask_cors import CORS
-from werkzeug.exceptions import HTTPException
+from contextlib import asynccontextmanager
+from http import HTTPStatus
+
+from anyio import CapacityLimiter, WouldBlock, fail_after, to_thread
+from fastapi import FastAPI, Request
+from pydantic import ValidationError
+from starlette.exceptions import HTTPException
+from starlette.middleware.cors import CORSMiddleware
+from starlette.requests import ClientDisconnect
+from starlette.responses import Response, StreamingResponse
+from starlette.routing import Match
+from http_transport import (
+    PUBLIC_PATHS, QueryFields, ServiceRouter, bind_request, g, jsonify, request,
+    request_context, send_file, send_from_directory, state_context, to_response,
+)
 from werkzeug.utils import secure_filename
 
 from config import (
-    FlaskConfig,
+    RuntimeConfig,
     UPLOAD_FOLDER,
     AUDIO_FOLDER,
     GENERATED_CODE_FOLDER,
@@ -69,12 +82,31 @@ from utils.artifacts import (
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
-# Initialize Flask
-app = Flask(__name__)
-app.config.from_object(FlaskConfig)
+@asynccontextmanager
+async def lifespan(application):
+    global job_manager
+    previous_manager = job_manager
+    job_manager = make_job_manager()
+    try:
+        if os.environ.get("LAB_LIVE_STARTUP_WARMUP") == "1":
+            await to_thread.run_sync(warm_lab_inference)
+        yield
+    finally:
+        await to_thread.run_sync(job_manager.shutdown)
+        job_manager = previous_manager
 
-# Enable CORS (support all localhost frontend origins)
-CORS(app, origins=FlaskConfig.CORS_ORIGINS)
+
+production = RuntimeConfig.ENVIRONMENT.lower() == "production"
+app = FastAPI(
+    title=RuntimeConfig.APP_NAME,
+    version=RuntimeConfig.APP_VERSION,
+    lifespan=lifespan,
+    docs_url=None if production else "/docs",
+    redoc_url=None if production else "/redoc",
+    openapi_url=None if production else "/openapi.json",
+    redirect_slashes=False,
+)
+routes = ServiceRouter()
 
 # Ensure directories exist
 UPLOAD_FOLDER.mkdir(parents=True, exist_ok=True)
@@ -83,7 +115,7 @@ GENERATED_MARKDOWN_FOLDER.mkdir(parents=True, exist_ok=True)
 
 # Initialize database
 db = DBManager()
-auth_service = register_auth_routes(app, db)
+auth_service = register_auth_routes(routes, db)
 _gemini_cache = {"key": None, "engine": None}
 _active_index_key = None
 _retrieval_lock = threading.RLock()
@@ -104,31 +136,34 @@ embedding_engine = EmbeddingEngine()
 summarizer = PaperSummarizer()
 insights_engine = ResearchInsightsEngine()
 qa_engine = QAEngine(embedding_engine)
-job_manager = JobManager(
-    max_workers=FlaskConfig.JOB_WORKERS,
-    max_retained_jobs=FlaskConfig.JOB_RETENTION_LIMIT,
-    max_in_flight=FlaskConfig.JOB_MAX_IN_FLIGHT,
-)
+def make_job_manager():
+    return JobManager(
+        max_workers=RuntimeConfig.JOB_WORKERS,
+        max_retained_jobs=RuntimeConfig.JOB_RETENTION_LIMIT,
+        max_in_flight=RuntimeConfig.JOB_MAX_IN_FLIGHT,
+    )
+
+
+job_manager = make_job_manager()
+request_capacity = CapacityLimiter(RuntimeConfig.API_MAX_CONCURRENT_REQUESTS)
 rate_limiter = SlidingWindowRateLimiter(
-    limit=FlaskConfig.RATE_LIMIT_PER_MINUTE,
-    window_seconds=FlaskConfig.RATE_LIMIT_WINDOW_SECONDS,
+    limit=RuntimeConfig.RATE_LIMIT_PER_MINUTE,
+    window_seconds=RuntimeConfig.RATE_LIMIT_WINDOW_SECONDS,
 )
 auth_rate_limiter = SlidingWindowRateLimiter(
-    limit=FlaskConfig.AUTH_RATE_LIMIT_PER_MINUTE,
-    window_seconds=FlaskConfig.RATE_LIMIT_WINDOW_SECONDS,
+    limit=RuntimeConfig.AUTH_RATE_LIMIT_PER_MINUTE,
+    window_seconds=RuntimeConfig.RATE_LIMIT_WINDOW_SECONDS,
 )
 
 for env_warning in validate_runtime_environment():
     logger.warning(env_warning)
 
 
-@app.before_request
 def start_request_context():
-    g.request_id = request.headers.get(FlaskConfig.REQUEST_ID_HEADER) or str(uuid.uuid4())
+    g.request_id = request.headers.get(RuntimeConfig.REQUEST_ID_HEADER) or str(uuid.uuid4())
     g.request_started_at = time.perf_counter()
 
 
-@app.before_request
 def enforce_user_auth():
     if request.method == "OPTIONS":
         return None
@@ -137,14 +172,7 @@ def enforce_user_auth():
         if not auth_rate_limiter.check(request.remote_addr or "local"):
             return api_error("Too many sign-in attempts. Please wait before retrying.", 429, "auth_rate_limited")
         return None
-    if path in {
-        "/health",
-        "/api/health",
-        "/api/system/health",
-        "/api/system/readiness",
-        "/api/auth/register",
-        "/api/auth/login",
-    }:
+    if path in PUBLIC_PATHS:
         return None
     authorization = request.headers.get("Authorization", "")
     scheme, _, token = authorization.partition(" ")
@@ -159,7 +187,6 @@ def enforce_user_auth():
     return None
 
 
-@app.before_request
 def enforce_api_rate_limit():
     if request.method == 'OPTIONS':
         return None
@@ -169,28 +196,29 @@ def enforce_api_rate_limit():
             return api_error("Too many requests. Please wait a moment and retry.", 429, "rate_limited")
 
 
-@app.before_request
 def validate_json_payload():
     if request.method in {'POST', 'PUT', 'PATCH'} and request.is_json:
         data = request.get_json(silent=True)
         if not isinstance(data, dict):
             return api_error('Provide a valid JSON object.', 400, 'invalid_payload')
-        for name in ('question', 'query', 'message', 'session_id', 'document_id', 'agent', 'equation', 'topic', 'prompt'):
-            if name in data and (not isinstance(data[name], str) or len(data[name]) > 4000):
-                return api_error(f'{name} must be a string up to 4000 characters.', 400, 'invalid_payload')
+        try:
+            QueryFields.model_validate(data)
+        except ValidationError as exc:
+            name = exc.errors()[0]["loc"][0]
+            return api_error(f'{name} must be a string up to 4000 characters.', 400, 'invalid_payload')
 
 
-@app.after_request
 def attach_operational_headers(response):
-    if FlaskConfig.SECURITY_HEADERS_ENABLED:
+    if RuntimeConfig.SECURITY_HEADERS_ENABLED:
         response.headers.setdefault("X-Content-Type-Options", "nosniff")
         response.headers.setdefault("X-Frame-Options", "DENY")
         response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
         response.headers.setdefault("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
+        docs_inline_script = " 'unsafe-inline'" if not production and request.path in {"/docs", "/docs/oauth2-redirect"} else ""
         response.headers.setdefault(
             "Content-Security-Policy",
             "default-src 'self'; "
-            "script-src 'self' https://cdn.jsdelivr.net; "
+            f"script-src 'self'{docs_inline_script} https://cdn.jsdelivr.net; "
             "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; "
             "font-src 'self' https://fonts.gstatic.com; "
             "img-src 'self' data: blob:; "
@@ -198,28 +226,87 @@ def attach_operational_headers(response):
             "connect-src 'self' http://localhost:5000 http://127.0.0.1:5000; "
             "frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
         )
-        if FlaskConfig.ENVIRONMENT.lower() == "production":
+        if RuntimeConfig.ENVIRONMENT.lower() == "production":
             response.headers.setdefault("Strict-Transport-Security", "max-age=31536000; includeSubDomains")
     request_id = getattr(g, "request_id", "")
     if request_id:
-        response.headers[FlaskConfig.REQUEST_ID_HEADER] = request_id
+        response.headers[RuntimeConfig.REQUEST_ID_HEADER] = request_id
     started_at = getattr(g, "request_started_at", None)
     if started_at is not None:
         response.headers["X-Response-Time-ms"] = str(round((time.perf_counter() - started_at) * 1000, 2))
     return response
 
 
-@app.errorhandler(HTTPException)
 def handle_http_exception(exc):
-    return api_error(
-        exc.description or exc.name,
-        exc.code or 500,
-        exc.name.lower().replace(" ", "_"),
+    status = HTTPStatus(exc.status_code)
+    response = to_response(api_error(
+        str(exc.detail),
+        status.value,
+        status.phrase.lower().replace(" ", "_"),
         {"request_id": getattr(g, "request_id", "")},
-    )
+    ))
+    if exc.headers:
+        response.headers.update(exc.headers)
+    return response
 
 
-@app.errorhandler(Exception)
+@app.exception_handler(HTTPException)
+async def framework_http_error(raw, exc):
+    return handle_http_exception(exc)
+
+
+@app.middleware("http")
+async def operational_request(raw: Request, call_next):
+    data, request_token, state_token = bind_request(raw)
+    acquired = False
+    try:
+        start_request_context()
+        if raw.method == "OPTIONS":
+            methods = {
+                method for route in routes.routes
+                if route.matches(raw.scope)[0] != Match.NONE
+                for method in route.methods
+            }
+            if not methods:
+                raise HTTPException(404, "Not Found")
+            return attach_operational_headers(Response(headers={"Allow": ", ".join(sorted(methods | {"OPTIONS"}))}))
+        try:
+            request_capacity.acquire_nowait()
+            acquired = True
+        except WouldBlock:
+            raise HTTPException(503, "Server is busy. Please retry.", headers={"Retry-After": "1"})
+        error = await to_thread.run_sync(enforce_user_auth) or enforce_api_rate_limit()
+        if error is None and raw.method in {"POST", "PUT", "PATCH"}:
+            limit = RuntimeConfig.MAX_CONTENT_LENGTH
+            if raw.url.path.startswith("/api/v2/lab/"):
+                limit = min(limit, 4 * 1024 * 1024)
+            try:
+                with fail_after(RuntimeConfig.BODY_READ_TIMEOUT_SECONDS):
+                    await data.load(limit)
+            except TimeoutError as exc:
+                raise HTTPException(408, "Request body read timed out.") from exc
+            error = validate_json_payload()
+        response = to_response(error) if error is not None else await call_next(raw)
+    except HTTPException as exc:
+        response = handle_http_exception(exc)
+    except ClientDisconnect:
+        response = Response(status_code=499)
+    except Exception as exc:
+        response = to_response(handle_unexpected_exception(exc))
+    finally:
+        await data.close()
+        if acquired:
+            request_capacity.release()
+        # Header generation uses the per-request context below.
+        try:
+            if "response" in locals():
+                attach_operational_headers(response)
+        finally:
+            state_context.reset(state_token)
+            request_context.reset(request_token)
+    return response
+
+
 def handle_unexpected_exception(exc):
     logger.exception("Unhandled request failure", extra={"request_id": getattr(g, "request_id", "")})
     return api_error(
@@ -229,8 +316,13 @@ def handle_unexpected_exception(exc):
         {"request_id": getattr(g, "request_id", "")},
     )
 
+def save_upload(upload, path):
+    with Path(path).open("wb") as target:
+        shutil.copyfileobj(upload.file, target)
+
+
 def allowed_file(filename: str) -> bool:
-    return "." in filename and filename.rsplit(".", 1)[1].lower() in FlaskConfig.ALLOWED_EXTENSIONS
+    return "." in filename and filename.rsplit(".", 1)[1].lower() in RuntimeConfig.ALLOWED_EXTENSIONS
 
 def get_active_gemini_engine() -> GeminiEngine:
     """Build the shared provider from server-side environment configuration."""
@@ -393,7 +485,7 @@ def bounded_context(chunks: list) -> str:
     context_parts = []
     total = 0
     for chunk in chunks:
-        remaining = FlaskConfig.MAX_QA_CONTEXT_CHARS - total
+        remaining = RuntimeConfig.MAX_QA_CONTEXT_CHARS - total
         if remaining <= 0:
             break
         context_parts.append(chunk[:remaining])
@@ -493,7 +585,7 @@ def process_saved_pdf(filepath: Path, filename: str, save_name: str, owner_id: s
 
     if gemini.is_available:
         try:
-            insights = gemini.generate_summary_and_insights(full_text[:FlaskConfig.MAX_ANALYSIS_CHARS])
+            insights = gemini.generate_summary_and_insights(full_text[:RuntimeConfig.MAX_ANALYSIS_CHARS])
             response_payload = {
                 "session_id": session_id,
                 "filename": filename,
@@ -579,7 +671,7 @@ def process_saved_pdf(filepath: Path, filename: str, save_name: str, owner_id: s
     try:
         paper_agent_result = research_agent.run(
             query="summarize this paper",
-            document_text=full_text[:FlaskConfig.MAX_ANALYSIS_CHARS],
+            document_text=full_text[:RuntimeConfig.MAX_ANALYSIS_CHARS],
             filename=filename,
             summary=response_payload.get("summary", {}),
         )
@@ -661,7 +753,7 @@ system_health = SystemHealthService(
 # Endpoints
 # ---------------------------------------------------------------------------
 
-@app.route("/health", methods=["GET"])
+@routes.route("/health", methods=["GET"])
 def health():
     """API health status, dependencies, and active runtime configuration."""
     gemini = get_active_gemini_engine()
@@ -680,7 +772,7 @@ def health():
         "environment_warnings": validate_runtime_environment(),
     }), status_code
 
-@app.route("/upload", methods=["POST"])
+@routes.route("/upload", methods=["POST"])
 def upload():
     """
     Upload a research paper. Clean text, build FAISS local vector index,
@@ -703,7 +795,7 @@ def upload():
         base, ext = os.path.splitext(filename)
         save_name = f"{base}_{unique_id}{ext}"
         filepath = UPLOAD_FOLDER / save_name
-        file.save(str(filepath))
+        save_upload(file, filepath)
         timings["save_ms"] = round((time.perf_counter() - started_at) * 1000)
         with filepath.open("rb") as saved_pdf:
             header = saved_pdf.read(1024)
@@ -742,7 +834,7 @@ def upload():
         logger.error(f"Failed to process PDF: {e}")
         return jsonify({"error": f"Failed to process PDF: {str(e)}"}), 500
 
-@app.route("/ask", methods=["POST"])
+@routes.route("/ask", methods=["POST"])
 @serialized_retrieval
 def ask():
     """
@@ -842,7 +934,7 @@ def ask():
         }
     })
 
-@app.route("/history", methods=["GET"])
+@routes.route("/history", methods=["GET"])
 def history():
     """Get chat history logs for a session."""
     session_id = request.args.get("session_id", "").strip()
@@ -859,7 +951,7 @@ def history():
 # Dynamic Document Management & API Settings Endpoints
 # ---------------------------------------------------------------------------
 
-@app.route("/documents", methods=["GET"])
+@routes.route("/documents", methods=["GET"])
 def get_documents():
     """List all saved research documents."""
     try:
@@ -869,7 +961,7 @@ def get_documents():
         logger.error(f"Failed to list documents: {e}")
         return jsonify({"documents": []}), 500
 
-@app.route("/documents/<doc_id>", methods=["GET", "DELETE"])
+@routes.route("/documents/<doc_id>", methods=["GET", "DELETE"])
 @serialized_retrieval
 def manage_document(doc_id):
     """Get or delete a saved document by its ID."""
@@ -917,7 +1009,7 @@ def manage_document(doc_id):
         logger.error(f"Failed to fetch document: {e}")
         return jsonify({"error": str(e)}), 500
 
-@app.route("/settings", methods=["GET", "POST"])
+@routes.route("/settings", methods=["GET", "POST"])
 def manage_settings():
     """Expose provider readiness without permitting users to mutate shared secrets."""
     if request.method == "POST":
@@ -939,7 +1031,7 @@ def manage_settings():
         logger.error(f"Failed to load settings: {e}")
         return jsonify({"error": str(e)}), 500
 
-@app.route("/citation", methods=["GET"])
+@routes.route("/citation", methods=["GET"])
 def get_citation():
     """
     Lookup a specific citation number in a session, and fetch its scholarly abstract
@@ -983,8 +1075,8 @@ def get_citation():
         logger.error(f"Failed to fetch citation details: {e}")
         return jsonify({"error": str(e)}), 500
 
-@app.route("/synthesis", methods=["POST"])
-@app.route("/api/synthesis", methods=["POST"])
+@routes.route("/synthesis", methods=["POST"])
+@routes.route("/api/synthesis", methods=["POST"])
 def synthesize_documents():
     """
     Accepts a list of document IDs, fetches their metadata from SQLite,
@@ -1081,7 +1173,7 @@ def synthesize_documents():
         logger.error(f"Comparative synthesis failed: {e}")
         return jsonify({"error": f"Synthesis compilation failed: {str(e)}"}), 500
 
-@app.route("/podcast", methods=["POST"])
+@routes.route("/podcast", methods=["POST"])
 def create_podcast():
     """Generate a streamable audio overview for a research paper."""
     data = request.get_json() or {}
@@ -1120,7 +1212,7 @@ def create_podcast():
         logger.error(f"Failed to generate podcast: {e}")
         return jsonify({"error": str(e)}), 500
 
-@app.route("/podcast/<session_id>.mp3", methods=["GET"])
+@routes.route("/podcast/<session_id>.mp3", methods=["GET"])
 def stream_podcast(session_id):
     """Serve the synthesized podcast MP3 file directly."""
     filename = f"{session_id}_podcast.mp3"
@@ -1128,7 +1220,7 @@ def stream_podcast(session_id):
         return jsonify({"error": "Document not found"}), 404
     return send_from_directory(UPLOAD_FOLDER, filename, mimetype="audio/mpeg")
 
-@app.route("/synthesize_code", methods=["POST"])
+@routes.route("/synthesize_code", methods=["POST"])
 def synthesize_code():
     """Analyze document methodology and synthesize PyTorch code skeleton."""
     data = request.get_json() or {}
@@ -1225,7 +1317,7 @@ def _save_upload_file(file, allowed_extensions, prefix: str) -> Path:
     stem, ext = os.path.splitext(filename)
     save_name = f"{prefix}_{stem}_{str(uuid.uuid4())[:8]}{ext.lower()}"
     filepath = UPLOAD_FOLDER / save_name
-    file.save(str(filepath))
+    save_upload(file, filepath)
     return filepath
 
 
@@ -1601,44 +1693,44 @@ def api_generated_audio_handler(session_id):
     return send_from_directory(AUDIO_FOLDER, f"{session_id}.mp3", mimetype="audio/mpeg")
 
 
-@app.route("/api/health", methods=["GET"])
+@routes.route("/api/health", methods=["GET"])
 def api_health():
     return health()
 
 
-@app.route("/api/system/health", methods=["GET"])
+@routes.route("/api/system/health", methods=["GET"])
 def api_system_health():
     snapshot = system_health.snapshot()
     return jsonify(snapshot), 503 if snapshot["status"] == "down" else 200
 
 
-@app.route("/api/system/readiness", methods=["GET"])
+@routes.route("/api/system/readiness", methods=["GET"])
 def api_system_readiness():
     snapshot = system_health.readiness()
     return jsonify(snapshot), 200 if snapshot["ready"] else 503
 
 
-@app.route("/api/system/metrics", methods=["GET"])
+@routes.route("/api/system/metrics", methods=["GET"])
 def api_system_metrics():
     return jsonify(system_health.metrics())
 
 
-@app.route("/api/settings", methods=["GET", "POST"])
+@routes.route("/api/settings", methods=["GET", "POST"])
 def api_settings():
     return manage_settings()
 
 
-@app.route("/api/documents", methods=["GET"])
+@routes.route("/api/documents", methods=["GET"])
 def api_documents():
     return get_documents()
 
 
-@app.route("/api/documents/<doc_id>", methods=["GET", "DELETE"])
+@routes.route("/api/documents/<doc_id>", methods=["GET", "DELETE"])
 def api_manage_document(doc_id):
     return manage_document(doc_id)
 
 
-@app.get('/api/documents/<doc_id>/file')
+@routes.get('/api/documents/<doc_id>/file')
 def api_document_file(doc_id):
     doc = db.get_document(doc_id, g.user_id)
     if not doc:
@@ -1649,7 +1741,7 @@ def api_document_file(doc_id):
     return send_file(path, mimetype='application/pdf', download_name=doc['filename'], as_attachment=False)
 
 
-@app.route("/api/agent-logs", methods=["GET"])
+@routes.route("/api/agent-logs", methods=["GET"])
 def api_agent_logs():
     limit = request.args.get("limit", "100")
     try:
@@ -1659,7 +1751,7 @@ def api_agent_logs():
     return jsonify({"agent_logs": db.list_agent_logs(g.user_id, limit=limit_int)})
 
 
-@app.route("/api/generated-outputs", methods=["GET"])
+@routes.route("/api/generated-outputs", methods=["GET"])
 def api_generated_outputs():
     limit = request.args.get("limit", "100")
     try:
@@ -1669,16 +1761,16 @@ def api_generated_outputs():
     return jsonify({"generated_outputs": db.list_generated_outputs(g.user_id, limit=limit_int)})
 
 
-@app.route("/api/generated-outputs/<int:output_id>", methods=["GET"])
-def api_generated_output_detail(output_id):
+@routes.route("/api/generated-outputs/<int:output_id>", methods=["GET"])
+def api_generated_output_detail(output_id: int):
     output = db.get_generated_output(output_id, g.user_id)
     if not output:
         return jsonify({"error": "Generated output not found"}), 404
     return jsonify({"generated_output": output})
 
 
-@app.route("/api/generated-outputs/<int:output_id>/download", methods=["GET"])
-def api_generated_output_download(output_id):
+@routes.route("/api/generated-outputs/<int:output_id>/download", methods=["GET"])
+def api_generated_output_download(output_id: int):
     output = db.get_generated_output(output_id, g.user_id)
     if not output:
         return jsonify({"error": "Generated output not found"}), 404
@@ -1711,12 +1803,12 @@ def api_generated_output_download(output_id):
         if not Path(fallback_name).suffix:
             fallback_name = f"{fallback_name}.md"
 
-    response = app.response_class(output.get("content") or "", mimetype=mimetype)
+    response = Response(output.get("content") or "", media_type=mimetype)
     response.headers["Content-Disposition"] = f'attachment; filename="{fallback_name}"'
     return response
 
 
-@app.route("/api/jobs", methods=["GET"])
+@routes.route("/api/jobs", methods=["GET"])
 def api_jobs():
     limit = request.args.get("limit", "50")
     try:
@@ -1726,7 +1818,7 @@ def api_jobs():
     return jsonify({"jobs": job_manager.list(owner_id=g.user_id, limit=limit_int)})
 
 
-@app.route("/api/jobs/<job_id>", methods=["GET"])
+@routes.route("/api/jobs/<job_id>", methods=["GET"])
 def api_job_detail(job_id):
     job = job_manager.get(job_id, owner_id=g.user_id)
     if not job:
@@ -1734,7 +1826,7 @@ def api_job_detail(job_id):
     return jsonify({"job": job})
 
 
-@app.route("/api/documents/<doc_id>/export/markdown", methods=["GET"])
+@routes.route("/api/documents/<doc_id>/export/markdown", methods=["GET"])
 def api_export_document_markdown(doc_id):
     doc = db.get_document(doc_id, g.user_id)
     if not doc:
@@ -1757,7 +1849,7 @@ def api_export_document_markdown(doc_id):
     return response
 
 
-@app.route("/api/documents/<doc_id>/export/briefing.pdf", methods=["GET"])
+@routes.route("/api/documents/<doc_id>/export/briefing.pdf", methods=["GET"])
 def api_export_document_briefing_pdf(doc_id):
     doc = db.get_document(doc_id, g.user_id)
     if not doc:
@@ -1802,15 +1894,62 @@ def api_export_document_briefing_pdf(doc_id):
     return response
 
 
-register_chat_routes(app, {"chat": api_chat_handler, "history": history})
-register_upload_routes(app, {"upload_pdf": api_upload_pdf_handler, "upload_image": api_upload_image_handler})
-register_equation_routes(app, {"equation": api_equation_handler})
-register_code_routes(app, {"code": api_code_handler})
-register_citation_routes(app, {"citations": api_citations_handler})
-register_github_routes(app, {"github": api_github_handler})
-register_podcast_routes(app, {"podcast": api_podcast_handler, "generated_audio": api_generated_audio_handler})
-register_research_routes(app, get_active_gemini_engine)
-register_research_lab_routes(app, lambda: db, lambda: job_manager, lambda: UPLOAD_FOLDER)
+register_chat_routes(routes, {"chat": api_chat_handler, "history": history})
+register_upload_routes(routes, {"upload_pdf": api_upload_pdf_handler, "upload_image": api_upload_image_handler})
+register_equation_routes(routes, {"equation": api_equation_handler})
+register_code_routes(routes, {"code": api_code_handler})
+register_citation_routes(routes, {"citations": api_citations_handler})
+register_github_routes(routes, {"github": api_github_handler})
+register_podcast_routes(routes, {"podcast": api_podcast_handler, "generated_audio": api_generated_audio_handler})
+register_research_routes(routes, get_active_gemini_engine)
+warm_lab_inference = register_research_lab_routes(routes, lambda: db, lambda: job_manager, lambda: UPLOAD_FOLDER)
+
+@routes.get("/api/jobs/<job_id>/events")
+def job_events(job_id: str):
+    owner = g.user_id
+    manager = job_manager
+    first = manager.get(job_id, owner_id=owner)
+    if first is None:
+        return jsonify({"error": "Job not found"}), 404
+
+    async def progress():
+        from anyio import sleep
+
+        job = first
+        for attempt in range(120):
+            yield f"event: status\ndata: {json.dumps(job)}\n\n"
+            if job["status"] in manager.TERMINAL_STATUSES:
+                return
+            await sleep(1)
+            job = await to_thread.run_sync(lambda: manager.get(job_id, owner_id=owner))
+            if job is None:
+                return
+
+    return StreamingResponse(progress(), media_type="text/event-stream", headers={"Cache-Control": "no-store", "X-Accel-Buffering": "no"})
+
+
+app.include_router(routes)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=RuntimeConfig.CORS_ORIGINS,
+    allow_methods=["GET", "HEAD", "POST", "DELETE", "OPTIONS"],
+    allow_headers=["Authorization", "Content-Type", RuntimeConfig.REQUEST_ID_HEADER],
+)
+
+native_openapi = app.openapi
+
+
+def documented_openapi():
+    schema = native_openapi()
+    schema.setdefault("components", {}).setdefault("securitySchemes", {})["SessionBearer"] = {
+        "type": "http", "scheme": "bearer",
+        "description": "Opaque session token from /api/auth/login or /api/auth/register.",
+    }
+    return schema
+
+
+app.openapi = documented_openapi
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=FlaskConfig.DEBUG)
+    from start import main
+    main()

@@ -7,7 +7,7 @@ Render free service is durable or ready for sensitive production research.
 ## Current Runtime
 
 - Frontend: React static build served by Nginx.
-- Backend: Flask served by Waitress.
+- Backend: FastAPI served by Uvicorn.
 - Persistence: SQLite WAL; Docker Compose uses a named volume. The Render free
   configuration below is explicitly ephemeral.
 - Retrieval: CPU-light hybrid BM25 with bounded research-domain term expansion by default; optional dense FAISS/sentence-transformer embeddings are not enabled on Render Free.
@@ -90,7 +90,7 @@ Every response includes `X-Request-ID` and `X-Response-Time-ms`. Propagate `X-Re
 
 The Pages workflow reads the non-secret repository variable
 `REACT_APP_API_URL` at build time. Set it to the HTTPS origin of the authorized
-Flask service (for example, `https://your-service.onrender.com`) and set backend
+FastAPI service (for example, `https://your-service.onrender.com`) and set backend
 `CORS_ORIGINS` to the Pages origin (for example,
 `https://your-account.github.io`). The frontend variable is public configuration,
 not a place for API keys or bearer tokens. The Pages workflow builds and

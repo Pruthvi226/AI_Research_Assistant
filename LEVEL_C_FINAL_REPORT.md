@@ -1,6 +1,6 @@
 # Level C production readiness
 
-**Decision — Level C remains open.** The authorized staging location, actual identity provider, representative hosted load, operational approval and production release approval are outstanding. The continuation retains the Flask, React, Compose and Nginx architecture and CPU lexical defaults.
+**Decision — Level C remains open.** The authorized staging location, actual identity provider, representative hosted load, operational approval and production release approval are outstanding. The continuation serves the React workspace through FastAPI and Uvicorn. Compose, Nginx and CPU lexical defaults remain available.
 
 | Workstream | Verified evidence | Outstanding verification |
 | --- | --- | --- |
@@ -23,3 +23,5 @@ The dependency checks used `pip-audit --path <runtime-dependencies> --format jso
 The authenticated k6 profile covers frozen-corpus retrieval, extraction QA, asynchronous PDF processing and deletion, and optional experimental retrieval with tagged fallback measurements. JavaScript syntax and both k6 v2.4.0 scenario configurations passed local inspection. It requires an approved HTTPS origin, an indexed disposable tenant and short-lived bearer token, an approved authored PDF, and a host metrics collector. Cold and warm runs remain pending those resources. Production claim verification is unavailable as a serving workload. [Hosted workload procedure](docs/upgrade/staging/README.md) · [k6 workload](scripts/staging_load.js)
 
 Level C still requires the authorized private staging instance and actual identity provider configuration, approved traffic and monitoring windows, the persistent store and backup destination, rollback permissions and the named release approver. These dependencies gate hosted evidence. Prior local security and recovery evidence was retained.
+
+The [FastAPI migration audit](docs/upgrade/FASTAPI_MIGRATION.md) compares 69 existing operations and the SQLite schema with the recovered Flask reference. The [loopback benchmark](research/benchmarks/FLASK_VS_FASTAPI.md) and [Render instructions](RENDER_DEPLOYMENT.md) record the scope of verification. Container builds and hosted enforcement remain pending.

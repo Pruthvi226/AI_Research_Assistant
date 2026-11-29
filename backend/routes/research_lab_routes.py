@@ -5,7 +5,7 @@ from pathlib import Path
 import json
 import re
 
-from flask import g, jsonify, request, send_file
+from http_transport import g, jsonify, request, send_file
 
 from research_lab.retrieval import handle, ranked_hits, retrieve
 from research_lab.live_inference import LiveInference, configured
@@ -22,8 +22,6 @@ from utils.api import api_error
 def register_research_lab_routes(app, database_provider, jobs_provider=None, uploads_provider=None):
     stores = {}
     live_inference = LiveInference()
-    if os.environ.get("LAB_LIVE_STARTUP_WARMUP") == "1":
-        live_inference.warm_up()
 
     def store():
         path = database_provider().db_path
@@ -246,3 +244,5 @@ def register_research_lab_routes(app, database_provider, jobs_provider=None, upl
         response.headers["Content-Disposition"] = 'attachment; filename="research-run.json"'
         response.headers["X-Artifact-Checksum"] = result["checksum"]
         return response
+
+    return live_inference.warm_up

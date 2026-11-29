@@ -1,1 +1,1 @@
-"""Route registration helpers for the Flask API."""
+"""Route registration for the Scientia API."""

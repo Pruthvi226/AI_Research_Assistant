@@ -74,8 +74,13 @@ def capture(output: Path) -> None:
     sys.path.insert(0, str(ROOT / "backend"))
     import app as module
     import importlib.metadata
-    routes = [{"path": rule.rule, "methods": sorted(rule.methods - {"HEAD", "OPTIONS"}),
-               "endpoint": rule.endpoint} for rule in module.app.url_map.iter_rules()]
+    from fastapi.testclient import TestClient
+
+    routes = [
+        {"path": path, "methods": [method.upper()], "endpoint": operation["operationId"]}
+        for path, methods in module.app.openapi()["paths"].items()
+        for method, operation in methods.items()
+    ]
     with module.db.get_connection() as conn:
         schema = [dict(row) for row in conn.execute(
             "SELECT type,name,tbl_name,sql FROM sqlite_master WHERE sql IS NOT NULL ORDER BY type,name")]
@@ -85,14 +90,14 @@ def capture(output: Path) -> None:
         if isinstance(value, list):
             return [shape(value[0])] if value else []
         return type(value).__name__
-    client = module.app.test_client()
+    client = TestClient(module.app)
     checks = []
     for path in ("/api/health", "/api/system/readiness", "/api/documents", "/api/history", "/api/jobs"):
         response = client.get(path, headers={"X-Request-ID": "upgrade-baseline"})
-        checks.append({"path": path, "status": response.status_code, "shape": shape(response.get_json()),
+        checks.append({"path": path, "status": response.status_code, "shape": shape(response.json()),
                        "request_id_preserved": response.headers.get("X-Request-ID") == "upgrade-baseline"})
     versions = {}
-    for name in ("flask", "flask-cors", "waitress", "werkzeug", "pymupdf", "numpy", "pillow", "pytesseract"):
+    for name in ("fastapi", "starlette", "uvicorn", "werkzeug", "pymupdf", "numpy", "pillow", "pytesseract"):
         try:
             versions[name] = importlib.metadata.version(name)
         except importlib.metadata.PackageNotFoundError:
@@ -121,7 +126,8 @@ def main():
         import app as module
         worker = subprocess.Popen([sys.executable, str(ROOT / "scripts/lab.py"), "worker"])
         try:
-            module.app.run(host="127.0.0.1", port=5011, debug=False)
+            import uvicorn
+            uvicorn.run(module.app, host="127.0.0.1", port=5011)
         finally:
             worker.terminate()
             worker.wait(timeout=10)
@@ -132,7 +138,7 @@ def main():
             return subprocess.call([sys.executable, str(Path(__file__).resolve()), "_serve"], cwd=ROOT, env=env)
         runtime = ROOT / ".codex-test" / "m0" / ("snapshot-runtime" if args.action == "snapshot" else "verify-runtime")
         command = [sys.executable, str(Path(__file__).resolve()), "_capture", "--output",
-                   str(args.output or ROOT / "docs/upgrade/baseline-contract.json")] if args.action == "snapshot" else [
+                   str(args.output or ROOT / "docs/upgrade/fastapi-contract.json")] if args.action == "snapshot" else [
                        sys.executable, str(ROOT / "scripts/verify_backend.py"), "--smoke"]
         return subprocess.call(command, cwd=ROOT, env=isolated_environment(runtime))
     return 0

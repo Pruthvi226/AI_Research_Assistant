@@ -54,3 +54,20 @@ The current branch qualifies for the verified **engineering preview** checks lis
 | C hosted operations | Historical local tests and recovery evidence remain intact. | BLOCKED_EXTERNAL. Approved staging environment, identity provider, secret store, backup and rollback permissions, and release approval are required. [Level C report](../../LEVEL_C_FINAL_REPORT.md) |
 
 Level A remains verified. Level B and Level C remain open. No research candidate is approved for promotion.
+
+## Continuation and FastAPI release
+
+Earlier rows describe their original milestone evidence. The following statuses apply to the recovered continuation and this FastAPI revision.
+
+| Requirement | Status | Evidence or missing dependency |
+| --- | --- | --- |
+| Source and Level A baseline | PASS | Replayed the verified three-commit v13 patch onto the original foundation. Level A `4b06a09e` remains an ancestor. The original commit object for `c057c0f7` was unavailable from GitHub. |
+| FastAPI route and behavior compatibility | PASS | All 69 legacy application operations, matching SQLite schema and sampled responses, 78 backend tests, four smoke checks and nine local Chromium scenarios. Behavioral coverage remains incomplete for some model and provider paths. [Migration matrix](FASTAPI_MIGRATION.md) |
+| Legacy SQLite restoration | PASS | Verified a copy of the Flask database, restored old sessions and password authentication, and confirmed document tenant separation after restart under FastAPI. |
+| Framework and representative local load | PASS | Paired lightweight and k6 workflow measurements on one host. Zero workflow errors and matching fixture top hit. [Benchmark](../../research/benchmarks/FLASK_VS_FASTAPI.md) |
+| Container build, constrained Render runtime and hosted CI | BLOCKED_EXTERNAL | No Docker daemon or alternate authorized runner available. GitHub write authentication is absent. The CI workflow includes Compose and constrained-image verification. |
+| Render Blueprint structure and setup | PASS | Validated against Render's published JSON Schema. [Dashboard procedure](../../RENDER_DEPLOYMENT.md) |
+| Full API contract and streaming scope | IMPLEMENTED_UNVERIFIED | OpenAPI bearer auth and partial Pydantic schemas are present. Several contracts require deeper validation. Workspace job progress streams over SSE. Scientific answer and durable Lab job streaming remain open. |
+| Private checkpoint restoration | PASS | Existing dataset v13 restored with 163 SHA-256 matches, including all three trained DeBERTa checkpoints. |
+| Level B primary scientific validation | BLOCKED_EXTERNAL | Independent human judgments, three-class gold including insufficient evidence, and representative full-corpus validation are still required. See [Level B report](../../LEVEL_B_FINAL_REPORT.md). |
+| Level C full production operation | BLOCKED_EXTERNAL | Authorized hosted staging, container verification, identity provider, durable database and storage, representative load, monitoring, rollback and release approval. |

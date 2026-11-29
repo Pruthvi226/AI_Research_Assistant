@@ -46,6 +46,8 @@ def _sqlite_path_from_url(value: str) -> str:
         if not path.is_absolute():
             path = BASE_DIR / path
         return str(path.resolve())
+    if "://" in value:
+        raise ValueError("DATABASE_URL must point to an existing supported SQLite storage profile.")
     return value
 
 # Ensure directories exist
@@ -56,9 +58,9 @@ AUDIO_FOLDER.mkdir(parents=True, exist_ok=True)
 GENERATED_CODE_FOLDER.mkdir(parents=True, exist_ok=True)
 GENERATED_MARKDOWN_FOLDER.mkdir(parents=True, exist_ok=True)
 
-# Flask settings
-class FlaskConfig:
-    """Flask application configuration."""
+# API settings
+class RuntimeConfig:
+    """Runtime application configuration."""
     APP_NAME = os.environ.get("APP_NAME", "Scientia.ai")
     APP_VERSION = os.environ.get("APP_VERSION", "1.0.0")
     ENVIRONMENT = os.environ.get("ENVIRONMENT", "local")
@@ -76,13 +78,14 @@ class FlaskConfig:
     DATABASE_URI = _sqlite_path_from_url(
         os.environ.get("DATABASE_URL", os.environ.get("DATABASE_URI", str(DATA_FOLDER / "scientia.db")))
     )
-    DEBUG = _bool_env("FLASK_DEBUG", False)
     MAX_ANALYSIS_CHARS = _int_env("MAX_ANALYSIS_CHARS", 300000)
     MAX_QA_CONTEXT_CHARS = _int_env("MAX_QA_CONTEXT_CHARS", 12000)
     RATE_LIMIT_PER_MINUTE = _int_env("RATE_LIMIT_PER_MINUTE", 120)
     RATE_LIMIT_WINDOW_SECONDS = _int_env("RATE_LIMIT_WINDOW_SECONDS", 60)
     AUTH_RATE_LIMIT_PER_MINUTE = _int_env("AUTH_RATE_LIMIT_PER_MINUTE", 10)
     AUTH_SESSION_TTL_SECONDS = _int_env("AUTH_SESSION_TTL_SECONDS", 604800)
+    BODY_READ_TIMEOUT_SECONDS = max(1, _int_env("BODY_READ_TIMEOUT_SECONDS", 30))
+    API_MAX_CONCURRENT_REQUESTS = max(1, _int_env("API_MAX_CONCURRENT_REQUESTS", 8))
     JOB_WORKERS = _int_env("JOB_WORKERS", 3)
     JOB_RETENTION_LIMIT = _int_env("JOB_RETENTION_LIMIT", 500)
     JOB_MAX_IN_FLIGHT = _int_env("JOB_MAX_IN_FLIGHT", 50)
@@ -91,7 +94,7 @@ class FlaskConfig:
 def validate_runtime_environment() -> list:
     """Return warnings for missing optional runtime dependencies or config."""
     warnings = []
-    if FlaskConfig.SECRET_KEY == "dev-secret-key-change-in-production":
+    if RuntimeConfig.SECRET_KEY == "dev-secret-key-change-in-production":
         warnings.append("SECRET_KEY uses the development default; set a strong value before production deployment.")
     if not AIConfig.GEMINI_API_KEY:
         warnings.append("GEMINI_API_KEY is not set; cloud LLM features will use local fallbacks.")

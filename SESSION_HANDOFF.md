@@ -21,3 +21,9 @@ Private Kaggle version 9 passed SHA-256 readback for 83 files. It contains the c
 Level A closure is documented in [FINAL_PROJECT_REPORT.md](FINAL_PROJECT_REPORT.md). No further work is scheduled. Resume only if an identified external dependency is resolved.
 
 Verified private Kaggle version 10 contains 86 files and the current step-2 checkpoint. Restore with `python scripts/kaggle_checkpoints.py restore .codex-test/research/recovered` in a fresh destination. The [closure CI run](https://github.com/Pruthvi226/AI_Research_Assistant/actions/runs/46194345857) includes the hosted CPU Compose build and smoke.
+
+## FastAPI continuation
+
+Work continues on `continuation/scientia-level-b-c`. The public GitHub remote did not contain this branch or original continuation commit `c057c0f7`. The signed-off baseline `4b06a09e` is present unchanged. Version 13 authorized private checkpoint contains `continuation-neural/source.patch.txt`; its checked replay onto `d8212722` produced local Flask reference `322b2b09`. Private version 13 was restored and all 163 files matched their SHA-256 digests.
+
+Use `gh auth login --hostname github.com --git-protocol https --web` with write access, then `gh auth setup-git`. Push through `git push -u origin continuation/scientia-level-b-c` and compare the local commit with `git ls-remote origin refs/heads/continuation/scientia-level-b-c`. Inspect the resulting CI runs before opening a pull request for the default branch. [Acceptance status](docs/upgrade/FINAL_ACCEPTANCE_MATRIX.md) · [Render setup](RENDER_DEPLOYMENT.md)

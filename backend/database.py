@@ -3,7 +3,7 @@ import json
 import os
 from pathlib import Path
 from typing import Dict, Any, List, Optional
-from config import FlaskConfig
+from config import RuntimeConfig
 
 class DBManager:
     """
@@ -12,7 +12,7 @@ class DBManager:
     """
 
     def __init__(self, db_path: Optional[str] = None):
-        self.db_path = db_path or FlaskConfig.DATABASE_URI
+        self.db_path = db_path or RuntimeConfig.DATABASE_URI
         # Ensure parent directory exists
         Path(self.db_path).parent.mkdir(parents=True, exist_ok=True)
         self.init_db()

@@ -4,6 +4,7 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 import json
 import os
+import socket
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
@@ -33,17 +34,20 @@ def verify(registry, cpu, gpu, warmup=False, load_requests=0, record_count=2):
             rate_limiter.limit = load_requests * 4 + 100
         from research_lab.storage import LabStore
         from research_lab.worker import Worker
-        from werkzeug.serving import make_server
+        import uvicorn
 
-        server = make_server("127.0.0.1", 0, app, threaded=True)
-        thread = Thread(target=server.serve_forever, daemon=True)
+        listener = socket.socket()
+        listener.bind(("127.0.0.1", 0))
+        port = listener.getsockname()[1]
+        server = uvicorn.Server(uvicorn.Config(app, access_log=False))
+        thread = Thread(target=server.run, kwargs={"sockets": [listener]}, daemon=True)
         thread.start()
 
         def request(path, data, token=None):
             headers = {"Content-Type": "application/json"}
             if token:
                 headers["Authorization"] = "Bearer " + token
-            url = f"http://127.0.0.1:{server.server_port}{path}"
+            url = f"http://127.0.0.1:{port}{path}"
             start = perf_counter()
             try:
                 response = urlopen(Request(url, json.dumps(data).encode(), headers), timeout=30)
@@ -54,6 +58,11 @@ def verify(registry, cpu, gpu, warmup=False, load_requests=0, record_count=2):
 
         endpoint = "/api/v2/lab/retrieve/experimental"
         try:
+            deadline = perf_counter() + 60
+            while not server.started and thread.is_alive() and perf_counter() < deadline:
+                sleep(.02)
+            if not server.started:
+                raise RuntimeError("The isolated ASGI server did not start.")
             accounts = []
             for email in ("owner", "other"):
                 status, account, _ = request("/api/auth/register", {
@@ -94,7 +103,7 @@ def verify(registry, cpu, gpu, warmup=False, load_requests=0, record_count=2):
                 status, first, duration = send()
                 assert status == 200, status
                 first_request = {"model_or_fallback": first["mode"], "reason": first.get("fallback_reason"), "http_ms": duration}
-                url = f"http://127.0.0.1:{server.server_port}/api/v2/lab/models/readiness"
+                url = f"http://127.0.0.1:{port}/api/v2/lab/models/readiness"
                 while perf_counter() - started < 60:
                     try:
                         with urlopen(Request(url, headers={"Authorization": "Bearer " + owner["token"]}), timeout=3) as response:
@@ -146,16 +155,16 @@ def verify(registry, cpu, gpu, warmup=False, load_requests=0, record_count=2):
             os.environ["LAB_LIVE_MODEL_VERSION"] = "missing"
             status, fallback, _ = send()
             assert status == 200 and fallback["mode"] == "legacy_bm25" and fallback["hits"]
-            return {"scope": "authenticated loopback Flask, authored documents", "records": record_count,
+            return {"scope": "authenticated loopback FastAPI, authored documents", "records": record_count,
                     "profiles": measurements, "load": load, "startup_warmup": warmup,
                     "first_startup_request": first_request, "readiness_observed_ms": ready_elapsed,
                     "ready_model": readiness,
                     "anonymous_denied": True, "other_owner_denied": True, "disabled_denied": True,
                     "invalid_input_denied": True, "fallback": fallback["fallback_reason"]}
         finally:
-            server.shutdown()
-            server.server_close()
-            thread.join(timeout=5)
+            server.should_exit = True
+            thread.join(timeout=10)
+            listener.close()
 
 
 if __name__ == "__main__":

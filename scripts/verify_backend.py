@@ -42,7 +42,7 @@ def run_unit_tests() -> unittest.result.TestResult:
     return result
 
 
-def smoke_flask_endpoints() -> None:
+def smoke_api_endpoints() -> None:
     sys.path.insert(0, str(BACKEND))
     from app import app, job_manager
 
@@ -52,7 +52,8 @@ def smoke_flask_endpoints() -> None:
         "/api/system/readiness",
         "/api/system/metrics",
     ]
-    client = app.test_client()
+    from fastapi.testclient import TestClient
+    client = TestClient(app)
     session = client.post(
         "/api/auth/register",
         json={
@@ -62,7 +63,7 @@ def smoke_flask_endpoints() -> None:
     )
     if session.status_code != 201:
         raise AssertionError(f"/api/auth/register returned {session.status_code}")
-    token = session.get_json()["token"]
+    token = session.json()["token"]
     for endpoint in endpoints:
         headers = {"X-Request-ID": "verify-backend"}
         if endpoint == "/api/system/metrics":
@@ -79,7 +80,7 @@ def smoke_flask_endpoints() -> None:
 
 def parse_args(argv: List[str]) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Run backend syntax, unit, and optional smoke checks.")
-    parser.add_argument("--smoke", action="store_true", help="Import Flask app and hit health/metrics endpoints.")
+    parser.add_argument("--smoke", action="store_true", help="Import FastAPI app and hit health/metrics endpoints.")
     return parser.parse_args(argv)
 
 
@@ -89,7 +90,7 @@ def main(argv: List[str] | None = None) -> int:
     check_syntax()
     run_unit_tests()
     if args.smoke:
-        smoke_flask_endpoints()
+        smoke_api_endpoints()
     print("backend verification complete", flush=True)
     return 0
 

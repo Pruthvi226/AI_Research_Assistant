@@ -1,3 +1,4 @@
+from fastapi.testclient import TestClient
 """Exercise real PDF ingestion, persisted retrieval, chat and artifact generation."""
 import io
 import tempfile
@@ -26,16 +27,16 @@ class DocumentWorkflowTest(unittest.TestCase):
                         ]
         for p in self.patches:
             p.start()
-        self.client = module.app.test_client()
+        self.client = TestClient(module.app)
         with module.auth_rate_limiter._lock:
             module.auth_rate_limiter._hits.clear()
         account = self.client.post('/api/auth/register', json={
             'email': f'test-{self.root.name}@example.test',
             'password': 'research-password-42',
         })
-        assert account.status_code == 201, account.get_json()
-        self.token = account.get_json()['token']
-        self.client.environ_base['HTTP_AUTHORIZATION'] = f'Bearer {self.token}'
+        assert account.status_code == 201, account.json()
+        self.token = account.json()['token']
+        self.client.headers["Authorization"] = f'Bearer {self.token}'
 
     def tearDown(self):
         for p in reversed(self.patches):
@@ -62,9 +63,9 @@ class DocumentWorkflowTest(unittest.TestCase):
             'Figure 1: Overview of the retrieval pipeline.',
         ]), fontsize=11)
         content = pdf.tobytes(); pdf.close()
-        upload = self.client.post('/api/upload/pdf', data={'file': (io.BytesIO(content), 'retrieval.pdf')})
-        self.assertEqual(200, upload.status_code, upload.get_json())
-        doc = upload.get_json(); doc_id = doc['session_id']
+        upload = self.client.post('/api/upload/pdf', files={'file': ('retrieval.pdf', content)})
+        self.assertEqual(200, upload.status_code, upload.json())
+        doc = upload.json(); doc_id = doc['session_id']
         self.assertIn('local', doc['performance']['mode'])
         extraction = doc['performance']['pdf_extraction']
         self.assertEqual('Retrieval Study', extraction['document_metadata']['title'])
@@ -72,55 +73,55 @@ class DocumentWorkflowTest(unittest.TestCase):
         self.assertTrue(doc['summary']['abstract'])
         detail = self.client.get(f'/api/documents/{doc_id}')
         self.assertEqual(200, detail.status_code)
-        self.assertEqual(doc['performance']['mode'], detail.get_json()['performance']['mode'])
-        self.assertIn('methodology', detail.get_json()['agent_analysis'])
-        self.assertTrue(detail.get_json()['summary']['equations'])
-        self.assertEqual('hybrid_bm25', detail.get_json()['performance']['retrieval'])
+        self.assertEqual(doc['performance']['mode'], detail.json()['performance']['mode'])
+        self.assertIn('methodology', detail.json()['agent_analysis'])
+        self.assertTrue(detail.json()['summary']['equations'])
+        self.assertEqual('hybrid_bm25', detail.json()['performance']['retrieval'])
         original = self.client.get(f'/api/documents/{doc_id}/file')
         self.assertEqual(200, original.status_code); original.close()
-        chat = self.client.post('/api/chat', json={'question': 'What dataset was evaluated?', 'session_id': doc_id, 'agent': 'rag'}).get_json()
+        chat = self.client.post('/api/chat', json={'question': 'What dataset was evaluated?', 'session_id': doc_id, 'agent': 'rag'}).json()
         self.assertIn('120', chat['response'])
         self.assertTrue(chat['sources'])
         self.assertEqual('local_extractive', chat['artifacts']['mode'])
-        history = self.client.get('/api/history', query_string={'session_id': doc_id}).get_json()
+        history = self.client.get('/api/history', params={'session_id': doc_id}).json()
         self.assertEqual(2, len(history['history']))
         report = self.client.get(f'/api/documents/{doc_id}/export/markdown')
         self.assertEqual(200, report.status_code); report.close()
-        analysis = self.client.post('/api/chat', json={'question': 'Analyze this paper', 'session_id': doc_id, 'agent': 'research'}).get_json()
+        analysis = self.client.post('/api/chat', json={'question': 'Analyze this paper', 'session_id': doc_id, 'agent': 'research'}).json()
         self.assertIn('methodology', analysis['artifacts']['analysis'])
-        code = self.client.post('/api/code', json={'session_id': doc_id, 'query': 'Generate a retrieval scaffold'}).get_json()
+        code = self.client.post('/api/code', json={'session_id': doc_id, 'query': 'Generate a retrieval scaffold'}).json()
         self.assertEqual('local_template', code['artifacts']['mode'])
         compile(code['code'], '<generated-scaffold>', 'exec')
         bundle = self.client.get(code['download_url'])
         self.assertEqual(200, bundle.status_code)
-        with ZipFile(io.BytesIO(bundle.data)) as archive:
+        with ZipFile(io.BytesIO(bundle.content)) as archive:
             self.assertIn('train.py', archive.namelist())
             self.assertIn('evaluate.py', archive.namelist())
             self.assertIn('config.json', archive.namelist())
             self.assertIn('source_map.json', archive.namelist())
-        equation = self.client.post('/api/equation', json={'equation': 'y = alpha * x'}).get_json()
+        equation = self.client.post('/api/equation', json={'equation': 'y = alpha * x'}).json()
         self.assertIn('latex', equation['artifacts'])
         contextual_equation = self.client.post('/api/equation', json={
             'equation': 'z_i = alpha * x_i',
             'context': 'The paper states alpha denotes the regularization weight.',
             'page': 4,
             'filename': 'retrieval.pdf',
-        }).get_json()
+        }).json()
         self.assertIn('regularization weight', contextual_equation['artifacts']['explanation'])
         briefing_pdf = self.client.get(f'/api/documents/{doc_id}/export/briefing.pdf')
         self.assertEqual(200, briefing_pdf.status_code)
-        self.assertEqual('application/pdf', briefing_pdf.mimetype)
-        with fitz.open(stream=briefing_pdf.data, filetype='pdf') as rendered:
+        self.assertEqual('application/pdf', briefing_pdf.headers["content-type"])
+        with fitz.open(stream=briefing_pdf.content, filetype='pdf') as rendered:
             self.assertIn('Research briefing', rendered[0].get_text())
-        briefing = self.client.post('/api/podcast', json={'session_id': doc_id, 'generate_audio': False}).get_json()
+        briefing = self.client.post('/api/podcast', json={'session_id': doc_id, 'generate_audio': False}).json()
         self.assertTrue(briefing['script']); self.assertFalse(briefing['url'])
 
     def test_upload_and_payload_failures_return_client_errors(self):
         self.assertEqual(400, self.client.post('/api/upload/pdf', data={}).status_code)
-        self.assertEqual(400, self.client.post('/api/upload/pdf', data={'file': (io.BytesIO(b'no'), 'bad.exe')}).status_code)
+        self.assertEqual(400, self.client.post('/api/upload/pdf', files={'file': ('bad.exe', b'no')}).status_code)
         invalid_pdf = self.client.post(
             '/api/upload/pdf',
-            data={'file': (io.BytesIO(b'not a PDF'), 'fake.pdf')},
+            files={'file': ('fake.pdf', b'not a PDF')},
         )
         self.assertEqual(400, invalid_pdf.status_code)
         for value in ([], {'question': 42}, {'session_id': ['bad'], 'question': 'hello'}):
@@ -144,12 +145,12 @@ class DocumentWorkflowTest(unittest.TestCase):
                                 'Methodology. We index the examples using lexical representations. '
                                 'Results. Retrieval improves evidence selection. A limitation is limited evaluation.', fontsize=11)
             content = pdf.tobytes(); pdf.close()
-            response = self.client.post('/api/upload/pdf?async=true', data={'file': (io.BytesIO(content), filename)})
+            response = self.client.post('/api/upload/pdf?async=true', files={'file': (filename, content)})
             self.assertEqual(202, response.status_code)
-            job_id = response.get_json()['job_id']
+            job_id = response.json()['job_id']
             deadline = time.monotonic() + 10
             while time.monotonic() < deadline:
-                job = self.client.get(f'/api/jobs/{job_id}').get_json()['job']
+                job = self.client.get(f'/api/jobs/{job_id}').json()['job']
                 if job['status'] in {'done', 'failed'}:
                     break
                 time.sleep(0.05)
@@ -158,9 +159,9 @@ class DocumentWorkflowTest(unittest.TestCase):
 
         def ask_document(selection):
             doc_id, filename = selection
-            client = module.app.test_client()
-            client.environ_base['HTTP_AUTHORIZATION'] = f'Bearer {self.token}'
-            result = client.post('/api/chat', json={'question': 'What dataset was used?', 'session_id': doc_id, 'agent': 'rag'}).get_json()
+            client = TestClient(module.app)
+            client.headers["Authorization"] = f'Bearer {self.token}'
+            result = client.post('/api/chat', json={'question': 'What dataset was used?', 'session_id': doc_id, 'agent': 'rag'}).json()
             return filename, result['sources']
 
         with ThreadPoolExecutor(max_workers=4) as pool:

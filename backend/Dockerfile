@@ -1,5 +1,10 @@
-﻿# Use a slim Python base image to support pre-compiled wheels for scientific/vector packages
-FROM python:3.11-slim
+# Use a slim Python base image to support pre-compiled wheels for scientific/vector packages
+FROM python:3.11-slim-bookworm AS dependencies
+WORKDIR /build
+COPY requirements_docker.lock.txt .
+RUN python -m venv /opt/scientia && /opt/scientia/bin/pip install --no-cache-dir -r requirements_docker.lock.txt
+
+FROM python:3.11-slim-bookworm
 
 # Set environment variables
 ENV PYTHONUNBUFFERED=1 \
@@ -26,7 +31,7 @@ ENV PYTHONUNBUFFERED=1 \
     JOB_RETENTION_LIMIT=500 \
     USE_SEMANTIC_EMBEDDINGS=false \
     USE_TRANSFORMER_FALLBACK=false \
-    FLASK_DEBUG=false
+    API_MAX_CONCURRENT_REQUESTS=8
 
 # Set working directory
 WORKDIR /app
@@ -36,19 +41,20 @@ RUN apt-get update && \
     apt-get install -y --no-install-recommends tesseract-ocr libgomp1 && \
     rm -rf /var/lib/apt/lists/*
 
-# Copy and install python dependencies
-COPY requirements_docker.txt .
-RUN pip install --no-cache-dir --upgrade pip && \
-    pip install --no-cache-dir -r requirements_docker.txt
+COPY --from=dependencies /opt/scientia /opt/scientia
+ENV PATH="/opt/scientia/bin:$PATH"
 
 # Copy source code
 COPY . .
 
 # Ensure directory for uploads, vector indices, generated outputs, and SQLite exists
-RUN mkdir -p /app/data/uploads /app/data/faiss_index /app/data/generated_audio /app/data/generated_code /app/data/generated_markdown
+RUN groupadd --system scientia && useradd --system --gid scientia scientia && \
+    mkdir -p /app/data/uploads /app/data/faiss_index /app/data/generated_audio /app/data/generated_code /app/data/generated_markdown && \
+    chown -R scientia:scientia /app/data
+USER scientia
 
 # Expose port
 EXPOSE 5000
 
-# Run the Flask server behind a lightweight WSGI server
+# Run the ASGI application
 CMD ["python", "start.py"]

@@ -186,6 +186,6 @@ def run_worker(database, once=False, drain=False):
 
 
 if __name__ == "__main__":
-    from config import FlaskConfig
+    from config import RuntimeConfig
 
-    run_worker(FlaskConfig.DATABASE_URI)
+    run_worker(RuntimeConfig.DATABASE_URI)

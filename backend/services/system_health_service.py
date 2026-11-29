@@ -9,7 +9,7 @@ from config import (
     GENERATED_MARKDOWN_FOLDER,
     INDEX_FOLDER,
     UPLOAD_FOLDER,
-    FlaskConfig,
+    RuntimeConfig,
 )
 
 
@@ -46,9 +46,9 @@ class SystemHealthService:
             },
         }
         return {
-            "service": FlaskConfig.APP_NAME,
-            "version": FlaskConfig.APP_VERSION,
-            "environment": FlaskConfig.ENVIRONMENT,
+            "service": RuntimeConfig.APP_NAME,
+            "version": RuntimeConfig.APP_VERSION,
+            "environment": RuntimeConfig.ENVIRONMENT,
             "status": self._rollup_status(checks.values()),
             "timestamp": int(time.time()),
             "checks": checks,
@@ -58,18 +58,18 @@ class SystemHealthService:
                 "availability_target": "99.9% for API process in single-node deployment",
             },
             "scale_limits": {
-                "max_upload_mb": FlaskConfig.MAX_UPLOAD_MB,
-                "max_analysis_chars": FlaskConfig.MAX_ANALYSIS_CHARS,
-                "max_qa_context_chars": FlaskConfig.MAX_QA_CONTEXT_CHARS,
-                "job_workers": FlaskConfig.JOB_WORKERS,
-                "job_max_in_flight": FlaskConfig.JOB_MAX_IN_FLIGHT,
+                "max_upload_mb": RuntimeConfig.MAX_UPLOAD_MB,
+                "max_analysis_chars": RuntimeConfig.MAX_ANALYSIS_CHARS,
+                "max_qa_context_chars": RuntimeConfig.MAX_QA_CONTEXT_CHARS,
+                "job_workers": RuntimeConfig.JOB_WORKERS,
+                "job_max_in_flight": RuntimeConfig.JOB_MAX_IN_FLIGHT,
             },
         }
 
     def metrics(self) -> Dict[str, Any]:
         return {
-            "service": FlaskConfig.APP_NAME,
-            "version": FlaskConfig.APP_VERSION,
+            "service": RuntimeConfig.APP_NAME,
+            "version": RuntimeConfig.APP_VERSION,
             "timestamp": int(time.time()),
             "jobs": self.job_manager.stats(),
             "rate_limiter": self.rate_limiter.stats(),

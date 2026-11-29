@@ -1,10 +1,10 @@
 # Scientia — AI Research Workspace
 
-A research assistant for discovering academic publications, organizing evidence, reading PDFs, and building source-backed research conversations and reviews. The React frontend runs on GitHub Pages; a Flask backend preserves PDF processing, Gemini, retrieval, equation, code, citation, GitHub, and briefing tools.
+A research assistant for discovering academic publications, organizing evidence, reading PDFs, and building source-backed research conversations and reviews. The React frontend runs on GitHub Pages; a FastAPI backend preserves PDF processing, Gemini, retrieval, equation, code, citation, GitHub, and briefing tools.
 
 **Live application:** [Open Scientia](https://pruthvi226.github.io/AI_Research_Assistant/). The GitHub Pages frontend is connected to the [free Render backend](https://scientia-research-api.onrender.com), with Gemini configured server-side. Live browser verification passed on 20 October 2026 for source-backed AI research chat, follow-up questions, PDF summaries, document QA and literature reviews from real DOI sources. No page errors occurred.
 
-**Free backend:** The existing Render **Free** service has no persistent disk. [Service dashboard](https://dashboard.render.com/web/srv-dbb69tgm7kps73c96rq0). Account, PDF, chat, generated-file, and job data can reset on restarts, redeploys, and idle spin-down. Treat this as a demo only; do not upload sensitive or irreplaceable files. [`render.yaml`](render.yaml) remains a free/demo configuration. Provider credentials remain server-side.
+**Free backend:** The previously deployed Render **Free** service has no persistent disk. [Service dashboard](https://dashboard.render.com/web/srv-dbb69tgm7kps73c96rq0). Account, PDF, chat, generated-file, and job data can reset on restarts, redeploys, and idle spin-down. Treat this as a demo only; do not upload sensitive or irreplaceable files. [`render.yaml`](render.yaml) remains a free/demo configuration. Provider credentials remain server-side.
 
 ![Scientia desktop workspace](docs/screenshots/desktop.png)
 
@@ -56,7 +56,7 @@ AI analysis, local extraction/templates, and metadata output are labeled separat
 
 - React 18, Vite, Lucide icons, custom responsive CSS, light/dark themes; email/password signup, sign-in, and tab-scoped sessions.
 - Lazy-loaded React Markdown and GFM tables; raw HTML is not executed and unsafe links are rejected.
-- Flask, Flask-CORS, Waitress, SQLite WAL, per-user ownership filters, PyMuPDF; optional OCR and audio services.
+- FastAPI, Uvicorn, Pydantic, SQLite WAL, per-user ownership filters, PyMuPDF; optional OCR and audio services.
 - Gemini REST API with server-side keys, bounded requests, explicit provider errors, and existing extractive fallback.
 - CPU-light hybrid BM25 retrieval with bounded research-term expansion by default; dense FAISS/sentence-transformer embeddings are opt-in and not enabled on Render Free.
 - Vitest, ESLint, Playwright, axe, Python unittest, GitHub Actions, Docker, Render Blueprint.
@@ -65,7 +65,7 @@ AI analysis, local extraction/templates, and metadata output are labeled separat
 flowchart LR
     Browser[React on GitHub Pages] --> Crossref[Crossref public metadata API]
     Browser --> Local[Browser bookmarks, notes and history]
-    Browser -->|HTTPS, configured API origin| API[Flask / Waitress]
+    Browser -->|HTTPS, configured API origin| API[FastAPI / Uvicorn]
     API --> Metadata[Crossref / optional OpenAlex / GitHub]
     API --> Gemini[Gemini REST API]
     API --> PDF[PDF extraction and retrieval]
@@ -89,10 +89,10 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r backend/requirements_docker.txt
 cd backend
-python -m dotenv -f ../.env run -- python app.py
+python -m dotenv -f ../.env run -- python start.py
 ```
 
-Edit `.env` before starting. The example paths work with `backend/` as the working directory and with Docker's `/app` working directory. The backend reads process environment variables; the dotenv command loads the local file explicitly. For a keyless local session, `python app.py` works with default paths. Never commit `.env`.
+Edit `.env` before starting. The example paths work with `backend/` as the working directory and with Docker's `/app` working directory. The backend reads process environment variables; the dotenv command loads the local file explicitly. For a keyless local session, `python start.py` works with default paths. Never commit `.env`.
 
 In a second terminal:
 
@@ -176,7 +176,7 @@ Workflow: [`.github/workflows/pages.yml`](.github/workflows/pages.yml). General 
 
 ## Backend deployment
 
-[`render.yaml`](render.yaml) is schema-validated for one Docker web service with `plan: free` and no persistent disk. This configuration is intended for a portfolio demo. [Render free-plan limits](https://render.com/docs/free) include idle spin-down and loss of runtime files; cold starts can take about a minute.
+[`render.yaml`](render.yaml) declares one Docker web service with `plan: free` and no persistent disk. This configuration is intended for a portfolio demo. [Render free-plan limits](https://render.com/docs/free) include idle spin-down and loss of runtime files; cold starts can take about a minute.
 
 1. Push the reviewed source to GitHub, then create a Blueprint from that repository in your chosen Render workspace.
 2. Select the Free compute plan. Do not attach a disk or upgrade to a paid plan for this configuration.
@@ -187,7 +187,7 @@ Workflow: [`.github/workflows/pages.yml`](.github/workflows/pages.yml). General 
 
 The Docker entry point honors `$PORT` and generates private runtime secrets if none are configured. Runtime files use `/app/data` on the ephemeral filesystem. In-process jobs do not survive restarts. Durable backend storage would require an explicit future hosting/storage change; this free deployment does not provide it.
 
-For local Docker, `docker compose up --build` serves Nginx on port 3000 and Flask on port 5000. Nginx permits the public Crossref API in its connection policy. Docker has not been executed in this environment.
+For local Docker, `docker compose up --build` serves Nginx on port 3000 and FastAPI on port 5000. Nginx permits the public Crossref API in its connection policy. Docker has not been executed in this environment.
 
 ## Repository guide
 
@@ -198,7 +198,7 @@ frontend/src/components/Markdown.jsx  Lazy-loaded safe report rendering
 frontend/src/research.js              Metadata, citations, downloads and search
 frontend/src/api.js                   Backend client, validation and job polling
 frontend/e2e/                         Production browser checks
-backend/app.py                       Flask application and existing API adapters
+backend/app.py                       FastAPI application and existing API adapters
 backend/routes/research_routes.py     Evidence-backed chat and review endpoints
 backend/services/research_service.py  Bounded metadata fetches and cache
 backend/agents/                      Existing specialized research tools
@@ -207,7 +207,7 @@ docs/IMPLEMENTATION_REPORT.md         Original audit, decisions and limitations
 docs/screenshots/                    Captured desktop and mobile UI
 ```
 
-`backend/app/` is an incomplete older FastAPI scaffold; it is not the running service. `backend/requirements_prod.txt` now installs the Flask runtime instead of the unrelated scaffold dependencies. Some legacy React components remain in source for reference but are not bundled. Pre-existing deleted files were not restored over the user's work.
+The ASGI entry point is `backend/start.py`. FastAPI autogenerates local OpenAPI and interactive documentation. The deployment and contract details are in [Render deployment](RENDER_DEPLOYMENT.md) and [FastAPI migration](docs/upgrade/FASTAPI_MIGRATION.md).
 
 ## Limits and next improvements
 

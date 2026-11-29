@@ -1,5 +1,7 @@
 services:
   backend:
+    # Existing volumes were initialized by the prior root-owned image.
+    user: "${SCIENTIA_VOLUME_USER:-0:0}"
     image: scientia-api:local
     build:
       context: ./backend
@@ -22,6 +24,8 @@ services:
       - scientia-network
 
   worker:
+    # Existing volumes were initialized by the prior root-owned image.
+    user: "${SCIENTIA_VOLUME_USER:-0:0}"
     image: scientia-api:local
     pull_policy: never
     init: true

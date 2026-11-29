@@ -48,8 +48,8 @@ def main():
         if args.database:
             database = args.database.resolve()
         else:
-            from config import FlaskConfig
-            database = Path(FlaskConfig.DATABASE_URI)
+            from config import RuntimeConfig
+            database = Path(RuntimeConfig.DATABASE_URI)
         run_worker(database, once=args.once, drain=args.drain)
         return 0
     config = read_config(args.config)

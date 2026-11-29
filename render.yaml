@@ -8,7 +8,8 @@ services:
     dockerfilePath: ./backend/Dockerfile
     dockerContext: ./backend
     healthCheckPath: /api/system/readiness
-    numInstances: 1
+    branch: continuation/scientia-level-b-c
+    autoDeployTrigger: "off"
     envVars:
       - key: ENVIRONMENT
         value: production
@@ -24,6 +25,12 @@ services:
         value: https://pruthvi226.github.io
       - key: MAX_UPLOAD_MB
         value: '20'
+      - key: API_MAX_CONCURRENT_REQUESTS
+        value: '2'
+      - key: USE_SEMANTIC_EMBEDDINGS
+        value: 'false'
+      - key: USE_TRANSFORMER_FALLBACK
+        value: 'false'
       - key: JOB_WORKERS
         value: '1'
       - key: JOB_MAX_IN_FLIGHT

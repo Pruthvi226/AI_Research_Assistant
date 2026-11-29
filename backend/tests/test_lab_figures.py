@@ -1,3 +1,4 @@
+from fastapi.testclient import TestClient
 import io
 from pathlib import Path
 import tempfile
@@ -22,9 +23,9 @@ class FigureExtractionTest(unittest.TestCase):
             database = DBManager(str(folder / "test.db"))
             with patch.object(module, "db", database), patch.object(module.auth_service, "database", database), patch.object(module, "UPLOAD_FOLDER", folder):
                 module.auth_rate_limiter._hits.clear()
-                client = module.app.test_client()
-                account = client.post("/api/auth/register", json={"email":"figure-owner@example.test", "password":"research-password-42"}).get_json()
-                other = client.post("/api/auth/register", json={"email":"figure-other@example.test", "password":"research-password-42"}).get_json()
+                client = TestClient(module.app)
+                account = client.post("/api/auth/register", json={"email":"figure-owner@example.test", "password":"research-password-42"}).json()
+                other = client.post("/api/auth/register", json={"email":"figure-other@example.test", "password":"research-password-42"}).json()
                 owner_headers = {"Authorization": "Bearer " + account["token"]}
                 other_headers = {"Authorization": "Bearer " + other["token"]}
                 pdf = fitz.open(); page = pdf.new_page()
@@ -39,7 +40,7 @@ class FigureExtractionTest(unittest.TestCase):
                 self.assertEqual(404, client.post(endpoint, headers=other_headers).status_code)
                 submitted = client.post(endpoint, headers=owner_headers)
                 self.assertEqual(202, submitted.status_code)
-                job_id = submitted.get_json()["job_id"]
+                job_id = submitted.json()["job_id"]
                 for _ in range(100):
                     job = module.job_manager.get(job_id, account["user"]["id"])
                     if job["status"] in {"done", "failed"}: break

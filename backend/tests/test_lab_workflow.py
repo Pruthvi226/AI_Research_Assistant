@@ -1,3 +1,4 @@
+from fastapi.testclient import TestClient
 """Real SQLite/Flask worker integration, ownership, immutable artifacts and metrics."""
 import json
 from pathlib import Path
@@ -56,14 +57,14 @@ class LabWorkflowTest(unittest.TestCase):
         self.assertEqual("disabled", inventory(None)["state"])
         with patch.object(module, "db", self.db), patch.object(module.auth_service, "database", self.db), patch.dict("os.environ", {"LAB_MODEL_REGISTRY": str(path)}):
             module.auth_rate_limiter._hits.clear()
-            client = module.app.test_client()
+            client = TestClient(module.app)
             endpoint = "/api/v2/lab/capabilities"
             self.assertEqual(401, client.get(endpoint).status_code)
             login = client.post("/api/auth/register", json={"email": "registry@example.test", "password": "registry-test-password"})
-            headers = {"Authorization": "Bearer " + login.get_json()["token"]}
+            headers = {"Authorization": "Bearer " + login.json()["token"]}
             response = client.get(endpoint, headers=headers)
             self.assertEqual({"state": "experimental", "models": [{"id": "fixture", "version": "v1", "profile": "cpu"}]},
-                             response.get_json()["model_registry"])
+                             response.json()["model_registry"])
         weights.write_bytes(b"modified fixture")
         with self.assertRaisesRegex(ValueError, "checksum mismatch"):
             verify_registry(path)
@@ -202,20 +203,20 @@ class LabWorkflowTest(unittest.TestCase):
     def test_authenticated_api_ignores_no_client_owner_and_protects_downloads(self):
         with patch.object(module, "db", self.db), patch.object(module.auth_service, "database", self.db):
             module.auth_rate_limiter._hits.clear()
-            client = module.app.test_client()
+            client = TestClient(module.app)
             self.assertEqual(401, client.get("/api/v2/lab/corpora").status_code)
-            account = client.post("/api/auth/register", json={"email": "lab@example.test", "password": "research-password-42"}).get_json()
-            client.environ_base["HTTP_AUTHORIZATION"] = "Bearer " + account["token"]
+            account = client.post("/api/auth/register", json={"email": "lab@example.test", "password": "research-password-42"}).json()
+            client.headers["Authorization"] = "Bearer " + account["token"]
             self.assertEqual(200, client.get("/api/v2/lab/capabilities").status_code)
             self.assertEqual(400, client.post("/api/v2/lab/corpora", json={"name": "Bad", "owner_id": "bob"}).status_code)
             response = client.post("/api/v2/lab/corpora", json={"name": "API corpus"})
             self.assertEqual(201, response.status_code)
-            corpus = response.get_json()["corpus"]["id"]
+            corpus = response.json()["corpus"]["id"]
             imported = client.post(f"/api/v2/lab/corpora/{corpus}/imports", json={"records": [record()], "source": SOURCE, "idempotency_key": "api"})
             self.assertEqual(202, imported.status_code)
-            job = imported.get_json()["job"]
+            job = imported.json()["job"]
             Worker(self.store).once()
-            self.assertEqual("succeeded", client.get("/api/v2/lab/jobs/" + job["id"]).get_json()["job"]["status"])
+            self.assertEqual("succeeded", client.get("/api/v2/lab/jobs/" + job["id"]).json()["job"]["status"])
             self.assertEqual(404, client.get("/api/v2/lab/runs/nope/artifacts/result").status_code)
             self.assertEqual(400, client.post("/api/v2/lab/retrieve", json={"variant": "invented"}).status_code)
             with patch.dict("os.environ", {"LAB_RESEARCH_ENABLED": "0"}):

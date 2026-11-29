@@ -2,14 +2,14 @@
 # Python 3.9+
 
 # Web
-flask>=3.0.0
-flask-cors>=4.0.0
-waitress>=3.0.0
+fastapi>=0.115,<1
+uvicorn>=0.34,<1
+python-multipart>=0.0.22,<1
 werkzeug>=3.0.0
 python-dotenv>=1.0.0
 
 # PDF
-pymupdf>=1.23.0
+pymupdf>=1.26,<2
 
 # OCR and image uploads
 pillow>=10.0.0

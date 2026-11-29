@@ -1,9 +1,21 @@
 {
-  "branch": "upgrade/scientia-3-foundation",
+  "branch": "continuation/scientia-level-b-c",
   "resumed_from": "e5bea35fd6ed83caf4295fc809c09973ed9b0511",
   "milestone": "M3",
   "status": "in_progress",
   "increment": "Authenticated figure manifest reopening and in-document caption search",
   "tracked_measurements": "research/reports",
-  "local_training_checkpoints": []
+  "local_training_checkpoints": [],
+  "continuation_checkpoint": {
+    "dataset": "pandugapruthviraj/scientia-ai-checkpoints",
+    "verified_version": 13,
+    "verified_files": 163,
+    "source_commit": "c057c0f7a360fec91488dbf3343ff1a6490936df",
+    "records": "scientia-checkpoint.json",
+    "trained_checkpoint_paths": [
+      "continuation-neural/claims/seed-13/checkpoint",
+      "continuation-neural/claims/seed-29/checkpoint",
+      "continuation-neural/claims/seed-41/checkpoint"
+    ]
+  }
 }
