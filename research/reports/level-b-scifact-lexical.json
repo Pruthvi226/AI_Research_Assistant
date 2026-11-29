@@ -1,0 +1,190 @@
+{
+  "bootstrap_clusters": 247,
+  "calibrated": {
+    "brier": 0.6661594540666403,
+    "ece_equal_width_10": 0.08259588022380242,
+    "risk_coverage": [
+      {
+        "coverage": 1.0,
+        "error_rate": 0.5588235294117647,
+        "threshold": 0.0
+      },
+      {
+        "coverage": 1.0,
+        "error_rate": 0.5588235294117647,
+        "threshold": 0.1
+      },
+      {
+        "coverage": 1.0,
+        "error_rate": 0.5588235294117647,
+        "threshold": 0.2
+      },
+      {
+        "coverage": 1.0,
+        "error_rate": 0.5588235294117647,
+        "threshold": 0.30000000000000004
+      },
+      {
+        "coverage": 0.8911764705882353,
+        "error_rate": 0.5511551155115512,
+        "threshold": 0.4
+      },
+      {
+        "coverage": 0.5323529411764706,
+        "error_rate": 0.5469613259668509,
+        "threshold": 0.5
+      },
+      {
+        "coverage": 0.2088235294117647,
+        "error_rate": 0.647887323943662,
+        "threshold": 0.6000000000000001
+      },
+      {
+        "coverage": 0.052941176470588235,
+        "error_rate": 0.7222222222222222,
+        "threshold": 0.7000000000000001
+      },
+      {
+        "coverage": 0.01764705882352941,
+        "error_rate": 0.6666666666666667,
+        "threshold": 0.8
+      },
+      {
+        "coverage": 0.0,
+        "error_rate": null,
+        "threshold": 0.9
+      },
+      {
+        "coverage": 0.0,
+        "error_rate": null,
+        "threshold": 1.0
+      }
+    ],
+    "temperature": 0.36084955887788195
+  },
+  "macro_f1": 0.40639935818299394,
+  "macro_f1_ci95_cluster_bootstrap": [
+    0.3514614941150563,
+    0.46025919602738063
+  ],
+  "majority_macro_f1": 0.1924686192468619,
+  "manifest_sha256": "916cd571cf77cee6f408c7508197970e7e78e3292ed74e73c66aade3ca31e0c4",
+  "pairs": {
+    "calibration": {
+      "CONTRADICT": 7,
+      "NOT_ENOUGH_INFO": 33,
+      "SUPPORT": 19
+    },
+    "retrospective_dev": {
+      "CONTRADICT": 71,
+      "NOT_ENOUGH_INFO": 131,
+      "SUPPORT": 138
+    },
+    "train": {
+      "CONTRADICT": 92,
+      "NOT_ENOUGH_INFO": 206,
+      "SUPPORT": 210
+    },
+    "validation": {
+      "CONTRADICT": 13,
+      "NOT_ENOUGH_INFO": 14,
+      "SUPPORT": 15
+    }
+  },
+  "per_class": {
+    "CONTRADICT": {
+      "f1-score": 0.23622047244094488,
+      "precision": 0.26785714285714285,
+      "recall": 0.2112676056338028,
+      "support": 71.0
+    },
+    "NOT_ENOUGH_INFO": {
+      "f1-score": 0.5296442687747036,
+      "precision": 0.5491803278688525,
+      "recall": 0.5114503816793893,
+      "support": 131.0
+    },
+    "SUPPORT": {
+      "f1-score": 0.4533333333333333,
+      "precision": 0.41975308641975306,
+      "recall": 0.4927536231884058,
+      "support": 138.0
+    },
+    "accuracy": 0.4411764705882353,
+    "macro avg": {
+      "f1-score": 0.40639935818299394,
+      "precision": 0.41226351904858277,
+      "recall": 0.40515720350053264,
+      "support": 340.0
+    },
+    "weighted avg": {
+      "f1-score": 0.43739721397880366,
+      "precision": 0.4379011941753022,
+      "recall": 0.4411764705882353,
+      "support": 340.0
+    }
+  },
+  "scope": "Cited-document diagnostic on previously scored official development claims.",
+  "sklearn_version": "1.6.1",
+  "uncalibrated": {
+    "brier": 0.64363269636464,
+    "ece_equal_width_10": 0.04833004871323696,
+    "risk_coverage": [
+      {
+        "coverage": 1.0,
+        "error_rate": 0.5588235294117647,
+        "threshold": 0.0
+      },
+      {
+        "coverage": 1.0,
+        "error_rate": 0.5588235294117647,
+        "threshold": 0.1
+      },
+      {
+        "coverage": 1.0,
+        "error_rate": 0.5588235294117647,
+        "threshold": 0.2
+      },
+      {
+        "coverage": 1.0,
+        "error_rate": 0.5588235294117647,
+        "threshold": 0.30000000000000004
+      },
+      {
+        "coverage": 0.5117647058823529,
+        "error_rate": 0.5574712643678161,
+        "threshold": 0.4
+      },
+      {
+        "coverage": 0.023529411764705882,
+        "error_rate": 0.75,
+        "threshold": 0.5
+      },
+      {
+        "coverage": 0.0,
+        "error_rate": null,
+        "threshold": 0.6000000000000001
+      },
+      {
+        "coverage": 0.0,
+        "error_rate": null,
+        "threshold": 0.7000000000000001
+      },
+      {
+        "coverage": 0.0,
+        "error_rate": null,
+        "threshold": 0.8
+      },
+      {
+        "coverage": 0.0,
+        "error_rate": null,
+        "threshold": 0.9
+      },
+      {
+        "coverage": 0.0,
+        "error_rate": null,
+        "threshold": 1.0
+      }
+    ]
+  }
+}

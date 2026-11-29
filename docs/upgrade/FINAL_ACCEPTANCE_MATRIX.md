@@ -31,3 +31,11 @@ The current branch qualifies for the verified **engineering preview** checks lis
 | Level A · engineering and portfolio | PASS | Reproducible CPU application, optional experimental GPU staging model, verified checkpoints, integration checks, measured results and explicit limits. The clean GitHub commit is the release candidate. |
 | Level B · scientifically validated research | BLOCKED_EXTERNAL | Need source-level figure reuse clearance or a compatible matched gallery, independent reviewers and locked annotations, and verified nonoverlapping fitting, calibration and test artifacts for claim verification and QA. The held-out scientific and model promotion gates remain closed. |
 | Level C · production | BLOCKED_EXTERNAL | Need an authorized staging target and deployment approval, representative service workloads, validated monitoring, identity and retention setup, security approval and rollback rehearsal. Local measurements and existing CI support the engineering candidate. |
+
+## Level B and C continuation evidence
+
+| Area | Verified continuation evidence | Acceptance status |
+| --- | --- | --- |
+| B scientific | Paper-disjoint retrospective SciFact lexical diagnostic, full QASPER dev rerun with answerability strata, rights-reviewed PMC OCR rerun, paired MuLMS rank changes. | Open. Independent judgments, compatible matched visual comparison, held-out neural claim models and semantic QA evidence remain outstanding. [Level B report](../../LEVEL_B_FINAL_REPORT.md) |
+| C engineering | Backend and frontend verification, local WAL and file restoration drill, and prepared Compose/Nginx staging configuration. | Local checks passed. Production security, monitoring, hosted capacity and rollback gates remain open. [Level C report](../../LEVEL_C_FINAL_REPORT.md) |
+| C authorization | Level A source remains at its verified reference. The continuation uses a new branch. | Authorized staging target and deployment and release approvals remain outstanding. |

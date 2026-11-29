@@ -15,6 +15,27 @@ ARCHIVE_SHA = "a28fdf966db827bcee3d873107d6b6669864fb7ca8fbf73a192f5e39191bdb5a"
 EVALUATOR_SHA = "781aba7cd8e524bef4f0a1b4bf3504e5b02cb1d8d5bf32a8f0a89dfa83e86bfe"
 
 
+def answerability_strata(gold, per_query):
+    groups = {"answerable": [], "unanswerable": [], "mixed_references": []}
+    for row in per_query:
+        unanswerable = {ref["answer"] == "Unanswerable" for ref in gold[row["question_id"]]}
+        group = "mixed_references" if len(unanswerable) > 1 else (
+            "unanswerable" if True in unanswerable else "answerable"
+        )
+        groups[group].append(row)
+    result = {}
+    for group, rows in groups.items():
+        count = len(rows)
+        result[group] = {"questions": count}
+        if count:
+            result[group].update({
+                "answer_f1": sum(row["answer_f1"] for row in rows) / count,
+                "evidence_f1": sum(row["evidence_f1"] for row in rows) / count,
+                "coverage": sum(not row["abstained"] for row in rows) / count,
+            })
+    return result
+
+
 def evaluate_qasper(config):
     if config.get("distance_threshold") != .78 or config.get("overlap_threshold") != .2:
         raise ValueError("This frozen pilot uses fixed thresholds .78 and .2; create a new protocol for tuning.")
@@ -72,6 +93,7 @@ def evaluate_qasper(config):
     complete = len(predictions) == sum(len(paper["qas"]) for paper in data.values())
     return {"task": "qasper_extractive_qa", "split": "official_dev" if complete else "official_dev_pilot", "denominator": len(predictions),
             "papers": len(gold_subset), "metrics": metrics, "per_query": per_query,
+            "answerability": answerability_strata(gold, per_query),
             "coverage": sum(not row["abstained"] for row in per_query) / len(per_query),
             "dataset_sha256": ARCHIVE_SHA, "evaluator_sha256": EVALUATOR_SHA, "config_hash": checksum(config),
             "prediction_checksum": checksum(predictions), "source_code_hash": checksum(Path(__file__).read_text(encoding="utf-8")),
