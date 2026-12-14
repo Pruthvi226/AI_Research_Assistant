@@ -1,8 +1,10 @@
-# Scientia AI: Cost-Aware Adaptive Retrieval and Calibrated Evidence Verification for Scientific Question Answering
+# Scientia AI: Empirical Studies of Scientific Retrieval and Evidence-Grounded Question Answering
 
 **Research and engineering report · updated 15 December 2026**
 
 > **Scientia 5 continuation update (15 December 2026):** A development-only GPU feasibility experiment trained a small pairwise residual ranker on ArguAna. It did not improve on simple fixed fusion, has no held-out score, and supports no scientific novelty claim. See the [Scientia-EAR model card](../model_cards/SCIENTIA_EAR_ARGUANA_DEV_V1.md), [development evaluation](../reports/scientia-ear-arguana-development-eval-v1.json), and [acceptance matrix](../SCIENTIA_5_ACCEPTANCE_MATRIX.md).
+
+> **Final environment update (15 December 2026):** This continuation verified a CuPy CUDA kernel on the RTX 3050 but could not start transformer fine-tuning. The host has only CPython 3.13, no PyTorch/Transformers or trainable checkpoint, about 504 MB free disk at audit, 2.30 GB available RAM, no Kaggle credentials, and a package proxy that refuses connections. The cached ONNX CUDA provider also fails to load `cublasLt64_13.dll` and cuDNN dependencies. No transformer run, CUDA ONNX inference, or new model promotion is claimed; the exact audit is in [GPU environment findings](../GPU_ENVIRONMENT_AUDIT_2026-12-15.md).
 
 ## Abstract
 

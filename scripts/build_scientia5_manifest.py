@@ -8,6 +8,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "research" / "ARTIFACT_MANIFEST.json"
 FILES = [
+    "research/AUTONOMOUS_PROGRESS.md",
+    "research/DATASET_INTEGRITY_AUDIT_V1.md",
+    "research/EXPERIMENT_REGISTRY.json",
+    "research/FINAL_TASK_LEDGER.json",
+    "research/FINAL_SCIENTIFIC_ACCEPTANCE.md",
+    "research/GPU_ENVIRONMENT_AUDIT_2026-12-15.md",
+    "research/SCIENTIA_RETRIEVAL_PRIOR_ART_V1.md",
     "research/SCIENTIA_5_INITIAL_AUDIT.md",
     "research/SCIENTIA_5_ACCEPTANCE_MATRIX.md",
     "research/model_cards/SCIENTIA_EAR_ARGUANA_DEV_V1.md",
@@ -25,6 +32,8 @@ FILES = [
     "research/manuscript/figures/scientia-ear-development.svg",
     "docs/SCIENTIA_5_TECHNICAL_PRESENTATION.md",
     "docs/SCIENTIA_5_INTERVIEW_PREPARATION.md",
+    "docs/SCIENTIA_AI_FINAL_INTERVIEW_PREPARATION.md",
+    "scripts/build_final_interview_guide.py",
 ]
 
 def main() -> None:

@@ -35,6 +35,28 @@ The model does not improve over fixed fusion in this sample. Pairwise neural ran
 
 Keep the model as a reproducible local diagnostic. Do not promote it. BM25 remains the application default. The prior ArguAna test and all calibration/test qrels were excluded from this continuation. Independent evaluation, labels, and fresh external checkpoint access remain open. No deployment was attempted.
 
+## 30-minute technical defense
+
+| Time | Topic | Evidence |
+| --- | --- | --- |
+| 0–2 min | Problem and research question | Scientific retrieval quality, evidence traceability, and compute cost. |
+| 2–5 min | Prior art / gap | RankNet, LambdaRank/MART, DPR, E5, BGE, Contriever, SPLADE, ColBERT and adaptive retrieval already cover the core method families. |
+| 5–9 min | Data and leakage | SciFact overlap audit; retrospective qrel-grouped ArguAna; NFCorpus no-test blocker; previously observed QASPER/SciFact-Open tests. |
+| 9–13 min | Mathematical formulation | BM25/cosine/RRF; pairwise RankNet; residual score; nDCG and paired inference. |
+| 13–17 min | GPU and training | RTX 3050, CuPy MLP and gradient evidence; explicitly distinguish this from blocked transformer fine-tuning. |
+| 17–21 min | Results | SciFact failed NI; ArguAna fallback tied TF-IDF; EAR validation below fixed fusion. Include split, population and uncertainty for each. |
+| 21–24 min | Verify, QA, UQ and MM | Historical measurements and their label/coverage limitations; no unsupported human-review claim. |
+| 24–27 min | Prototype and serving | FastAPI/React/Postgres/pgvector, model registry, CPU fallback, passing local suites, current ONNX CUDA DLL issue. |
+| 27–29 min | Failure analysis and next study | Candidate recall, proxy-negative sensitivity, independent labels, Python 3.12 CUDA environment. |
+| 29–30 min | Decision / questions | Baseline retained; no superiority or novelty claim. |
+
+## Verified resume bullets
+
+- Evaluated the SciFact adaptive router on 300 official test queries: mean CPU latency fell 48.5%, but nDCG@10 changed −0.00968 (95% grouped interval [−0.02602, +0.00660]) and missed the prespecified −0.01 noninferiority gate.
+- Compared seven retrieval actions on a retrospective 140-query/group ArguAna partition; TF-IDF reached nDCG@10 0.5360 at 47.31 ms/query and the calibration fallback selected it for every test query.
+- Trained and gradient-checked a three-seed 961-parameter pairwise MLP on RTX 3050 with CuPy; development nDCG@10 was 0.5507 ± 0.0224 versus fixed fusion 0.5665, so it was not promoted.
+- Ran local project checks: backend 86 passed, 3 skipped, 16 subtests; frontend 7 passed with lint and production build clean.
+
 ## References
 
 - RankNet: Burges et al., [Learning to Rank using Gradient Descent](https://www.microsoft.com/en-us/research/publication/learning-to-rank-using-gradient-descent/).

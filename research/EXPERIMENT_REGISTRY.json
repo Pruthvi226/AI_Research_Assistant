@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "updated": "2026-12-15",
+  "policy": "Previously observed test partitions remain sealed from the current continuation; this registry points to their existing reports without reopening qrels.",
+  "experiments": [
+    {
+      "id": "sci4-scifact-adaptive-acquisition-test-v1",
+      "status": "completed_historical_one_pass",
+      "dataset": "BEIR SciFact official test; 5,183 abstracts",
+      "split": "300-query official test, 247 within-test evidence-connected groups; pre-run selected route; cross-partition overlap later found",
+      "model": "validation-selected direct utility router; no new transformer training",
+      "checkpoint": "research/protocols/adaptive-evidence-acquisition-freeze-v1.json; policy hash in report",
+      "primary_metric": "nDCG@10 and mean CPU latency",
+      "result": {"latency_reduction_vs_bm25_percent": 48.5, "ndcg_difference": -0.00968, "paired_95_ci": [-0.02602, 0.00660], "noninferiority_margin": -0.01, "noninferiority": false},
+      "hypothesis_outcome": "NOT_SUPPORTED",
+      "artifacts": ["research/reports/scifact-acquisition-test-v1.json", "research/artifacts/scifact-acquisition-test-runs-v1.jsonl.gz"],
+      "current_continuation_used_labels": false
+    },
+    {
+      "id": "sci4-arguana-grouped-gpu-retrieval-v1",
+      "status": "completed_historical_retrospective_grouped_test",
+      "dataset": "BEIR ArguAna; 1,406 queries, 8,674 documents",
+      "split": "140 held-out queries/groups; global grouping informed by qrels; not an untouched official test",
+      "model": "seven sparse/dense/hybrid/reranking actions; CUDA inference reported in original run",
+      "checkpoint": "historical frozen MiniLM, MS MARCO cross-encoder, and adapted projection in prior artifacts",
+      "primary_metric": "nDCG@10; warm query latency",
+      "result": {"tfidf_ndcg10": 0.5360159098, "tfidf_mean_latency_ms": 47.30545, "fallback_action_share": 1.0, "adaptive_gain": false},
+      "hypothesis_outcome": "NOT_SUPPORTED",
+      "artifacts": ["research/reports/arguana-external-test-v1.json", "research/reports/arguana-retrieval-run-v1.json"],
+      "current_continuation_used_test_labels": false
+    },
+    {
+      "id": "sci4-nfcorpus-global-grouping-feasibility-v1",
+      "status": "blocked_dataset_partition",
+      "dataset": "BEIR NFCorpus; 3,237 queries",
+      "split": "3,214 queries in one qrel-connected component",
+      "model": null,
+      "primary_metric": null,
+      "result": {"metrics_computed": false, "independent_test_queries": 0},
+      "hypothesis_outcome": "NOT_TESTED",
+      "artifacts": ["research/reports/nfcorpus-grouping-blocker.md", "research/data_cards/nfcorpus-global-grouped-splits-v1.json"]
+    },
+    {
+      "id": "sci5-arguana-development-oracle-v1",
+      "status": "completed_development_only",
+      "dataset": "ArguAna local corpus/qrels; 8,674 documents",
+      "split": "844 train and 211 validation query groups only; calibration/test labels excluded",
+      "model": "Candidate union of expanded BM25, TF-IDF and frozen MiniLM; query-specific action oracle as unattainable upper bound",
+      "checkpoint": null,
+      "primary_metric": "candidate Recall@K and nDCG@10 oracle headroom",
+      "result": {"train_union_recall10": 0.91825, "validation_union_recall10": 0.90047, "train_best_fixed_ndcg10": 0.50632, "train_action_oracle_ndcg10": 0.72338, "validation_best_fixed_ndcg10": 0.55802, "validation_action_oracle_ndcg10": 0.76500},
+      "hypothesis_outcome": "NOT_TESTED",
+      "artifacts": ["research/reports/arguana-development-oracle-v1.json", "scripts/analyze_arguana_oracle.py"],
+      "test_partition_labels_read": false
+    },
+    {
+      "id": "sci5-scientia-ear-cupy-ranknet-dev-v1",
+      "status": "completed_development_only",
+      "dataset": "ArguAna train/validation; validation n=211 query groups; candidate union of three retrievers",
+      "split": "Train and validation only; validation prior action-selection and early-stopping reuse; test/calibration qrels excluded",
+      "model": "12-32-16-1 FP32 MLP, 961 trainable parameters, pairwise RankNet-style objective; CuPy custom backward on RTX 3050; three seeds 13/29/41",
+      "checkpoint": "research/checkpoints/scientia-ear-arguana-v1/*.npz",
+      "primary_metric": "candidate-pool nDCG@10; paired query-group bootstrap for residual minus fixed fusion",
+      "result": {"fixed_tfidf_ndcg10": 0.558015, "fixed_base_fusion_ndcg10": 0.566522, "residual_mean_ndcg10": 0.550677, "residual_seed_sd": 0.022397, "direct_mean_ndcg10": 0.528364, "direct_seed_sd": 0.022312, "residual_minus_fusion_95_ci": [-0.03798, 0.00616]},
+      "hypothesis_outcome": "NOT_SUPPORTED",
+      "artifacts": ["research/reports/scientia-ear-arguana-development-eval-v1.json", "research/checkpoints/scientia-ear-arguana-v1/scientia-ear-arguana-development-v1.json", "research/model_cards/SCIENTIA_EAR_ARGUANA_DEV_V1.md"],
+      "test_partition_labels_read": false,
+      "limitations": ["Proxy-negative assumption", "Candidate union misses some positives", "Validation is not confirmatory", "No end-to-end ranker latency claim"]
+    },
+    {
+      "id": "sci5-ear-rank50-proxy-negative-sensitivity-v1",
+      "status": "completed_development_sensitivity",
+      "dataset": "ArguAna train/validation; same candidate pool and seeds",
+      "split": "Train/validation only; calibration/test excluded",
+      "model": "Same RankNet MLP; proxy negatives restricted to retriever rank >=50",
+      "checkpoint": "research/checkpoints/scientia-ear-arguana-negfloor50-v1/*.npz",
+      "primary_metric": "candidate-pool validation nDCG@10",
+      "result": {"residual_mean_ndcg10": 0.522449, "residual_seed_sd": 0.050819, "direct_mean_ndcg10": 0.519015, "direct_seed_sd": 0.020534},
+      "hypothesis_outcome": "NOT_SUPPORTED",
+      "artifacts": ["research/reports/scientia-ear-arguana-negfloor50-eval-v1.json", "research/checkpoints/scientia-ear-arguana-negfloor50-v1/scientia-ear-arguana-development-v1.json"],
+      "test_partition_labels_read": false
+    },
+    {
+      "id": "sci5-ear-cuda-gradient-check-v1",
+      "status": "completed",
+      "dataset": "Synthetic finite-difference probes of the executed CuPy ranker loss; no benchmark labels",
+      "split": "Not applicable",
+      "model": "CUDA CuPy RankNet MLP gradient checker",
+      "checkpoint": null,
+      "primary_metric": "relative error between central finite difference and analytic gradient",
+      "result": {"status": "passed", "max_relative_error": 0.000435},
+      "hypothesis_outcome": "NOT_TESTED",
+      "artifacts": ["research/reports/scientia-ear-gradient-check-v1.json", "scripts/validate_scientia_ear_gradients.py"]
+    },
+    {
+      "id": "historical-qasper-official-test-v1",
+      "status": "completed_historical_official_test",
+      "dataset": "QASPER; 1,451 questions, 416 papers",
+      "split": "Official paper-disjoint test; previously observed",
+      "model": "Extractive vs evidence-grounded generation; existing checkpoints in prior artifacts",
+      "checkpoint": "Historical report metadata; no fresh checkpoint restore this turn",
+      "primary_metric": "Answer F1, Evidence F1, coverage",
+      "result": {"grounded_answer_f1": 0.233, "grounded_evidence_f1": 0.289, "grounded_coverage": 0.892, "extractive_answer_f1": 0.115, "extractive_evidence_f1": 0.194, "extractive_coverage": 0.979},
+      "hypothesis_outcome": "INCONCLUSIVE",
+      "artifacts": ["research/reports/level-b-qasper-grounded-test.json", "research/reports/level-b-qasper-official-replay.json"],
+      "current_continuation_used_labels": false
+    },
+    {
+      "id": "historical-scifact-open-nli-v1",
+      "status": "completed_historical_restricted_cohort",
+      "dataset": "SciFact-Open restricted judged evidence cohort",
+      "split": "Previously observed held-out-style support/contradiction judgments; true-neutral population missing",
+      "model": "Three-seed fine-tuned DeBERTa-v3-small in prior report",
+      "checkpoint": "Private/remote checkpoint not locally restored",
+      "primary_metric": "Macro F1 on judged support/contradiction labels",
+      "result": {"cited_macro_f1_range": [0.713, 0.741], "retrieved_macro_f1_range": [0.783, 0.802]},
+      "hypothesis_outcome": "INCONCLUSIVE",
+      "artifacts": ["research/reports/level-b-scifact-open-neural.json", "research/reports/scifact-open-audit-v1.md"],
+      "current_continuation_used_labels": false
+    }
+  ],
+  "registry_limitations": ["Registry includes principal results and known failures, not every historic pilot row.", "Refer to the artifact manifest and source reports for checksums/measurement details.", "No new transformer training appears here because none was executed."]
+}
