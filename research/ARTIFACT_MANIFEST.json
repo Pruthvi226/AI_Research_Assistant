@@ -7,8 +7,8 @@
   "artifacts": [
     {
       "path": "research/AUTONOMOUS_PROGRESS.md",
-      "bytes": 9493,
-      "sha256": "5255b0c4f870e331d8f8e6c24669bb7478e70924665b1a8a4a24d05cf3e4cfe2"
+      "bytes": 9701,
+      "sha256": "da2a941b04ac54b99545297a6c5cfb43e55f46018f8b727d1a760c6dd21ed977"
     },
     {
       "path": "research/DATASET_INTEGRITY_AUDIT_V1.md",
@@ -22,8 +22,8 @@
     },
     {
       "path": "research/FINAL_TASK_LEDGER.json",
-      "bytes": 18078,
-      "sha256": "6cccba9e8898afb3e3a6c21a1edbf192a65153944e26fcb758397591c7f1dc76"
+      "bytes": 18049,
+      "sha256": "093f2c4f3977e2f27db107de0f9d429dcfa7de6288a82d8051ba6cb33195f633"
     },
     {
       "path": "research/FINAL_SCIENTIFIC_ACCEPTANCE.md",
