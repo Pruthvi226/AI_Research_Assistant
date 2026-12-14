@@ -22,9 +22,10 @@ def figure_lock(owner, document):
 def remove_figure_assets(output):
     if output.exists():
         shutil.rmtree(output)
-    for abandoned in output.parent.glob(output.name + ".pending-*"):
-        if abandoned.is_dir():
-            shutil.rmtree(abandoned)
+    for pattern in (output.name[:4] + ".p-*", output.name + ".pending-*"):
+        for abandoned in output.parent.glob(pattern):
+            if abandoned.is_dir():
+                shutil.rmtree(abandoned)
 
 
 def extract_figures(pdf_path, output, max_pages=12):
@@ -32,7 +33,9 @@ def extract_figures(pdf_path, output, max_pages=12):
     if output.exists():
         return json.loads((output / "manifest.json").read_text(encoding="utf-8"))
     output.parent.mkdir(parents=True, exist_ok=True)
-    with TemporaryDirectory(prefix=output.name + ".pending-", dir=output.parent) as directory:
+    # Keep the temporary path short: output and image names are SHA-256 hashes,
+    # and the previous full-name prefix exceeded Windows' default MAX_PATH.
+    with TemporaryDirectory(prefix=output.name[:4] + ".p-", dir=output.parent) as directory:
         staging = Path(directory) / "figures"
         staging.mkdir()
         return _extract_to_staging(pdf_path, output, staging, max_pages)
@@ -97,4 +100,12 @@ def _extract_to_staging(pdf_path, output, staging, max_pages):
 
 
 def figure_folder(root, owner, document):
-    return Path(root) / "lab_figures" / checksum(owner) / checksum(document)
+    root = Path(root) / "lab_figures"
+    owner_hash, document_hash = checksum(owner), checksum(document)
+    # Keep nested PNG paths below Windows' default MAX_PATH while retaining
+    # access to full-hash directories created by earlier releases.
+    legacy = root / owner_hash / document_hash
+    compact = root / owner_hash[:32] / document_hash[:32]
+    if legacy.exists() and not compact.exists():
+        return legacy
+    return compact

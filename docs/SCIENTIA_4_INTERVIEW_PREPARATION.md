@@ -1,0 +1,214 @@
+# Scientia AI 4.0 interview preparation
+
+This guide describes only code and measurements in the repository. Avoid claiming that the adaptive router, production system, independent review, or scientific promotion has been completed.
+
+## Project explanations
+
+### 30 seconds
+
+Scientia is a scientific research workspace with source-grounded PDF QA and a reproducible retrieval lab. Its default path uses CPU BM25 and extractive answers, with optional checksum-verified neural models. I evaluated retrieval, claim verification, grounded QA, and a small multimodal figure task. Grounded generation improved QASPER reference scores at lower coverage, and three DeBERTa seeds improved evidence classification on a support/refutation cohort. The key limitation is that the proposed adaptive router and independent factual review remain unfinished, so I keep BM25 as the default.
+
+### 2 minutes
+
+Scientific question answering needs both retrieval quality and evidence discipline. I built on an existing research assistant instead of replacing it: the React workspace remains, while the service gained a FastAPI route layer, owner-scoped storage, corpus versioning, reproducibility manifests, optional Postgres/pgvector, and an offline training/evaluation path. The default is CPU BM25 with extractive QA. Neural retrieval and models load only through an operator-selected, checksum-verified registry entry.
+
+For evaluation, I kept the official QASPER test split and paper-aware claim partitions. On 1,451 QASPER test questions, grounded generation scored Answer F1 0.233 and Evidence F1 0.289 at 89.2% coverage; extraction scored 0.115 and 0.194 at 97.9% coverage. On SciFact-Open judged evidence pairs, three fine-tuned DeBERTa seeds scored cited macro F1 between 0.713 and 0.741, but the held-out population contains support and contradiction labels only. A matched 13-figure study favored dense captions in MRR, but it used nine caption-informed queries and is exploratory.
+
+I do not claim a new routing algorithm: there is no learned router implementation yet. Calibration selected a zero NLI threshold and changed no QA output. Independent human relevance and factuality review, a true-neutral test cohort, and hosted deployment remain open.
+
+### 5 minutes
+
+Use [`SCIENTIA_4_TECHNICAL_PRESENTATION.md`](SCIENTIA_4_TECHNICAL_PRESENTATION.md) as the eight-slide outline. Lead with the problem, explain the baseline and controls, report the QASPER trade-off, then state the unsupported claims and the next experiment.
+
+### 15-minute research defense
+
+1. **Problem (2 min):** Find and present scientific evidence while controlling cost and unsupported statements.
+2. **System (3 min):** Authenticated workspace, immutable research corpus, BM25/extractive fallback, optional model registry, and isolated training/evaluation jobs.
+3. **Protocol (3 min):** Official QASPER test, paper-screened SciFact cohorts, matched figure candidates, source hashes, model revisions, and explicit unjudged-item handling.
+4. **Results (3 min):** QASPER scores and coverage; three-seed NLI results; matched figure pilot. Explain denominators and limitations.
+5. **Failures (2 min):** Zero-threshold QA gate, no true-neutral held-out labels, low/underpowered figure sample, no router test, and no production load evidence.
+6. **Next study (2 min):** Pre-register paper-disjoint partitions; compare fixed, complexity, confidence, random matched-budget, and learned routes; measure costs; collect independent evidence judgments.
+
+## Concept reference
+
+| Topic | Concise explanation |
+| --- | --- |
+| Probability | A model's probability is a score under its learned distribution; it is not automatically a calibrated chance of truth. |
+| Bayes' rule | Updates prior odds using likelihood evidence: `P(H|E)=P(E|H)P(H)/P(E)`. Priors and likelihood assumptions matter. |
+| Mean and variance | The mean summarizes center; variance measures spread. Correlated papers reduce the effective sample size. |
+| Confidence interval | A procedure's interval coverage under repeated sampling. A 95% bootstrap interval is not a 95% probability that a fixed parameter lies inside this particular interval. |
+| Hypothesis test | Compare observed data to a null model using a prespecified statistic and error rate. Statistical significance does not imply practical importance. |
+| Multiple testing | Repeated comparisons raise false-positive risk. Correct confirmatory families or label exploration clearly. |
+| Linear algebra | Embeddings are vectors; cosine similarity is the normalized dot product. Matrix multiplication scores a query vector against document vectors. |
+| TF-IDF | Weights terms by within-document frequency and inverse corpus frequency. It is sparse and lexical. |
+| BM25 | Saturated term-frequency weighting with document-length normalization. It provides a strong low-cost lexical baseline. |
+| Precision@k | Relevant retrieved items divided by `k`; focuses on the top of the ranking. |
+| Recall@k | Relevant items found in the first `k` divided by all judged relevant items. It depends on complete relevance labels. |
+| MRR | Mean reciprocal rank of the first known relevant item. Positive-only judgments can overstate performance. |
+| nDCG | Discounted gain normalized by an ideal ranking; supports graded relevance. Its meaning depends on the judgment protocol. |
+| Embedding | A learned dense representation intended to place related inputs near each other. Similarity reflects training data and objective. |
+| Transformer attention | `softmax(QKᵀ/√d)V` combines values using learned query-key compatibility. Full self-attention scales quadratically with token length. |
+| Contrastive loss | InfoNCE raises similarity of a query-positive pair relative to negatives. In-batch negatives can include false negatives. |
+| Hard negative | A nonrelevant item that scores highly for the query. Mining helps discrimination but requires label review. |
+| Cross entropy | `-Σ y_c log p_c`; penalizes probability assigned away from the gold class. Class weighting changes the effective objective. |
+| Overfitting | Improvement on training data that fails to generalize. Separate validation, calibration, and test sets reduce reuse. |
+| Regularization | Constrains complexity or weights to improve generalization; examples include weight decay and early stopping. |
+| Calibration | Predicted probabilities match empirical frequencies across groups. Accuracy and calibration are different properties. |
+| Brier score | Mean squared error of probability vectors against one-hot labels. Lower is better; class prevalence matters. |
+| ECE | Bin-based average confidence/accuracy gap. It is sensitive to bin choice and sample size. |
+| Temperature scaling | Divides logits by a scalar fitted on calibration data. It changes confidence but not argmax classes. |
+| Selective prediction | Model answers only above a confidence threshold. Report risk against coverage, not accuracy alone. |
+| Bootstrap | Resamples evaluation units to estimate uncertainty. Resample papers when papers induce within-group dependence. |
+| NLI | Predicts entailment, contradiction, or neutral for a premise-hypothesis pair. It evaluates text relation, not domain truth. |
+| RAG | Retrieves external passages and conditions generation on them. Retrieval quality and generation faithfulness need separate checks. |
+| OCR | Converts pixels to text. Output coverage does not measure transcription accuracy; use reference text for CER/WER. |
+| CLIP | Learns aligned image/text representations from contrastive pairs. It may miss specialized chart semantics or text. |
+| Latency | Wall time to complete a request. Separate cold start, queue wait, model inference, and total response. |
+| Throughput | Completed requests per unit time under a stated concurrency and workload. It can hide high tail latency. |
+| ANN | Approximate nearest-neighbor search reduces retrieval cost with possible recall loss. Measure recall and index build/memory cost. |
+
+## 100 project-specific questions with answers
+
+### Statistics and experimental design
+
+1. **What is the independent unit in QASPER?** The paper, because multiple questions from a paper share context and errors.
+2. **Why cluster bootstrap by paper?** Query resampling treats within-paper questions as independent and can understate uncertainty.
+3. **Why report intervals around a metric difference?** They show plausible uncertainty in a paired comparison and whether zero remains compatible with the data.
+4. **What does a 95% bootstrap interval mean?** Under the bootstrap procedure and sampling assumptions, the interval method targets 95% repeated-sample coverage; it is not a posterior probability statement.
+5. **Why paired rather than independent bootstrap?** Both methods answer the same queries, so resampling query/paper units jointly preserves the paired comparison.
+6. **Why keep validation, calibration, and test partitions distinct?** Model selection, confidence fitting, and final performance estimation use different information.
+7. **What is leakage in this project?** Shared papers or normalized claim text across fitting and evaluation can make retrieval or classification appear to generalize.
+8. **What did the QASPER result show?** Grounded generation scored 0.233 Answer F1 and 0.289 Evidence F1 on 1,451 official test questions at 89.2% coverage.
+9. **Was that a clean quality win?** It improves reference scores but answers fewer questions; at matched 87.5% mask it still scores 0.233/0.297 versus extraction 0.130/0.218.
+10. **Why did the NLI QA gate fail to help?** Calibration selected a threshold of zero, so generated outputs and metrics did not change.
+11. **What is a false discovery risk in multiple ablations?** Selecting the best from many tests inflates the chance of a chance win; preregister a small confirmatory set.
+12. **Why use several training seeds?** To separate initialization/training variability from a single favorable run.
+13. **Are three seeds enough for a strong claim?** They give a first variability estimate, but more seeds and independent data may be needed for precise claims.
+14. **Why not call the 13-figure result statistically conclusive?** It has nine queries across five papers and is caption-informed.
+15. **What is an effect size?** A magnitude of difference in a meaningful unit, interpreted with its interval and task population.
+
+### Information retrieval
+
+16. **Why BM25 as default?** It is a fast, keyless CPU baseline with stable source traceability.
+17. **How does BM25 differ from TF-IDF?** BM25 saturates term frequency and length-normalizes; TF-IDF uses vector weighting and often cosine ranking.
+18. **What does BM25 score mean?** A query-document relevance score based on term matches; values are not calibrated probabilities.
+19. **Why use cosine for dense retrieval?** With L2-normalized vectors, cosine equals the dot product and ranks angular similarity.
+20. **What does RRF do?** It combines ranks using reciprocal rank contributions, reducing dependence on incompatible score scales.
+21. **What does cross-encoder reranking add?** It jointly scores a query and each candidate, often improving local ordering at additional per-candidate cost.
+22. **Why is reranking expensive?** Each query-candidate pair runs through a joint transformer; cost grows with candidate count.
+23. **What does nDCG@10 measure?** Discounted, gain-weighted relevance in the top ten, normalized by the ideal top-ten ranking.
+24. **What is the caveat of the SciFact retrieval pilot?** Thirty queries from the official train partition and a restricted gallery make it exploratory, not held-out.
+25. **What does the reranked result show?** nDCG@10 was 0.738 for reranked fusion versus 0.616 for BM25 in the small pilot; its interval spans zero.
+26. **How do you handle unjudged pairs?** Keep them unjudged; do not silently treat missing labels as irrelevance.
+27. **What is a hard negative?** A high-scoring candidate labeled nonrelevant under the benchmark protocol.
+28. **How can hard negatives harm training?** A potentially relevant but unjudged passage may be mislabeled and teach the model the wrong boundary.
+29. **Why use paper-disjoint splits?** They test transfer to unseen papers rather than memorization of document-specific patterns.
+30. **How would you evaluate 100k papers?** Freeze a corpus and workload, measure index build, memory, recall, p50/p95/p99, throughput, and cost on a capable host.
+
+### Neural models and optimization
+
+31. **What is a bi-encoder?** It encodes queries and documents separately so document vectors can be cached and searched efficiently.
+32. **What is a cross-encoder?** It processes query and candidate jointly for more expressive but slower relevance scoring.
+33. **What is InfoNCE?** A softmax classification loss that makes the positive more similar than negatives at a temperature-scaled logit.
+34. **What does temperature control?** The sharpness of the contrastive softmax; lower temperatures emphasize similarity gaps.
+35. **What is in-batch negative sampling?** Other examples' positive documents serve as negatives for the current query.
+36. **Why can in-batch negatives be false?** Two queries may share a relevant document even if only one pair is labeled positive.
+37. **Why normalize embeddings?** It constrains vector length and makes dot-product ranking equal cosine similarity.
+38. **What is gradient clipping?** Rescaling gradients above a norm threshold to reduce unstable updates.
+39. **What is early stopping?** Stop when a validation measure stops improving, then restore the best checkpoint.
+40. **What belongs in a recoverable checkpoint?** Model, optimizer, scheduler, RNG state, step, config, data manifest, and checksums.
+
+### Claim verification and uncertainty
+
+41. **What are the NLI classes?** Entailment/support, contradiction/refutation, and neutral/insufficient evidence.
+42. **Does NLI prove a paper claim true?** No. It measures a model's relation judgment between text inputs.
+43. **Why separate cited evidence from retrieved evidence?** Cited evidence tests classification on supplied pairs; retrieved evidence includes retrieval misses and candidate selection.
+44. **What did three fine-tuned seeds score on SciFact-Open cited pairs?** Macro F1 0.713–0.741 for judged support and contradiction pairs.
+45. **Why is that not three-class validation?** The held-out pool has no gold neutral class, so neutral recall is not estimable.
+46. **What is temperature scaling?** Fit a single logit temperature on a calibration set to improve probability calibration without changing rankings.
+47. **Why did lexical temperature scaling remain rejected?** It increased Brier score and ECE in the paper-disjoint diagnostic.
+48. **What is Brier score?** Mean squared error between predicted class probabilities and one-hot labels.
+49. **What is ECE's weakness?** It depends on binning and can hide subgroup miscalibration.
+50. **What does a risk-coverage curve show?** Error or unsupported risk as the system answers a larger fraction of queries.
+51. **Why include abstention?** It can reduce unsupported answers when evidence confidence is low, at the cost of coverage.
+52. **What is calibration data for?** Fitting confidence transformations or thresholds without touching the test labels.
+53. **What happens if the calibration population shifts?** The mapping between score and correctness can change, invalidating confidence estimates.
+54. **What is an oracle threshold?** A threshold chosen with test labels; it is an upper-bound diagnostic and not deployable evidence.
+55. **How should support confidence be presented?** As model-estimated evidence relation with method and calibration scope, never as probability that scientific truth is established.
+
+### QA and evidence
+
+56. **What is the difference between Answer F1 and Evidence F1?** Answer F1 compares answer tokens to references; Evidence F1 compares retrieved/cited passages to reference evidence.
+57. **Why does citation correctness need a separate audit?** A matching passage identifier can still fail to support the exact answer claim.
+58. **What does the QASPER test result say about coverage?** Grounded generation answered 89.2%; extraction answered 97.9%.
+59. **Why keep the extractive fallback?** It is keyless and can return source text spans even when generation credentials are missing.
+60. **How to separate retrieval and generation errors?** Use oracle-evidence QA and compare it with retrieved-evidence QA under the same generator.
+61. **What is answerability detection?** Predicting whether the available evidence supports a response, then answering, retrieving more, or abstaining.
+62. **Why is reference overlap not factual correctness?** References may omit valid paraphrases or accept text that still misstates evidence.
+63. **What is multi-hop evidence aggregation?** Combining multiple passages to support a claim that no single passage fully establishes.
+64. **What is a citation-constrained generator?** A generator restricted to supplied evidence IDs and validated spans; it still requires entailment review.
+65. **How can prompts be injected through a paper?** Document text may contain instructions; treat it as untrusted data and never execute its directives.
+
+### Multimodal evaluation
+
+66. **What is the difference between caption and image retrieval?** Caption retrieval searches text descriptions; image retrieval embeds or analyzes pixels.
+67. **Did the 76-query dense caption run evaluate pixels?** No, it used text captions and did not establish vision-model performance.
+68. **What did the 13-figure matched gallery compare?** Caption BM25, dense captions, actual Tesseract OCR, CLIP, and equal RRF on the same nine-query/five-paper set.
+69. **Why keep queries caption-informed labeled?** They can favor caption text and inflate apparent transfer to natural visual questions.
+70. **Why is eight-of-nine OCR nonempty not OCR accuracy?** Output presence says nothing about character correctness, symbols, or retrieval relevance.
+71. **What is CER?** Edit distance at the character level divided by reference character count.
+72. **What is WER?** Word edit distance divided by reference word count.
+73. **Why must figure rights be checked per item?** A paper-level license may exclude third-party figures or impose distinct conditions.
+74. **How do you treat missing figure judgments?** Leave pairs unjudged and avoid labeling them irrelevant.
+75. **What would support H4?** A larger rights-cleared held-out image gallery, independent visual queries, graded judgments, matched candidates, and paired paper-level intervals.
+
+### Serving and system design
+
+76. **Why keep training offline?** Training has resource and data controls that do not belong in an API request path.
+77. **Why separate worker from API?** It bounds long jobs and isolates failures; durability still requires persisted leases and recovery.
+78. **Why not claim async makes inference faster?** CPU inference remains compute-bound; async can improve I/O concurrency but not the model's compute time.
+79. **What is readiness versus liveness?** Readiness says dependencies/model are usable; liveness says process is alive.
+80. **Why hash model artifacts?** It detects changed or corrupted weights before loading.
+81. **What is model fallback?** Return the lexical route when the neural candidate is unavailable, busy, or times out, and label the actual path.
+82. **Why disable neural promotion by default?** Existing evidence is bounded and incomplete; no production model candidate passed promotion gates.
+83. **What does connection pooling solve?** It reuses database connections and bounds resource use; it does not fix slow queries by itself.
+84. **Why use Alembic?** It versions schema changes and supports explicit migrations and rollback planning.
+85. **Why is PostgreSQL insufficient for durable PDFs?** The database stores metadata; binary files still need durable object or mounted storage and backup.
+86. **What did the API benchmark measure?** Local loopback workflows on a single host, not hosted production capacity.
+87. **How report p95?** Give workload, concurrency, hardware, sample size, and cold/warm definition; show errors and fallbacks too.
+88. **What is backpressure?** Rejecting or queueing excess work before resources are exhausted.
+89. **How protect tenant data?** Derive ownership from the authenticated session and include owner conditions in every storage query and artifact path.
+90. **What does a clean CI run prove?** Only the workflow checks that ran at that commit, platform, and configuration.
+
+### Project decisions and failure analysis
+
+91. **What is the strongest verified project result?** A working local stack with 79 passing backend tests and QASPER official-test measurements; choose based on the interview question.
+92. **What is the largest scientific gap?** The central adaptive router has not been implemented or evaluated.
+93. **What did Windows testing uncover?** Long SHA-nested image paths exceeded path limits; compact hash directories and a legacy lookup fixed the issue.
+94. **How preserve old figure files?** `figure_folder` checks existing full-hash paths before returning the new compact path.
+95. **Why update CI for `httpx2`?** Starlette 1.10's `TestClient` explicitly requires it; installing only `httpx` did not satisfy the test runtime.
+96. **What security issue was found in npm dependencies?** `npm audit` reported critical `cross-spawn` and moderate `terser` advisories; a compatible lockfile update removed the findings.
+97. **Why not push the branch now?** The configured GitHub token is invalid and the authenticated account could not be verified.
+98. **What are the leading Leadership Principles supported by project evidence?** Dive Deep, Insist on the Highest Standards, Frugality, and Ownership are relevant to the measured tests and explicit limits; describe these as project choices, not employer experience.
+99. **What STAR story is safe to tell?** Situation: prototype had incomplete research evidence; Task: make it reproducible; Action: froze data manifests, test cohorts, and reports; Result: this branch records measured benchmarks and explicit open gates. Do not claim personal impact beyond your actual contribution.
+100. **What would you do next?** Implement the router only after freezing paper-disjoint action-outcome data and measured costs, then compare it to fixed, simple heuristic, and matched-budget random policies.
+
+## Leadership-principle evidence prompts
+
+Use only if the described work is genuinely yours. Do not present repository artifacts as proof of company work or measured business impact.
+
+- **Customer Obsession:** Explain how source links and abstention help a researcher inspect answers.
+- **Ownership:** Explain the end-to-end workflow and data recovery choices you personally made.
+- **Dive Deep:** Explain why a zero NLI cutoff and missing neutral class change the conclusions.
+- **Invent and Simplify:** Explain the offline experiment CLI and keyless BM25 fallback.
+- **Learn and Be Curious:** Explain what the novelty audit changed in the framing.
+- **Highest Standards:** Explain immutable manifests, paper split checks, and the decision to report inconclusive results.
+- **Frugality:** Explain CPU-first retrieval and bounded reranking.
+- **Deliver Results:** Cite only tests, artifacts, or features you can demonstrate.
+- **Have Backbone; Disagree and Commit:** Describe how you would retain a negative result even if it weakens the headline.
+
+## Resume bullets based on repository evidence
+
+- Built a React and FastAPI scientific research workspace with owner-scoped documents, versioned corpora, CPU BM25 retrieval, extractive QA, and optional checksum-verified neural inference.
+- Evaluated evidence-grounded QA on 1,451 official QASPER test questions, recording Answer F1 0.233 and Evidence F1 0.289 at 89.2% coverage versus 0.115/0.194 at 97.9% coverage for extraction.
+- Fine-tuned three DeBERTa-v3-small seeds for claim/evidence classification; measured 0.713–0.741 cited macro F1 on a held-out support/contradiction cohort, while documenting missing true-neutral recall and independent factuality review.

@@ -20,7 +20,7 @@ jobs:
           GEMINI_API_KEY: ''
           DATA_FOLDER: /tmp/scientia-ci
         run: |
-          pip install -r backend/requirements_docker.lock.txt httpx
+          pip install -r backend/requirements_docker.lock.txt -r backend/requirements_test.txt
           python scripts/verify_backend.py --smoke
 
   postgres:

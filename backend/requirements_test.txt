@@ -1,0 +1,2 @@
+# Test-only dependency used by Starlette 1.10's TestClient.
+httpx2==2.18.1

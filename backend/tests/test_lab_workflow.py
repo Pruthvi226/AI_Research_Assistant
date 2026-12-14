@@ -1,6 +1,7 @@
 from fastapi.testclient import TestClient
 """Real SQLite/Flask worker integration, ownership, immutable artifacts and metrics."""
 import json
+import os
 from pathlib import Path
 import sqlite3
 import tempfile
@@ -70,7 +71,12 @@ class LabWorkflowTest(unittest.TestCase):
             verify_registry(path)
         weights.unlink()
         (root / "external.safetensors").write_bytes(b"authored hash fixture")
-        weights.symlink_to(root / "external.safetensors")
+        try:
+            weights.symlink_to(root / "external.safetensors")
+        except OSError as error:
+            if os.name == "nt" and getattr(error, "winerror", None) == 1314:
+                self.skipTest("Windows symlink privilege is unavailable")
+            raise
         with self.assertRaisesRegex(ValueError, "symlinks"):
             verify_registry(path)
 

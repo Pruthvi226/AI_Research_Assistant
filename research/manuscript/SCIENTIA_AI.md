@@ -1,10 +1,10 @@
-# Scientia AI: Evidence-Grounded Scientific Intelligence
+# Scientia AI: Cost-Aware Adaptive Retrieval and Calibrated Evidence Verification for Scientific Question Answering
 
 **Research and engineering report · 28 November 2026**
 
 ## Abstract
 
-Scientific assistants must retrieve useful evidence, preserve its provenance, and distinguish supported answers from speculation. Scientia AI combines owner-scoped PDF and corpus workflows with versioned retrieval experiments and experimental model serving. On 76 published MuLMS-Img queries over 43 eligible test figures, caption BM25 scored 0.868 known-target Hit@5. Dense captions scored 0.934, with an exploratory paired difference of +0.066 (95% interval 0.000 to +0.145). Dense captions scored lower at rank 1 and on MRR@10. Published human transcription BM25 scored 0.526 Hit@5. Independent graded relevance and visual-model evaluation remain open. A separate engineering smoke verified real authenticated CPU and GPU retrieval and lexical fallback.
+Scientific assistants must retrieve useful evidence, preserve its provenance, and recognize when evidence is insufficient. Scientia AI combines owner-scoped paper workflows, immutable retrieval experiments, evidence-grounded QA, and optional checksum-verified models. On the official QASPER test set of 1,451 questions, evidence-conditioned generation scored Answer F1 0.233 and Evidence F1 0.289 at 89.2% coverage; extraction scored 0.115/0.194 at 97.9% coverage. Three fine-tuned DeBERTa seeds scored cited-evidence macro F1 0.713–0.741 on a SciFact-Open support/contradiction cohort. A matched 13-figure PMC pilot measured caption BM25, dense captions, OCR, CLIP, and fusion. The central cost-aware adaptive router is not implemented or evaluated. Human evidence review, true-neutral test labels, broad visual evaluation, and production deployment remain open. No novelty, publication, or production claim is made.
 
 ## Research questions and related work
 
@@ -12,7 +12,7 @@ We ask whether dense caption representations improve known associated-figure ret
 
 ## Architecture and reproducibility
 
-A React workspace calls an authenticated Flask API with owner-scoped documents, versioned corpora and immutable evaluation manifests. The default CPU path ranks lexical evidence and supplies exact source spans to extractive QA. A separately enabled runtime verifies an operator-selected checkpoint by SHA-256, warms it in the background and retains one owner-scoped document embedding matrix. A separate authenticated model-readiness endpoint reports whether verification and a fixed embedding probe have passed. [Architecture](../../docs/SYSTEM_DESIGN.md) · [Reproduction commands](../../docs/upgrade/REPRODUCIBILITY.md)
+A React workspace calls an authenticated FastAPI/Uvicorn service with owner-scoped documents, versioned corpora and immutable evaluation manifests. A compatibility adapter preserves legacy operations. The default CPU path ranks lexical evidence and supplies source spans to extractive QA. A separately enabled runtime verifies an operator-selected checkpoint by SHA-256, warms it in the background and retains one bounded corpus embedding matrix. A separate authenticated readiness endpoint reports whether verification and a fixed embedding probe have passed. [Architecture](../../docs/SCIENTIA_4_SYSTEM_DESIGN.md) · [Reproduction commands](../../docs/SCIENTIA_4_REPRODUCIBILITY.md)
 
 ## Data, ethics, and method
 
@@ -74,3 +74,75 @@ On the official paper-disjoint QASPER test, extraction scored 0.115 Answer F1 an
 Two automated reviewer sessions evaluated 16 graded relevance pairs and 12 caption-related items across four rights-reviewed figures from one paper. They agreed on 13 of 16 relevance labels, with unweighted Cohen's κ of 0.739. A third isolated automated session evaluated four disputes using the same sources. The automated pilot has caption-informed queries, unknown evaluator model versions, and no compatible independent transcription references. Its agreement statistics measure consistency between automated judges. Independent human relevance and factual judgments and semantic QA review remain open. [Evaluation protocol and results](../evaluation/automated_review/README.md)
 
 A pinned rerun reproduced the official QASPER metrics and per-question entailment diagnostics over 1,451 test questions. Two isolated automated reviewers then assessed 12 candidates from six pre-frozen test questions and agreed on 10 answer-correctness ratings. After separate adjudication, the candidate ratings were three partial and nine incorrect. This semantic pilot assesses source-based judgments on an excerpted sample. It provides exploratory error evidence alongside the official published-reference benchmark. [Official replay](../reports/level-b-qasper-official-replay.json) · [Semantic pilot](../evaluation/automated_review/qa-semantic-pilot-v1.json)
+
+## Introduction
+
+Scientific QA combines a difficult evidence search problem with a high cost for unsupported answers. A system may retrieve a plausible passage yet miss the paper's caveat, confuse a cited study with independent validation, or generate a claim that the retrieved text does not entail. The engineering objective is therefore to preserve source provenance and expose uncertainty alongside answer quality and compute cost.
+
+This work documents a research workspace and a set of retrieval, claim-verification, QA, and figure-search evaluations. It asks whether an adaptive scientific retrieval policy can select among lexical, dense, hybrid, reranked, and multimodal pathways while balancing evidence quality, latency, and unsupported-answer risk. Existing work already studies adaptive retrieval and cost-aware routing, so the question is empirical and domain-specific rather than a claim of algorithmic novelty. The present implementation compares fixed pathways. It does not yet implement the proposed router.
+
+## Problem formulation and proposed objective
+
+Let a query be `q`, a retrieval action be `a`, the evidence returned by that action be `E(q,a)`, and the final answer be `y(q,a)`. A future router should select an action using query-time features that do not use held-out labels or unavailable gold evidence. The proposed validation-selected utility is
+
+\[
+U(q,a)=\widehat{Q}(q,a)-\lambda\widehat{C}(q,a)-\mu\widehat{R}(q,a),
+\]
+
+where `Q` measures a predeclared retrieval or answer quality target, `C` includes all feature extraction, probe, embedding, model, and queue costs, `R` estimates unsupported-answer risk, and `λ, μ ≥ 0` are selected on validation data. Quantities require declared normalizers and measurement units. The router must be compared with fixed retrieval, simple confidence/complexity thresholds, and random routing at matched budgets. An oracle that uses the test outcome is an unattainable upper bound only.
+
+The implemented fixed retrieval evaluation uses standard ranking metrics. BM25 supplies a lexical score. Dense ranking uses L2-normalized vectors, so `sim(q,d)=qᵀd` equals cosine similarity. Reciprocal rank fusion combines independent rankings as `RRF(d)=Σ_m 1/(k₀+rank_m(d))`. Cross-encoder reranking scores each query-candidate pair jointly. None of these fixed comparisons constitutes evidence for a learned policy.
+
+## Experimental protocol and data
+
+QASPER evaluation follows the official evaluator and retains paper-disjoint fitting/calibration/test IDs. SciFact results are separated by protocol: the original development diagnostics, a paper-screened retrospective cohort, and SciFact-Open judged evidence pairs. The latter measures support and contradiction on judged evidence; it does not provide a held-out true-neutral population. The matched PMC gallery includes per-figure rights and hashes, and all tested figure methods share the same candidate gallery. MuLMS-Img results use published positive associations; unlisted pairs remain unjudged.
+
+Raw data and model weights remain in authorized private storage. Public artifacts retain manifests, hashes, aggregate metrics, and controlled IDs. Dataset and model cards describe the source and label limitations. Human review and automated review are kept distinct. The small automated pilot cannot substitute for independent human judgments.
+
+## Training, calibration, and statistics
+
+Three DeBERTa-v3-small seeds fine-tune a claim/evidence classifier with class weighting and sentence aggregation. The training protocol uses 488 cited-document pairs, 42 validation pairs, and 59 separate calibration pairs, with hard negatives drawn from eligible cited candidates. The reports preserve split IDs and model hashes. The available checkpoints are private and this session did not perform a fresh Kaggle restore.
+
+For classification, standard cross entropy is `L=-Σ_i Σ_c y_{ic} log p_{ic}`; class weights alter the contribution of each label. Calibration uses the separate calibration partition. Temperature scaling transforms logits `z` to `z/T` and does not change the argmax. Scores include macro F1, per-class precision and recall, Brier score, ECE, and risk-coverage diagnostics where the labels allow them.
+
+Comparisons are paired on common queries. Uncertainty should be resampled at the paper level when multiple questions or claims share a paper. Existing query-level MuLMS bootstrap intervals do not account for paper dependence and must be treated as exploratory. The repository's reports expose this caveat rather than using missing or unjudged labels as negatives.
+
+## Results and ablations
+
+On official QASPER test, evidence-grounded generation reached Answer F1 0.233 and Evidence F1 0.289 at 89.2% coverage; extraction reached 0.115 and 0.194 at 97.9% coverage. At a shared 87.5% mask, generation scored 0.233/0.297 and extraction 0.130/0.218. The calibration-selected NLI threshold was zero, so the gate did not change test predictions. Automatic agreement with the official references is not a factuality audit.
+
+Across three fine-tuned DeBERTa seeds, SciFact development cited macro F1 was 0.671–0.693 versus 0.521 for frozen DeBERTa and 0.406 for the lexical reference. In SciFact-Open, cited support/contradiction macro F1 was 0.713–0.741 and retrieved known-evidence macro F1 was 0.783–0.802. The results do not measure true-neutral recall or full-corpus open-world performance.
+
+On the same nine-query, 13-figure gallery, caption BM25 and dense captions scored MRR 0.962 and 1.000, OCR BM25 0.417, CLIP 0.753, and equal reciprocal-rank fusion 0.885. Caption-informed queries and small paper count constrain interpretation. An earlier MuLMS diagnostic found dense caption Hit@5 0.934 versus 0.868 for BM25 with an exploratory paired 95% interval of 0.000–0.145; dense MRR@10 was lower. It evaluated caption text, not image pixels.
+
+The negative and null findings are material. Tiny retrieval fine-tuning reduced nDCG relative to frozen RRF in its convenience pilot, with paired intervals spanning zero. Lexical temperature scaling worsened Brier score and ECE. The QA NLI gate selected zero. No selective-reranking ablation, learned router, matched-cost random control, or quality-cost Pareto experiment has been run.
+
+## Computational efficiency
+
+The tracked runtime experiments concern small corpora and loopback traffic. The earlier 80-record test measured 300 local requests with zero HTTP errors/timeouts, but lexical fallback occurred in 78% and 91% of calls at concurrency four and eight. The 13-figure retrieval timings include small galleries, and some batch timings include model initialization or OCR work. No 100k-record or hosted-capacity claim is made. The application uses a CPU lexical fallback and bounds optional neural work.
+
+## Limitations and future work
+
+The project's primary adaptive policy remains unimplemented. The available retrieval comparisons use small training-partition convenience populations. The QASPER outputs need independent semantic correctness, citation sufficiency, and unsupported-claim review. The SciFact-Open held-out population lacks neutral examples. Figure experiments need more rights-cleared papers, independent visual queries, graded judgments, independent OCR transcripts, and paper-clustered intervals. Container builds, hosted load, deployment restoration, and a public authorized HTTPS deployment were not verified in this workspace.
+
+The next confirmatory study should freeze eligible paper-disjoint data before test access, measure each action's quality and actual cost, and compare fixed retrieval, a confidence threshold, query-complexity routing, a learned light router, and matched-budget random routing. It should charge probes, use independent reviewers, report risk/coverage and quality/cost Pareto curves, and keep the default serving path unchanged until promotion criteria pass.
+
+## Ethical considerations
+
+Scientific sources can be wrong, incomplete, or superseded. A model's support label means textual relation under its task labels, not scientific truth. Retrieval and generated prose can overstate evidence. The interface should display source metadata, quoted spans, method, and uncertainty and allow abstention. Dataset licenses and figure rights must be checked item by item. User files require ownership isolation and durable deletion/recovery controls. No sensitive datasets or restricted raw assets belong in public artifacts.
+
+## References
+
+1. Thakur et al. “BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models.” NeurIPS Datasets and Benchmarks, 2021. https://arxiv.org/abs/2104.08663
+2. Wadden et al. “Fact or Fiction: Verifying Scientific Claims.” EMNLP, 2020. https://aclanthology.org/2020.emnlp-main.609/
+3. Dasigi et al. “A Dataset of Information-Seeking Questions and Answers Anchored in Research Papers.” NAACL, 2021. https://aclanthology.org/2021.naacl-main.365/
+4. Jeong et al. “Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity.” NAACL, 2024. https://aclanthology.org/2024.naacl-long.389/
+5. Jiang et al. “Active Retrieval Augmented Generation.” 2023. https://arxiv.org/abs/2305.06983
+6. Asai et al. “Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection.” ICLR, 2024. https://openreview.net/forum?id=hSyW5go0v8
+7. Tarsi et al. “SciOL and MuLMS-Img: Introducing a Large-Scale Multimodal Scientific Dataset and Models for Image-Text Tasks in the Scientific Domain.” WACV, 2024. https://openaccess.thecvf.com/content/WACV2024/html/Tarsi_SciOL_and_MuLMS-Img_Introducing_a_Large-Scale_Multimodal_Scientific_Dataset_and_WACV_2024_paper.html
+8. “Cost-Aware Query Routing in RAG: Empirical Analysis of Retrieval Depth Tradeoffs.” 2026. https://arxiv.org/abs/2606.02581
+9. “When is LLM-based reasoning retrieval worth the cost? Lightweight cost-aware query routing for retrieval-augmented generation.” Information Processing & Management, 2026. https://www.sciencedirect.com/science/article/pii/S0306457326006771
+
+## Release status
+
+This manuscript describes a working engineering prototype and bounded research evidence. It is not a peer-reviewed paper. The final acceptance matrix and novelty audit document open scientific and deployment gates.
