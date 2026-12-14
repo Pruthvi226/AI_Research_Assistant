@@ -10,7 +10,7 @@
 | Existing backend regression | PASS WITH ENVIRONMENT SKIPS | Current source: 84 passed, 3 skipped; health, readiness, and metrics smoke endpoints returned 200. PostgreSQL/pgvector checks require the dedicated disposable database. |
 | Frontend unit, lint and build | PASS | 7 tests; ESLint clean; Vite build successful after dependency installation. |
 | Frontend dependency audit | PASS | `npm audit` reports zero vulnerabilities after compatible lockfile repair. |
-| Production browser workflows | PARTIAL | Connected E2E confirmed authenticated corpus import/index/retrieval and the adaptive Research Lab selection. The local OCR-derived fixture test remains blocked because Tesseract is absent on this Windows host. CI now installs and checks Tesseract before the browser suite; the updated hosted run is pending. |
+| Production browser workflows | PASS (HOSTED) | CI run [49266479513](https://github.com/Pruthvi226/AI_Research_Assistant/actions/runs/49266479513) passed the connected production browser and accessibility suite after installing Tesseract, including the adaptive Research Lab path. |
 | Windows figure asset paths | PASS | Shortened owner/document directory hashes keep nested PNG paths below legacy MAX_PATH; legacy full-hash asset directories remain discoverable. Figure workflow tests pass. |
 | Test-client dependency in CI | PASS | Added pinned Starlette `httpx2` test dependency and updated backend CI install command. |
 | Keyless CPU retrieval and extractive QA | PASS (existing scope) | Existing API workflow tests and lexical implementation. |
@@ -29,11 +29,11 @@
 | Research manuscript / report / novelty / cards / runbook | PARTIAL (DRAFT PACKAGE) | Package now describes the implemented router and its inconclusive 30-query development replay. It explicitly makes no novelty claim; held-out validation and independent review remain open. |
 | Research report PDF | PASS | `output/pdf/SCIENTIA_4_RESEARCH_REPORT.pdf`, generated from the tracked Markdown report and visually inspected across all three pages. |
 | Technical presentation | PASS (PDF SLIDES) | Eight-slide 16:9 technical presentation PDF and Markdown source created and visually inspected. It is a PDF presentation, not an editable PowerPoint file. |
-| GitHub push and hosted CI | PENDING UPDATED RUN | Earlier hosted run 49255194846 passed the prior commit. This implementation and CI change require a new push and hosted run before claiming CI acceptance. |
+| GitHub push and hosted CI | PASS | Commit `214c44c9` was pushed to `upgrade/scientia-4-applied-science-prototype`; run [49266479513](https://github.com/Pruthvi226/AI_Research_Assistant/actions/runs/49266479513) passed all five jobs: backend, PostgreSQL, frontend/browser, CPU Compose, and research container. |
 
 ## Release levels
 
-- **Level A, local prototype:** Partial pass. Backend, frontend, connected API, workspace and accessibility checks pass. The OCR figure browser flow needs Tesseract; Docker verification remains unavailable locally. Adaptive routing is available as a research mode and falls back to BM25 when optional components are unavailable.
+- **Level A, local prototype:** Pass with local environment gaps. Backend, frontend, connected API, workspace and accessibility checks pass in hosted CI. The local Windows OCR figure flow needs Tesseract; Docker verification is hosted because Docker is unavailable locally. Adaptive routing is available as a research mode and falls back to BM25 when optional components are unavailable.
 - **Level B, scientific validation:** Open. Several benchmark evaluations are recorded. The small router replay is inconclusive and training-only; selective reranking failed to improve hybrid. Independent scientific judgment gates remain incomplete.
 - **Level C, deployed prototype:** Blocked externally. Deployment credentials, Docker-capable CI, authorized HTTPS target, durable storage, and operations approval are missing.
 
