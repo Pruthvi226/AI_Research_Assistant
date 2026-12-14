@@ -1,0 +1,359 @@
+{
+  "status": "development_only_oracle_analysis",
+  "test_partition_labels_read": false,
+  "partitions_scored": {
+    "train": 844,
+    "validation": 211
+  },
+  "query_count_with_positive_judgments": {
+    "train": 844,
+    "validation": 211
+  },
+  "judged_positive_document_count": {
+    "train": 844,
+    "validation": 211
+  },
+  "positive_documents_missing_from_index_or_top100": {
+    "train": 5,
+    "validation": 3
+  },
+  "candidate_recall_at_k": {
+    "train": {
+      "scientia_expanded_bm25@10": {
+        "recall": 0.7144549763033176,
+        "relevant_documents_recovered": 603,
+        "relevant_documents": 844
+      },
+      "okapi_bm25@10": {
+        "recall": 0.7215639810426541,
+        "relevant_documents_recovered": 609,
+        "relevant_documents": 844
+      },
+      "tfidf_cosine@10": {
+        "recall": 0.7950236966824644,
+        "relevant_documents_recovered": 671,
+        "relevant_documents": 844
+      },
+      "frozen_minilm@10": {
+        "recall": 0.7819905213270142,
+        "relevant_documents_recovered": 660,
+        "relevant_documents": 844
+      },
+      "bm25_minilm_rrf@10": {
+        "recall": 0.8045023696682464,
+        "relevant_documents_recovered": 679,
+        "relevant_documents": 844
+      },
+      "msmarco_crossencoder_top100@10": {
+        "recall": 0.7298578199052133,
+        "relevant_documents_recovered": 616,
+        "relevant_documents": 844
+      },
+      "train_adapted_minilm@10": {
+        "recall": 0.5,
+        "relevant_documents_recovered": 422,
+        "relevant_documents": 844
+      },
+      "union_all_actions@10": {
+        "recall": 0.9514218009478673,
+        "relevant_documents_recovered": 803,
+        "relevant_documents": 844
+      },
+      "union_bm25_tfidf_minilm@10": {
+        "recall": 0.9182464454976303,
+        "relevant_documents_recovered": 775,
+        "relevant_documents": 844
+      },
+      "scientia_expanded_bm25@50": {
+        "recall": 0.9087677725118484,
+        "relevant_documents_recovered": 767,
+        "relevant_documents": 844
+      },
+      "okapi_bm25@50": {
+        "recall": 0.9087677725118484,
+        "relevant_documents_recovered": 767,
+        "relevant_documents": 844
+      },
+      "tfidf_cosine@50": {
+        "recall": 0.976303317535545,
+        "relevant_documents_recovered": 824,
+        "relevant_documents": 844
+      },
+      "frozen_minilm@50": {
+        "recall": 0.966824644549763,
+        "relevant_documents_recovered": 816,
+        "relevant_documents": 844
+      },
+      "bm25_minilm_rrf@50": {
+        "recall": 0.9774881516587678,
+        "relevant_documents_recovered": 825,
+        "relevant_documents": 844
+      },
+      "msmarco_crossencoder_top100@50": {
+        "recall": 0.9383886255924171,
+        "relevant_documents_recovered": 792,
+        "relevant_documents": 844
+      },
+      "train_adapted_minilm@50": {
+        "recall": 0.6469194312796208,
+        "relevant_documents_recovered": 546,
+        "relevant_documents": 844
+      },
+      "union_all_actions@50": {
+        "recall": 0.9928909952606635,
+        "relevant_documents_recovered": 838,
+        "relevant_documents": 844
+      },
+      "union_bm25_tfidf_minilm@50": {
+        "recall": 0.9928909952606635,
+        "relevant_documents_recovered": 838,
+        "relevant_documents": 844
+      },
+      "scientia_expanded_bm25@100": {
+        "recall": 0.9478672985781991,
+        "relevant_documents_recovered": 800,
+        "relevant_documents": 844
+      },
+      "okapi_bm25@100": {
+        "recall": 0.9490521327014217,
+        "relevant_documents_recovered": 801,
+        "relevant_documents": 844
+      },
+      "tfidf_cosine@100": {
+        "recall": 0.9869668246445498,
+        "relevant_documents_recovered": 833,
+        "relevant_documents": 844
+      },
+      "frozen_minilm@100": {
+        "recall": 0.9798578199052133,
+        "relevant_documents_recovered": 827,
+        "relevant_documents": 844
+      },
+      "bm25_minilm_rrf@100": {
+        "recall": 0.9893364928909952,
+        "relevant_documents_recovered": 835,
+        "relevant_documents": 844
+      },
+      "msmarco_crossencoder_top100@100": {
+        "recall": 0.9490521327014217,
+        "relevant_documents_recovered": 801,
+        "relevant_documents": 844
+      },
+      "train_adapted_minilm@100": {
+        "recall": 0.6954976303317536,
+        "relevant_documents_recovered": 587,
+        "relevant_documents": 844
+      },
+      "union_all_actions@100": {
+        "recall": 0.9940758293838863,
+        "relevant_documents_recovered": 839,
+        "relevant_documents": 844
+      },
+      "union_bm25_tfidf_minilm@100": {
+        "recall": 0.9940758293838863,
+        "relevant_documents_recovered": 839,
+        "relevant_documents": 844
+      }
+    },
+    "validation": {
+      "scientia_expanded_bm25@10": {
+        "recall": 0.7109004739336493,
+        "relevant_documents_recovered": 150,
+        "relevant_documents": 211
+      },
+      "okapi_bm25@10": {
+        "recall": 0.7061611374407583,
+        "relevant_documents_recovered": 149,
+        "relevant_documents": 211
+      },
+      "tfidf_cosine@10": {
+        "recall": 0.8199052132701422,
+        "relevant_documents_recovered": 173,
+        "relevant_documents": 211
+      },
+      "frozen_minilm@10": {
+        "recall": 0.8056872037914692,
+        "relevant_documents_recovered": 170,
+        "relevant_documents": 211
+      },
+      "bm25_minilm_rrf@10": {
+        "recall": 0.8009478672985783,
+        "relevant_documents_recovered": 169,
+        "relevant_documents": 211
+      },
+      "msmarco_crossencoder_top100@10": {
+        "recall": 0.7488151658767772,
+        "relevant_documents_recovered": 158,
+        "relevant_documents": 211
+      },
+      "train_adapted_minilm@10": {
+        "recall": 0.4786729857819905,
+        "relevant_documents_recovered": 101,
+        "relevant_documents": 211
+      },
+      "union_all_actions@10": {
+        "recall": 0.943127962085308,
+        "relevant_documents_recovered": 199,
+        "relevant_documents": 211
+      },
+      "union_bm25_tfidf_minilm@10": {
+        "recall": 0.9004739336492891,
+        "relevant_documents_recovered": 190,
+        "relevant_documents": 211
+      },
+      "scientia_expanded_bm25@50": {
+        "recall": 0.8767772511848341,
+        "relevant_documents_recovered": 185,
+        "relevant_documents": 211
+      },
+      "okapi_bm25@50": {
+        "recall": 0.8720379146919431,
+        "relevant_documents_recovered": 184,
+        "relevant_documents": 211
+      },
+      "tfidf_cosine@50": {
+        "recall": 0.9383886255924171,
+        "relevant_documents_recovered": 198,
+        "relevant_documents": 211
+      },
+      "frozen_minilm@50": {
+        "recall": 0.95260663507109,
+        "relevant_documents_recovered": 201,
+        "relevant_documents": 211
+      },
+      "bm25_minilm_rrf@50": {
+        "recall": 0.966824644549763,
+        "relevant_documents_recovered": 204,
+        "relevant_documents": 211
+      },
+      "msmarco_crossencoder_top100@50": {
+        "recall": 0.909952606635071,
+        "relevant_documents_recovered": 192,
+        "relevant_documents": 211
+      },
+      "train_adapted_minilm@50": {
+        "recall": 0.6445497630331753,
+        "relevant_documents_recovered": 136,
+        "relevant_documents": 211
+      },
+      "union_all_actions@50": {
+        "recall": 0.985781990521327,
+        "relevant_documents_recovered": 208,
+        "relevant_documents": 211
+      },
+      "union_bm25_tfidf_minilm@50": {
+        "recall": 0.981042654028436,
+        "relevant_documents_recovered": 207,
+        "relevant_documents": 211
+      },
+      "scientia_expanded_bm25@100": {
+        "recall": 0.9146919431279621,
+        "relevant_documents_recovered": 193,
+        "relevant_documents": 211
+      },
+      "okapi_bm25@100": {
+        "recall": 0.9146919431279621,
+        "relevant_documents_recovered": 193,
+        "relevant_documents": 211
+      },
+      "tfidf_cosine@100": {
+        "recall": 0.9478672985781991,
+        "relevant_documents_recovered": 200,
+        "relevant_documents": 211
+      },
+      "frozen_minilm@100": {
+        "recall": 0.966824644549763,
+        "relevant_documents_recovered": 204,
+        "relevant_documents": 211
+      },
+      "bm25_minilm_rrf@100": {
+        "recall": 0.981042654028436,
+        "relevant_documents_recovered": 207,
+        "relevant_documents": 211
+      },
+      "msmarco_crossencoder_top100@100": {
+        "recall": 0.9146919431279621,
+        "relevant_documents_recovered": 193,
+        "relevant_documents": 211
+      },
+      "train_adapted_minilm@100": {
+        "recall": 0.6872037914691943,
+        "relevant_documents_recovered": 145,
+        "relevant_documents": 211
+      },
+      "union_all_actions@100": {
+        "recall": 0.985781990521327,
+        "relevant_documents_recovered": 208,
+        "relevant_documents": 211
+      },
+      "union_bm25_tfidf_minilm@100": {
+        "recall": 0.981042654028436,
+        "relevant_documents_recovered": 207,
+        "relevant_documents": 211
+      }
+    }
+  },
+  "unique_positive_candidate_recovery": {
+    "train": {
+      "scientia_expanded_bm25": 0,
+      "okapi_bm25": 0,
+      "tfidf_cosine": 1,
+      "frozen_minilm": 0,
+      "bm25_minilm_rrf": 0,
+      "msmarco_crossencoder_top100": 0,
+      "train_adapted_minilm": 0
+    },
+    "validation": {
+      "scientia_expanded_bm25": 0,
+      "okapi_bm25": 0,
+      "tfidf_cosine": 0,
+      "frozen_minilm": 0,
+      "bm25_minilm_rrf": 0,
+      "msmarco_crossencoder_top100": 0,
+      "train_adapted_minilm": 1
+    }
+  },
+  "per_action_oracle_nDCG_at_10": {
+    "train": 0.723379108410986,
+    "validation": 0.7650049868391358
+  },
+  "fixed_action_nDCG_at_10": {
+    "train": {
+      "scientia_expanded_bm25": 0.42941654349862945,
+      "okapi_bm25": 0.4346924395536604,
+      "tfidf_cosine": 0.5063242075054633,
+      "frozen_minilm": 0.48273966835642573,
+      "bm25_minilm_rrf": 0.5000230925376032,
+      "msmarco_crossencoder_top100": 0.45129619940813503,
+      "train_adapted_minilm": 0.30619076703407344
+    },
+    "validation": {
+      "scientia_expanded_bm25": 0.4402746499880669,
+      "okapi_bm25": 0.4390119662520644,
+      "tfidf_cosine": 0.5580154096991642,
+      "frozen_minilm": 0.5289231945639232,
+      "bm25_minilm_rrf": 0.5338311472429794,
+      "msmarco_crossencoder_top100": 0.47755922809364815,
+      "train_adapted_minilm": 0.3042909227208392
+    }
+  },
+  "oracle_gain_over_best_fixed_action": {
+    "train": {
+      "best_fixed_action": "tfidf_cosine",
+      "best_fixed_nDCG10": 0.5063242075054633,
+      "querywise_action_oracle_nDCG10": 0.723379108410986,
+      "oracle_headroom": 0.2170549009055227
+    },
+    "validation": {
+      "best_fixed_action": "tfidf_cosine",
+      "best_fixed_nDCG10": 0.5580154096991642,
+      "querywise_action_oracle_nDCG10": 0.7650049868391358,
+      "oracle_headroom": 0.20698957713997157
+    }
+  },
+  "source_sha256": {
+    "runs": "c7e26045388200569b0381cd0aaafe529c01aa67a07e391e1c736e180441c4d1",
+    "qrels": "0c47b481fa8b47fb9ca5e74bc8a017bdea14518c0e4a5d21345291180b3aca76",
+    "split_manifest": "4be7ccaa4636fb7784f5d69d7784683d6de04a695db3e338a8fbef68d38181e2"
+  }
+}

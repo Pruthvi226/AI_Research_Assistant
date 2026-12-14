@@ -1,6 +1,8 @@
 # Scientia AI: Cost-Aware Adaptive Retrieval and Calibrated Evidence Verification for Scientific Question Answering
 
-**Research and engineering report · updated 14 December 2026**
+**Research and engineering report · updated 15 December 2026**
+
+> **Scientia 5 continuation update (15 December 2026):** A development-only GPU feasibility experiment trained a small pairwise residual ranker on ArguAna. It did not improve on simple fixed fusion, has no held-out score, and supports no scientific novelty claim. See the [Scientia-EAR model card](../model_cards/SCIENTIA_EAR_ARGUANA_DEV_V1.md), [development evaluation](../reports/scientia-ear-arguana-development-eval-v1.json), and [acceptance matrix](../SCIENTIA_5_ACCEPTANCE_MATRIX.md).
 
 ## Abstract
 
@@ -164,6 +166,22 @@ Scientific sources can be wrong, incomplete, or superseded. A model's support la
 7. Tarsi et al. “SciOL and MuLMS-Img: Introducing a Large-Scale Multimodal Scientific Dataset and Models for Image-Text Tasks in the Scientific Domain.” WACV, 2024. https://openaccess.thecvf.com/content/WACV2024/html/Tarsi_SciOL_and_MuLMS-Img_Introducing_a_Large-Scale_Multimodal_Scientific_Dataset_and_WACV_2024_paper.html
 8. “Cost-Aware Query Routing in RAG: Empirical Analysis of Retrieval Depth Tradeoffs.” 2026. https://arxiv.org/abs/2606.02581
 9. “When is LLM-based reasoning retrieval worth the cost? Lightweight cost-aware query routing for retrieval-augmented generation.” Information Processing & Management, 2026. https://www.sciencedirect.com/science/article/pii/S0306457326006771
+
+10. Burges et al. “Learning to Rank using Gradient Descent.” ICML, 2005. https://www.microsoft.com/en-us/research/publication/learning-to-rank-using-gradient-descent/
+11. Karpukhin et al. “Dense Passage Retrieval for Open-Domain Question Answering.” EMNLP, 2020. https://aclanthology.org/2020.emnlp-main.550/
+12. Khattab and Zaharia. “ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT.” SIGIR, 2020. https://arxiv.org/abs/2004.12832
+13. Formal et al. “SPLADE: Sparse Lexical and Expansion Model for First Stage Ranking.” SIGIR, 2021. https://arxiv.org/abs/2107.05720
+14. Izacard et al. “Unsupervised Dense Information Retrieval with Contrastive Learning.” TMLR, 2022. https://arxiv.org/abs/2112.09118
+
+### Scientia 5 GPU development diagnostic
+
+To test whether a small learnable scorer could use the observed ranking headroom, we trained a 12→32→16→1 FP32 MLP with pairwise RankNet loss. The feature vector combines BM25, TF-IDF and MiniLM scores/ranks with rank agreement and query-term coverage. CUDA execution used CuPy custom backpropagation on an RTX 3050; the model has 961 trainable parameters and was run with three seeds. A finite-difference check of three parameter gradients passed with relative errors below 0.05%. This is a GPU training feasibility result, not a large-model or transformer result.
+
+The analysis restricted ranking outcomes and qrels to train and validation IDs. The validation candidate pool contained 211 query groups. Fixed TF-IDF scored nDCG@10 0.5580; simple base fusion scored 0.5665; residual RankNet averaged 0.5507 (seed SD 0.0224); direct learned fusion scored 0.5284 (SD 0.0223). The paired interval for mean residual minus base fusion was −0.0380 to +0.0062. The rank-50 proxy-negative sensitivity run scored 0.5224 (SD 0.0508). These validation numbers are exploratory because validation was used for early stopping and had prior action-selection use. The 140-query ArguAna test and all calibration/test qrels were excluded from this continuation.
+
+The training objective treats unjudged candidates as proxy negatives only for sampling; they are not asserted to be confirmed irrelevant. The sensitivity result reinforces that the model's outcome depends on this incomplete-judgment assumption. The candidate pool also misses some known positives, and no model score can recover those missing documents. No end-to-end latency/Pareto claim is made because candidate generation cost and full request timing were not measured for this ranker.
+
+Prior art includes pairwise neural learning to rank, dense dual encoders, late interaction, sparse expansion, and unsupervised dense retrieval. Therefore, combining standard lexical/dense retrieval signals in a small pairwise scorer is an engineering diagnostic, not a novel method. The project name “Scientia-EAR” does not imply scientifically validated evidence reasoning. No model promotion or deployment follows from this study.
 
 ## Release status
 
