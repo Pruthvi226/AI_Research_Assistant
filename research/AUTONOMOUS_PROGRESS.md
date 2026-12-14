@@ -52,3 +52,11 @@ After the user cleared C: on 15 December 2026, `DriveInfo.AvailableFreeSpace` re
 5. Resume QA/UQ/MM integration and measured CUDA-serving work after trained model checkpoints exist.
 
 **No full-project completion claim:** a small from-scratch Transformer was trained, but its development result was negative; pretrained fine-tuning, cross-encoder training, and confirmatory evaluation remain incomplete.
+
+## Pretrained-reference and diagnostic continuation
+
+- Evaluated the locally cached quantized ONNX all-MiniLM-L6-v2 and MS MARCO MiniLM cross-encoder as frozen CPU models. On NFCorpus dev (324 queries), BM25 scored nDCG@10 0.26816; TF-IDF 0.26622; MiniLM full-corpus dense 0.30358; dev-selected BM25+MiniLM RRF (k=10) 0.30991; and cross-encoder reranking of BM25 top 50 scored 0.29650. The cross-encoder's Recall@100 was limited to 0.1790 by candidate recall. These are exploratory development metrics, not fine-tuning or independent confirmation. Test qrels were not opened.
+- Measured CPU costs: 90.79 seconds to encode the 3,633-document corpus with MiniLM, 0.51 seconds for 324 queries, and 398.57 seconds to score 16,200 cross-encoder pairs. ORT used `CPUExecutionProvider`; GPU inference is still unavailable.
+- Diagnosed the scratch Transformer: random distinct-document embedding cosine averaged 0.98738; 99.04% of documents exceed the 96-token limit (raw median 358 WordPieces, p95 559), while query median is 6 tokens and no query exceeds the limit. Training loss fell through epoch 4 and rose slightly at epoch 5; finite-difference gradients passed. These observations point to anisotropy, severe document truncation, and weak random-init representation learning as leading explanations, not a proven unique cause.
+- Pretrained training remains blocked after disk recovery: PyTorch/Transformers and trainable pretrained weights are absent; only CPython 3.13 is installed; `PIP_NO_INDEX=1` and the HTTP(S) proxy is unreachable at `127.0.0.1:9`. The local ONNX files are inference-only exports. No package/proxy settings were changed.
+- Added frozen-baseline model card, diagnostic report/script, updated manuscript and PDF, acceptance matrix, experiment registry, task ledger, and presentation. Official NFCorpus test qrels remain sealed. The project is still not marked fully complete.

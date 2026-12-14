@@ -250,11 +250,49 @@
         "No source-paper-disjoint generalization",
         "Substantially below BM25; not integrated or served"
       ]
+    },
+    {
+      "id": "sci5-nfcorpus-frozen-pretrained-cpu-diagnostic-v1",
+      "status": "completed_exploratory_development_only",
+      "dataset": "NFCorpus local BEIR-format corpus; 3,633 documents",
+      "split": "Official dev.tsv; 324 queries query-disjoint from train; test qrels not read",
+      "model": "Frozen quantized ONNX all-MiniLM-L6-v2 bi-encoder and MS MARCO MiniLM cross-encoder; CPUExecutionProvider; BM25/TF-IDF references; dev-selected RRF",
+      "checkpoint": "ignored local ONNX files; hashes recorded in research/reports/nfcorpus-transformer-diagnostics-v1.json; no trainable checkpoint",
+      "primary_metric": "dev nDCG@10 and Recall@100",
+      "result": {
+        "bm25_ndcg10": 0.26815715834794374,
+        "tfidf_ndcg10": 0.26622330342818473,
+        "frozen_minilm_ndcg10": 0.3035763529534499,
+        "frozen_minilm_recall100": 0.3029663458008977,
+        "rrf_k_selected_on_dev": 10,
+        "rrf_ndcg10": 0.30991043352738745,
+        "crossencoder_bm25_top50_ndcg10": 0.29649595946866353,
+        "crossencoder_candidate_recall100_ceiling": 0.1789978853114209,
+        "scratch_transformer_embedding_random_pair_cosine_mean": 0.9873842597007751,
+        "document_fraction_over_96_tokens": 0.9903660886319846,
+        "minilm_document_encode_seconds": 90.7894907,
+        "crossencoder_16k_pairs_seconds": 398.5735957
+      },
+      "hypothesis_outcome": "NOT_CONFIRMATORY",
+      "artifacts": [
+        "research/reports/nfcorpus-transformer-diagnostics-v1.json",
+        "research/model_cards/SCIENTIA_NFCORPUS_FROZEN_BASELINES_V1.md",
+        "scripts/diagnose_nfcorpus_transformer.py"
+      ],
+      "test_partition_labels_read": false,
+      "limitations": [
+        "Same dev partition supports model comparison and RRF constant selection; exploratory only",
+        "Frozen quantized inference-only ONNX exports; no fine-tuning",
+        "CPU timings do not establish production latency",
+        "Cross-encoder restricted to BM25 top 50",
+        "No paired bootstrap recorded for frozen-baseline deltas"
+      ]
     }
   ],
   "registry_limitations": [
     "Registry includes principal results and known failures, not every historic pilot row.",
     "Refer to the artifact manifest and source reports for checksums/measurement details.",
-    "The NFCorpus CuPy Transformer was trained from scratch for a development-only run; pretrained bi-encoder fine-tuning and cross-encoder training remain incomplete."
+    "The NFCorpus CuPy Transformer was trained from scratch for a development-only run; pretrained bi-encoder fine-tuning and cross-encoder training remain incomplete.",
+    "NFCorpus frozen pretrained-reference comparisons are CPU-only, quantized ONNX inference on the dev partition; pretrained fine-tuning and confirmatory test evaluation remain incomplete."
   ]
 }

@@ -29,6 +29,10 @@ The paired interval for mean residual minus base fusion is [−0.0380, +0.0062].
 
 On query-disjoint NFCorpus train/dev, the from-scratch Transformer scored nDCG@10 0.02290 and Recall@100 0.06577 on 324 dev queries; full-corpus BM25 scored 0.26816 and 0.20277. The paired delta was -0.24526 with 95% query-bootstrap CI [-0.27692, -0.21446]. The official test qrels were not read. This result is negative and development-only; keep BM25.
 
+## Slide 4c ? Frozen pretrained references and failure diagnosis
+
+Cached quantized ONNX MiniLM, run frozen on CPU, reached nDCG@10 0.3036 versus BM25 0.2682; dev-selected RRF reached 0.3099. The frozen cross-encoder reranking BM25 top 50 reached 0.2965, with Recall@100 capped at 0.1790 by candidate recall. These are exploratory development comparisons, not fine-tuning or confirmation. The scratch embeddings had mean random-pair cosine 0.9874, and 99.0% of documents exceeded the 96-token model limit; median raw document length was 358 WordPieces. Passing gradient checks make a detected backward bug less likely; high anisotropy and truncation are leading explanations, not proven causes.
+
 ![Validation development comparison](../research/manuscript/figures/scientia-ear-development.svg)
 
 ## Slide 5 — Interpretation and prior art
@@ -37,7 +41,7 @@ The model does not improve over fixed fusion in this sample. Pairwise neural ran
 
 ## Slide 6 — Decision
 
-Keep the model as a reproducible local diagnostic. Do not promote it. BM25 remains the application default. The prior ArguAna test and all calibration/test qrels were excluded from this continuation. Pretrained fine-tuning, independent evaluation and fresh external checkpoint access remain open. No deployment was attempted.
+Keep the scratch model as a reproducible local diagnostic. Frozen MiniLM and the cross-encoder are useful references, but their local ONNX exports cannot be fine-tuned and CUDA inference remains unavailable. Pretrained fine-tuning, independent evaluation and fresh external checkpoint access remain open; the package index is disabled/unreachable, PyTorch is absent, and the installed Windows Python is outside the documented PyTorch range. BM25 remains the application default. Official NFCorpus test qrels and the prior ArguAna test were not opened in this continuation. No deployment was attempted.
 
 ## 30-minute technical defense
 

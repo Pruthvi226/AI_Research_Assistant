@@ -7,8 +7,8 @@
   "artifacts": [
     {
       "path": "research/AUTONOMOUS_PROGRESS.md",
-      "bytes": 7595,
-      "sha256": "695c9ba06488e57068a3a5d3600c57fc212a57904ec580a5103c59137ec79980"
+      "bytes": 9493,
+      "sha256": "5255b0c4f870e331d8f8e6c24669bb7478e70924665b1a8a4a24d05cf3e4cfe2"
     },
     {
       "path": "research/DATASET_INTEGRITY_AUDIT_V1.md",
@@ -17,23 +17,23 @@
     },
     {
       "path": "research/EXPERIMENT_REGISTRY.json",
-      "bytes": 11634,
-      "sha256": "7eed026f8ffab39aed2ef6d00d4dbf8f07d1a8de906643d0c1601c9029e1bc59"
+      "bytes": 14186,
+      "sha256": "c331c42a078939ff7570015f72e35da9b2c0cd4b20f8194992d03bec73a381dc"
     },
     {
       "path": "research/FINAL_TASK_LEDGER.json",
-      "bytes": 15363,
-      "sha256": "ee917ef097be7c41b561c18ecbeb4b8da31ef73bf1a0829846434193e7bbebc5"
+      "bytes": 18078,
+      "sha256": "6cccba9e8898afb3e3a6c21a1edbf192a65153944e26fcb758397591c7f1dc76"
     },
     {
       "path": "research/FINAL_SCIENTIFIC_ACCEPTANCE.md",
-      "bytes": 7917,
-      "sha256": "79abd1c6d98296324762f7714e3aeba68d57c24e32ce166528f32a8a7aa9c044"
+      "bytes": 8897,
+      "sha256": "227f6d9aaf735116d2f51924113252ff7a40afe896fdedfb5c76e550d3db2386"
     },
     {
       "path": "research/GPU_ENVIRONMENT_AUDIT_2026-12-15.md",
-      "bytes": 5759,
-      "sha256": "f2458d0ccf37cfaa36303efc31783d451373d0c1fec298b0120e931d410d2e33"
+      "bytes": 7844,
+      "sha256": "bf1f74cf1ebe9d96c806f88a4ed5e3d5e74652b72918b0881cc36196a89b920c"
     },
     {
       "path": "research/SCIENTIA_RETRIEVAL_PRIOR_ART_V1.md",
@@ -46,9 +46,19 @@
       "sha256": "c3079b2842bb4b3aa9a9cfef8674d6a676f81c49ae7b6cebfb6455c0180edb31"
     },
     {
+      "path": "research/model_cards/SCIENTIA_NFCORPUS_FROZEN_BASELINES_V1.md",
+      "bytes": 4454,
+      "sha256": "02334ddea4ccfff8dd889c3e0d6ab32d0e5c39d63680911d92bcc2c4dbb5f675"
+    },
+    {
       "path": "research/reports/nfcorpus-transformer-cupy-v1.json",
       "bytes": 6012,
       "sha256": "609a076a59979a6fd9c8aee62962f6b3abcebaa1f181c44157887184dec56370"
+    },
+    {
+      "path": "research/reports/nfcorpus-transformer-diagnostics-v1.json",
+      "bytes": 9706,
+      "sha256": "8e35e47b3dedf4f72a4250269eb919d2c71f0ce00b49a1d9abbb8373a956b204"
     },
     {
       "path": "research/reports/nfcorpus-transformer-gradient-check-v1.json",
@@ -62,8 +72,8 @@
     },
     {
       "path": "research/SCIENTIA_5_ACCEPTANCE_MATRIX.md",
-      "bytes": 5164,
-      "sha256": "4c45cbf33fa03bcddb9943e39bfa5d2506d33eebb4cc40c475595ba6d6bdd5ee"
+      "bytes": 6395,
+      "sha256": "5e7521d997bb1cddba40f0d449154c7d259b64f46560c7ed6bde66522f6851bf"
     },
     {
       "path": "research/model_cards/SCIENTIA_EAR_ARGUANA_DEV_V1.md",
@@ -112,13 +122,18 @@
     },
     {
       "path": "scripts/build_scientia5_manifest.py",
-      "bytes": 3727,
-      "sha256": "4e347f78474d8c0f36c699a447d01519aefdc9979b21d4ba71182483bc501d1d"
+      "bytes": 3909,
+      "sha256": "74233f60ba344ac9217232cac31b748bc435e106149fae4010bc9eb49c488f27"
     },
     {
       "path": "scripts/train_nfcorpus_transformer_cupy.py",
       "bytes": 25360,
       "sha256": "a7e26db4f8fc6f31bdfa0ec606885b93c4ef5bac7d7d81ac874c20b1a5a5bdb3"
+    },
+    {
+      "path": "scripts/diagnose_nfcorpus_transformer.py",
+      "bytes": 19991,
+      "sha256": "3859fad5ef0a0ee9ae7a31907511ddafbd818425f5635c60574f10b9095d2825"
     },
     {
       "path": "scripts/validate_nfcorpus_transformer_gradients.py",
@@ -127,13 +142,13 @@
     },
     {
       "path": "research/manuscript/SCIENTIA_AI.md",
-      "bytes": 45899,
-      "sha256": "e63e2f761341be36c86e588ce9be3bd19acd572d484ff7edff4043705fc878a2"
+      "bytes": 48301,
+      "sha256": "532f7d320e4213fb4f7996a50a21fa6abb5faef77d7646c7021d997323b3d36e"
     },
     {
       "path": "research/manuscript/SCIENTIA_AI.pdf",
-      "bytes": 114826,
-      "sha256": "cd6bf07df3216bb5ed3575d872d374e16966f89258ab037d6a72c509dae1a7f9"
+      "bytes": 116269,
+      "sha256": "208c3eca70311efe2bf67672029ec677e8ba9137f70d5203c878e6e2557ded20"
     },
     {
       "path": "research/manuscript/figures/scientia-ear-development.svg",
@@ -142,8 +157,8 @@
     },
     {
       "path": "docs/SCIENTIA_5_TECHNICAL_PRESENTATION.md",
-      "bytes": 6276,
-      "sha256": "3ffa1ac63cdf83086c79ac891158d74e6961728a7751272419f54b4624f91186"
+      "bytes": 7247,
+      "sha256": "38dcde06e85a6f15e57d849a239e5e97dec2b540e5b5c7426e736c5bf7294c79"
     },
     {
       "path": "docs/SCIENTIA_5_INTERVIEW_PREPARATION.md",
