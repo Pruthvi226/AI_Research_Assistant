@@ -1,5 +1,7 @@
 # Adaptive retrieval and selective reranking: first measured prototype
 
+> **Historical pilot.** The 30-query results below are preserved as the original development record. A later 809-query grouped development study and single 300-query held-out evaluation supersede the promotion conclusion; see [the final SciFact acquisition report](../research/SCIFACT_ACQUISITION_FINAL.md). The held-out direct router failed noninferiority and BM25 remains the default.
+
 ## Status and scope
 
 This is an implemented, cost-aware linear utility router integrated into the

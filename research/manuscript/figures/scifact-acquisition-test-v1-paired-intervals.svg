@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="780" viewBox="0 0 1200 780">
+<title>Paired test-set nDCG@10 differences</title>
+<desc>Held-out SciFact retrieval results with labeled axes, measured latency, and uncertainty intervals.</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="600.00" y="46.00" font-family="Arial,sans-serif" font-size="26" fill="#111827" text-anchor="middle">Paired test-set nDCG@10 differences</text>
+<line x1="675.00" y1="125.00" x2="675.00" y2="620.00" stroke="#374151" stroke-width="2"/>
+<line x1="540.00" y1="125.00" x2="540.00" y2="620.00" stroke="#be3c36" stroke-width="2" stroke-dasharray="7 6"/>
+<line x1="270.00" y1="620.00" x2="270.00" y2="629.00" stroke="#374151" stroke-width="1"/>
+<text x="270.00" y="654.00" font-family="Arial,sans-serif" font-size="15" fill="#4b5563" text-anchor="middle">-0.03</text>
+<line x1="270.00" y1="125.00" x2="270.00" y2="620.00" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="405.00" y1="620.00" x2="405.00" y2="629.00" stroke="#374151" stroke-width="1"/>
+<text x="405.00" y="654.00" font-family="Arial,sans-serif" font-size="15" fill="#4b5563" text-anchor="middle">-0.02</text>
+<line x1="405.00" y1="125.00" x2="405.00" y2="620.00" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="540.00" y1="620.00" x2="540.00" y2="629.00" stroke="#374151" stroke-width="1"/>
+<text x="540.00" y="654.00" font-family="Arial,sans-serif" font-size="15" fill="#4b5563" text-anchor="middle">-0.01</text>
+<line x1="540.00" y1="125.00" x2="540.00" y2="620.00" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="675.00" y1="620.00" x2="675.00" y2="629.00" stroke="#374151" stroke-width="1"/>
+<text x="675.00" y="654.00" font-family="Arial,sans-serif" font-size="15" fill="#4b5563" text-anchor="middle">+0.00</text>
+<line x1="675.00" y1="125.00" x2="675.00" y2="620.00" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="810.00" y1="620.00" x2="810.00" y2="629.00" stroke="#374151" stroke-width="1"/>
+<text x="810.00" y="654.00" font-family="Arial,sans-serif" font-size="15" fill="#4b5563" text-anchor="middle">+0.01</text>
+<line x1="810.00" y1="125.00" x2="810.00" y2="620.00" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="945.00" y1="620.00" x2="945.00" y2="629.00" stroke="#374151" stroke-width="1"/>
+<text x="945.00" y="654.00" font-family="Arial,sans-serif" font-size="15" fill="#4b5563" text-anchor="middle">+0.02</text>
+<line x1="945.00" y1="125.00" x2="945.00" y2="620.00" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="1080.00" y1="620.00" x2="1080.00" y2="629.00" stroke="#374151" stroke-width="1"/>
+<text x="1080.00" y="654.00" font-family="Arial,sans-serif" font-size="15" fill="#4b5563" text-anchor="middle">+0.03</text>
+<line x1="1080.00" y1="125.00" x2="1080.00" y2="620.00" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="323.72" y1="205.00" x2="764.07" y2="205.00" stroke="#167d67" stroke-width="5"/>
+<line x1="323.72" y1="192.00" x2="323.72" y2="218.00" stroke="#167d67" stroke-width="2"/>
+<line x1="764.07" y1="192.00" x2="764.07" y2="218.00" stroke="#167d67" stroke-width="2"/>
+<circle cx="544.31" cy="205.00" r="8" fill="#167d67"/>
+<text x="250.00" y="210.00" font-family="Arial,sans-serif" font-size="16" fill="#111827" text-anchor="end">Direct 50% budget − BM25</text>
+<text x="774.07" y="197.00" font-family="Arial,sans-serif" font-size="14" fill="#167d67" text-anchor="start">-0.0097 [-0.0260, +0.0066]</text>
+<line x1="585.25" y1="345.00" x2="1023.37" y2="345.00" stroke="#6554a4" stroke-width="5"/>
+<line x1="585.25" y1="332.00" x2="585.25" y2="358.00" stroke="#6554a4" stroke-width="2"/>
+<line x1="1023.37" y1="332.00" x2="1023.37" y2="358.00" stroke="#6554a4" stroke-width="2"/>
+<circle cx="804.31" cy="345.00" r="8" fill="#6554a4"/>
+<text x="250.00" y="350.00" font-family="Arial,sans-serif" font-size="16" fill="#111827" text-anchor="end">Marginal uncertainty − direct</text>
+<text x="1074.00" y="337.00" font-family="Arial,sans-serif" font-size="14" fill="#6554a4" text-anchor="end">+0.0096 [-0.0066, +0.0258]</text>
+<line x1="633.87" y1="485.00" x2="875.74" y2="485.00" stroke="#7c8798" stroke-width="5"/>
+<line x1="633.87" y1="472.00" x2="633.87" y2="498.00" stroke="#7c8798" stroke-width="2"/>
+<line x1="875.74" y1="472.00" x2="875.74" y2="498.00" stroke="#7c8798" stroke-width="2"/>
+<circle cx="754.93" cy="485.00" r="8" fill="#7c8798"/>
+<text x="250.00" y="490.00" font-family="Arial,sans-serif" font-size="16" fill="#111827" text-anchor="end">Direct 50% budget − random</text>
+<text x="1074.00" y="477.00" font-family="Arial,sans-serif" font-size="14" fill="#7c8798" text-anchor="end">+0.0059 [-0.0030, +0.0149]</text>
+<text x="675.00" y="710.00" font-family="Arial,sans-serif" font-size="16" fill="#111827" text-anchor="middle">Paired difference in nDCG@10 (10,000 within-test-group bootstrap resamples)</text>
+<text x="540.00" y="105.00" font-family="Arial,sans-serif" font-size="13" fill="#be3c36" text-anchor="middle">−0.01 noninferiority margin</text>
+<text x="270.00" y="755.00" font-family="Arial,sans-serif" font-size="14" fill="#4b5563" text-anchor="start">Within-test group intervals; cross-partition dependence is not captured</text>
+</svg>

@@ -1,10 +1,10 @@
 # Scientia AI: Cost-Aware Adaptive Retrieval and Calibrated Evidence Verification for Scientific Question Answering
 
-**Research and engineering report · 28 November 2026**
+**Research and engineering report · updated 14 December 2026**
 
 ## Abstract
 
-Scientific assistants must retrieve useful evidence, preserve its provenance, and recognize when evidence is insufficient. Scientia AI combines owner-scoped paper workflows, immutable retrieval experiments, evidence-grounded QA, and optional checksum-verified models. On the official QASPER test set of 1,451 questions, evidence-conditioned generation scored Answer F1 0.233 and Evidence F1 0.289 at 89.2% coverage; extraction scored 0.115/0.194 at 97.9% coverage. Three fine-tuned DeBERTa seeds scored cited-evidence macro F1 0.713–0.741 on a SciFact-Open support/contradiction cohort. A matched 13-figure PMC pilot measured caption BM25, dense captions, OCR, CLIP, and fusion. A first learned cost-sensitive adaptive router and selective reranking policy are implemented in the research lab. Their evaluation is limited to a small training-partition development replay and does not establish generalization. Human evidence review, true-neutral test labels, broad visual evaluation, and production deployment remain open. No novelty, publication, or production claim is made.
+Scientific assistants must retrieve useful evidence, preserve provenance, and recognize when evidence is insufficient. Scientia AI combines owner-scoped research workflows, evidence-grounded QA, and retrieval experiments. In the official QASPER test, grounded generation scored Answer F1 0.233 and Evidence F1 0.289 at 89.2% coverage; extraction scored 0.115/0.194 at 97.9%. On an official SciFact query-partition test (300 queries, 247 within-test groups), a validation-selected direct utility router reduced mean CPU latency by 48.5% versus BM25, but its nDCG@10 difference was −0.0097 (95% within-test-group interval −0.0260 to +0.0066), failing the predeclared −0.01 noninferiority bound. A post-run audit found positive evidence-paper overlap across development/test partitions, so independent paper-level generalization is not established. We retain BM25 as default and make no superiority, cross-domain, or algorithmic novelty claim.
 
 ## Research questions and related work
 
@@ -150,3 +150,65 @@ Scientific sources can be wrong, incomplete, or superseded. A model's support la
 ## Release status
 
 This manuscript describes a working engineering prototype and bounded research evidence. It is not a peer-reviewed paper. The final acceptance matrix and novelty audit document open scientific and deployment gates.
+
+## Supplemental study: budgeted sparse evidence acquisition
+
+### Research questions and contribution boundary
+
+This study tests whether query-only direct utility routing and post-BM25 marginal-gain prediction can make paper retrieval cheaper without materially reducing ranking quality. It also tests whether conservative uncertainty scores add value over direct utility and a random policy matched by action frequency and measured latency. It does not test generated-answer sufficiency, cross-domain transfer, or dense/cross-encoder actions on a full held-out corpus. The contribution is a controlled SciFact empirical study of standard prediction and routing techniques; the utility objective and uncertainty penalty are not claimed as novel. A focused audit of 25 directly related works is in [the prior-art review](../novelty_audit_adaptive_acquisition_v2.md).
+
+### Data and frozen protocol
+
+The corpus contains 5,183 scientific abstracts. The 809 official SciFact train queries were grouped by shared positive evidence paper or identical normalized query, then split into 485 train, 162 validation, and 162 calibration queries. The official 300-query test partition was held until the protocol, operating points, model, and analysis were frozen. The test set contains 247 evidence-connected groups within test. A post-run audit found paper/query components shared across development and test, so these are not globally independent paper groups. Source hashes and the before-test freeze hash are recorded in the [split manifest](../data_cards/scifact-acquisition-splits-v1.json) and [freeze manifest](../protocols/adaptive-evidence-acquisition-freeze-v1.json); overlap counts are in the [audit report](../reports/scifact-acquisition-split-overlap-audit.json). The test qrels SHA-256 is `0864bb985e0ca2367ba217977e72004d549054b2b06666ed9d4825ac7c21284c`.
+
+Judgments absent for a query-document pair are unjudged, not verified negatives. Standard retrieval metrics count only judged positives as relevant and report the resulting limited label coverage. This cannot estimate unknown relevant documents outside SciFact's qrels.
+
+### Method
+
+For query `q`, action `a`, and state `s`, let `Q(q,s)` be binary-relevance nDCG@10 and `C(a|s)` the measured incremental wall time. Marginal target values are paired offline outcomes:
+
+`ΔQ(q,s,a) = Q(q,s after a) − Q(q,s)`.
+
+The post-BM25 model predicts this target from query and post-BM25 lexical features, then can stop, fuse a TF-IDF ranking with BM25, or rerank the BM25 top 100 by TF-IDF. Ridge, Huber, gradient-boosted Huber, median quantile boosting, and logistic improvement classification were compared. Validation selected the gradient-boosted Huber model by marginal-gain MSE. Group-calibrated 90th-percentile absolute residuals provide an empirical conservative penalty; they are not called formal prediction coverage without exchangeability assumptions.
+
+The initial-action comparator predicts each action's absolute nDCG@10 from query-only features. It selects
+
+`a*(q) = argmax_a [Q̂(q,a) − λ · c̄_train(a) / c̄_train]`,
+
+where action costs `c̄_train(a)` are training-partition mean timings. The policy does not execute all actions to obtain query-specific costs. Validation selected `λ=0.01` under a mean latency ceiling equal to 50% of always-BM25 validation latency; 25%, 75%, and 100% ceilings were sensitivity points. This is an aggregate budget target, not a per-query latency guarantee. The marginal policy uses `μ̂ − βr90 − λC`, with validation-selected `β=0.5` and `λ=0`. The uncertainty term is a heuristic risk adjustment; no conformal risk guarantee is claimed.
+
+The action set is expanded BM25, normalized TF-IDF cosine, RRF (constant 60, top-50), and BM25 followed by top-100 TF-IDF reranking. All actions use the same in-memory corpus, CPU, and document representation. Costs include stage-zero feature extraction and the selected action path; index-build times are separately reported (BM25 1.43 s; TF-IDF 0.99 s). These are environment-specific warm wall-clock measurements. No usable GPU, encoder checkpoint, or authorized VS Code remote GPU session was available for a matched neural full-corpus run.
+
+### Test results
+
+| Policy | nDCG@10 | Recall@10 | MRR@10 | Mean ms/query |
+| --- | ---: | ---: | ---: | ---: |
+| BM25 | 0.6446 | 0.7678 | 0.6102 | 252.29 |
+| TF-IDF | 0.6189 | 0.7735 | 0.5767 | 6.71 |
+| RRF | 0.6356 | 0.7752 | 0.5967 | 258.84 |
+| BM25 + TF-IDF rerank@100 | 0.6191 | 0.7735 | 0.5769 | 253.92 |
+| Direct utility, 50% validation budget | 0.6349 | — | — | 129.95 |
+| Marginal gain + uncertainty | 0.6445 | — | — | 252.30 |
+| Random, action-frequency and latency matched | 0.6290 | — | — | 129.92 |
+
+The direct utility policy reduced mean test latency by 122.35 ms (48.5%) relative to BM25, but its paired nDCG@10 difference was −0.00968, with a 95% bootstrap interval over within-test evidence-connected groups of [−0.02602, +0.00660]. The interval crosses the predeclared −0.01 noninferiority margin, so the policy **fails the noninferiority criterion**. Its realized mean latency (129.95 ms) also exceeded the validation ceiling (115.16 ms), showing the selected aggregate budget did not transfer as a hard cap.
+
+The direct policy's difference from the matched random policy was +0.00592 nDCG@10 (95% within-test-group interval [−0.00305, +0.01487]); the interval includes zero. Marginal uncertainty versus the direct policy was +0.00958 [−0.00665, +0.02581], also inconclusive, and it used almost the same latency as BM25. The primary paired group randomization p-values were 0.245 (direct versus BM25), 0.251 (marginal versus direct), and 0.193 (direct versus randomized assignment); Holm-adjusted values were 0.578. The 247 test groups were clustered within test, but a post-run split audit found 91 positive evidence documents shared across train/test, 46 validation/test, 44 calibration/test, two exact normalized queries across train/test, and 196 test queries in cross-partition connected components. Thus the intervals do not account for all dependence between fitted development outcomes and test outcomes; inference is exploratory. No post-test policy changes were made.
+
+These results do not establish a quality-preserving cost reduction, routing superiority, or an uncertainty benefit. The routing policy is not promoted or integrated into the default; BM25 remains the default. See the [test report](../reports/scifact-acquisition-test-v1.json), [development report](../reports/scifact-acquisition-development-v1.json), and [figures](figures/scifact-acquisition-test-v1-quality-cost.svg).
+
+### Prior pilot failure and latency diagnosis
+
+The earlier 30-query training-only router had a +0.076 nDCG@10 mean delta from BM25 but a paired interval [−0.044, +0.192], and it was slower than both BM25 and dense in that pilot. Its leave-one-out score was not independent validation. Small sample size, correlated query features, noisy outcome deltas, unselected utility cost coefficient, and forced lexical-first execution made its routing choices unstable.
+
+The historical 6× dense speed advantage was not caused by rebuilding the lexical index in the comparison: both indexes were constructed outside the query-timing loop. It did compare a Python lexical path that scanned each document and fully ranked the corpus with FAISS vector search, so it confounded algorithm family and implementation efficiency. A postings-based lexical scorer now preserves the legacy score/rank exactly in regression cases. The API also had a separate per-request index rebuild, which was not part of the historical benchmark; frozen indexes are now cached by owner, version, and checksums with a bounded four-entry LRU. Even after the scorer change, the full-corpus BM25 path measured 252 ms/test query, while TF-IDF took 6.7 ms. Candidate-document text normalization is still repeated in the query path, so the BM25 timing remains an implementation-specific limitation rather than evidence that lexical ranking is inherently slow.
+
+### Reproduction
+
+Use CPython 3.13.7 with the versions pinned in [`requirements-adaptive.txt`](../requirements-adaptive.txt). The development action archive has SHA-256 `1a81c216e5e126f56650e458500b1186d6657f47aa1161893008450598d40acf`; the one-pass test ranking archive has SHA-256 `fb23f07445e77d738ffd21b451e29a1e4651999642aedb21d88d35790eb6f3ea`. The archives are local ignored research artifacts under `.codex-test/research/scifact/`; their paths and hashes are recorded in the reports. Commands for rebuilding the local development data and running the frozen held-out pipeline are in [the final experiment report](../SCIFACT_ACQUISITION_FINAL.md).
+
+The frozen runner wrote and closed all 300 held-out query records, then returned a summary-only `KeyError` because the original test split manifest lacked `manifest_sha256`. We verified the gzip CRC and 300-row count, evaluated those saved outcomes once, and applied a metadata compatibility fix afterward. No retrieval was rerun and the policy/model/thresholds were not changed. The runner compatibility fix is recorded after the original frozen-source hashes in the final experiment report.
+
+### Limitations and answer to the research questions
+
+RQ1 remains inconclusive: the test does not show marginal prediction outperforming direct utility at a strictly matched realized budget. RQ2 remains unresolved: the conservative policy and direct route are not statistically separable, and a clean expected-gain-only test comparator was not separately frozen as a distinct confirmatory endpoint. RQ3 is not tested on a full corpus because neural checkpoints and GPU access were unavailable. RQ4 (evidence-sufficiency calibration and unsupported scientific answers) was not part of this retrieval experiment. RQ5 is blocked because only SciFact was evaluated. Training set size, calibration set size, and action depth were fixed rather than powered in a learning-curve study. Independent human evaluation, full-dataset claim verification with true neutral labels, QASPER selective-risk analysis, and broad multimodal evaluation remain separate open tasks.

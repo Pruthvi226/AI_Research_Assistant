@@ -188,6 +188,25 @@ class LabWorkflowTest(unittest.TestCase):
         self.assertEqual("a", retrieve(self.store, "alice", version, "evidence")["hits"][0]["document_id"])
         self.assertEqual("b", retrieve(self.store, "bob", other, "cells")["hits"][0]["document_id"])
 
+    def test_frozen_index_cache_reuses_only_matching_owner_version_and_checksums(self):
+        import research_lab.retrieval as retrieval_module
+
+        retrieval_module.clear_engine_cache()
+        original_build = retrieval_module.build_engine
+        with patch.object(retrieval_module, "build_engine", wraps=original_build) as build:
+            _, alice_version, _ = self.prepare("alice", [record("alice")])
+            self.index("alice", alice_version)
+            _, bob_version, _ = self.prepare("bob", [record("bob", text="Cells and microscopy.")])
+            self.index("bob", bob_version)
+            self.assertEqual(2, build.call_count)
+            first = retrieve(self.store, "alice", alice_version, "evidence")
+            second = retrieve(self.store, "alice", alice_version, "evidence")
+            bob = retrieve(self.store, "bob", bob_version, "cells")
+            self.assertEqual(first["hits"], second["hits"])
+            self.assertEqual("bob", bob["hits"][0]["document_id"])
+            self.assertEqual(2, build.call_count)
+        retrieval_module.clear_engine_cache()
+
     def test_evaluation_persists_actual_rankings_and_cannot_replace_result(self):
         _, version, _ = self.prepare()
         self.index("alice", version)

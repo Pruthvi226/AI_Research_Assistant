@@ -7,6 +7,7 @@ Dense sentence embeddings remain an explicit opt-in for larger deployments.
 """
 
 import json
+import heapq
 import math
 import re
 from collections import Counter
@@ -46,6 +47,7 @@ class EmbeddingEngine:
         self._index = None
         self._chunks: List[str] = []
         self._lexical_vectors: List[Counter] = []
+        self._inverted_index = {}
         self._lexical_norms: List[float] = []
         self._doc_lengths: List[int] = []
         self._document_frequency: Counter = Counter()
@@ -100,8 +102,11 @@ class EmbeddingEngine:
             self._lexical_vectors = [self._vectorize(chunk) for chunk in self._chunks]
             self._lexical_norms = [self._norm(vector) for vector in self._lexical_vectors]
             self._doc_lengths = [sum(vector.values()) for vector in self._lexical_vectors]
-            for vector in self._lexical_vectors:
+            self._inverted_index = {}
+            for doc_idx, vector in enumerate(self._lexical_vectors):
                 self._document_frequency.update(vector.keys())
+                for token, frequency in vector.items():
+                    self._inverted_index.setdefault(token, []).append((doc_idx, frequency))
 
         if persist_chunks:
             INDEX_FOLDER.mkdir(parents=True, exist_ok=True)
@@ -152,8 +157,11 @@ class EmbeddingEngine:
                 self._lexical_vectors = [self._vectorize(chunk) for chunk in self._chunks]
                 self._lexical_norms = [self._norm(vector) for vector in self._lexical_vectors]
                 self._doc_lengths = [sum(vector.values()) for vector in self._lexical_vectors]
-                for vector in self._lexical_vectors:
+                self._inverted_index = {}
+                for doc_idx, vector in enumerate(self._lexical_vectors):
                     self._document_frequency.update(vector.keys())
+                    for token, frequency in vector.items():
+                        self._inverted_index.setdefault(token, []).append((doc_idx, frequency))
             return self.has_index
         except Exception:
             return False
@@ -180,26 +188,35 @@ class EmbeddingEngine:
 
         count = len(self._chunks)
         average_length = sum(self._doc_lengths) / max(count, 1)
-        scored = []
-        normalized_query = " ".join(self._tokenize(query))
-        for idx, vector in enumerate(self._lexical_vectors):
-            doc_length = self._doc_lengths[idx]
-            score = 0.0
-            for token, query_weight in query_terms.items():
-                frequency = vector.get(token, 0)
-                if not frequency:
-                    continue
-                document_frequency = self._document_frequency.get(token, 0)
-                inverse_frequency = math.log(
-                    1 + (count - document_frequency + 0.5) / (document_frequency + 0.5)
-                )
+        # Visit only documents in postings for query terms. This preserves the
+        # expanded-BM25 score while avoiding the former Python scan of every
+        # token in every document for each query.
+        candidate_scores = {}
+        for token, query_weight in query_terms.items():
+            document_frequency = self._document_frequency.get(token, 0)
+            if not document_frequency:
+                continue
+            inverse_frequency = math.log(
+                1 + (count - document_frequency + 0.5) / (document_frequency + 0.5)
+            )
+            for idx, frequency in self._inverted_index.get(token, ()):
+                doc_length = self._doc_lengths[idx]
                 denominator = frequency + 1.5 * (
                     1 - 0.75 + 0.75 * doc_length / max(average_length, 1)
                 )
-                score += query_weight * inverse_frequency * frequency * 2.5 / denominator
+                candidate_scores[idx] = candidate_scores.get(idx, 0.0) + (
+                    query_weight * inverse_frequency * frequency * 2.5 / denominator
+                )
+
+        normalized_query = " ".join(self._tokenize(query))
+        original_term_set = set(original_terms)
+        expanded_terms = set(query_terms).difference(original_term_set)
+        scored = []
+        for idx, score in candidate_scores.items():
+            vector = self._lexical_vectors[idx]
             matched_original = original_terms.intersection(vector)
             score += 1.8 * len(matched_original) / max(len(original_terms), 1)
-            matched_expansions = set(query_terms).difference(original_terms).intersection(vector)
+            matched_expansions = expanded_terms.intersection(vector)
             score += 0.8 * min(
                 1.0, len(matched_expansions) / max(len(original_terms), 1)
             )
@@ -208,10 +225,13 @@ class EmbeddingEngine:
                 score += 1.0
             scored.append((idx, score))
 
-        scored.sort(key=lambda item: item[1], reverse=True)
+        if len(scored) < min(k, count):
+            candidate_ids = set(candidate_scores)
+            scored.extend((idx, 0.0) for idx in range(count) if idx not in candidate_ids)
+        scored = heapq.nsmallest(min(k, count), scored, key=lambda item: (-item[1], item[0]))
         return [
             (self._chunks[idx], float(1 - score / (score + 1.5)))
-            for idx, score in scored[:k]
+            for idx, score in scored
         ]
 
     def set_chunks_and_index(self, chunks: List[str], index) -> None:

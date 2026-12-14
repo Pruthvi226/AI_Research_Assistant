@@ -1,10 +1,17 @@
 """Read-only lexical handles, always scoped to an owned frozen dataset."""
 import json
+import threading
 import time
+from collections import OrderedDict
 from types import SimpleNamespace
 
 from embeddings_engine import EmbeddingEngine
 from research_lab.schemas import LabError, checksum
+
+
+_ENGINE_CACHE_LIMIT = 4
+_ENGINE_CACHE = OrderedDict()
+_ENGINE_CACHE_LOCK = threading.RLock()
 
 
 def build_engine(records):
@@ -15,14 +22,36 @@ def build_engine(records):
     return engine
 
 
+def clear_engine_cache():
+    """Clear process-local frozen index cache (primarily for deterministic tests)."""
+    with _ENGINE_CACHE_LOCK:
+        _ENGINE_CACHE.clear()
+
+
+def _cached_engine(records, owner, version, dataset_checksum, records_checksum):
+    key = (owner, version, dataset_checksum, records_checksum)
+    with _ENGINE_CACHE_LOCK:
+        engine = _ENGINE_CACHE.get(key)
+        if engine is not None:
+            _ENGINE_CACHE.move_to_end(key)
+            return engine, True
+        engine = build_engine(records)
+        _ENGINE_CACHE[key] = engine
+        _ENGINE_CACHE.move_to_end(key)
+        while len(_ENGINE_CACHE) > _ENGINE_CACHE_LIMIT:
+            _ENGINE_CACHE.popitem(last=False)
+        return engine, False
+
+
 def index_payload(store, owner, version):
     current = store.version(owner, version)
     if current["state"] != "frozen":
         raise LabError("Dataset is not frozen.", "lab_conflict", 409)
     records = store.records(owner, version)
-    build_engine(records)
+    records_digest = checksum(records)
+    _cached_engine(records, owner, version, current["manifest"]["checksum"], records_digest)
     return {"schema_version": 1, "dataset_version": version, "dataset_checksum": current["manifest"]["checksum"],
-            "records_checksum": checksum(records), "variant": "legacy_bm25", "model": "expanded-bm25",
+            "records_checksum": records_digest, "variant": "legacy_bm25", "model": "expanded-bm25",
             "model_revision": "legacy-embedding-engine", "dimension": None, "metric": "legacy_distance_lower_better",
             "document_ids": [r["record_id"] for r in records], "chunker": "one_record_one_document",
             "index_checksum": checksum([[r["record_id"], r["content_hash"]] for r in records])}
@@ -38,7 +67,8 @@ def handle(store, owner, version):
     records = store.records(owner, version)
     if current["state"] != "frozen" or checksum(records) != manifest["records_checksum"] or current["manifest"]["checksum"] != manifest["dataset_checksum"]:
         raise LabError("Index integrity verification failed.", "lab_index_integrity", 409)
-    return build_engine(records), records, manifest
+    engine, _ = _cached_engine(records, owner, version, manifest["dataset_checksum"], manifest["records_checksum"])
+    return engine, records, manifest
 
 
 def ranked_hits(engine, records, query, top_k):

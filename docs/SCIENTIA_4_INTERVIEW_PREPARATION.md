@@ -1,12 +1,12 @@
 # Scientia AI 4.0 interview preparation
 
-This guide describes only code and measurements in the repository. The adaptive router is implemented as an experimental Research Lab mode; its small training-partition replay is inconclusive. Production deployment, independent review, and scientific promotion are not complete.
+This guide describes only code and measurements in the repository. The original adaptive router and a later full-corpus sparse policy study are implemented as offline research; the new direct router reduced test latency but failed the predeclared noninferiority gate. BM25 remains the default. Production deployment, cross-domain evaluation, and independent human review are not complete.
 
 ## Project explanations
 
 ### 30 seconds
 
-Scientia is a scientific research workspace with source-grounded PDF QA and a reproducible retrieval lab. Its default path uses CPU BM25 and extractive answers, with optional checksum-verified neural models. I evaluated retrieval, claim verification, grounded QA, and a small multimodal figure task. I also implemented a cost-aware router in the lab and replayed it with leave-one-query-out fitting on 30 SciFact training queries. It selected neural actions often, but the result was inconclusive, slower than dense retrieval, and not held out; BM25 remains the default.
+Scientia is a scientific research workspace with source-grounded PDF QA and a retrieval lab. Its default path uses CPU BM25 and extractive answers, with optional checksum-verified neural models. I ran a SciFact experiment over 809 development queries and a frozen 300-query test. The query-only router cut mean latency by 48.5%, but its nDCG@10 loss interval crossed the predefined noninferiority margin. A post-run audit also found evidence-paper and query overlap across partitions, so the inference is exploratory. BM25 remains the default and the router is not promoted.
 
 ### 2 minutes
 
@@ -14,7 +14,7 @@ Scientific question answering needs both retrieval quality and evidence discipli
 
 For evaluation, I kept the official QASPER test split and paper-aware claim partitions. On 1,451 QASPER test questions, grounded generation scored Answer F1 0.233 and Evidence F1 0.289 at 89.2% coverage; extraction scored 0.115 and 0.194 at 97.9% coverage. On SciFact-Open judged evidence pairs, three fine-tuned DeBERTa seeds scored cited macro F1 between 0.713 and 0.741, but the held-out population contains support and contradiction labels only. A matched 13-figure study favored dense captions in MRR, but it used nine caption-informed queries and is exploratory.
 
-I do not claim a new routing algorithm. The first ridge utility router is a conventional experimental policy, and its 30-query training-only replay did not establish a gain over the fixed baselines. Its selective reranking gate also failed to improve all-query hybrid. Calibration selected a zero NLI threshold and changed no QA output. Independent human relevance and factuality review, a true-neutral test cohort, and hosted deployment remain open.
+I do not claim a new routing algorithm. The SciFact router's validation-selected 50% latency budget achieved 129.95 ms/query on test versus 252.29 ms for BM25, but the nDCG@10 difference was −0.00968 with a 95% within-test-group interval [−0.02602, +0.00660]. It failed the −0.01 noninferiority gate, and differences against marginal uncertainty and a matched random route were inconclusive. A post-run audit found cross-partition evidence-paper/query overlap, which makes those intervals exploratory. I kept BM25 as default. Calibration selected a zero NLI threshold and changed no QA output. Cross-domain retrieval, independent human evidence review, true-neutral test labels, and hosted deployment remain open.
 
 ### 5 minutes
 
@@ -183,7 +183,7 @@ Use [`SCIENTIA_4_TECHNICAL_PRESENTATION.md`](SCIENTIA_4_TECHNICAL_PRESENTATION.m
 ### Project decisions and failure analysis
 
 91. **What is the strongest verified project result?** A working local stack with 79 passing backend tests and QASPER official-test measurements; choose based on the interview question.
-92. **What is the largest scientific gap?** The central adaptive router has not been implemented or evaluated.
+92. **What is the largest scientific gap?** The direct router failed the predeclared quality noninferiority criterion, and its 50% validation latency budget exceeded its cap on test. The study also lacks a second dataset, a full-test dense baseline, and human judgments.
 93. **What did Windows testing uncover?** Long SHA-nested image paths exceeded path limits; compact hash directories and a legacy lookup fixed the issue.
 94. **How preserve old figure files?** `figure_folder` checks existing full-hash paths before returning the new compact path.
 95. **Why update CI for `httpx2`?** Starlette 1.10's `TestClient` explicitly requires it; installing only `httpx` did not satisfy the test runtime.
@@ -191,7 +191,7 @@ Use [`SCIENTIA_4_TECHNICAL_PRESENTATION.md`](SCIENTIA_4_TECHNICAL_PRESENTATION.m
 97. **Why not push the branch now?** The configured GitHub token is invalid and the authenticated account could not be verified.
 98. **What are the leading Leadership Principles supported by project evidence?** Dive Deep, Insist on the Highest Standards, Frugality, and Ownership are relevant to the measured tests and explicit limits; describe these as project choices, not employer experience.
 99. **What STAR story is safe to tell?** Situation: prototype had incomplete research evidence; Task: make it reproducible; Action: froze data manifests, test cohorts, and reports; Result: this branch records measured benchmarks and explicit open gates. Do not claim personal impact beyond your actual contribution.
-100. **What would you do next?** Implement the router only after freezing paper-disjoint action-outcome data and measured costs, then compare it to fixed, simple heuristic, and matched-budget random policies.
+100. **What would you do next?** Keep BM25 as default, acquire a second licensed scientific retrieval benchmark and independent evidence judgments, then preregister a fresh cost-matched evaluation. Do not retune against the completed SciFact test.
 
 ## Leadership-principle evidence prompts
 
@@ -212,3 +212,19 @@ Use only if the described work is genuinely yours. Do not present repository art
 - Built a React and FastAPI scientific research workspace with owner-scoped documents, versioned corpora, CPU BM25 retrieval, extractive QA, and optional checksum-verified neural inference.
 - Evaluated evidence-grounded QA on 1,451 official QASPER test questions, recording Answer F1 0.233 and Evidence F1 0.289 at 89.2% coverage versus 0.115/0.194 at 97.9% coverage for extraction.
 - Fine-tuned three DeBERTa-v3-small seeds for claim/evidence classification; measured 0.713–0.741 cited macro F1 on a held-out support/contradiction cohort, while documenting missing true-neutral recall and independent factuality review.
+
+## SciFact acquisition study: interview notes
+
+- **Design:** 809 official SciFact train queries were grouped by positive evidence paper or normalized query text into train/validation/calibration partitions of 485/162/162. The official 300-query test was evaluated once after a hash-checked freeze; 247 test groups were the resampling units.
+- **Primary result:** the direct utility policy reached nDCG@10 0.6349 at 129.95 ms/query; BM25 reached 0.6446 at 252.29 ms. The quality delta was −0.00968 [−0.02602, +0.00660], so noninferiority at −0.01 failed. The mean latency reduction was 48.5%, but the policy exceeded its 115.16 ms validation ceiling on test.
+- **Negative controls:** marginal uncertainty was statistically inconclusive versus direct utility. A random policy matched by validation action frequency and test latency had nDCG@10 0.6290; the direct-minus-random interval crossed zero.
+- **Why the original router underperformed:** only 30 training queries, LOO instead of independent validation, noisy action deltas, a fixed latency coefficient, and lexical-first execution. The old benchmark built indexes once; the measured sixfold gap came from a full-scan Python lexical path versus vectorized FAISS, not repeated index construction.
+- **Implementation:** postings-based lexical scoring preserves exact rankings against a reference scorer. Frozen corpus indexes now use a four-entry owner/version/checksum LRU. The project’s full backend suite passes 83 tests, with 3 skips and 12 subtests.
+- **Boundaries:** only sparse retrieval was run on the full corpus. No full-test dense or cross-encoder, independent human sufficiency labels, true-neutral cohort, or cross-dataset evaluation was available. Do not call this a novel algorithm or a production improvement.
+- **STAR story:** Situation: the 30-query router looked promising by mean score but was inconclusive and expensive. Task: evaluate a budgeted policy with a pre-frozen test protocol. Action: split the official training queries, measured paired action deltas and wall time, froze the test policy, and compared against fixed and random controls. Result: latency fell, but quality noninferiority failed; a later overlap audit found shared evidence papers across partitions, downgrading inference to exploratory. The default remained BM25. This demonstrates measurement discipline, not a product win.
+
+## Revised resume bullets for this experiment
+
+- Built a reproducible full-corpus SciFact retrieval study over 5,183 abstracts and 809 development queries, with a pre-frozen 300-query test; a post-run audit documented evidence-paper overlap across partitions and the resulting inference limitation.
+- Reduced mean held-out retrieval latency by 48.5% with a query-only action router (252.29 to 129.95 ms/query); reported the −0.0097 nDCG@10 change and its [−0.0260, +0.0066] grouped interval, which failed the predeclared −0.01 noninferiority gate.
+- Replaced BM25's query-time full-corpus scan with postings-based scoring and owner-scoped cached frozen indexes; verified ranking equivalence and passed 83 backend tests (3 skipped, 12 subtests).

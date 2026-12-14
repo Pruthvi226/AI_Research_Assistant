@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "status": "posthoc_leakage_audit_no_policy_changes",
+  "query_counts": {
+    "validation": 162,
+    "train": 485,
+    "calibration": 162,
+    "test": 300
+  },
+  "positive_document_counts": {
+    "validation": 149,
+    "train": 278,
+    "calibration": 138,
+    "test": 283
+  },
+  "shared_positive_document_ids_between_splits": {
+    "test__validation": 46,
+    "test__train": 91,
+    "calibration__test": 44
+  },
+  "exact_normalized_query_texts_shared_between_splits": {
+    "test__train": 2
+  },
+  "combined_document_or_text_group_count": 572,
+  "cross_split_connected_component_count": 164,
+  "test_queries_in_cross_split_components": 196,
+  "test_component_count_after_global_union": 247,
+  "dev_manifest_sha256": "c1d9618b193ae73eccf95ae7695977b3fafac65976b07902701460fca675673a",
+  "test_manifest_sha256": "d0ab92638274a4da0cf8c136062cb021870e842aa8590c2e28fd3e92c2cd3841",
+  "interpretation": "A positive-document or exact-query overlap across partitions means the reported within-test paper-group bootstrap does not account for all cross-partition dependence; do not interpret the held-out interval as fully paper-disjoint unless all overlap counts are zero."
+}

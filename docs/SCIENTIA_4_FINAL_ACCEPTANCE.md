@@ -1,5 +1,7 @@
 # Scientia AI 4.0 final acceptance matrix
 
+> **Scientific status update (14 December 2026):** the new 300-query held-out SciFact run, final scientific acceptance matrix, and reviewer assessment are in [the final experiment report](../research/SCIFACT_ACQUISITION_FINAL.md). The direct router fails the predefined nDCG@10 noninferiority gate; BM25 remains default. This update does not change deployment status, which remains out of scope for this mission.
+
 **Branch:** `upgrade/scientia-4-applied-science-prototype`  
 **Implementation base:** `d9a959ab`; this acceptance matrix covers the router implementation and evaluation package added on the current branch.
 
