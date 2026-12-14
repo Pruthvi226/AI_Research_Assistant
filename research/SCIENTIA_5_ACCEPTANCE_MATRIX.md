@@ -35,3 +35,10 @@
 ## Research conclusion
 
 This work closes a GPU training and reproducibility feasibility question. It does **not** establish improved retrieval, independent generalization, scientific reasoning, or a novel method. The strongest observed validation reference is simple fixed base fusion; the negative-depth sensitivity weakens the learned ranker further. Test/calibration qrels were excluded from new model work. The model remains a local diagnostic, and BM25 remains the application default.
+
+
+## Bounded Transformer follow-up (15 December 2026)
+
+The later user-requested training run used a 2-layer, 128-dimensional CuPy Transformer bi-encoder on the RTX 3050, trained from random initialization under a 20 GiB process-RSS cap. It completed 540 optimizer updates with peak RSS 783,618,048 bytes and a 415,228,416-byte CuPy pool reservation. Nine finite-difference probes passed with max relative error 0.00150.
+
+On official query-disjoint NFCorpus train/dev partitions, selected dev nDCG@10 was 0.02290 and Recall@100 was 0.06577 versus BM25 0.26816 and 0.20277. The paired nDCG@10 difference was -0.24526 (95% query-bootstrap CI [-0.27692, -0.21446]). The outcome is negative; BM25 remains stronger. This is from-scratch development training, not pretrained fine-tuning, paper-disjoint transfer, or confirmatory test evaluation. The official test qrels were not read. See the dedicated model card and training report.

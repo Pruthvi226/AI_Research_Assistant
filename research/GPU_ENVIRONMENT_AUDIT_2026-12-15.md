@@ -17,14 +17,22 @@
 | Network | Package index unavailable from shell | HTTP(S)/ALL proxy points at `127.0.0.1:9`; pip reports “Ignoring indexes: https://pypi.org/simple” and finds zero locations. No downloads can be relied on from this environment. |
 | Kaggle | CLI absent; `~/.kaggle/kaggle.json` absent; no Kaggle environment keys | No authenticated Kaggle GPU session or checkpoint restore is available. |
 
-## Decision for transformer training
+## Initial decision for pretrained framework fine-tuning
 
-Do not attempt to install a multi-gigabyte CUDA framework or model into a volume with about 504 MB free, 2.30 GB currently available RAM, unsupported CPython 3.13 for official Windows PyTorch, and an unreachable package index. No valid PyTorch CUDA training environment can be constructed without additional authorized storage/network or a supported Python runtime. The current session therefore cannot satisfy the mission’s mandatory transformer forward/loss/backward/optimizer-update checks. This is an external environment blocker, not a completed training experiment.
+Do not attempt to install a multi-gigabyte CUDA framework or model into a volume with about 504 MB free, 2.30 GB currently available RAM, unsupported CPython 3.13 for the documented Windows PyTorch range at the audit date, and an unreachable package index. A PyTorch fine-tuning environment could not be constructed from those resources. The initial audit therefore did not satisfy the Transformer backward/update gate; the later custom CuPy experiment below did satisfy actual CUDA Transformer training, without satisfying pretrained fine-tuning.
 
-The prior Scientia-EAR CuPy MLP training and gradient report remain valid for their recorded runs, but they are not a substitute for transformer training. No new ranking model was trained in this continuation. The cached ONNX exports may support CPU inference, but CPU-only behavior is not described as GPU inference or fine-tuning.
+The prior Scientia-EAR CuPy MLP training and gradient report remain valid for their recorded runs. At this audit point, no new ranking model had yet been trained. The user later requested Transformer training within a 20 GiB process cap; a compact CuPy Transformer was trained from random initialization, documented below. The cached ONNX exports remain inference-only and are not fine-tuning weights.
 
-During later browser verification, the C: volume reached 0 bytes free; it remained full after cleaning the exact generated Playwright traces and Python bytecode caches from this continuation. Subsequent PDF regeneration succeeded by replacing its existing file, but Git commits and larger output creation may fail until space is available. This does not change the measured resource snapshot above; it is an additional current blocker.
+During later browser verification, the C: volume reached 0 bytes free; it remained full after cleaning the exact generated Playwright traces and Python bytecode caches from this continuation. The user subsequently cleared the volume; available disk space later measured about 55.3 GB. This does not change the earlier resource snapshot above.
 
 ## What would unblock the task
 
 Any one of these authorized environment changes is needed before resuming P0 transformer work: (1) a supported Windows Python 3.12 CUDA environment with sufficient writable space and access to PyTorch/cuDNN/model artifacts, (2) an authenticated authorized Kaggle GPU session with sufficient disk, or (3) another approved CUDA training host and checkpoint/data access. This report does not request or perform a purchase, account change, or credential bypass.
+
+## User-requested CuPy Transformer training follow-up
+
+A bounded from-scratch Transformer run completed after redirecting CuPy/NVRTC temporary files to a writable local cache and using the elevated local execution context. The 2-layer pre-LN bi-encoder (hidden 128, four heads, FF 384, sequence length 96) trained for five epochs on official NFCorpus train queries and selected its checkpoint on query-disjoint dev queries. It used the cached MiniLM WordPiece tokenizer only; no pretrained weights were used.
+
+The run performed 540 Adam optimizer updates on CUDA in 64.3 seconds. Peak process RSS was 783,618,048 bytes; CuPy reserved 415,228,416 bytes under an explicit 5 GiB pool cap on the 6 GiB RTX 3050. A 20 GiB RSS ceiling was enforced. Nine central finite-difference probes had maximum relative error 0.00150. The saved checkpoint differs from deterministic initialization in all 26 parameter tensors.
+
+The dev result was negative: nDCG@10 0.02290 and Recall@100 0.06577, versus BM25 nDCG@10 0.26816 and Recall@100 0.20277. The paired query-bootstrap interval for nDCG@10 difference was [-0.27692, -0.21446]. The official test qrels were not read. This establishes executable custom CUDA Transformer training within the budget, but not a useful dense retriever, pretrained-model fine-tuning, cross-encoder training, or an independent confirmatory result. Full configuration, hashes, training curve, and reproduction commands are in the model card and experiment report.

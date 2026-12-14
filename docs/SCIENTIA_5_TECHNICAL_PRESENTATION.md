@@ -12,7 +12,7 @@ ArguAna includes 1,406 queries and 8,674 documents. This continuation used the p
 
 ## Slide 3 — Model and GPU run
 
-Scientia-EAR is a 12→32→16→1 FP32 MLP with 961 trainable parameters and pairwise RankNet softplus loss. It combines existing retriever scores/ranks with term-coverage signals. CuPy custom backpropagation trained three seeds on an RTX 3050 (6 GB). CUDA finite-difference probes passed with relative errors below 0.05%. This is a compact GPU training demonstration, not a transformer.
+Scientia-EAR is a 12-32-16-1 FP32 MLP with 961 trainable parameters and pairwise RankNet loss; three CuPy seeds ran on the RTX 3050. In a later bounded training request, a separate two-layer, 128-dimensional Transformer bi-encoder trained from random initialization on the same GPU. CuPy custom backward and Adam completed 540 updates; nine finite-difference probes had maximum relative error 0.00150. Peak process RSS was 0.78 GB and the CuPy pool reserved 0.42 GB, within the 20 GiB process cap. No pretrained weights were loaded.
 
 ## Slide 4 — Result
 
@@ -25,6 +25,10 @@ Scientia-EAR is a 12→32→16→1 FP32 MLP with 961 trainable parameters and pa
 
 The paired interval for mean residual minus base fusion is [−0.0380, +0.0062]. This interval is exploratory; it is not an untouched validation result. The rank-50 proxy-negative sensitivity score is 0.5224 ± 0.0508.
 
+## Slide 4b ? Bounded Transformer result
+
+On query-disjoint NFCorpus train/dev, the from-scratch Transformer scored nDCG@10 0.02290 and Recall@100 0.06577 on 324 dev queries; full-corpus BM25 scored 0.26816 and 0.20277. The paired delta was -0.24526 with 95% query-bootstrap CI [-0.27692, -0.21446]. The official test qrels were not read. This result is negative and development-only; keep BM25.
+
 ![Validation development comparison](../research/manuscript/figures/scientia-ear-development.svg)
 
 ## Slide 5 — Interpretation and prior art
@@ -33,7 +37,7 @@ The model does not improve over fixed fusion in this sample. Pairwise neural ran
 
 ## Slide 6 — Decision
 
-Keep the model as a reproducible local diagnostic. Do not promote it. BM25 remains the application default. The prior ArguAna test and all calibration/test qrels were excluded from this continuation. Independent evaluation, labels, and fresh external checkpoint access remain open. No deployment was attempted.
+Keep the model as a reproducible local diagnostic. Do not promote it. BM25 remains the application default. The prior ArguAna test and all calibration/test qrels were excluded from this continuation. Pretrained fine-tuning, independent evaluation and fresh external checkpoint access remain open. No deployment was attempted.
 
 ## 30-minute technical defense
 
@@ -43,11 +47,11 @@ Keep the model as a reproducible local diagnostic. Do not promote it. BM25 remai
 | 2–5 min | Prior art / gap | RankNet, LambdaRank/MART, DPR, E5, BGE, Contriever, SPLADE, ColBERT and adaptive retrieval already cover the core method families. |
 | 5–9 min | Data and leakage | SciFact overlap audit; retrospective qrel-grouped ArguAna; NFCorpus no-test blocker; previously observed QASPER/SciFact-Open tests. |
 | 9–13 min | Mathematical formulation | BM25/cosine/RRF; pairwise RankNet; residual score; nDCG and paired inference. |
-| 13–17 min | GPU and training | RTX 3050, CuPy MLP and gradient evidence; explicitly distinguish this from blocked transformer fine-tuning. |
-| 17–21 min | Results | SciFact failed NI; ArguAna fallback tied TF-IDF; EAR validation below fixed fusion. Include split, population and uncertainty for each. |
+| 13-17 min | GPU and training | RTX 3050, CuPy MLP and from-scratch Transformer; explain the 20 GiB cap, 540 optimizer updates and checked gradients. |
+| 17-21 min | Results | SciFact failed NI; ArguAna fallback tied TF-IDF; EAR below fixed fusion; NFCorpus Transformer far below BM25. Include split and CI. |
 | 21–24 min | Verify, QA, UQ and MM | Historical measurements and their label/coverage limitations; no unsupported human-review claim. |
 | 24–27 min | Prototype and serving | FastAPI/React/Postgres/pgvector, model registry, CPU fallback, passing local suites, current ONNX CUDA DLL issue. |
-| 27–29 min | Failure analysis and next study | Candidate recall, proxy-negative sensitivity, independent labels, Python 3.12 CUDA environment. |
+| 27-29 min | Failure analysis and next study | Candidate recall, proxy-negative sensitivity, pretrained checkpoints, and independent labels. |
 | 29–30 min | Decision / questions | Baseline retained; no superiority or novelty claim. |
 
 ## Verified resume bullets

@@ -1,14 +1,14 @@
 # Scientia AI 5.0 interview preparation
 
-This continuation answers a narrow question: could a small learned reranker be trained and gradient-checked on the available GPU without touching calibration/test labels? Yes. Did it improve retrieval? The development evidence says no. The model is not a validated evidence reasoner or novel algorithm.
+This study extends the earlier MLP diagnostic with a bounded Transformer training run. A two-layer CuPy bi-encoder trained from random initialization on the RTX 3050 within a 20 GiB process cap; it completed 540 updates but scored far below BM25 on development, so it was not promoted.
 
 ## 30-second summary
 
-I trained a three-seed, 961-parameter pairwise ranking MLP on an RTX 3050 using CuPy. It reranks a candidate union from BM25, TF-IDF, and frozen MiniLM. The validation mean nDCG@10 was 0.551 versus 0.567 for simple fixed fusion, and a false-negative sensitivity run was worse. The work demonstrates a reproducible GPU experiment and records a negative result. It does not justify model promotion or test-set claims.
+I trained a three-seed, 961-parameter pairwise ranking MLP and later a two-layer Transformer bi-encoder from scratch with CuPy on an RTX 3050. The Transformer used 0.78 GB peak process RSS and completed 540 updates within a 20 GiB cap; its NFCorpus dev nDCG@10 was 0.0229 versus BM25 0.2682, so the baseline remains.
 
 ## 2-minute summary
 
-Scientia is a scientific research workspace whose application default remains CPU BM25 and extractive QA. For this continuation, I audited the local branch, GPU, source data, and prior reports. I could not access Kaggle or restore the private checkpoint, so I used the available ArguAna data and implemented a compact CuPy MLP rather than suggesting that a transformer had been fine-tuned.
+Scientia is a scientific research workspace whose application default remains CPU BM25. I later trained a small from-scratch Transformer with CuPy; this was not pretrained fine-tuning and its development result did not justify promotion.
 
 The experiment uses only training and validation qids from a prior qrel-connected split. It combines three retriever scores/ranks with rank agreement and lexical coverage, then trains pairwise against known positives and sampled unjudged candidates. I label those candidates proxy negatives because unjudged does not mean irrelevant. The three-seed residual model scored 0.5507 nDCG@10, below simple fusion at 0.5665. The rank-50 negative sensitivity was 0.5224. Validation was used for early stopping and prior action selection, so these are development diagnostics only. Calibration and test labels were not consumed.
 
@@ -18,8 +18,8 @@ Pairwise RankNet, dense and sparse retrieval, and hybrid ranking all have establ
 
 1. **Question (1 min):** Can a compact learned scorer improve a common candidate pool?
 2. **Data boundary (1 min):** Train/validation only; retrospective split caveats; no calibration/test qrels consumed.
-3. **Method (1.5 min):** 12→32→16→1 MLP, pairwise RankNet loss, three retrieval signals, CUDA CuPy custom gradients, three seeds.
-4. **Results (1 min):** Base fusion 0.5665; residual 0.5507 ± 0.0224; direct MLP 0.5284 ± 0.0223; proxy-negative sensitivity lower.
+3. **Method (1.5 min):** 12-32-16-1 MLP with RankNet loss, plus a two-layer from-scratch Transformer with CuPy custom gradients and BM25 hard negatives.
+4. **Results (1 min):** Base fusion 0.5665 vs residual MLP 0.5507; on NFCorpus the from-scratch Transformer scored 0.0229 dev nDCG@10 vs BM25 0.2682, with paired delta -0.2453 and CI [-0.2769, -0.2145].
 5. **Limits (1 min):** Small sample, incomplete judgments, candidate recall, validation reuse, no independent test, no latency measurement.
 6. **Prior art (0.5 min):** Pairwise ranking and hybrid retrieval are established; no novelty claim.
 7. **Decision (1 min):** Do not promote; retain BM25 default; propose a newly frozen independent study.
@@ -32,7 +32,7 @@ Pairwise RankNet, dense and sparse retrieval, and hybrid ranking all have establ
 2. **What does the acronym mean?** Evidence-Aware Residual ranking, but “evidence-aware” is only a label for features and not a validated capability.
 3. **What did this phase set out to prove?** GPU training feasibility and a careful development diagnostic, not superiority.
 4. **Which GPU was used?** An NVIDIA RTX 3050 Laptop GPU with 6 GB VRAM.
-5. **Was a transformer fine-tuned?** No. A 961-parameter MLP was trained with CuPy custom backpropagation.
+5. **Was a pretrained transformer fine-tuned?** No. A separate two-layer Transformer bi-encoder was trained from random initialization with CuPy on the RTX 3050; it completed 540 updates within the 20 GiB process cap, but its NFCorpus dev nDCG@10 (0.0229) was far below BM25 (0.2682), so it was not promoted.
 6. **Why not use Kaggle?** No credentials, CLI, or authenticated session was available, and the private checkpoint was not present locally.
 7. **Was deployment attempted?** No; the task was research continuation only.
 8. **What branch contains the work?** `upgrade/scientia-5-gpu-scientific-research`, based on the verified Scientia 4 commit.

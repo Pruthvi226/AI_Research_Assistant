@@ -7,38 +7,53 @@
   "artifacts": [
     {
       "path": "research/AUTONOMOUS_PROGRESS.md",
-      "bytes": 5831,
-      "sha256": "a98b22631c6732e98739a3a7507e9fc6638768355a91dcc2d417cf634a72a656"
+      "bytes": 7595,
+      "sha256": "695c9ba06488e57068a3a5d3600c57fc212a57904ec580a5103c59137ec79980"
     },
     {
       "path": "research/DATASET_INTEGRITY_AUDIT_V1.md",
-      "bytes": 4547,
-      "sha256": "e706da5569fbb190a0e4dc51dc53647dc2402dc12073e14a29f825fdfae20a53"
+      "bytes": 5260,
+      "sha256": "127c062b5ed3d37a8a29eea55d37617c34597c4e0bebf0340823408b8c57e4e1"
     },
     {
       "path": "research/EXPERIMENT_REGISTRY.json",
-      "bytes": 8703,
-      "sha256": "da7b937478f03979e653dd63721c7d8e2a93aa97dd924d493f5dcfa1f72e23ab"
+      "bytes": 11634,
+      "sha256": "7eed026f8ffab39aed2ef6d00d4dbf8f07d1a8de906643d0c1601c9029e1bc59"
     },
     {
       "path": "research/FINAL_TASK_LEDGER.json",
-      "bytes": 14492,
-      "sha256": "992857dff0a22321b57dca7c3c55722efc6aa20ac8feee5d5f3837f8db124e09"
+      "bytes": 15363,
+      "sha256": "ee917ef097be7c41b561c18ecbeb4b8da31ef73bf1a0829846434193e7bbebc5"
     },
     {
       "path": "research/FINAL_SCIENTIFIC_ACCEPTANCE.md",
-      "bytes": 7216,
-      "sha256": "71d400e89681fc69725ebc2354901f0848b24ae6adab0b37cf85189f1b5983fc"
+      "bytes": 7917,
+      "sha256": "79abd1c6d98296324762f7714e3aeba68d57c24e32ce166528f32a8a7aa9c044"
     },
     {
       "path": "research/GPU_ENVIRONMENT_AUDIT_2026-12-15.md",
-      "bytes": 4311,
-      "sha256": "394d75821d1f3362fe09023d426092b9d593341d596e00df7f44fc520048596c"
+      "bytes": 5759,
+      "sha256": "f2458d0ccf37cfaa36303efc31783d451373d0c1fec298b0120e931d410d2e33"
     },
     {
       "path": "research/SCIENTIA_RETRIEVAL_PRIOR_ART_V1.md",
       "bytes": 8622,
       "sha256": "1ade941b879235278d16743aa02222ee257d6180e408feb0b921478a17055fb1"
+    },
+    {
+      "path": "research/model_cards/SCIENTIA_NFCORPUS_TRANSFORMER_CUPY_V1.md",
+      "bytes": 4632,
+      "sha256": "c3079b2842bb4b3aa9a9cfef8674d6a676f81c49ae7b6cebfb6455c0180edb31"
+    },
+    {
+      "path": "research/reports/nfcorpus-transformer-cupy-v1.json",
+      "bytes": 6012,
+      "sha256": "609a076a59979a6fd9c8aee62962f6b3abcebaa1f181c44157887184dec56370"
+    },
+    {
+      "path": "research/reports/nfcorpus-transformer-gradient-check-v1.json",
+      "bytes": 2584,
+      "sha256": "e4085c9699ce6e5da92dc8c2cc47ee4deda77d60789f79936e45d4fd26b2ec61"
     },
     {
       "path": "research/SCIENTIA_5_INITIAL_AUDIT.md",
@@ -47,8 +62,8 @@
     },
     {
       "path": "research/SCIENTIA_5_ACCEPTANCE_MATRIX.md",
-      "bytes": 4236,
-      "sha256": "b2ca44012c1a1786155e254073964829ce2f8eae055711b34be12315186a1af0"
+      "bytes": 5164,
+      "sha256": "4c45cbf33fa03bcddb9943e39bfa5d2506d33eebb4cc40c475595ba6d6bdd5ee"
     },
     {
       "path": "research/model_cards/SCIENTIA_EAR_ARGUANA_DEV_V1.md",
@@ -97,18 +112,28 @@
     },
     {
       "path": "scripts/build_scientia5_manifest.py",
-      "bytes": 3371,
-      "sha256": "46737178e030dfadc0406579eca9f0edd6e73059c7cd91534d82d948a155ee52"
+      "bytes": 3727,
+      "sha256": "4e347f78474d8c0f36c699a447d01519aefdc9979b21d4ba71182483bc501d1d"
+    },
+    {
+      "path": "scripts/train_nfcorpus_transformer_cupy.py",
+      "bytes": 25360,
+      "sha256": "a7e26db4f8fc6f31bdfa0ec606885b93c4ef5bac7d7d81ac874c20b1a5a5bdb3"
+    },
+    {
+      "path": "scripts/validate_nfcorpus_transformer_gradients.py",
+      "bytes": 4065,
+      "sha256": "98b21dc926cc955a68c8ef1a5b1f66a0886ff849c979aa739afd287436f87218"
     },
     {
       "path": "research/manuscript/SCIENTIA_AI.md",
-      "bytes": 44470,
-      "sha256": "16fc49f7c4f1b23e30ed2a6599e520405c489011a46820b3a00b4585e767e577"
+      "bytes": 45899,
+      "sha256": "e63e2f761341be36c86e588ce9be3bd19acd572d484ff7edff4043705fc878a2"
     },
     {
       "path": "research/manuscript/SCIENTIA_AI.pdf",
-      "bytes": 113052,
-      "sha256": "1b803253f7993982e17da65dc377a286ac05dd76b35d52cb603af604f1742d8e"
+      "bytes": 114826,
+      "sha256": "cd6bf07df3216bb5ed3575d872d374e16966f89258ab037d6a72c509dae1a7f9"
     },
     {
       "path": "research/manuscript/figures/scientia-ear-development.svg",
@@ -117,23 +142,23 @@
     },
     {
       "path": "docs/SCIENTIA_5_TECHNICAL_PRESENTATION.md",
-      "bytes": 5722,
-      "sha256": "89c65afea1faa8861d5713e12f9923e64d5578ed2192789cc5500ddc989f74ec"
+      "bytes": 6276,
+      "sha256": "3ffa1ac63cdf83086c79ac891158d74e6961728a7751272419f54b4624f91186"
     },
     {
       "path": "docs/SCIENTIA_5_INTERVIEW_PREPARATION.md",
-      "bytes": 9235,
-      "sha256": "8480d6a2a391369849f61420eef0feb8e78b67c04afd2b7070a2258bc118171c"
+      "bytes": 9255,
+      "sha256": "b985b566d0ed55663c7fda6b49cf8a55693d383b6e69bfb2f3ccc77083955131"
     },
     {
       "path": "docs/SCIENTIA_AI_FINAL_INTERVIEW_PREPARATION.md",
-      "bytes": 47541,
-      "sha256": "3f6265e9e47844a666f4bfcf90cd079a1d2acc3321ef6076777cc2ae0f5db546"
+      "bytes": 47617,
+      "sha256": "a14d101b44b8e231befef3d026da46b9c9c5445f330c1de63afaa02ba046088c"
     },
     {
       "path": "scripts/build_final_interview_guide.py",
-      "bytes": 13275,
-      "sha256": "ac4b8d46c756731d0de2b46c3644d1918362a6b9526264429c9ae7c48b714d56"
+      "bytes": 13149,
+      "sha256": "56ad1d29eb27a1d554c8154a7f7e0ef94ba4afbeee57e6201e80a5ed08955318"
     }
   ],
   "local_only_checkpoints_and_run_reports": [
@@ -206,6 +231,16 @@
       "path": "research/checkpoints/scientia-ear-arguana-negfloor50-v1/scientia-ear-arguana-residual-seed41.npz",
       "bytes": 5479,
       "sha256": "2b48e68202ce7a82d6a85c946843c673bbe0e9c9597ba785713a02967573f9c4"
+    },
+    {
+      "path": "research/checkpoints/nfcorpus-transformer-cupy-v1/model_best.npz",
+      "bytes": 15775368,
+      "sha256": "b6bbefc26f2df0a248ce47ffb5245aef7eef978fafb7da1722aacb22ca2d57b1"
+    },
+    {
+      "path": "research/checkpoints/nfcorpus-transformer-cupy-v1/model_config.json",
+      "bytes": 347,
+      "sha256": "94e0bbc59ba1258a08553ef0ebc4e799b870f9729ea6b51e182834b01cce52e8"
     }
   ],
   "private_inputs": [

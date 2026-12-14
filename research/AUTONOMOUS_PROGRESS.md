@@ -8,7 +8,7 @@
 
 The previously committed Scientia 5 package and verified negative results were re-audited. This continuation verified the RTX 3050 Laptop GPU (6,144 MiB, compute capability 8.6), ran a fresh CuPy CUDA kernel successfully, and confirmed 5.41 GB currently free VRAM. It also identified that the installed ONNX Runtime CUDA provider cannot initialize because `cublasLt64_13.dll` is missing; its CUDA session falls back to CPU. Previous completed CUDA MLP training remains documented as an earlier run.
 
-Mandatory transformer training cannot be performed in this environment. Only CPython 3.13 is installed; the official Windows PyTorch install guide currently lists 3.9–3.12. PyTorch and Transformers are absent, no Hugging Face cache or trainable model checkpoint is present, `nvcc` and the full CUDA Toolkit are absent, only 503,963,648 bytes are free, and only 2.30 GB RAM was available. The shell package-index proxy points to `127.0.0.1:9`, and pip finds no reachable index; Kaggle CLI, credentials and `~/.kaggle/kaggle.json` are absent. The precise evidence is in [GPU environment audit](GPU_ENVIRONMENT_AUDIT_2026-12-15.md). No fake replacement transformer or further small MLP was trained.
+The initial environment audit found no PyTorch/Transformers installation or trainable transformer weights. Only CPython 3.13 is installed; the official Windows PyTorch install guide currently lists 3.9–3.12. PyTorch and Transformers are absent, no Hugging Face cache or trainable model checkpoint is present, `nvcc` and the full CUDA Toolkit are absent, only 503,963,648 bytes are free, and only 2.30 GB RAM was available. The shell package-index proxy points to `127.0.0.1:9`, and pip finds no reachable index; Kaggle CLI, credentials and `~/.kaggle/kaggle.json` are absent. The precise evidence is in [GPU environment audit](GPU_ENVIRONMENT_AUDIT_2026-12-15.md). At that point, no substitute transformer or additional MLP had been trained; the later user-requested CuPy Transformer run is recorded below.
 
 ## Completed in this continuation
 
@@ -25,9 +25,18 @@ Mandatory transformer training cannot be performed in this environment. Only CPy
 
 After the user cleared C: on 15 December 2026, `DriveInfo.AvailableFreeSpace` reported 55,268,638,720 bytes. The intact staged progress blob was restored to the worktree. The production Vite build succeeded, and the complete configured Playwright run finished with 6 passed and 4 environment-gated skips; there were no ENOSPC trace failures. The repository now has room for artifact regeneration and a local Git commit.
 
+## User-requested bounded Transformer run
+
+- Trained a two-layer, 128-dimensional Transformer bi-encoder from random initialization with CuPy on the RTX 3050 Laptop GPU; the cached MiniLM tokenizer was used, but no pretrained encoder weights were reused.
+- Dataset: official NFCorpus `train.tsv` (2,590 query IDs; 110,575 positive judgments) for updates and `dev.tsv` (324 query IDs; 11,385 positive judgments) for checkpoint selection/evaluation. Query overlap was zero; the shared corpus contained 3,633 documents. The official test qrels were not opened.
+- Five epochs / 540 optimizer updates completed. Peak Python RSS was 783,618,048 bytes; CuPy reserved 415,228,416 bytes under a 5 GiB GPU-pool cap; elapsed training/evaluation was 64.3 seconds. This stayed far below the user-requested 20 GiB process cap.
+- Selected dev nDCG@10 was 0.02290 vs BM25 0.26816; paired query-bootstrap delta -0.24526, 95% CI [-0.27692, -0.21446]. The hypothesis is not supported; the sparse baseline remains preferable.
+- Nine finite-difference checks covered attention, feed-forward, LayerNorm and token embeddings; maximum relative error was 0.00150. All 26 checkpoint parameter tensors differ from initialization; checkpoint SHA-256 and optimizer count are in the report.
+- Reproduction: `scripts/train_nfcorpus_transformer_cupy.py`; artifacts and limits are recorded in `research/model_cards/SCIENTIA_NFCORPUS_TRANSFORMER_CUPY_V1.md`. This is an exploratory fixed-corpus development run, not pretrained fine-tuning or source-paper-disjoint generalization.
+
 ## Still blocked / not completed
 
-- PyTorch transformer bi-encoder or cross-encoder GPU fine-tuning, new Scientia-Verify or transformer-QA training, and fine-tuned-model CUDA serving: blocked by the environment facts above.
+- Pretrained PyTorch transformer fine-tuning, cross-encoder training, new Scientia-Verify or transformer-QA training, and fine-tuned-model CUDA serving remain blocked. The compact CuPy from-scratch bi-encoder completed but was far below BM25; see its report and model card.
 - Fresh independent dataset/labels and genuine untouched confirmatory evaluation: blocked by absent authorized local corpus/checkpoints and unavailable shell network. Previously observed tests remain historical.
 - ONNX CUDA inference: blocked by the missing `cublasLt64_13.dll` and CUDA EP dependency set. Existing app's simpler CPU fallback remains the safe validated path.
 - API-connected Playwright, lab-worker and live external API tests remain unrun because their opt-in services/conditions were not enabled. Docker/hosted tests were not executed. No application source was changed.
@@ -42,4 +51,4 @@ After the user cleared C: on 15 December 2026, `DriveInfo.AvailableFreeSpace` re
 4. Run the eligible evaluation once; preserve previous test sets. If no unused dataset is available, keep the result exploratory.
 5. Resume QA/UQ/MM integration and measured CUDA-serving work after trained model checkpoints exist.
 
-**No project completion claim:** the final acceptance matrix explicitly marks mandatory transformer training and new independent retrieval evaluation as blocked; their hypotheses remain not tested.
+**No full-project completion claim:** a small from-scratch Transformer was trained, but its development result was negative; pretrained fine-tuning, cross-encoder training, and confirmatory evaluation remain incomplete.

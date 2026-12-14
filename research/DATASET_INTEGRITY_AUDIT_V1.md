@@ -22,3 +22,8 @@ No repartitioning of previously observed SciFact, ArguAna, QASPER or SciFact-Ope
 ## Provenance boundary
 
 The machine-local ArguAna dataset and model files remain ignored/private; the public research tree contains existing ranking archives, split/protocol manifests, aggregate reports, code and checksums. The [artifact manifest](ARTIFACT_MANIFEST.json) records tracked file identity and local-only checkpoint hashes. The new audit intentionally contains no private qrels, raw credentials or private document text.
+
+
+## NFCorpus train/dev follow-up
+
+For the bounded Transformer run, only `qrels/train.tsv` and `qrels/dev.tsv` were read. They contain 2,590 and 324 distinct query IDs respectively, with zero query overlap; the corpus is shared, as required by standard fixed-corpus retrieval. The shared corpus contains 3,633 documents. Official test qrels were not opened. Train/dev positive evidence may overlap across query partitions, so this experiment does not support paper-disjoint generalization. The dev set was used to select the checkpoint and is exploratory rather than confirmatory. Input file SHA-256 values and exact counts are in [`nfcorpus-transformer-cupy-v1.json`](reports/nfcorpus-transformer-cupy-v1.json).

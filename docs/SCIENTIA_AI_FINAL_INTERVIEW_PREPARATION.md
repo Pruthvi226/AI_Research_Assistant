@@ -1,16 +1,16 @@
 # Scientia AI final interview preparation
 
-**Evidence cutoff:** 15 December 2026. This guide combines the existing 4.0 technical guide with the verified 5.0 development study. The current status is: CUDA CuPy training of a compact pairwise MLP succeeded in the previous turn, but it did not improve on fixed fusion; no transformer fine-tuning was possible in this environment. The final project matrix records unavailable transformer, fresh held-out evaluation, and GitHub access gates as blocked or partial. Do not present old test partitions as newly run.
+**Evidence cutoff:** 15 December 2026. This guide combines the Scientia 4.0 technical guide with the verified 5.0 work, including a two-layer CuPy Transformer trained from scratch within the 20 GiB process cap. It completed 540 updates but scored far below BM25 on development and was not promoted. No pretrained fine-tuning, cross-encoder training, confirmatory test evaluation, or GitHub push was completed.
 
 ## Current 30-second summary
 
-Scientia is a scientific-paper research workspace with retrieval, evidence-grounded QA, claim verification, and figure-search experiments. The validated default remains a simpler lexical/CPU path. Earlier work found the SciFact adaptive router reduced mean latency by 48.5% but failed its predeclared noninferiority margin, and a grouped ArguAna study fell back to TF-IDF for every held-out query. The Scientia 5 continuation trained a 961-parameter pairwise MLP on the RTX 3050 using CuPy; its validation nDCG@10 was 0.5507 versus 0.5665 for fixed fusion. It is a negative development result, not transformer training or a novelty claim.
+Scientia is a scientific-paper research workspace with retrieval, evidence-grounded QA, claim verification, and figure-search experiments. The validated default remains a simpler lexical/CPU path. Earlier work found the SciFact adaptive router reduced mean latency by 48.5% but failed its predeclared noninferiority margin, and a grouped ArguAna study fell back to TF-IDF for every held-out query. A three-seed pairwise MLP scored 0.5507 nDCG@10 vs fixed fusion 0.5665. A later two-layer from-scratch CuPy Transformer trained 540 updates on RTX 3050 within the 20 GiB process cap, but NFCorpus dev nDCG@10 was 0.0229 vs BM25 0.2682. Neither learned model was promoted.
 
 ## Current two-minute explanation
 
 The project is an existing React/FastAPI/PostgreSQL research workspace. It preserves authenticated document workflows, BM25 and extractive fallback, optional model registry, and controlled evaluation artifacts. The scientific work compared retrieval actions on SciFact and ArguAna, documented their split limits, and preserved negative results instead of selecting a better-looking outcome after test.
 
-For the latest model diagnostic I first computed development-only candidate recall and an unattainable oracle, then trained a three-seed 12→32→16→1 pairwise MLP over BM25, TF-IDF, and MiniLM ranking features. CUDA finite-difference gradient probes passed below 0.05% relative error. The residual model averaged 0.5507 nDCG@10; simple fixed fusion scored 0.5665. Rank-50 proxy-negative sensitivity was worse. This shows implementation feasibility and a documented failure, not retrieval improvement. A transformer run is blocked by the host's Python 3.13-only setup, missing PyTorch/model weights, 504 MB free disk, 2.3 GB available RAM, unavailable package proxy, and no Kaggle credentials. I kept the baseline and did not claim the blocked training occurred.
+For the latest model diagnostic I first computed development-only candidate recall and an unattainable oracle, then trained a three-seed pairwise MLP. The follow-up Transformer run used official NFCorpus train/dev query partitions, CuPy backward propagation, 540 Adam updates, and a 20 GiB RSS cap. Nine finite-difference probes had maximum relative error 0.00150. On 324 dev queries, its best nDCG@10 was 0.02290 vs BM25 0.26816; paired delta -0.24526, 95% CI [-0.27692, -0.21446]. The official test qrels were not read. It was from scratch, not pretrained fine-tuning, and it was not promoted.
 
 ## Current five-minute research explanation
 
@@ -28,12 +28,12 @@ For the latest model diagnostic I first computed development-only candidate reca
 | 2–5 min | Related work / novelty boundary | RankNet, LambdaRank/MART, DPR, Contriever, E5/BGE, SPLADE, ColBERT and adaptive-RAG overlap. State that combining them is not novelty. |
 | 5–9 min | Dataset sources, leakage and held-out protocols | SciFact overlap audit; qrel-connected ArguAna retrospective groups; NFCorpus zero-test blocker; QASPER/SciFact-Open prior test use. |
 | 9–13 min | Retrieval model formulation | BM25, cosine bi-encoder, RRF, RankNet pair probability, residual score; describe what is and is not stage-available. |
-| 13–17 min | GPU diagnostic and resource audit | RTX 3050 6GB, CuPy CUDA verification, MLP gradient check; differentiate this from unavailable transformer fine-tuning. |
-| 17–21 min | Quantitative results and uncertainty | SciFact −0.00968 nDCG delta and CI; ArguAna TF-IDF fallback; EAR 0.5507 vs 0.5665. State sample/split and non-confirmatory scope. |
+| 13-17 min | GPU diagnostic and resource audit | RTX 3050 6GB, CuPy MLP and from-scratch Transformer; 540 updates, 0.78 GB peak RSS, gradient check. Distinguish this from pretrained fine-tuning. |
+| 17-21 min | Quantitative results and uncertainty | SciFact failed NI; ArguAna fell back to TF-IDF; EAR below fusion; NFCorpus Transformer 0.0229 vs BM25 0.2682 nDCG@10, paired dev CI [-0.2769,-0.2145]. |
 | 21–24 min | Claim verification, QA, UQ and multimodal evidence | Report historical metrics with denominators and coverage; distinguish automated text metrics from independent semantic/human review. |
-| 24–27 min | Prototype and systems design | FastAPI/React/Postgres/pgvector, checksum registry, CPU fallback, tests. Current ORT CUDA DLL issue and unavailable trained model. |
-| 27–29 min | Failure analysis and decision | Why simpler baseline remains; incomplete judgments and missing candidate recall; no forced positive conclusion. |
-| 29–30 min | Next valid experiment and questions | Supported CUDA Python environment, a fresh frozen benchmark and resource-budgeted transformer training; do not reopen old test qrels. |
+| 24-27 min | Prototype and systems design | FastAPI/React/Postgres/pgvector, registry, CPU fallback and tests. The CuPy checkpoint is not integrated; ORT CUDA DLL issue remains. |
+| 27-29 min | Failure analysis and decision | Why BM25 remains stronger; unjudged negatives, dev-only selection, no paper-disjoint generalization or promotion. |
+| 29-30 min | Next valid experiment and questions | Supported PyTorch CUDA environment for pretrained fine-tuning, frozen unused benchmark, and independent evaluation; do not reopen old test qrels. |
 
 ### Mathematical derivations to be ready to explain
 
@@ -56,11 +56,11 @@ Use these examples only if they accurately describe your own role. They are fram
 | Ownership | Router evaluation looked promising on latency but had quality and split risks. | Complete the paired metric/CI and audit the source-paper/query overlap. | Reported failed noninferiority and exploratory status rather than promoting the router. |
 | Invent and Simplify | A costly learned selector was considered for a fixed candidate pool. | Establish an oracle upper bound, train a small residual diagnostic, and compare with simple fusion. | Fixed fusion remained strongest; avoided complexity without measured gain. |
 | Are Right, A Lot | Grouping choices can change apparent generalization. | Inspect qrel-connected groups and compare the partition to original query/paper boundaries. | Found retrospective ArguAna grouping and SciFact cross-partition overlaps; narrowed claims. |
-| Learn and Be Curious | Need determine whether the 6GB GPU can support deeper training. | Measure hardware, run CUDA CuPy smoke, inspect weights/provider DLLs and package/runtime constraints. | Verified custom CUDA execution but documented missing PyTorch/model/install dependencies. |
+| Learn and Be Curious | Need determine what the 6GB GPU can support. | Audit dependencies and weights, then implement a small CuPy Transformer with measured memory and checked gradients. | Trained 540 updates within budget; gradient check passed, but retrieval result was negative. |
 | Insist on Highest Standards | Pairwise ranker could overstate evidence by treating unlabeled as negative. | Explicitly label proxy negatives and run rank-floor sensitivity. | Sensitivity degraded; result presented as a limitation, not a win. |
 | Think Big | Project spans retrieval, verification, QA, UQ and multimodal search. | Maintain separate component and acceptance gates rather than one aggregate quality claim. | Failures and partial evaluations stay visible in the final ledger. |
 | Bias for Action | A test run had unexplained quality/cost trade-off. | Run the analysis and artifact verification already authorized, then commit reproducibly. | Produced a reviewable local record; external push remains blocked by credentials/network. |
-| Frugality | GPU/space/time is limited. | Use the existing RTX 3050 and available benchmark artifacts, calculate headroom before further training. | Avoided a wasteful retraining loop; transformer work is stopped until resources exist. |
+| Frugality | GPU/space/time is limited. | Use the local RTX 3050 and a compact CuPy Transformer under a 20 GiB cap; stop when the development result loses to BM25. | Completed a bounded run in 0.78 GB RSS and retained the stronger baseline after negative results. |
 | Earn Trust | Users/interviewers need exact scope. | Record split, model, metric, interval, test reuse and source hashes. | Reports distinguish historical test, exploratory validation and blocked experiments. |
 | Dive Deep | A cached ONNX model appeared to offer GPU inference. | Inspect ORT provider initialization and CUDA DLL dependencies. | Found missing `cublasLt64_13.dll`; current session falls back to CPU. |
 | Have Backbone; Disagree and Commit | Requested final result may be expected to be superior. | Keep the baseline after learned models fail; report failed hypotheses. | No unsupported promotion or novelty claim. |
@@ -70,7 +70,7 @@ Use these examples only if they accurately describe your own role. They are fram
 
 - Evaluated a validation-selected retrieval router on 300 official SciFact test queries: reduced mean CPU latency 48.5%, but nDCG@10 changed −0.00968 (95% grouped interval [−0.02602, +0.00660]) and failed the prespecified −0.01 noninferiority gate; subsequent overlap audit limits generalization claims.
 - Compared seven retrieval actions on a retrospective qrel-grouped BEIR ArguAna evaluation (140 held-out queries/groups); TF-IDF achieved 0.5360 nDCG@10 at 47.31 ms/query and the calibrated adaptive policy selected it on every query, showing no routing gain.
-- Trained and gradient-checked a three-seed, 961-parameter FP32 RankNet-style MLP on an RTX 3050 with CuPy CUDA; development nDCG@10 was 0.5507 ± 0.0224 versus fixed fusion 0.5665, so the learned scorer was not promoted.
+- Trained and gradient-checked CuPy models on the RTX 3050 within a 20 GiB process cap: the three-seed MLP remained below fixed fusion, and the two-layer Transformer completed 540 updates but scored 0.0229 dev nDCG@10 vs BM25 0.2682; kept the stronger baseline.
 - Ran the existing backend/frontend validation for the local research prototype: backend 86 passed, 3 skipped and 16 subtests; frontend 7 passed with lint and build clean.
 
 ## Earlier verified project guide (historical context)
@@ -329,7 +329,7 @@ Use only if the described work is genuinely yours. Do not present repository art
 102. **What does the acronym mean?** Evidence-Aware Residual ranking, but “evidence-aware” is only a label for features and not a validated capability.
 103. **What did this phase set out to prove?** GPU training feasibility and a careful development diagnostic, not superiority.
 104. **Which GPU was used?** An NVIDIA RTX 3050 Laptop GPU with 6 GB VRAM.
-105. **Was a transformer fine-tuned?** No. A 961-parameter MLP was trained with CuPy custom backpropagation.
+105. **Was a pretrained transformer fine-tuned?** No. A separate two-layer Transformer bi-encoder was trained from random initialization with CuPy on the RTX 3050; it completed 540 updates within the 20 GiB process cap, but its NFCorpus dev nDCG@10 (0.0229) was far below BM25 (0.2682), so it was not promoted.
 106. **Why not use Kaggle?** No credentials, CLI, or authenticated session was available, and the private checkpoint was not present locally.
 107. **Was deployment attempted?** No; the task was research continuation only.
 108. **What branch contains the work?** `upgrade/scientia-5-gpu-scientific-research`, based on the verified Scientia 4 commit.

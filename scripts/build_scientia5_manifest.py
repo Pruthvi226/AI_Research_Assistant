@@ -15,6 +15,9 @@ FILES = [
     "research/FINAL_SCIENTIFIC_ACCEPTANCE.md",
     "research/GPU_ENVIRONMENT_AUDIT_2026-12-15.md",
     "research/SCIENTIA_RETRIEVAL_PRIOR_ART_V1.md",
+    "research/model_cards/SCIENTIA_NFCORPUS_TRANSFORMER_CUPY_V1.md",
+    "research/reports/nfcorpus-transformer-cupy-v1.json",
+    "research/reports/nfcorpus-transformer-gradient-check-v1.json",
     "research/SCIENTIA_5_INITIAL_AUDIT.md",
     "research/SCIENTIA_5_ACCEPTANCE_MATRIX.md",
     "research/model_cards/SCIENTIA_EAR_ARGUANA_DEV_V1.md",
@@ -27,6 +30,8 @@ FILES = [
     "scripts/evaluate_scientia_ear_development.py",
     "scripts/validate_scientia_ear_gradients.py",
     "scripts/build_scientia5_manifest.py",
+    "scripts/train_nfcorpus_transformer_cupy.py",
+    "scripts/validate_nfcorpus_transformer_gradients.py",
     "research/manuscript/SCIENTIA_AI.md",
     "research/manuscript/SCIENTIA_AI.pdf",
     "research/manuscript/figures/scientia-ear-development.svg",
@@ -49,7 +54,7 @@ def main() -> None:
             "sha256": hashlib.sha256(data).hexdigest(),
         })
     checkpoints = []
-    for directory in ("research/checkpoints/scientia-ear-arguana-v1", "research/checkpoints/scientia-ear-arguana-negfloor50-v1"):
+    for directory in ("research/checkpoints/scientia-ear-arguana-v1", "research/checkpoints/scientia-ear-arguana-negfloor50-v1", "research/checkpoints/nfcorpus-transformer-cupy-v1"):
         for path in sorted((ROOT / directory).glob("*")):
             if path.is_file():
                 data = path.read_bytes()

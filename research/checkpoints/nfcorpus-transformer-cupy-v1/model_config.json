@@ -1,0 +1,12 @@
+{
+  "architecture": "2-layer pre-LN bidirectional Transformer encoder",
+  "vocab_size": 30522,
+  "sequence_length": 96,
+  "hidden_size": 128,
+  "attention_heads": 4,
+  "feed_forward_size": 384,
+  "layers": 2,
+  "pooling": "masked mean; L2 normalized",
+  "initialization": "random; no pretrained model weights",
+  "selected_epoch": 4
+}
