@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="560" viewBox="0 0 920 560">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<style>text{font-family:Arial,sans-serif;fill:#253047}.axis{stroke:#38445a;stroke-width:1}.grid{stroke:#d9dee8;stroke-width:1}.label{font-size:13px}.title{font-size:21px;font-weight:bold}.legend{font-size:12px}</style>
+<text x="70" y="34" class="title">Adaptive router actions under leave-one-query-out scoring</text>
+<text x="70" y="56" font-size="12">30 selected train queries; action counts show cross-validated policy choices</text>
+<line x1="150" y1="440.0" x2="810" y2="440.0" class="grid"/><text x="138" y="444.0" text-anchor="end" class="label">0</text>
+<line x1="150" y1="359.0" x2="810" y2="359.0" class="grid"/><text x="138" y="363.0" text-anchor="end" class="label">5</text>
+<line x1="150" y1="278.1" x2="810" y2="278.1" class="grid"/><text x="138" y="282.1" text-anchor="end" class="label">10</text>
+<line x1="150" y1="197.1" x2="810" y2="197.1" class="grid"/><text x="138" y="201.1" text-anchor="end" class="label">15</text>
+<line x1="150" y1="116.2" x2="810" y2="116.2" class="grid"/><text x="138" y="120.2" text-anchor="end" class="label">20</text>
+<rect x="195" y="359.0" width="90" height="81.0" fill="#64748b"/>
+<text x="240" y="351.0" text-anchor="middle" class="label">5</text>
+<text x="240" y="463" text-anchor="middle" class="label">BM25</text>
+<rect x="355" y="148.6" width="90" height="291.4" fill="#2563eb"/>
+<text x="400" y="140.6" text-anchor="middle" class="label">18</text>
+<text x="400" y="463" text-anchor="middle" class="label">Dense</text>
+<rect x="515" y="375.2" width="90" height="64.8" fill="#0f9d78"/>
+<text x="560" y="367.2" text-anchor="middle" class="label">4</text>
+<text x="560" y="463" text-anchor="middle" class="label">Hybrid</text>
+<rect x="675" y="391.4" width="90" height="48.6" fill="#dc633b"/>
+<text x="720" y="383.4" text-anchor="middle" class="label">3</text>
+<text x="720" y="463" text-anchor="middle" class="label">Hybrid + rerank</text>
+<line x1="150" y1="440" x2="810" y2="440" class="axis"/><line x1="150" y1="100" x2="150" y2="440" class="axis"/>
+</svg>

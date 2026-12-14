@@ -4,7 +4,7 @@
 
 ## Abstract
 
-Scientific assistants must retrieve useful evidence, preserve its provenance, and recognize when evidence is insufficient. Scientia AI combines owner-scoped paper workflows, immutable retrieval experiments, evidence-grounded QA, and optional checksum-verified models. On the official QASPER test set of 1,451 questions, evidence-conditioned generation scored Answer F1 0.233 and Evidence F1 0.289 at 89.2% coverage; extraction scored 0.115/0.194 at 97.9% coverage. Three fine-tuned DeBERTa seeds scored cited-evidence macro F1 0.713–0.741 on a SciFact-Open support/contradiction cohort. A matched 13-figure PMC pilot measured caption BM25, dense captions, OCR, CLIP, and fusion. The central cost-aware adaptive router is not implemented or evaluated. Human evidence review, true-neutral test labels, broad visual evaluation, and production deployment remain open. No novelty, publication, or production claim is made.
+Scientific assistants must retrieve useful evidence, preserve its provenance, and recognize when evidence is insufficient. Scientia AI combines owner-scoped paper workflows, immutable retrieval experiments, evidence-grounded QA, and optional checksum-verified models. On the official QASPER test set of 1,451 questions, evidence-conditioned generation scored Answer F1 0.233 and Evidence F1 0.289 at 89.2% coverage; extraction scored 0.115/0.194 at 97.9% coverage. Three fine-tuned DeBERTa seeds scored cited-evidence macro F1 0.713–0.741 on a SciFact-Open support/contradiction cohort. A matched 13-figure PMC pilot measured caption BM25, dense captions, OCR, CLIP, and fusion. A first learned cost-sensitive adaptive router and selective reranking policy are implemented in the research lab. Their evaluation is limited to a small training-partition development replay and does not establish generalization. Human evidence review, true-neutral test labels, broad visual evaluation, and production deployment remain open. No novelty, publication, or production claim is made.
 
 ## Research questions and related work
 
@@ -77,21 +77,19 @@ A pinned rerun reproduced the official QASPER metrics and per-question entailmen
 
 ## Introduction
 
-Scientific QA combines a difficult evidence search problem with a high cost for unsupported answers. A system may retrieve a plausible passage yet miss the paper's caveat, confuse a cited study with independent validation, or generate a claim that the retrieved text does not entail. The engineering objective is therefore to preserve source provenance and expose uncertainty alongside answer quality and compute cost.
+Scientific QA combines evidence search with a high cost for unsupported answers. A system may retrieve a plausible passage yet miss a paper's caveat or generate a claim that the evidence does not entail. The engineering objective is to preserve source provenance and expose uncertainty alongside answer quality and compute cost.
 
-This work documents a research workspace and a set of retrieval, claim-verification, QA, and figure-search evaluations. It asks whether an adaptive scientific retrieval policy can select among lexical, dense, hybrid, reranked, and multimodal pathways while balancing evidence quality, latency, and unsupported-answer risk. Existing work already studies adaptive retrieval and cost-aware routing, so the question is empirical and domain-specific rather than a claim of algorithmic novelty. The present implementation compares fixed pathways. It does not yet implement the proposed router.
+This work develops a research workspace and retrieval, claim-verification, QA, and figure-search evaluations. It asks whether an adaptive scientific retrieval policy can select among lexical, dense, hybrid, and reranked pathways while balancing evidence quality and latency. Existing work already studies adaptive retrieval and cost-aware routing. The question is empirical and domain-specific, not an algorithmic novelty claim. A first learned cost-sensitive linear utility router and selective reranking gate are implemented. Their first evaluation is confined to a small training-partition pilot; no held-out performance claim is made.
 
-## Problem formulation and proposed objective
+## Problem formulation and implemented objective
 
-Let a query be `q`, a retrieval action be `a`, the evidence returned by that action be `E(q,a)`, and the final answer be `y(q,a)`. A future router should select an action using query-time features that do not use held-out labels or unavailable gold evidence. The proposed validation-selected utility is
+Let `q` be a query, `a` a retrieval action, `E(q,a)` the returned evidence, and `y(q,a)` an answer. The policy uses only stage-available query and retrieval features, with no held-out labels or unavailable gold evidence. Its measured development utility is
 
-\[
-U(q,a)=\widehat{Q}(q,a)-\lambda\widehat{C}(q,a)-\mu\widehat{R}(q,a),
-\]
+`U(q,a) = Q(q,a) - lambda * C(q,a)`,
 
-where `Q` measures a predeclared retrieval or answer quality target, `C` includes all feature extraction, probe, embedding, model, and queue costs, `R` estimates unsupported-answer risk, and `λ, μ ≥ 0` are selected on validation data. Quantities require declared normalizers and measurement units. The router must be compared with fixed retrieval, simple confidence/complexity thresholds, and random routing at matched budgets. An oracle that uses the test outcome is an unattainable upper bound only.
+where `Q` is measured nDCG@10, `C` is per-query latency in milliseconds, and `lambda=0.0001` is fixed for this exploratory replay rather than selected on independent validation data. Unsupported-answer risk is not included because independent risk labels are unavailable. The policy is compared with fixed retrieval, lexical margin/entropy heuristics, and random routing at matched query and action budgets. An oracle using evaluation outcomes is an unattainable upper bound and was not evaluated.
 
-The implemented fixed retrieval evaluation uses standard ranking metrics. BM25 supplies a lexical score. Dense ranking uses L2-normalized vectors, so `sim(q,d)=qᵀd` equals cosine similarity. Reciprocal rank fusion combines independent rankings as `RRF(d)=Σ_m 1/(k₀+rank_m(d))`. Cross-encoder reranking scores each query-candidate pair jointly. None of these fixed comparisons constitutes evidence for a learned policy.
+Fixed retrieval uses standard ranking metrics. BM25 supplies a lexical score. Dense ranking uses L2-normalized vectors, so the dot product is cosine similarity. Reciprocal rank fusion combines rankings as `RRF(d)=sum_m 1/(k0+rank_m(d))`. A cross-encoder scores query-candidate pairs jointly. The router fits ridge regressions over lexical-stage features to predict each action's `Q-lambda*C`; it selects among BM25, dense, RRF, and RRF plus cross-encoder. The selective reranking gate uses its predicted incremental utility over RRF and reranks only when the estimate is positive and the request budget permits. These are standard techniques applied to a small scientific retrieval pilot, not a claimed novel algorithm.
 
 ## Experimental protocol and data
 
@@ -111,11 +109,15 @@ Comparisons are paired on common queries. Uncertainty should be resampled at the
 
 On official QASPER test, evidence-grounded generation reached Answer F1 0.233 and Evidence F1 0.289 at 89.2% coverage; extraction reached 0.115 and 0.194 at 97.9% coverage. At a shared 87.5% mask, generation scored 0.233/0.297 and extraction 0.130/0.218. The calibration-selected NLI threshold was zero, so the gate did not change test predictions. Automatic agreement with the official references is not a factuality audit.
 
-Across three fine-tuned DeBERTa seeds, SciFact development cited macro F1 was 0.671–0.693 versus 0.521 for frozen DeBERTa and 0.406 for the lexical reference. In SciFact-Open, cited support/contradiction macro F1 was 0.713–0.741 and retrieved known-evidence macro F1 was 0.783–0.802. The results do not measure true-neutral recall or full-corpus open-world performance.
+Across three fine-tuned DeBERTa seeds, SciFact development cited macro F1 was 0.671-0.693 versus 0.521 for frozen DeBERTa and 0.406 for the lexical reference. In SciFact-Open, cited support/contradiction macro F1 was 0.713-0.741 and retrieved known-evidence macro F1 was 0.783-0.802. The results do not measure true-neutral recall or full-corpus open-world performance.
 
-On the same nine-query, 13-figure gallery, caption BM25 and dense captions scored MRR 0.962 and 1.000, OCR BM25 0.417, CLIP 0.753, and equal reciprocal-rank fusion 0.885. Caption-informed queries and small paper count constrain interpretation. An earlier MuLMS diagnostic found dense caption Hit@5 0.934 versus 0.868 for BM25 with an exploratory paired 95% interval of 0.000–0.145; dense MRR@10 was lower. It evaluated caption text, not image pixels.
+On the same nine-query, 13-figure gallery, caption BM25 and dense captions scored MRR 0.962 and 1.000, OCR BM25 0.417, CLIP 0.753, and equal reciprocal-rank fusion 0.885. Caption-informed queries and small paper count constrain interpretation. An earlier MuLMS diagnostic found dense caption Hit@5 0.934 versus 0.868 for BM25 with an exploratory paired 95% interval of 0.000-0.145; dense MRR@10 was lower. It evaluated caption text, not image pixels.
 
-The negative and null findings are material. Tiny retrieval fine-tuning reduced nDCG relative to frozen RRF in its convenience pilot, with paired intervals spanning zero. Lexical temperature scaling worsened Brier score and ECE. The QA NLI gate selected zero. No selective-reranking ablation, learned router, matched-cost random control, or quality-cost Pareto experiment has been run.
+The first router was trained on 30 selected SciFact training-pilot queries from paired BM25, dense, RRF, and cross-encoder outcomes. Static nDCG@10/mean latency were BM25 0.616/121 ms, dense 0.705/19 ms, RRF 0.675/141 ms, and RRF plus cross-encoder 0.738/1,671 ms. The LOO learned router scored nDCG@10 0.692 at 223 ms; paired delta versus BM25 was +0.076, 95% query-bootstrap CI [-0.044, 0.192]. The interval includes zero and the method does not beat dense on mean quality or latency. It is an inconclusive development result, not held-out evidence.
+
+At 10%, 25%, 50%, 75%, and 100% query-upgrade caps, the LOO router selected 3, 8, 15, 22, and 25 positive-predicted upgrades. A random control matched the selected action mix and query count; neither route was consistently better. The learned selective reranking gate made 3, 8, then at most 10 calls as the cap rose, with nDCG@10 0.650, 0.636, and 0.637 at those realized call counts. This remained below the all-query RRF value of 0.675. Margin, entropy, random controls, raw outcomes, and 95% intervals are in [the adaptive routing results](../../docs/SCIENTIA_4_ADAPTIVE_ROUTING_RESULTS.md). The source report excludes model/index load time and all estimates come from a selected training population.
+
+The other negative findings remain material. Tiny retrieval fine-tuning reduced nDCG relative to frozen RRF in its convenience pilot, with intervals spanning zero. Lexical temperature scaling worsened Brier score and ECE. The QA NLI gate selected zero. Full results and the generated actual-measurement figures are retained with checksums.
 
 ## Computational efficiency
 
@@ -123,9 +125,11 @@ The tracked runtime experiments concern small corpora and loopback traffic. The 
 
 ## Limitations and future work
 
-The project's primary adaptive policy remains unimplemented. The available retrieval comparisons use small training-partition convenience populations. The QASPER outputs need independent semantic correctness, citation sufficiency, and unsupported-claim review. The SciFact-Open held-out population lacks neutral examples. Figure experiments need more rights-cleared papers, independent visual queries, graded judgments, independent OCR transcripts, and paper-clustered intervals. Container builds, hosted load, deployment restoration, and a public authorized HTTPS deployment were not verified in this workspace.
+The adaptive prototype has only 30 selected training queries and no independent router validation, calibration, or held-out estimate. Its cost target uses historical warm-run per-query latency, excludes model/index loading, and may not represent a stable production cost. The first reranking gate did not improve the hybrid baseline in LOO development analysis. Do not promote it on these results.
 
-The next confirmatory study should freeze eligible paper-disjoint data before test access, measure each action's quality and actual cost, and compare fixed retrieval, a confidence threshold, query-complexity routing, a learned light router, and matched-budget random routing. It should charge probes, use independent reviewers, report risk/coverage and quality/cost Pareto curves, and keep the default serving path unchanged until promotion criteria pass.
+The QASPER outputs need independent semantic correctness, citation sufficiency, and unsupported-claim review. The SciFact-Open held-out population lacks neutral examples. Figure experiments need more rights-cleared papers, independent visual queries, graded judgments, independent OCR transcripts, and paper-clustered intervals. Public HTTPS deployment, hosted restart recovery, and independent security review remain open. The implementation and reproducibility commands are described in [the router evaluation package](../../docs/SCIENTIA_4_ADAPTIVE_ROUTING_RESULTS.md).
+
+The next confirmatory study should freeze paper-disjoint validation, calibration, and test partitions before evaluation; measure all actions in one controlled session with cold and warm timings; compare several model families and matched-budget controls; and use independent relevance and factuality labels. Keep BM25 as the default until an adequately powered held-out study shows a reliable benefit.
 
 ## Ethical considerations
 

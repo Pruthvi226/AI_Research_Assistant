@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="560" viewBox="0 0 920 560">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<style>text{font-family:Arial,sans-serif;fill:#253047}.axis{stroke:#38445a;stroke-width:1}.grid{stroke:#d9dee8;stroke-width:1}.label{font-size:13px}.title{font-size:21px;font-weight:bold}.legend{font-size:12px}</style>
+<text x="70" y="34" class="title">Selective cross-encoder reranking budget sweep</text>
+<text x="70" y="56" font-size="12">Measured paired outcomes; policy ranking from leave-one-query-out train fits</text>
+<line x1="88.0" y1="95" x2="88.0" y2="440" class="grid"/>
+<text x="88.0" y="463" text-anchor="middle" class="label">0%</text>
+<line x1="164.2" y1="95" x2="164.2" y2="440" class="grid"/>
+<text x="164.2" y="463" text-anchor="middle" class="label">10%</text>
+<line x1="278.5" y1="95" x2="278.5" y2="440" class="grid"/>
+<text x="278.5" y="463" text-anchor="middle" class="label">25%</text>
+<line x1="469.0" y1="95" x2="469.0" y2="440" class="grid"/>
+<text x="469.0" y="463" text-anchor="middle" class="label">50%</text>
+<line x1="659.5" y1="95" x2="659.5" y2="440" class="grid"/>
+<text x="659.5" y="463" text-anchor="middle" class="label">75%</text>
+<line x1="850.0" y1="95" x2="850.0" y2="440" class="grid"/>
+<text x="850.0" y="463" text-anchor="middle" class="label">100%</text>
+<line x1="88" y1="405.5" x2="850" y2="405.5" class="grid"/>
+<text x="78" y="409.5" text-anchor="end" class="label">0.60</text>
+<line x1="88" y1="319.2" x2="850" y2="319.2" class="grid"/>
+<text x="78" y="323.2" text-anchor="end" class="label">0.65</text>
+<line x1="88" y1="233.0" x2="850" y2="233.0" class="grid"/>
+<text x="78" y="237.0" text-anchor="end" class="label">0.70</text>
+<line x1="88" y1="146.7" x2="850" y2="146.7" class="grid"/>
+<text x="78" y="150.7" text-anchor="end" class="label">0.75</text>
+<line x1="88" y1="440" x2="850" y2="440" class="axis"/>
+<line x1="88" y1="95" x2="88" y2="440" class="axis"/>
+<text x="469.0" y="492" text-anchor="middle" class="label">Cross-encoder call budget</text>
+<text x="19" y="267.5" transform="rotate(-90 19 267.5)" text-anchor="middle" class="label">nDCG@10</text>
+<polyline fill="none" stroke="#7c3aed" stroke-width="2.5" points="164.2,319.9 291.2,343.3 342.0,342.0 342.0,342.0 342.0,342.0"/>
+<circle cx="164.2" cy="319.9" r="4" fill="#7c3aed"/>
+<circle cx="291.2" cy="343.3" r="4" fill="#7c3aed"/>
+<circle cx="342.0" cy="342.0" r="4" fill="#7c3aed"/>
+<circle cx="342.0" cy="342.0" r="4" fill="#7c3aed"/>
+<circle cx="342.0" cy="342.0" r="4" fill="#7c3aed"/>
+<polyline fill="none" stroke="#64748b" stroke-width="2.5" points="164.2,243.7 291.2,294.9 342.0,243.4 342.0,229.7 342.0,152.8"/>
+<circle cx="164.2" cy="243.7" r="4" fill="#64748b"/>
+<circle cx="291.2" cy="294.9" r="4" fill="#64748b"/>
+<circle cx="342.0" cy="243.4" r="4" fill="#64748b"/>
+<circle cx="342.0" cy="229.7" r="4" fill="#64748b"/>
+<circle cx="342.0" cy="152.8" r="4" fill="#64748b"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="2.5" points="164.2,313.4 291.2,171.0 342.0,188.3 342.0,188.3 342.0,188.3"/>
+<circle cx="164.2" cy="313.4" r="4" fill="#2563eb"/>
+<circle cx="291.2" cy="171.0" r="4" fill="#2563eb"/>
+<circle cx="342.0" cy="188.3" r="4" fill="#2563eb"/>
+<circle cx="342.0" cy="188.3" r="4" fill="#2563eb"/>
+<circle cx="342.0" cy="188.3" r="4" fill="#2563eb"/>
+<polyline fill="none" stroke="#0f9d78" stroke-width="2.5" points="164.2,345.1 291.2,267.4 342.0,324.9 342.0,324.9 342.0,324.9"/>
+<circle cx="164.2" cy="345.1" r="4" fill="#0f9d78"/>
+<circle cx="291.2" cy="267.4" r="4" fill="#0f9d78"/>
+<circle cx="342.0" cy="324.9" r="4" fill="#0f9d78"/>
+<circle cx="342.0" cy="324.9" r="4" fill="#0f9d78"/>
+<circle cx="342.0" cy="324.9" r="4" fill="#0f9d78"/>
+<line x1="110" y1="480" x2="140" y2="480" stroke="#7c3aed" stroke-width="3"/><text x="150" y="484" class="legend">Learned utility gate</text>
+<line x1="110" y1="498" x2="140" y2="498" stroke="#64748b" stroke-width="3"/><text x="150" y="502" class="legend">Random matched calls</text>
+<line x1="110" y1="516" x2="140" y2="516" stroke="#2563eb" stroke-width="3"/><text x="150" y="520" class="legend">BM25 margin</text>
+<line x1="110" y1="534" x2="140" y2="534" stroke="#0f9d78" stroke-width="3"/><text x="150" y="538" class="legend">Lexical entropy</text>
+</svg>

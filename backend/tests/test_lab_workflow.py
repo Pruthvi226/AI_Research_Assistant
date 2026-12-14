@@ -80,6 +80,38 @@ class LabWorkflowTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "symlinks"):
             verify_registry(path)
 
+    def test_adaptive_retrieval_endpoint_reports_action_without_unneeded_dense_call(self):
+        from research_lab.adaptive import ACTIONS, train_utility_model
+
+        router_path = self.path.parent / "router.json"
+        rows = [{"split": "train", "query_id": f"train-{index}", "features": {},
+                 "outcomes": {action: {"quality": 1.0 if action == "bm25" else .1,
+                                       "cost": 1.0 if action == "bm25" else 100.0}
+                              for action in ACTIONS}} for index in range(4)]
+        train_utility_model(rows, router_path, lambda_cost=.01)
+        with patch.object(module, "db", self.db), patch.object(module.auth_service, "database", self.db), \
+                patch.dict("os.environ", {"SCIENTIA_ROUTER_MODEL": str(router_path), "LAB_LIVE_INFERENCE": "0"}):
+            module.auth_rate_limiter._hits.clear()
+            client = TestClient(module.app)
+            account = client.post("/api/auth/register", json={"email": "adaptive@example.test", "password": "adaptive-test-password"}).json()
+            headers = {"Authorization": "Bearer " + account["token"]}
+            created = client.post("/api/v2/lab/corpora", headers=headers, json={"name": "Adaptive endpoint"}).json()
+            corpus = created["corpus"]["id"]
+            imported = client.post(f"/api/v2/lab/corpora/{corpus}/imports", headers=headers,
+                                   json={"records": [record()], "source": SOURCE, "idempotency_key": "adaptive"}).json()
+            version = imported["dataset_version_id"]
+            Worker(self.store).once()
+            self.assertEqual(200, client.post(f"/api/v2/lab/corpora/{corpus}/versions/{version}/freeze", headers=headers).status_code)
+            indexed = client.post(f"/api/v2/lab/corpora/{corpus}/versions/{version}/index", headers=headers)
+            self.assertEqual(202, indexed.status_code)
+            Worker(self.store).once()
+            result = client.post("/api/v2/lab/retrieve", headers=headers,
+                                 json={"dataset_version_id": version, "query": "scientific evidence", "variant": "adaptive"})
+            self.assertEqual(200, result.status_code, result.text)
+            self.assertEqual("bm25", result.json()["requested_action"])
+            self.assertEqual("bm25", result.json()["selected_action"])
+            self.assertEqual("not_selected", result.json()["reranking_decision"])
+            self.assertIsNone(result.json()["fallback_reason"])
     def prepare(self, owner="alice", rows=None):
         corpus = self.store.create_corpus(owner, "Fixture")
         job = self.store.enqueue_import(owner, corpus["id"], rows or [record()], SOURCE, "import:" + corpus["id"])

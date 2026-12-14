@@ -33,7 +33,7 @@ SQLite supports local development. PostgreSQL migrations and pgvector routes sup
 
 | Component | Implemented | Limit |
 | --- | --- | --- |
-| BM25 | Default retrieval and fixed baseline | No adaptive route selection |
+| BM25 | Default retrieval and fixed baseline | Experimental Research Lab route can choose BM25, dense, RRF, or RRF with cross-encoder; falls back to BM25 when optional components are unavailable |
 | Dense retrieval | Frozen/fine-tuned offline comparisons and opt-in serving | Model serving is disabled by default and bounded to small corpora |
 | RRF and cross-encoder reranking | Offline comparisons | No cost-matched learned selective reranking |
 | Claim verification | Lexical, frozen NLI, and three fine-tuned seeds | Incomplete three-class held-out labels |

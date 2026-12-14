@@ -31,6 +31,7 @@ export default function CorpusView() {
   const [error, setError] = useState("");
   const [loaded, setLoaded] = useState(false);
   const [retrievalMode, setRetrievalMode] = useState("");
+  const [retrievalPolicy, setRetrievalPolicy] = useState("legacy_bm25");
   const [capabilities, setCapabilities] = useState(null);
   const [compareModels, setCompareModels] = useState(false);
   const [answer, setAnswer] = useState(null);
@@ -196,9 +197,11 @@ export default function CorpusView() {
               setJob((await api.post(`${prefix}/corpora/${selected}/versions/${versionId}/index`)).data.job);
             })}>Build lexical index</button>
           </div>
-          <form onSubmit={(event) => { event.preventDefault(); action(async () => { setRetrievalMode(""); setHits((await api.post(`${prefix}/retrieve`, { dataset_version_id: versionId, query, top_k: 5 })).data.hits); }); }}>
+          <form onSubmit={(event) => { event.preventDefault(); action(async () => { setRetrievalMode(""); const { data } = await api.post(`${prefix}/retrieve`, { dataset_version_id: versionId, query, top_k: 5, variant: retrievalPolicy }); setHits(data.hits); setRetrievalMode(retrievalPolicy === "adaptive" ? `Adaptive selected ${data.selected_action || "BM25 fallback"}${data.fallback_reason ? ` · ${data.fallback_reason}` : ""} · ${Number(data.latency_ms?.total || 0).toFixed(1)} ms · evidence sufficiency ${data.evidence_sufficiency || "unreported"}` : `BM25 · ${Number(data.latency_ms?.total || 0).toFixed(1)} ms`); }); }}>
             <label htmlFor="lab-query">Search frozen corpus</label>
             <input id="lab-query" required maxLength={4000} value={query} onChange={(e) => setQuery(e.target.value)} />
+            <label htmlFor="lab-retrieval-policy">Retrieval policy</label>
+            <select id="lab-retrieval-policy" value={retrievalPolicy} onChange={(e) => setRetrievalPolicy(e.target.value)}><option value="legacy_bm25">BM25 baseline</option><option value="adaptive">Learned adaptive (fallbacks shown)</option></select>
             <button disabled={busy || !version.index_ready}>Retrieve evidence</button>
             <button type="button" disabled={busy || !version.index_ready || !query.trim()} onClick={() => action(async () => setAnswer((await api.post(`${prefix}/qa`, { dataset_version_id: versionId, question: query })).data))}>Extract an answer</button>
           </form>

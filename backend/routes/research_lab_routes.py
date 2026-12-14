@@ -4,11 +4,13 @@ import os
 from pathlib import Path
 import json
 import re
+from time import perf_counter
 
 from http_transport import g, jsonify, request, send_file
 from pydantic import ValidationError
 
 from research_lab.retrieval import handle, ranked_hits, retrieve
+from research_lab.adaptive import adaptive_retrieve
 from research_lab.live_inference import LiveInference, configured
 from research_lab.schemas import LabError, integer, text
 from research_lab.storage import LabStore
@@ -169,10 +171,33 @@ def register_research_lab_routes(app, database_provider, jobs_provider=None, upl
     @endpoint
     def lab_retrieve():
         data = body()
-        if data.get("variant", "legacy_bm25") != "legacy_bm25" or data.get("filters"):
-            raise LabError("Only legacy_bm25 without filters is supported in M1.")
+        variant = data.get("variant", "legacy_bm25")
+        if variant not in {"legacy_bm25", "adaptive"} or data.get("filters"):
+            raise LabError("Supported variants are legacy_bm25 and adaptive; filters are not supported.")
+        version = text(data.get("dataset_version_id"), "dataset_version_id", 100)
+        query = text(data.get("query"), "query", 4000)
+        top_k = integer(data.get("top_k", 10), "top_k", 1, 50)
+        request_started = perf_counter()
+        index_started = perf_counter()
+        engine, records, manifest = handle(store(), g.user_id, version)
+        index_build_ms = (perf_counter() - index_started) * 1000
+        if variant == "adaptive":
+            model_path = os.environ.get("SCIENTIA_ROUTER_MODEL") or str(
+                Path(__file__).resolve().parents[1] / "research_lab" / "models" / "adaptive-router-v1.json")
+            result = adaptive_retrieve(
+                engine, records, query, top_k,
+                lambda q, corpus, k: live_inference.retrieve(
+                    q, corpus, k, corpus_key=(g.user_id, version, manifest["records_checksum"])),
+                model_path,
+                os.environ.get("SCIENTIA_RERANKER_PATH"),
+                request_started=request_started,
+                index_build_ms=index_build_ms,
+            )
+            result["index"] = manifest
+            result["generation"] = False
+            return jsonify(result)
         return jsonify(retrieve(store(), g.user_id, text(data.get("dataset_version_id"), "dataset_version_id", 100),
-                                text(data.get("query"), "query", 4000), integer(data.get("top_k", 10), "top_k", 1, 50)))
+                                query, top_k))
 
     @app.get(prefix + "/models/readiness")
     @endpoint

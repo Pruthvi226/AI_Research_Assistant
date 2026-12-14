@@ -7,7 +7,7 @@
 
 Scientia preserves the existing React research workspace and has an authenticated FastAPI service, local SQLite and PostgreSQL profiles, versioned research corpora, frozen retrieval manifests, lexical and dense retrieval, evidence-grounded QA, claim verification experiments, model checksums, and explicit deployment profiles. CPU lexical retrieval remains the default. Experimental neural serving remains disabled unless an operator explicitly selects a checksum-verified model.
 
-The results support useful engineering and research practice, but they do not establish the proposed adaptive router as a contribution. The implemented evaluation compares fixed retrieval pathways and measures selected QA and claim-verification tasks. No learned, cost-sensitive retrieval router is implemented or evaluated. The 13-figure multimodal study is small and partly uses caption-informed queries. Automated reviewer pilots do not replace independent human judgments. The final research and production gates remain open.
+The results support useful engineering and research practice, but they do not establish the proposed adaptive router as a contribution. A cost-aware ridge utility policy and selective reranking gate are implemented in the research lab. Leave-one-query-out replay on 30 SciFact training-pilot queries is development analysis only: routing is inconclusive and slower than dense retrieval, while selective reranking does not improve hybrid. No independent held-out router evidence exists. The 13-figure multimodal study is small and partly uses caption-informed queries. Automated reviewer pilots do not replace independent human judgments. The final research and production gates remain open.
 
 ## Research question and hypotheses
 
@@ -15,20 +15,20 @@ The proposed question asks whether an adaptive system can select lexical, semant
 
 | Hypothesis | Current evidence | Status |
 | --- | --- | --- |
-| H1. Adaptive retrieval improves quality-cost trade-offs over fixed pipelines. | Fixed BM25, dense, fusion, and reranking comparisons exist. A trained adaptive policy, cost-matched randomized policy, and held-out routing evaluation do not. | NOT TESTED |
+| H1. Adaptive retrieval improves quality-cost trade-offs over fixed pipelines. | LOO router and matched-action/query-count controls exist on 30 SciFact training-pilot queries. The paired difference from BM25 is inconclusive and the route is slower than dense retrieval; held-out evaluation is absent. | PARTIAL / INCONCLUSIVE |
 | H2. Evidence verification and calibration reduce unsupported claims. | Three DeBERTa seeds and temperature-scaling diagnostics exist. SciFact-Open held-out results cover support and contradiction evidence pairs; no held-out true-neutral population or independent QA claim audit exists. | PARTIAL |
-| H3. Selective reranking preserves retrieval quality at lower cost. | Reranked fusion is measured on a 30-query SciFact convenience subset. No selective-reranking policy has been evaluated at matched budgets. | NOT TESTED |
+| H3. Selective reranking preserves retrieval quality at lower cost. | A learned utility gate and matched-budget random, margin, and entropy controls are evaluated on the 30-query training pilot. The gate fails to improve all-query hybrid. | FAILED PILOT / UNRESOLVED |
 | H4. Visual-text evidence fusion helps visual scientific queries. | Five methods share a frozen 13-figure, five-paper gallery. Queries are caption-informed, and independent graded relevance/OCR references are missing. | EXPLORATORY |
 
 ## System and method
 
 The user-facing workflow is an authenticated React workspace. FastAPI/Uvicorn serves legacy application operations and research routes. Retrieval experiments use immutable corpus versions and source-scoped records. The baseline is expanded BM25. Experimental dense ranking uses normalized MiniLM embeddings and cosine similarity; candidate reranking and reciprocal rank fusion are offline evaluation actions. Claim classification compares a lexical classifier, frozen DeBERTa, and three fine-tuned DeBERTa-v3-small seeds. QA compares extraction with FLAN-T5-small generation conditioned on retrieved evidence. The online model registry verifies artifact hashes and keeps neural inference opt-in.
 
-The proposed cost-sensitive router objective is a future method, not a delivered implementation:
+The exploratory cost-sensitive router uses the following objective:
 
 `U(q,a) = Q(q,a) - lambda * C(q,a) - mu * R(q,a)`
 
-where quality, normalized compute/latency cost, and unsupported-answer risk must be estimated using training outcomes only. Every query feature and probe must be charged to the policy. Validation data must select weights and thresholds. A test-set oracle can be reported only as an unattainable upper bound. Current reports do not establish a learned router, an action-distribution result, or a quality-cost Pareto frontier.
+where quality, normalized compute/latency cost, and unsupported-answer risk must be estimated using training outcomes only. Every query feature and probe must be charged to the policy. Validation data must select weights and thresholds. A test-set oracle can be reported only as an unattainable upper bound. Current reports document a learned router and action distribution, but no held-out gain or quality-cost Pareto improvement.
 
 ## Experimental protocol
 
@@ -52,7 +52,7 @@ The full artifacts and denominators live in [`LEVEL_B_FINAL_REPORT.md`](../LEVEL
 
 ## Limitations, ethics, and conclusion
 
-The adaptive router and selective reranking hypotheses remain untested. Confidence calibration lacks a held-out three-class cohort containing independently judged insufficient-evidence cases. QASPER automatic scores measure agreement with published references, not factual truth. The automated review pilot uses automated raters and caption-informed queries. Figure reuse, independent human annotations, and OCR reference transcripts constrain promotion. Model scores are evidence-relative; they do not verify scientific truth. Default serving remains CPU lexical and extractive, and no research model is promoted.
+The first adaptive-router replay is training-only and inconclusive; selective reranking failed to improve the hybrid baseline on this sample. Both hypotheses remain unresolved. Confidence calibration lacks a held-out three-class cohort containing independently judged insufficient-evidence cases. QASPER automatic scores measure agreement with published references, not factual truth. The automated review pilot uses automated raters and caption-informed queries. Figure reuse, independent human annotations, and OCR reference transcripts constrain promotion. Model scores are evidence-relative; they do not verify scientific truth. Default serving remains CPU lexical and extractive, and no research model is promoted.
 
 The prototype uses per-user application ownership, file validation, hashed credentials, request limits, safe artifact handling, and opt-in model loading. It has not completed an independent security audit, identity-provider integration, or production recovery rehearsal. Public free hosting is ephemeral. Private research files must not be uploaded to that profile.
 

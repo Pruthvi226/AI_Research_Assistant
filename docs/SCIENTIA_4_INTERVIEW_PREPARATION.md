@@ -1,12 +1,12 @@
 # Scientia AI 4.0 interview preparation
 
-This guide describes only code and measurements in the repository. Avoid claiming that the adaptive router, production system, independent review, or scientific promotion has been completed.
+This guide describes only code and measurements in the repository. The adaptive router is implemented as an experimental Research Lab mode; its small training-partition replay is inconclusive. Production deployment, independent review, and scientific promotion are not complete.
 
 ## Project explanations
 
 ### 30 seconds
 
-Scientia is a scientific research workspace with source-grounded PDF QA and a reproducible retrieval lab. Its default path uses CPU BM25 and extractive answers, with optional checksum-verified neural models. I evaluated retrieval, claim verification, grounded QA, and a small multimodal figure task. Grounded generation improved QASPER reference scores at lower coverage, and three DeBERTa seeds improved evidence classification on a support/refutation cohort. The key limitation is that the proposed adaptive router and independent factual review remain unfinished, so I keep BM25 as the default.
+Scientia is a scientific research workspace with source-grounded PDF QA and a reproducible retrieval lab. Its default path uses CPU BM25 and extractive answers, with optional checksum-verified neural models. I evaluated retrieval, claim verification, grounded QA, and a small multimodal figure task. I also implemented a cost-aware router in the lab and replayed it with leave-one-query-out fitting on 30 SciFact training queries. It selected neural actions often, but the result was inconclusive, slower than dense retrieval, and not held out; BM25 remains the default.
 
 ### 2 minutes
 
@@ -14,7 +14,7 @@ Scientific question answering needs both retrieval quality and evidence discipli
 
 For evaluation, I kept the official QASPER test split and paper-aware claim partitions. On 1,451 QASPER test questions, grounded generation scored Answer F1 0.233 and Evidence F1 0.289 at 89.2% coverage; extraction scored 0.115 and 0.194 at 97.9% coverage. On SciFact-Open judged evidence pairs, three fine-tuned DeBERTa seeds scored cited macro F1 between 0.713 and 0.741, but the held-out population contains support and contradiction labels only. A matched 13-figure study favored dense captions in MRR, but it used nine caption-informed queries and is exploratory.
 
-I do not claim a new routing algorithm: there is no learned router implementation yet. Calibration selected a zero NLI threshold and changed no QA output. Independent human relevance and factuality review, a true-neutral test cohort, and hosted deployment remain open.
+I do not claim a new routing algorithm. The first ridge utility router is a conventional experimental policy, and its 30-query training-only replay did not establish a gain over the fixed baselines. Its selective reranking gate also failed to improve all-query hybrid. Calibration selected a zero NLI threshold and changed no QA output. Independent human relevance and factuality review, a true-neutral test cohort, and hosted deployment remain open.
 
 ### 5 minutes
 
@@ -26,8 +26,8 @@ Use [`SCIENTIA_4_TECHNICAL_PRESENTATION.md`](SCIENTIA_4_TECHNICAL_PRESENTATION.m
 2. **System (3 min):** Authenticated workspace, immutable research corpus, BM25/extractive fallback, optional model registry, and isolated training/evaluation jobs.
 3. **Protocol (3 min):** Official QASPER test, paper-screened SciFact cohorts, matched figure candidates, source hashes, model revisions, and explicit unjudged-item handling.
 4. **Results (3 min):** QASPER scores and coverage; three-seed NLI results; matched figure pilot. Explain denominators and limitations.
-5. **Failures (2 min):** Zero-threshold QA gate, no true-neutral held-out labels, low/underpowered figure sample, no router test, and no production load evidence.
-6. **Next study (2 min):** Pre-register paper-disjoint partitions; compare fixed, complexity, confidence, random matched-budget, and learned routes; measure costs; collect independent evidence judgments.
+5. **Failures (2 min):** Zero-threshold QA gate, no true-neutral held-out labels, low/underpowered figure sample, inconclusive train-only router replay, failed selective-reranking pilot, and no production load evidence.
+6. **Next study (2 min):** Pre-register paper-disjoint partitions; compare fixed, complexity, confidence, random matched-budget, and learned routes on independent data; measure costs; collect independent evidence judgments.
 
 ## Concept reference
 

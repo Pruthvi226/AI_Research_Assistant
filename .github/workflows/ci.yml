@@ -78,6 +78,11 @@ jobs:
         run: npm run lint
       - name: Install browser
         run: npx playwright install --with-deps chromium
+      - name: Install OCR runtime for connected figure workflow
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes tesseract-ocr
+          tesseract --version
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"

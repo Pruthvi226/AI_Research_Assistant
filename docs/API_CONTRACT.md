@@ -19,7 +19,7 @@ contracts. Optional neural functions are not exposed as completed endpoints.
 | `POST /corpora/{id}/versions/{v}/index` | 202 persisted CPU index-build job; frozen versions only |
 | `GET /jobs/{id}` | Persisted lab job status, progress counts, safe error and result |
 | `POST /jobs/{id}/cancel` | Idempotent cooperative cancellation |
-| `POST /retrieve` | `{dataset_version_id,query,top_k,variant:"legacy_bm25"}`; ranked evidence and index provenance |
+| `POST /retrieve` | `{dataset_version_id,query,top_k,variant:"legacy_bm25"}`; ranked evidence and index provenance. `variant:"adaptive"` opts into the experimental cost-aware policy and reports selected action, fallback, stage timings, and unvalidated evidence sufficiency. |
 | `GET/POST /runs` | Last 50 owned run summaries / queue labeled baseline evaluation |
 | `GET /runs/{id}` | Actual immutable result including per-query rankings |
 | `GET /runs/{id}/artifacts/result` | Owned JSON download, checksum header |

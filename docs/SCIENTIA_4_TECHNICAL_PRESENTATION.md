@@ -22,7 +22,7 @@ Use official QASPER splits, paper-screened SciFact cohorts, and a rights-reviewe
 
 ## Slide 5 — What did not work or is not established
 
-QASPER's calibration-selected NLI gate chose zero and changed no outputs. The SciFact-Open cohort has no true-neutral examples. The figure sample is small and queries are caption-informed. The repository does not implement a learned adaptive router or selective reranking. No quality-cost Pareto improvement is established.
+QASPER's calibration-selected NLI gate chose zero and changed no outputs. The SciFact-Open cohort has no true-neutral examples. The figure sample is small and queries are caption-informed. A four-action ridge router replayed with leave-one-query-out fitting on 30 SciFact training queries reached nDCG@10 0.692 (95% paired query-bootstrap delta vs BM25: +0.076, interval [-0.044, 0.192]). This is inconclusive development evidence, and mean latency was 223 ms versus 19 ms for dense retrieval. Selective reranking made 3–10 calls at the measured budgets but did not improve all-query hybrid in this development analysis. No quality-cost Pareto improvement is established.
 
 ## Slide 6 — Transfer to an application
 
@@ -30,7 +30,7 @@ Versioned corpora, saved manifests, source IDs, owner checks, bounded inference,
 
 ## Slide 7 — Next experiment
 
-Pre-register paper-disjoint fitting, validation, calibration, and test cohorts. Log action-specific quality and measured cost. Compare fixed baselines, confidence thresholds, complexity routing, a learned policy, and random routing at matched budgets. Charge probes to the selected policy. Use independent human evidence judgments and paper-clustered intervals.
+Pre-register paper-disjoint fitting, validation, calibration, and test cohorts. Log action-specific quality and measured cost. Compare fixed baselines, confidence thresholds, complexity routing, a learned policy, and random routing at matched budgets. Charge probes to the selected policy. Use independent human evidence judgments and paper-clustered intervals before considering router promotion.
 
 ## Slide 8 — Close
 

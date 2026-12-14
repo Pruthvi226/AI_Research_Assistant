@@ -7,7 +7,7 @@
 | Local CPU | Development and portfolio demo | SQLite and local files; no GPU or provider key required for lexical retrieval and extraction |
 | Compose CPU | Local integrated stack | Reverse proxy, API, frontend, and named volume; Docker verification is required on a Docker-capable host |
 | PostgreSQL | Durable deployment candidate | Alembic schema, PostgreSQL/pgvector, and persistent file volume or object store |
-| Render free | Public disposable demo | Ephemeral filesystem; accounts, PDFs, and history may disappear after restart or idle spin-down |
+| Render free | Public disposable demo | 0.1 CPU, 512 MB RAM, 15-minute idle spin-down, and ephemeral filesystem; uploaded files and SQLite data are lost on restart/spin-down. Free Postgres is 1 GB and expires after 30 days. |
 | GPU research | Explicit offline training or staging model | Separate research image and private checkpoint store; not enabled in default serving |
 
 ## Local verification commands
@@ -23,7 +23,7 @@ This workspace has no Docker CLI/daemon, so these commands were not run here. Th
 
 ## Public demo
 
-`render.yaml` and `RENDER_DEPLOYMENT.md` document the disposable Render profile and dashboard setup. Live deployment requires the repository owner to connect the branch, configure authorized secrets, deploy the service, obtain its HTTPS origin, and run the hosted browser/API smoke. The current session has no verified `Pruthvi226` GitHub authentication, Render credentials, or staging target. No service was provisioned or changed.
+`render.yaml` targets `upgrade/scientia-4-applied-science-prototype`. The blueprint is for a disposable demo only. The free web tier cannot retain user uploads, SQLite, or documents across restarts. A Render persistent disk requires a paid service; paid disks are single-service-instance and prevent zero-downtime deploys. Live deployment requires the owner to connect the repository, review the proposed service and charges, configure authorized secrets, deploy, obtain its HTTPS origin, and run browser/API checks. No Render dashboard session or deployment authorization is available in this session, so no service was provisioned or changed. See [Render free limits](https://render.com/docs/free), [compute plans](https://render.com/docs/compute-plans), and [persistent disk limits](https://render.com/docs/disks).
 
 ## Durable private deployment
 

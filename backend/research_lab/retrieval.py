@@ -1,5 +1,6 @@
 """Read-only lexical handles, always scoped to an owned frozen dataset."""
 import json
+import time
 from types import SimpleNamespace
 
 from embeddings_engine import EmbeddingEngine
@@ -55,6 +56,12 @@ def ranked_hits(engine, records, query, top_k):
 
 
 def retrieve(store, owner, version, query, top_k=10):
+    started = time.perf_counter()
     engine, records, manifest = handle(store, owner, version)
-    return {"hits": ranked_hits(engine, records, query, top_k), "index": manifest,
-            "mode": "legacy_bm25", "generation": False}
+    lexical_started = time.perf_counter()
+    hits = ranked_hits(engine, records, query, top_k)
+    elapsed = (time.perf_counter() - started) * 1000
+    return {"hits": hits, "index": manifest, "mode": "legacy_bm25", "generation": False,
+            "selected_action": "bm25", "reranking_decision": "not_selected",
+            "latency_ms": {"total": elapsed,
+                           "stages": {"lexical": (time.perf_counter() - lexical_started) * 1000}}}

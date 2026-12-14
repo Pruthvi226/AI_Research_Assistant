@@ -32,6 +32,10 @@ test("real corpus import, freeze, index, retrieval, measured run and private dow
   await page.getByLabel("Search frozen corpus").fill("BM25 scientific evidence retrieval");
   await page.getByRole("button", { name: "Retrieve evidence", exact: true }).click();
   await expect(page.getByRole("heading", { name: "1. Lexical evidence retrieval" })).toBeVisible();
+  await page.getByLabel("Retrieval policy", { exact: true }).selectOption("adaptive");
+  await page.getByRole("button", { name: "Retrieve evidence", exact: true }).click();
+  await expect(page.getByText(/Adaptive selected bm25/)).toBeVisible();
+  await expect(page.getByRole("heading", { name: "1. Lexical evidence retrieval" })).toBeVisible();
   if (process.env.E2E_LAB_LIVE_INFERENCE) {
     await expect.poll(async () => {
       const response = page.waitForResponse((result) =>
