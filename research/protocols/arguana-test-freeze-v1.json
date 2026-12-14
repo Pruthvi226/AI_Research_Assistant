@@ -1,0 +1,63 @@
+{
+  "status": "test_metrics_scored_once_after_locked_actions_and_policy",
+  "date": "2026-12-14",
+  "protocol_sha256": "0f64d60d90f7f4b6d020ae3d58329deaac4ca900604248e769b8352b2ef8e8fb",
+  "source_archive_sha256": "cfdf79adce27a401b3cd3ea267903134dbfab2c6afeb95d7fe5724a00bf7557b",
+  "source_archive_md5": "8ad3e3c2a5867cdced806d6503f29b99",
+  "source_files_sha256": {
+    ".codex-test\\research\\arguana\\arguana\\corpus.jsonl": "0627982cec4ee896df6dc98604ef6b499c83fd87a19eaaeb3f23b88bbef6cbce",
+    ".codex-test\\research\\arguana\\arguana\\queries.jsonl": "f8b7c903f95d9a2d291de3915a8fac25085e9db679f19f59fea4145bfd1df618",
+    ".codex-test\\research\\arguana\\arguana\\qrels\\test.tsv": "0c47b481fa8b47fb9ca5e74bc8a017bdea14518c0e4a5d21345291180b3aca76"
+  },
+  "models_sha256": {
+    ".codex-test\\models\\all-MiniLM-L6-v2\\model_quantized.onnx": "afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1",
+    ".codex-test\\models\\all-MiniLM-L6-v2\\tokenizer.json": "da0e79933b9ed51798a3ae27893d3c5fa4a201126cef75586296df9b4d2c62a0",
+    ".codex-test\\models\\ms-marco-MiniLM-L-6-v2\\model_quantized.onnx": "e9d8ebf845c413e981c175bfe49a3bfa9b3dcce2a3ba54875ee5df5a58639fbe",
+    ".codex-test\\models\\ms-marco-MiniLM-L-6-v2\\tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+  },
+  "model_revisions": {
+    "sentence-transformers/all-MiniLM-L6-v2": "751bff37182d3f1213fa05d7196b954e230abad9",
+    "Xenova/ms-marco-MiniLM-L-6-v2": "a09144355adeed5f58c8ed011d209bf8ee5a1fec"
+  },
+  "code_sha256": {
+    "scripts\\prepare_global_grouped_retrieval_splits.py": "af806deb1aef9486030b2f465209ad5d7a721875de2e11e886f967c41d524688",
+    "scripts\\retrieval_baselines.py": "2d1858505a9417a28229da8aece218d8e2cf2617f3a9cb73d7e52d616307dc31",
+    "scripts\\neural_onnx.py": "dcf0bea8ebc04efb73871c76e117681270f4cfd45fcc18857c0f1b717f8538f4",
+    "scripts\\cache_dense_embeddings.py": "aec651509337cddb346bd3a934e86bae7f0bff86ed55a690eb5a31e546357a9a",
+    "scripts\\train_dense_projection.py": "cbb52c796b7b8deb4791231c7715344360abd0eee7ea909b83e7e0d19617aa9f",
+    "scripts\\run_nfcorpus_retrieval.py": "37b2bd1b7c04042c661f26003f421cf67731ef40ec53427e824af11fa43476ec",
+    "scripts\\evaluate_retrieval_policy.py": "0c6bc7c31235eb5ef76e8536cb6081ae2a08f3d3a348041f2141c24a9e508aa4"
+  },
+  "group_manifest_sha256": "4be7ccaa4636fb7784f5d69d7784683d6de04a695db3e338a8fbef68d38181e2",
+  "grouping_qrels_sha256": {
+    "official_test": "0c47b481fa8b47fb9ca5e74bc8a017bdea14518c0e4a5d21345291180b3aca76"
+  },
+  "group_count": 1297,
+  "test_query_count": 140,
+  "test_group_count": 140,
+  "positive_relevant_ids_missing_corpus": 5,
+  "embedding_cache_sha256": "d515eaa6e58920d19bf88059c088835833df7560674840f99d1dc04423ac3140",
+  "adapter_sha256": "9bdf5e4cd60d7659854f0a8b8f076128b6d83c996d0a07a312bcf5576ff53091",
+  "adapter_training_sha256": "f0571f18e90cb55789f3ba35b2ed83bc1bbbc65d81baa3554ee65763f158ca6c",
+  "gpu_runtime": {
+    "onnxruntime_gpu": "1.32.0",
+    "cupy_cuda13x": "14.2.0",
+    "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "onnx_providers": [
+      "CUDAExecutionProvider",
+      "CPUExecutionProvider"
+    ],
+    "dense_vector_provider": "CuPy CUDA"
+  },
+  "rankings_sha256": "c7e26045388200569b0381cd0aaafe529c01aa67a07e391e1c736e180441c4d1",
+  "policy_selection_sha256": "8aca266705f9235c103aa818f3c69fb9f2bd1b026b0b7c8294e83a3ced699b66",
+  "test_result_sha256": "4cbe4a3f7d61839062df4d90feaa5f584443d717393eb36cdad240a47cf67c7a",
+  "epsilon_ndcg10": 0.01,
+  "validation_reference": "tfidf_cosine",
+  "calibration_fallback_triggered": true,
+  "test_metrics_used_for_selection": false,
+  "test_qrels_were_used_for_group_assignment": true,
+  "test_qrels_not_used_for_model_training_or_policy_selection": true,
+  "current_protocol_document_sha256": "bfd564fbfaf4b53f6170864fe4873be05252a126b09561ed1762f0cbc5eaeab0",
+  "protocol_hash_note": "protocol_sha256 is the pre-qrels frozen source hash. The tracked protocol document also contains the recorded post-freeze dataset and hardware amendments; its current bytes are identified by current_protocol_document_sha256."
+}

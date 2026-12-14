@@ -1,0 +1,526 @@
+{
+  "status": "frozen_before_test_metrics",
+  "split_manifest_sha256": "4be7ccaa4636fb7784f5d69d7784683d6de04a695db3e338a8fbef68d38181e2",
+  "runs_sha256": "c7e26045388200569b0381cd0aaafe529c01aa67a07e391e1c736e180441c4d1",
+  "qrels_sha256": "0c47b481fa8b47fb9ca5e74bc8a017bdea14518c0e4a5d21345291180b3aca76",
+  "query_catalog_sha256": "f8b7c903f95d9a2d291de3915a8fac25085e9db679f19f59fea4145bfd1df618",
+  "epsilon_ndcg10": 0.01,
+  "reference_action": "tfidf_cosine",
+  "validation_fixed_actions": {
+    "scientia_expanded_bm25": {
+      "quality": {
+        "ndcg@10": 0.4402746499880669,
+        "recall@10": 0.7109004739336493,
+        "mrr@10": 0.3559843526668171,
+        "map@100": 0.3650437840423072
+      },
+      "mean_latency_ms": 166.6769838862176,
+      "latency_p50_ms": 163.8329333315293,
+      "latency_p95_ms": 203.02556666623178,
+      "latency_p99_ms": 224.31892333018675
+    },
+    "okapi_bm25": {
+      "quality": {
+        "ndcg@10": 0.43901196625206446,
+        "recall@10": 0.7061611374407583,
+        "mrr@10": 0.3553862935379523,
+        "map@100": 0.3651530707954944
+      },
+      "mean_latency_ms": 68.24991816708962,
+      "latency_p50_ms": 67.97436666480887,
+      "latency_p95_ms": 100.24836666949946,
+      "latency_p99_ms": 109.99680000046892
+    },
+    "tfidf_cosine": {
+      "quality": {
+        "ndcg@10": 0.5580154096991642,
+        "recall@10": 0.8199052132701422,
+        "mrr@10": 0.4767546829158204,
+        "map@100": 0.4830661486710244
+      },
+      "mean_latency_ms": 45.96256224374087,
+      "latency_p50_ms": 45.12663333540937,
+      "latency_p95_ms": 65.58281666608914,
+      "latency_p99_ms": 73.04444333373492
+    },
+    "frozen_minilm": {
+      "quality": {
+        "ndcg@10": 0.5289231945639232,
+        "recall@10": 0.8056872037914692,
+        "mrr@10": 0.4435511171293162,
+        "map@100": 0.4523460029199133
+      },
+      "mean_latency_ms": 2.073733017205718,
+      "latency_p50_ms": 2.0055000010567405,
+      "latency_p95_ms": 3.0560833353471635,
+      "latency_p99_ms": 3.593633330213683
+    },
+    "bm25_minilm_rrf": {
+      "quality": {
+        "ndcg@10": 0.5338311472429794,
+        "recall@10": 0.8009478672985783,
+        "mrr@10": 0.45055856465809074,
+        "map@100": 0.4596065668818773
+      },
+      "mean_latency_ms": 74.06275323838106,
+      "latency_p50_ms": 71.80259999586269,
+      "latency_p95_ms": 108.97366666904418,
+      "latency_p99_ms": 121.09385333509029
+    },
+    "msmarco_crossencoder_top100": {
+      "quality": {
+        "ndcg@10": 0.47755922809364815,
+        "recall@10": 0.7488151658767772,
+        "mrr@10": 0.3940607838712104,
+        "map@100": 0.40378093234316426
+      },
+      "mean_latency_ms": 2534.328403001521,
+      "latency_p50_ms": 2524.9583999975584,
+      "latency_p95_ms": 2651.34598332952,
+      "latency_p99_ms": 2729.692139994101
+    },
+    "train_adapted_minilm": {
+      "quality": {
+        "ndcg@10": 0.3042909227208392,
+        "recall@10": 0.4786729857819905,
+        "mrr@10": 0.25124125479575715,
+        "map@100": 0.26054769676111095
+      },
+      "mean_latency_ms": 1.9862093211408764,
+      "latency_p50_ms": 1.8835333321476355,
+      "latency_p95_ms": 2.639450001879595,
+      "latency_p99_ms": 3.1142733341160556
+    }
+  },
+  "utility_regression": {
+    "threshold": 0.033,
+    "validation_loss": 0.009368116217292296,
+    "validation_mean_cost_ms": 17.45881437576221,
+    "calibration_mean_predicted_loss": 0.0073085692365482775,
+    "calibration_residual_q95": 0.4917826204913909,
+    "calibration_empirical_upper_loss": 0.49909118972793914,
+    "fallback_triggered": true
+  },
+  "quality_models": {
+    "scientia_expanded_bm25": {
+      "coef": [
+        5.2368930946323946e-05,
+        -0.0002948506408226456,
+        -0.00047457021408003745,
+        0.017083859360540275,
+        0.022000683807060245
+      ],
+      "intercept": 0.4804278622250773
+    },
+    "okapi_bm25": {
+      "coef": [
+        -4.700075329229239e-05,
+        0.0003499966152350964,
+        -0.0005536359351085846,
+        0.020116235170050352,
+        0.022128608030542778
+      ],
+      "intercept": 0.4890472085267663
+    },
+    "tfidf_cosine": {
+      "coef": [
+        1.6858929638642573e-05,
+        0.0007797443675551274,
+        -0.00242278684639787,
+        0.019319922562155842,
+        0.034504814174699056
+      ],
+      "intercept": 0.6242092409544628
+    },
+    "frozen_minilm": {
+      "coef": [
+        0.0003030785422443136,
+        -0.0013156125716110576,
+        -0.0015238383009258444,
+        0.016676669187054866,
+        0.029897559867885316
+      ],
+      "intercept": 0.556733218364101
+    },
+    "bm25_minilm_rrf": {
+      "coef": [
+        0.00014062617954330476,
+        -0.0002987823635405368,
+        -0.0018199173934465265,
+        0.0192309650193216,
+        0.019211441624074517
+      ],
+      "intercept": 0.6073644873949219
+    },
+    "msmarco_crossencoder_top100": {
+      "coef": [
+        0.00010377292475361195,
+        -0.0005874504615084632,
+        -0.001195108333534869,
+        0.014195879759052624,
+        0.04859147787681071
+      ],
+      "intercept": 0.5838102421928335
+    },
+    "train_adapted_minilm": {
+      "coef": [
+        0.00011408015622231656,
+        -0.0007672105023122311,
+        0.0005395406719595511,
+        0.01844673077893518,
+        0.08957456131757803
+      ],
+      "intercept": 0.2504922796926706
+    }
+  },
+  "cost_models": {
+    "scientia_expanded_bm25": {
+      "coef": [
+        -0.047246890500078555,
+        0.38236332087101355,
+        0.16775440512235412,
+        -0.8104784635149495,
+        -2.453377742012958
+      ],
+      "intercept": 131.74549630628147
+    },
+    "okapi_bm25": {
+      "coef": [
+        -0.052327751514639996,
+        0.30046288370909247,
+        0.45340932688058855,
+        -1.5383500020333425,
+        -5.28552704923796
+      ],
+      "intercept": 20.313423071079164
+    },
+    "tfidf_cosine": {
+      "coef": [
+        -0.027290869558232435,
+        0.18257671242617743,
+        0.19815498781310634,
+        -0.5563726219604325,
+        -3.3451567154018753
+      ],
+      "intercept": 20.76942930977047
+    },
+    "frozen_minilm": {
+      "coef": [
+        -1.4042459013552184e-05,
+        -0.0006777040911295516,
+        0.0005023273608925221,
+        0.0037190930448611193,
+        -0.019976833904350517
+      ],
+      "intercept": 2.136485628152371
+    },
+    "bm25_minilm_rrf": {
+      "coef": [
+        -0.051698360202113394,
+        0.32690679775921533,
+        0.3994142956543168,
+        -1.3273570436684607,
+        -5.815467264706801
+      ],
+      "intercept": 27.66350430992035
+    },
+    "msmarco_crossencoder_top100": {
+      "coef": [
+        0.08464350770934201,
+        0.048773661761692524,
+        0.7927611617824787,
+        -14.138764321324837,
+        -1.782991037942944
+      ],
+      "intercept": 2350.655348203858
+    },
+    "train_adapted_minilm": {
+      "coef": [
+        -0.00051346969984405,
+        0.002537262269148811,
+        0.0009416008282927515,
+        -0.009293278419621189,
+        0.0007613796696484876
+      ],
+      "intercept": 2.019588081707453
+    }
+  },
+  "validation_route": {
+    "test-culture-ahrtsdlgra-pro03a": "tfidf_cosine",
+    "test-culture-cgeeghwmeo-pro02a": "tfidf_cosine",
+    "test-culture-mmciahbans-con01a": "tfidf_cosine",
+    "test-culture-mmciahbans-con04a": "tfidf_cosine",
+    "test-culture-mmciahbans-pro01a": "tfidf_cosine",
+    "test-culture-mmciahbans-pro03a": "tfidf_cosine",
+    "test-culture-mmctghwbsa-con01a": "tfidf_cosine",
+    "test-culture-mmctghwbsa-pro02a": "tfidf_cosine",
+    "test-culture-mmctyshwbcp-pro06a": "tfidf_cosine",
+    "test-culture-mthbah-pro01a": "tfidf_cosine",
+    "test-culture-thbcsbptwhht-con01a": "tfidf_cosine",
+    "test-culture-thbcsbptwhht-pro03a": "tfidf_cosine",
+    "test-digital-freedoms-aihbiahr-con03a": "tfidf_cosine",
+    "test-digital-freedoms-aihbiahr-con04a": "tfidf_cosine",
+    "test-digital-freedoms-aihbiahr-pro02a": "tfidf_cosine",
+    "test-digital-freedoms-aihwbasmn-pro01a": "tfidf_cosine",
+    "test-digital-freedoms-aihwbasmn-pro03a": "tfidf_cosine",
+    "test-digital-freedoms-aihwbasmn-pro04a": "tfidf_cosine",
+    "test-digital-freedoms-dfiphbgs-con01a": "tfidf_cosine",
+    "test-digital-freedoms-dfiphbgs-pro02a": "tfidf_cosine",
+    "test-digital-freedoms-efsappgdfp-con02a": "tfidf_cosine",
+    "test-digital-freedoms-eifdfaihs-pro03a": "tfidf_cosine",
+    "test-digital-freedoms-eifpgdff-con01a": "tfidf_cosine",
+    "test-digital-freedoms-phwnaccpdt-pro01a": "tfidf_cosine",
+    "test-digital-freedoms-piidfiphwu-pro02a": "tfidf_cosine",
+    "test-digital-freedoms-piidfiphwu-pro03a": "tfidf_cosine",
+    "test-economy-beghwbh-con02a": "tfidf_cosine",
+    "test-economy-beghwbh-con03a": "tfidf_cosine",
+    "test-economy-bepiehbesa-con02a": "tfidf_cosine",
+    "test-economy-bepiehbesa-pro03a": "tfidf_cosine",
+    "test-economy-bepighbdb-con04a": "tfidf_cosine",
+    "test-economy-bhahwbsps-pro02a": "tfidf_cosine",
+    "test-economy-egiahbwaka-con01a": "tfidf_cosine",
+    "test-economy-egppphbcb-con03a": "tfidf_cosine",
+    "test-economy-egppphbcb-pro01a": "tfidf_cosine",
+    "test-economy-epegiahsc-con01a": "tfidf_cosine",
+    "test-economy-epehwmrbals-con04a": "tfidf_cosine",
+    "test-economy-eptpghdtre-con03a": "tfidf_cosine",
+    "test-economy-thhghwhwift-pro02a": "tfidf_cosine",
+    "test-economy-thsptr-con01a": "tfidf_cosine",
+    "test-education-egscphsrdt-con02a": "tfidf_cosine",
+    "test-education-egscphsrdt-con03a": "tfidf_cosine",
+    "test-education-pshhghwpba0-con03a": "tfidf_cosine",
+    "test-education-pshhghwpba0-pro01a": "tfidf_cosine",
+    "test-education-pstrgsehwt-pro03a": "tfidf_cosine",
+    "test-education-tuhwastua-pro02a": "tfidf_cosine",
+    "test-education-udfakusma-con03a": "tfidf_cosine",
+    "test-education-udfakusma-pro01a": "tfidf_cosine",
+    "test-education-udfakusma-pro02a": "tfidf_cosine",
+    "test-education-ughbuesbf-con01a": "tfidf_cosine",
+    "test-education-ughbuesbf-con04a": "tfidf_cosine",
+    "test-education-ughbuesbf-pro03a": "tfidf_cosine",
+    "test-education-xeegshwfeu-con03a": "tfidf_cosine",
+    "test-education-xeegshwfeu-pro03a": "tfidf_cosine",
+    "test-environment-aeghhgwpe-con01a": "tfidf_cosine",
+    "test-environment-aeghhgwpe-con02a": "tfidf_cosine",
+    "test-environment-aeghhgwpe-pro03a": "tfidf_cosine",
+    "test-environment-aeghhgwpe-pro04a": "tfidf_cosine",
+    "test-environment-chbwtlgcc-con02a": "tfidf_cosine",
+    "test-environment-ehwsnwu-con02a": "tfidf_cosine",
+    "test-environment-opecewiahw-pro02a": "tfidf_cosine",
+    "test-free-speech-debate-fchbjaj-con01a": "tfidf_cosine",
+    "test-free-speech-debate-fchbjaj-pro02a": "tfidf_cosine",
+    "test-free-speech-debate-fchbjaj-pro03a": "tfidf_cosine",
+    "test-free-speech-debate-magghbcrg-con02a": "tfidf_cosine",
+    "test-free-speech-debate-nshbbsbfb-pro03a": "tfidf_cosine",
+    "test-free-speech-debate-nshbbsbfb-pro04a": "tfidf_cosine",
+    "test-free-speech-debate-nshbcsbawc-con03a": "tfidf_cosine",
+    "test-free-speech-debate-radhbsshr-con04a": "tfidf_cosine",
+    "test-health-dhghhbampt-con01a": "tfidf_cosine",
+    "test-health-dhghwapgd-con01a": "tfidf_cosine",
+    "test-health-dhgsshbesbc-con02a": "tfidf_cosine",
+    "test-health-dhgsshbesbc-con03a": "tfidf_cosine",
+    "test-health-dhgsshbesbc-pro04a": "tfidf_cosine",
+    "test-health-dhiacihwph-con02a": "tfidf_cosine",
+    "test-health-dhpelhbass-con01a": "tfidf_cosine",
+    "test-health-hgwhwbjfs-con02a": "tfidf_cosine",
+    "test-health-hgwhwbjfs-pro01a": "tfidf_cosine",
+    "test-health-hpehwadvoee-pro04a": "tfidf_cosine",
+    "test-health-ppelfhwbpba-con02a": "tfidf_cosine",
+    "test-health-ppelfhwbpba-pro03a": "tfidf_cosine",
+    "test-international-aahwstdrtfm-pro01a": "tfidf_cosine",
+    "test-international-aegmeppghw-con02a": "tfidf_cosine",
+    "test-international-aegmeppghw-pro02a": "tfidf_cosine",
+    "test-international-aghbfcpspr-con02a": "tfidf_cosine",
+    "test-international-aghbfcpspr-pro02a": "tfidf_cosine",
+    "test-international-amehbuaisji-con03a": "tfidf_cosine",
+    "test-international-appghblsba-con01a": "tfidf_cosine",
+    "test-international-atiahblit-pro04a": "tfidf_cosine",
+    "test-international-bldimehbn-pro01a": "tfidf_cosine",
+    "test-international-eghrhbeusli-pro01a": "tfidf_cosine",
+    "test-international-ehbfe-con03a": "tfidf_cosine",
+    "test-international-emephsate-pro01a": "tfidf_cosine",
+    "test-international-emephsate-pro02a": "tfidf_cosine",
+    "test-international-epglghbni-con02a": "tfidf_cosine",
+    "test-international-epglghbni-pro05a": "tfidf_cosine",
+    "test-international-epvhwhranet-con04a": "tfidf_cosine",
+    "test-international-ghbunhf-con03a": "tfidf_cosine",
+    "test-international-ghbunhf-pro04a": "tfidf_cosine",
+    "test-international-gmehbisrip1b-con02a": "tfidf_cosine",
+    "test-international-gpdwhwcusa-con04a": "tfidf_cosine",
+    "test-international-gpsmhbsosb-con02a": "tfidf_cosine",
+    "test-international-gsciidffe-pro04a": "tfidf_cosine",
+    "test-international-iighbopcc-con02a": "tfidf_cosine",
+    "test-international-iighbopcc-pro01a": "tfidf_cosine",
+    "test-international-iwiaghbss-con01a": "tfidf_cosine",
+    "test-international-iwiaghbss-pro04a": "tfidf_cosine",
+    "test-international-miasimyhw-con03a": "tfidf_cosine",
+    "test-international-miasimyhw-pro03a": "tfidf_cosine",
+    "test-international-segiahbarr-con04a": "tfidf_cosine",
+    "test-international-segiahbarr-pro02a": "tfidf_cosine",
+    "test-international-sepiahbaaw-pro02a": "tfidf_cosine",
+    "test-international-siacphbnt-con03a": "tfidf_cosine",
+    "test-international-siacphbnt-pro05a": "tfidf_cosine",
+    "test-law-cpilhbishioe-con03a": "tfidf_cosine",
+    "test-law-cpilhbishioe-pro02a": "tfidf_cosine",
+    "test-law-cplglghwbhwd-pro02a": "tfidf_cosine",
+    "test-law-cplglghwbhwd-pro03a": "tfidf_cosine",
+    "test-law-cplgpshwdp-pro03a": "tfidf_cosine",
+    "test-law-cppshbcjsfm-con02a": "tfidf_cosine",
+    "test-law-cppshbcjsfm-con04a": "tfidf_cosine",
+    "test-law-cppshbcjsfm-pro01a": "tfidf_cosine",
+    "test-law-hrilpgwhwr-pro01a": "tfidf_cosine",
+    "test-law-ilppppghb-con02a": "tfidf_cosine",
+    "test-law-lghbacpsba-pro03a": "tfidf_cosine",
+    "test-law-lghwpcctcc-pro02a": "tfidf_cosine",
+    "test-law-lgplhbssbco-con03a": "tfidf_cosine",
+    "test-law-phwmfri-con03a": "tfidf_cosine",
+    "test-law-sdiflhrdffe-pro02a": "tfidf_cosine",
+    "test-law-tahglcphsld-con02a": "tfidf_cosine",
+    "test-law-tahglcphsld-pro05a": "tfidf_cosine",
+    "test-law-thgglcplgphw-con03a": "tfidf_cosine",
+    "test-law-thgglcplgphw-pro01a": "tfidf_cosine",
+    "test-law-tlcplghwfne-con01a": "tfidf_cosine",
+    "test-law-umtlilhotac-con01a": "tfidf_cosine",
+    "test-philosophy-apessghwba-pro04a": "tfidf_cosine",
+    "test-philosophy-elhbrd-pro02a": "tfidf_cosine",
+    "test-philosophy-elkosmj-con04a": "tfidf_cosine",
+    "test-philosophy-elkosmj-con06a": "tfidf_cosine",
+    "test-philosophy-elkosmj-pro01a": "tfidf_cosine",
+    "test-philosophy-eppphwlrtjs-con04a": "tfidf_cosine",
+    "test-philosophy-ippelhbcp-con01a": "tfidf_cosine",
+    "test-philosophy-ippelhbcp-con02a": "tfidf_cosine",
+    "test-philosophy-ippelhbcp-con03a": "tfidf_cosine",
+    "test-philosophy-ippelhbcp-con04a": "tfidf_cosine",
+    "test-philosophy-ippelhbcp-pro01a": "tfidf_cosine",
+    "test-philosophy-npegiepp-con04a": "tfidf_cosine",
+    "test-philosophy-npegiepp-pro01a": "tfidf_cosine",
+    "test-philosophy-npegiepp-pro04a": "tfidf_cosine",
+    "test-philosophy-npppmhwup-pro02a": "tfidf_cosine",
+    "test-philosophy-pphbclsbs-con04a": "tfidf_cosine",
+    "test-philosophy-pphbclsbs-pro03a": "tfidf_cosine",
+    "test-philosophy-pppgshbsd-con01a": "tfidf_cosine",
+    "test-philosophy-pppgshbsd-con02a": "tfidf_cosine",
+    "test-philosophy-pppgshbsd-pro02a": "tfidf_cosine",
+    "test-philosophy-pppthbtcb-con02a": "tfidf_cosine",
+    "test-philosophy-pppthbtcb-pro03a": "tfidf_cosine",
+    "test-philosophy-pppthbtcb-pro04a": "tfidf_cosine",
+    "test-politics-cpegiepgh-con03a": "tfidf_cosine",
+    "test-politics-cpegiepgh-pro02a": "tfidf_cosine",
+    "test-politics-cpegiepgh-pro03a": "tfidf_cosine",
+    "test-politics-dhwem-con01a": "tfidf_cosine",
+    "test-politics-dhwem-pro03a": "tfidf_cosine",
+    "test-politics-dhwem-pro06a": "tfidf_cosine",
+    "test-politics-eppghwgpi-con01a": "tfidf_cosine",
+    "test-politics-eppghwgpi-pro04a": "tfidf_cosine",
+    "test-politics-ghbgussbsbt-con02a": "tfidf_cosine",
+    "test-politics-glghssi-con02a": "tfidf_cosine",
+    "test-politics-glghssi-pro02a": "tfidf_cosine",
+    "test-politics-glgvhbqssc-pro01a": "tfidf_cosine",
+    "test-politics-gvhbhlsbr-pro04a": "tfidf_cosine",
+    "test-politics-gvhwhnerse-con02a": "tfidf_cosine",
+    "test-politics-gvhwhnerse-con04a": "tfidf_cosine",
+    "test-politics-lghwdecm-pro02a": "tfidf_cosine",
+    "test-politics-nlpdwhbusbuc-pro02a": "tfidf_cosine",
+    "test-politics-oapdhwinkp-con01a": "tfidf_cosine",
+    "test-politics-oapghwliva-pro01a": "tfidf_cosine",
+    "test-politics-oepghbrnsl-pro01a": "tfidf_cosine",
+    "test-politics-oeplhbuwhmi-con01a": "tfidf_cosine",
+    "test-politics-pgsimhwoia-con02a": "tfidf_cosine",
+    "test-politics-pgsimhwoia-con03a": "tfidf_cosine",
+    "test-politics-ypppdghwid-con02a": "tfidf_cosine",
+    "test-politics-ypppdghwid-con04a": "tfidf_cosine",
+    "test-politics-ypppgvhwmv-con01a": "tfidf_cosine",
+    "test-politics-ypppgvhwmv-con02a": "tfidf_cosine",
+    "test-religion-msgfhwbamec-pro01a": "tfidf_cosine",
+    "test-religion-wcprrgrhbmi-pro03a": "tfidf_cosine",
+    "test-religion-yercfrggms-pro04a": "tfidf_cosine",
+    "test-religion-yercfrggms-pro06a": "tfidf_cosine",
+    "test-science-ciidfaihwc-con01a": "tfidf_cosine",
+    "test-science-ciidfaihwc-pro02a": "tfidf_cosine",
+    "test-science-dssghsdmd-con01a": "tfidf_cosine",
+    "test-science-dssghsdmd-pro01a": "tfidf_cosine",
+    "test-science-nsihwbtiss-pro02a": "tfidf_cosine",
+    "test-science-sghwbdgmo-pro01a": "tfidf_cosine",
+    "test-society-asfhwapg-con02a": "tfidf_cosine",
+    "test-society-asfhwapg-con03a": "tfidf_cosine",
+    "test-society-ghbgqeaaems-pro01a": "tfidf_cosine",
+    "test-society-ghbgqeaaems-pro02a": "tfidf_cosine",
+    "test-society-ghbgqeaaems-pro03a": "tfidf_cosine",
+    "test-society-mmcpsgfhbf-con04a": "tfidf_cosine",
+    "test-society-mmcpsgfhbf-pro02a": "tfidf_cosine",
+    "test-society-simhbrasnba-con03a": "tfidf_cosine",
+    "test-society-simhbrasnba-pro01a": "tfidf_cosine",
+    "test-society-tsmihwurpp-con02a": "tfidf_cosine",
+    "test-society-tsmihwurpp-con03a": "tfidf_cosine",
+    "test-society-tsmihwurpp-pro02a": "tfidf_cosine",
+    "test-sport-aastshsrqsar-pro03a": "tfidf_cosine",
+    "test-sport-otshwbe2uuyt-pro02a": "tfidf_cosine",
+    "test-sport-tshbmlbscac-con03a": "tfidf_cosine",
+    "test-sport-ybfgsohbhog-pro02a": "tfidf_cosine"
+  },
+  "complexity_threshold": null,
+  "marginal_gain_threshold": null,
+  "cost_predictors": {
+    "scientia_expanded_bm25": {
+      "ridge_validation_mae_ms": 15.071957213829084,
+      "ridge_validation_rmse_ms": 19.615377467354794,
+      "train_mean_baseline_validation_mae_ms": 17.35962911606107,
+      "train_mean_baseline_validation_rmse_ms": 21.920634639451404
+    },
+    "okapi_bm25": {
+      "ridge_validation_mae_ms": 9.106197925280105,
+      "ridge_validation_rmse_ms": 11.50633827907856,
+      "train_mean_baseline_validation_mae_ms": 15.377199034277863,
+      "train_mean_baseline_validation_rmse_ms": 18.650141982463506
+    },
+    "tfidf_cosine": {
+      "ridge_validation_mae_ms": 5.743625623882617,
+      "ridge_validation_rmse_ms": 7.498578429302983,
+      "train_mean_baseline_validation_mae_ms": 8.813649548880566,
+      "train_mean_baseline_validation_rmse_ms": 10.742940097246189
+    },
+    "frozen_minilm": {
+      "ridge_validation_mae_ms": 0.4259121941317163,
+      "ridge_validation_rmse_ms": 0.5406768665317643,
+      "train_mean_baseline_validation_mae_ms": 0.42352854867717654,
+      "train_mean_baseline_validation_rmse_ms": 0.5405257986045042
+    },
+    "bm25_minilm_rrf": {
+      "ridge_validation_mae_ms": 9.262256568724615,
+      "ridge_validation_rmse_ms": 11.996468516755627,
+      "train_mean_baseline_validation_mae_ms": 15.970281208494171,
+      "train_mean_baseline_validation_rmse_ms": 19.49103870571404
+    },
+    "msmarco_crossencoder_top100": {
+      "ridge_validation_mae_ms": 44.086005620171825,
+      "ridge_validation_rmse_ms": 57.66570504187714,
+      "train_mean_baseline_validation_mae_ms": 61.147190881238046,
+      "train_mean_baseline_validation_rmse_ms": 74.20709960345434
+    },
+    "train_adapted_minilm": {
+      "ridge_validation_mae_ms": 0.2743722456637985,
+      "ridge_validation_rmse_ms": 0.3544926398706943,
+      "train_mean_baseline_validation_mae_ms": 0.27397177048695015,
+      "train_mean_baseline_validation_rmse_ms": 0.3534536193200108
+    }
+  },
+  "train_mean_cost_ms": {
+    "scientia_expanded_bm25": 169.81015959709757,
+    "okapi_bm25": 70.54323791481661,
+    "tfidf_cosine": 47.408785150023355,
+    "frozen_minilm": 2.0462171403830207,
+    "bm25_minilm_rrf": 77.31781244064686,
+    "msmarco_crossencoder_top100": 2558.812153475633,
+    "train_adapted_minilm": 2.0089802528385956
+  },
+  "action_set": [
+    "scientia_expanded_bm25",
+    "okapi_bm25",
+    "tfidf_cosine",
+    "frozen_minilm",
+    "bm25_minilm_rrf",
+    "msmarco_crossencoder_top100",
+    "train_adapted_minilm"
+  ],
+  "test_metrics_read": false
+}

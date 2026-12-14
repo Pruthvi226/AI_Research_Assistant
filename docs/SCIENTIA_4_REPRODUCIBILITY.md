@@ -36,6 +36,41 @@ python scripts/level_b_figure_replay.py <approved-gallery> <frozen-queries> <new
 
 The named inputs are intentionally placeholders for private, checksum-verified downloads. Raw text, private checkpoints, and restricted figure assets must remain outside the public repository. Follow `LEVEL_B_FINAL_REPORT.md` for exact SHA-256 values and model revisions. Use fresh output paths; do not overwrite historical runs.
 
+### Grouped ArguAna GPU retrieval experiment
+
+The v1 grouped ArguAna run is preserved in the [study card](../research/data_cards/ARGUANA_EXTERNAL_RETRIEVAL_V1.md), [protocol](../research/protocols/arguana-gpu-retrieval-v1.md), and [test freeze](../research/protocols/arguana-test-freeze-v1.json). Install the separately pinned research dependencies and provide the verified BEIR archive plus the pinned ONNX files at the paths below. The local ONNX files and raw dataset are intentionally not committed. The runner currently retains its historical name, `run_nfcorpus_retrieval.py`, but accepts the ArguAna corpus and manifest paths shown here.
+
+```powershell
+python -m pip install -r research/requirements-adaptive.txt
+python scripts/cache_dense_embeddings.py `
+  --corpus .codex-test/research/arguana/arguana/corpus.jsonl `
+  --queries .codex-test/research/arguana/arguana/queries.jsonl `
+  --model .codex-test/models/all-MiniLM-L6-v2/model_quantized.onnx `
+  --tokenizer .codex-test/models/all-MiniLM-L6-v2/tokenizer.json `
+  --output .codex-test/research/arguana/minilm-embeddings.npz --require-cuda
+python scripts/run_nfcorpus_retrieval.py `
+  --corpus .codex-test/research/arguana/arguana/corpus.jsonl `
+  --queries .codex-test/research/arguana/arguana/queries.jsonl `
+  --splits research/data_cards/arguana-global-grouped-splits-v1.json `
+  --embeddings .codex-test/research/arguana/minilm-embeddings.npz `
+  --adapter .codex-test/research/arguana/minilm-diagonal-adapter.npz `
+  --encoder-model .codex-test/models/all-MiniLM-L6-v2/model_quantized.onnx `
+  --encoder-tokenizer .codex-test/models/all-MiniLM-L6-v2/tokenizer.json `
+  --cross-model .codex-test/models/ms-marco-MiniLM-L-6-v2/model_quantized.onnx `
+  --cross-tokenizer .codex-test/models/ms-marco-MiniLM-L-6-v2/tokenizer.json `
+  --output .codex-test/research/arguana/rankings.jsonl.gz `
+  --mask-query-document --require-cuda --repeats 3 --seed 42
+python scripts/evaluate_retrieval_policy.py --phase select `
+  --runs .codex-test/research/arguana/rankings.jsonl.gz `
+  --qrels .codex-test/research/arguana/arguana/qrels/test.tsv `
+  --splits research/data_cards/arguana-global-grouped-splits-v1.json `
+  --queries .codex-test/research/arguana/arguana/queries.jsonl `
+  --policy .codex-test/research/arguana/selected-policy.json `
+  --output .codex-test/research/arguana/selection-report.json
+```
+
+After selection, create and checksum a test freeze that names the exact policy, ranking archive, qrels, and source files before invoking `--phase test` with the frozen policy. The tracked test report is the one-time scored result; re-running evaluation creates another look at the same test labels and must be reported as such. The test partition was constructed using qrels and is therefore a retrospective grouped partition. CUDA checks ensure ONNX and dense-vector inference use the GPU; the sparse retrieval baselines still execute on CPU.
+
 ## Recovery
 
 `CHECKPOINT_MANIFEST.json`, `RECOVERY_MANIFEST.json`, and `SESSION_HANDOFF.md` record the private Kaggle version 14 readback of 211 files and the matching source patch. Recovery requires Kaggle authorization and network access. The checkpoint is not present in this checkout; do not claim that this session freshly restored it.

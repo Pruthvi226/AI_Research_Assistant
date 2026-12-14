@@ -81,6 +81,19 @@ class LightweightRetrievalTest(unittest.TestCase):
                     for (_, expected_distance), (_, actual_distance) in zip(expected, actual):
                         self.assertAlmostEqual(expected_distance, actual_distance, places=12)
 
+    def test_document_normalization_and_average_length_are_precomputed_for_queries(self):
+        chunks = ["First ABSTRACT repeats evidence", "Second abstract has other tokens"]
+        self.engine.create_index(chunks)
+        self.assertEqual(
+            ["first abstract repeats evidence", "second abstract has other tokens"],
+            self.engine._normalized_chunks,
+        )
+        self.assertAlmostEqual(sum(self.engine._doc_lengths) / len(chunks), self.engine._average_doc_length)
+        tokenizer = self.engine._tokenize
+        with patch.object(self.engine, "_tokenize", wraps=tokenizer) as tokenize:
+            self.engine.search("First evidence", top_k=1)
+        self.assertEqual(1, tokenize.call_count, "query search should tokenize only the query, not candidate documents")
+
     def reference_search(self, query, top_k):
         """Frozen pre-inverted-index scoring loop used as a regression oracle."""
         if not query or not self.engine._chunks:

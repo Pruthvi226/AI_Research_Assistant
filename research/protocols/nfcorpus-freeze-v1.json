@@ -1,0 +1,40 @@
+{
+  "status": "frozen_before_NFCorpus_test_qrels_read",
+  "frozen_date": "2026-12-14",
+  "protocol_sha256": "8c947876531be07289506f52341f1ad410eda59b7ebb00da153f3cda019b9cb6",
+  "archive_md5": "a89dba18a62ef92f7d323ec890a0d38d",
+  "archive_sha256": "efe5be03f8c5b86a5870102d0599d227c8c6e2484328e68c6522560385671b0b",
+  "inputs_sha256": {
+    ".codex-test\\research\\nfcorpus\\nfcorpus\\corpus.jsonl": "10cc83ef1826b1425e6a87090b5140b39b27755d5a27e48215a88611c899991f",
+    ".codex-test\\research\\nfcorpus\\nfcorpus\\queries.jsonl": "d024e6621b84925d485ae473d316a0c3af31c62c8068a59fb29d22f7613aef2a",
+    ".codex-test\\research\\nfcorpus\\nfcorpus\\qrels\\train.tsv": "6336b80f9bffc4f063f3aa450047ad35c0b7c534efe4a6ba35e16dbace047f6a",
+    ".codex-test\\research\\nfcorpus\\nfcorpus\\qrels\\dev.tsv": "b1d38b5e8f78c4a5820bce2b7ec2db54911d7690dc601e76811846b211180bd8"
+  },
+  "model_sha256": {
+    ".codex-test\\models\\all-MiniLM-L6-v2\\model_quantized.onnx": "afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1",
+    ".codex-test\\models\\all-MiniLM-L6-v2\\tokenizer.json": "da0e79933b9ed51798a3ae27893d3c5fa4a201126cef75586296df9b4d2c62a0",
+    ".codex-test\\models\\ms-marco-MiniLM-L-6-v2\\model_quantized.onnx": "e9d8ebf845c413e981c175bfe49a3bfa9b3dcce2a3ba54875ee5df5a58639fbe",
+    ".codex-test\\models\\ms-marco-MiniLM-L-6-v2\\tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+  },
+  "source_revisions": {
+    "sentence-transformers/all-MiniLM-L6-v2": "751bff37182d3f1213fa05d7196b954e230abad9",
+    "Xenova/ms-marco-MiniLM-L-6-v2": "a09144355adeed5f58c8ed011d209bf8ee5a1fec"
+  },
+  "code_sha256": {
+    "scripts\\prepare_global_grouped_retrieval_splits.py": "68e4769877a4316bae3d2659a858259b52f958be022dffa4634b36be8cea985c",
+    "scripts\\retrieval_baselines.py": "2d1858505a9417a28229da8aece218d8e2cf2617f3a9cb73d7e52d616307dc31",
+    "scripts\\neural_onnx.py": "c95a06ededf6e465d8eb2cd0a59d30d0ddf4b5f3115a1b340933b3b4ea964255",
+    "scripts\\cache_dense_embeddings.py": "40ef7a68564187ccab57313c7e5211effd0158c82d567ef8d2778b528ac09980",
+    "scripts\\train_dense_projection.py": "cbb52c796b7b8deb4791231c7715344360abd0eee7ea909b83e7e0d19617aa9f",
+    "scripts\\run_nfcorpus_retrieval.py": "3a5dd5f453df6f0c94d7bb2cda78a4ed08b6969724fe1169b468ee20535c3cc9"
+  },
+  "epsilon_ndcg10": 0.01,
+  "primary_metric": "graded nDCG@10; gain=2^relevance-1",
+  "global_partition_fractions": {
+    "train": 0.6,
+    "validation": 0.15,
+    "calibration": 0.15,
+    "test": 0.1
+  },
+  "test_qrels_policy": "Test qrels may only be read by the grouping builder to establish leakage components and global assignments before scoring; no qrels metric is computed by the rankings runner. All qrels-derived partitions are retrospective grouped partitions, not an untouched randomization."
+}

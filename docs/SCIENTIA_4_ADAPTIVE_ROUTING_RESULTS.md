@@ -21,6 +21,16 @@ attribution are described in [`SCIFACT_PILOT.md`](../research/data_cards/SCIFACT
 
 ## Policy
 
+## Later grouped GPU study
+
+A separate BEIR ArguAna evaluation now provides the first grouped external result for the routing hypothesis. It used a frozen 60/15/15/10 group split with 844/211/211/140 queries, CUDA inference on an RTX 3050, and 140 distinct held-out groups. Since qrels were used to construct the global groups, this is a retrospective grouped partition, not a pristine official test. Validation chose TF-IDF (nDCG@10 0.5580); the calibration residual check triggered the predeclared fixed-reference fallback. On test, TF-IDF reached nDCG@10 0.5360 at 47.31 ms/query. The selected policy always called TF-IDF, so it had exactly the same result and cost and offered no adaptive benefit. Dense, RRF, cross-encoder, and train-adapted dense variants did not surpass TF-IDF; the adapter scored 0.2887 nDCG@10. The full methods, uncertainty intervals, and GPU setup costs are in the [ArguAna study card](../research/data_cards/ARGUANA_EXTERNAL_RETRIEVAL_V1.md).
+
+The previously frozen NFCorpus design could not supply an independent test: 3,214 of 3,237 queries collapse into one evidence-connected component, leaving zero test queries. No NFCorpus ranking metrics were computed. See the [grouping blocker report](../research/reports/nfcorpus-grouping-blocker.md).
+
+The ArguAna GPU latency values are a separate hardware condition from the SciFact CPU study below and must not be compared as if hardware were the same.
+
+## Earlier pilot policy
+
 For query state `s`, action `a` and measured per-query latency `C`, the fitted
 utility target is `U(q,a) = nDCG@10(q,a) - 0.0001 * C(q,a)`, with latency in
 milliseconds. The coefficient is fixed for this first exploratory replay; it

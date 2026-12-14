@@ -47,9 +47,11 @@ class EmbeddingEngine:
         self._index = None
         self._chunks: List[str] = []
         self._lexical_vectors: List[Counter] = []
+        self._normalized_chunks: List[str] = []
         self._inverted_index = {}
         self._lexical_norms: List[float] = []
         self._doc_lengths: List[int] = []
+        self._average_doc_length = 0.0
         self._document_frequency: Counter = Counter()
         self._chunks_path = INDEX_FOLDER / "chunks.txt"
 
@@ -80,8 +82,11 @@ class EmbeddingEngine:
         self._chunks = [chunk for chunk in chunks if chunk and chunk.strip()]
         self._index = None
         self._lexical_vectors = []
+        self._normalized_chunks = []
+        self._inverted_index = {}
         self._lexical_norms = []
         self._doc_lengths = []
+        self._average_doc_length = 0.0
         self._document_frequency = Counter()
 
         if not self._chunks:
@@ -99,9 +104,12 @@ class EmbeddingEngine:
                 self._index = None
 
         if not self.use_semantic:
-            self._lexical_vectors = [self._vectorize(chunk) for chunk in self._chunks]
+            tokenized = [self._tokenize(chunk) for chunk in self._chunks]
+            self._normalized_chunks = [" ".join(tokens) for tokens in tokenized]
+            self._lexical_vectors = [Counter(tokens) for tokens in tokenized]
             self._lexical_norms = [self._norm(vector) for vector in self._lexical_vectors]
             self._doc_lengths = [sum(vector.values()) for vector in self._lexical_vectors]
+            self._average_doc_length = sum(self._doc_lengths) / len(self._doc_lengths)
             self._inverted_index = {}
             for doc_idx, vector in enumerate(self._lexical_vectors):
                 self._document_frequency.update(vector.keys())
@@ -146,17 +154,23 @@ class EmbeddingEngine:
             self._chunks = chunks
             self._index = None
             self._lexical_vectors = []
+            self._normalized_chunks = []
+            self._inverted_index = {}
             self._lexical_norms = []
             self._doc_lengths = []
+            self._average_doc_length = 0.0
             self._document_frequency = Counter()
             mode = payload.get("mode")
             faiss_path = (INDEX_FOLDER / doc_id).with_suffix(".faiss")
             if mode == "semantic" and self.use_semantic and faiss is not None and faiss_path.exists():
                 self._index = faiss.read_index(str(faiss_path))
             else:
-                self._lexical_vectors = [self._vectorize(chunk) for chunk in self._chunks]
+                tokenized = [self._tokenize(chunk) for chunk in self._chunks]
+                self._normalized_chunks = [" ".join(tokens) for tokens in tokenized]
+                self._lexical_vectors = [Counter(tokens) for tokens in tokenized]
                 self._lexical_norms = [self._norm(vector) for vector in self._lexical_vectors]
                 self._doc_lengths = [sum(vector.values()) for vector in self._lexical_vectors]
+                self._average_doc_length = sum(self._doc_lengths) / len(self._doc_lengths)
                 self._inverted_index = {}
                 for doc_idx, vector in enumerate(self._lexical_vectors):
                     self._document_frequency.update(vector.keys())
@@ -181,13 +195,14 @@ class EmbeddingEngine:
                     results.append((self._chunks[idx], float(1 - scores[0][i])))
             return results
 
-        original_terms = set(self._tokenize(query))
-        query_terms = self._expand_query(query)
+        query_tokens = self._tokenize(query)
+        original_terms = set(query_tokens)
+        query_terms = self._expand_tokens(query_tokens)
         if not query_terms:
             return []
 
         count = len(self._chunks)
-        average_length = sum(self._doc_lengths) / max(count, 1)
+        average_length = self._average_doc_length
         # Visit only documents in postings for query terms. This preserves the
         # expanded-BM25 score while avoiding the former Python scan of every
         # token in every document for each query.
@@ -208,7 +223,7 @@ class EmbeddingEngine:
                     query_weight * inverse_frequency * frequency * 2.5 / denominator
                 )
 
-        normalized_query = " ".join(self._tokenize(query))
+        normalized_query = " ".join(query_tokens)
         original_term_set = set(original_terms)
         expanded_terms = set(query_terms).difference(original_term_set)
         scored = []
@@ -220,8 +235,7 @@ class EmbeddingEngine:
             score += 0.8 * min(
                 1.0, len(matched_expansions) / max(len(original_terms), 1)
             )
-            lowered = self._chunks[idx].lower()
-            if normalized_query and normalized_query in " ".join(self._tokenize(lowered)):
+            if normalized_query and normalized_query in self._normalized_chunks[idx]:
                 score += 1.0
             scored.append((idx, score))
 
@@ -252,8 +266,12 @@ class EmbeddingEngine:
 
     @classmethod
     def _expand_query(cls, text: str) -> Counter:
+        return cls._expand_tokens(cls._tokenize(text))
+
+    @classmethod
+    def _expand_tokens(cls, tokens: List[str]) -> Counter:
         weights = Counter()
-        for token in cls._tokenize(text):
+        for token in tokens:
             weights[token] = 1.0
             for synonym in cls.QUERY_SYNONYMS.get(token, ()):
                 weights[synonym] = max(weights[synonym], 0.55)

@@ -114,7 +114,7 @@ def query_features(query, idf):
     tokens = EmbeddingEngine._tokenize(query)
     unique = set(tokens)
     mean_idf = statistics.mean(idf[token] for token in unique if token in idf) if unique & idf.keys() else 0.0
-    raw_tokens = query.casefold().split()
+    raw_tokens = query.split()
     science = {"assay", "cohort", "protein", "gene", "cell", "clinical", "trial", "dataset", "method", "model", "evidence", "result", "treatment", "cancer"}
     return {
         "query_token_count": float(len(tokens)),

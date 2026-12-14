@@ -36,3 +36,7 @@ The protocol and thresholds were frozen before test-qrels access; all 300 test q
 ## Slide 8 — Close
 
 Scientia is a working research engineering prototype with retrieval, NLI, QA, and small multimodal evaluations. BM25 remains the default. Scientific superiority, cross-domain generalization, independent human review, and hosted deployment remain open. No publication or production claim is made.
+
+## Supplemental grouped external result
+
+A later BEIR ArguAna study evaluated seven actions on 1,406 queries and an 8,674-document corpus. It used CUDA on an RTX 3050 for neural inference and CuPy dense scoring. The qrels-informed global grouping assigned 140 queries to 140 held-out groups, making this a retrospective grouped partition rather than the official untouched test. Validation selected TF-IDF; the predeclared calibration fallback used it on every test query. TF-IDF achieved nDCG@10 0.5360 at 47.31 ms/query, so the selected policy exactly tied the fixed reference and showed no adaptive benefit. The train-adapted MiniLM projection scored 0.2887 nDCG@10. NFCorpus could not support the global split: 3,214/3,237 queries formed one evidence-connected component, leaving no test queries. See the [study card](../research/data_cards/ARGUANA_EXTERNAL_RETRIEVAL_V1.md) and [blocker report](../research/reports/nfcorpus-grouping-blocker.md).

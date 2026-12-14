@@ -1,12 +1,12 @@
 # Scientia AI 4.0 interview preparation
 
-This guide describes only code and measurements in the repository. The original adaptive router and a later full-corpus sparse policy study are implemented as offline research; the new direct router reduced test latency but failed the predeclared noninferiority gate. BM25 remains the default. Production deployment, cross-domain evaluation, and independent human review are not complete.
+This guide describes only code and measurements in the repository. The SciFact direct router reduced test latency but failed the predeclared noninferiority gate, and a separate grouped ArguAna GPU evaluation's calibration fallback selected TF-IDF for every test query, showing no adaptive gain. Both are negative retrieval-policy results; BM25 remains the product default. Production deployment and independent human review are not complete.
 
 ## Project explanations
 
 ### 30 seconds
 
-Scientia is a scientific research workspace with source-grounded PDF QA and a retrieval lab. Its default path uses CPU BM25 and extractive answers, with optional checksum-verified neural models. I ran a SciFact experiment over 809 development queries and a frozen 300-query test. The query-only router cut mean latency by 48.5%, but its nDCG@10 loss interval crossed the predefined noninferiority margin. A post-run audit also found evidence-paper and query overlap across partitions, so the inference is exploratory. BM25 remains the default and the router is not promoted.
+Scientia is a scientific research workspace with source-grounded PDF QA and a retrieval lab. Its default path uses CPU BM25 and extractive answers, with optional checksum-verified neural models. I ran a SciFact experiment over 809 development queries and a frozen 300-query test; the query-only router cut mean latency by 48.5%, but failed the predeclared nDCG@10 noninferiority gate, and an overlap audit made the inference exploratory. A second grouped ArguAna study ran seven actions across 140 held-out groups with CUDA neural inference. The calibrated fallback chose TF-IDF for every query and exactly matched its baseline, so the study showed no routing gain. BM25 remains the product default.
 
 ### 2 minutes
 
@@ -228,3 +228,15 @@ Use only if the described work is genuinely yours. Do not present repository art
 - Built a reproducible full-corpus SciFact retrieval study over 5,183 abstracts and 809 development queries, with a pre-frozen 300-query test; a post-run audit documented evidence-paper overlap across partitions and the resulting inference limitation.
 - Reduced mean held-out retrieval latency by 48.5% with a query-only action router (252.29 to 129.95 ms/query); reported the −0.0097 nDCG@10 change and its [−0.0260, +0.0066] grouped interval, which failed the predeclared −0.01 noninferiority gate.
 - Replaced BM25's query-time full-corpus scan with postings-based scoring and owner-scoped cached frozen indexes; verified ranking equivalence and passed 83 backend tests (3 skipped, 12 subtests).
+
+## ArguAna external retrieval study: interview notes
+
+- **Protocol:** full BEIR ArguAna corpus (8,674 documents), 1,406 queries, seven retrieval actions, 10,000 grouped bootstrap resamples, and 140 held-out groups. The global component graph used qrels, so the final partition is retrospective rather than an official untouched test.
+- **Hardware and costs:** NVIDIA RTX 3050 6 GB; CUDA ONNX Runtime 1.32.0 and CuPy 14.2.0 for neural inference and dense scoring. Warm cross-encoder top-100 mean latency was about 2.55 seconds/query; its cold model load and corpus/index construction were recorded separately. Sparse actions ran on CPU.
+- **Result:** validation selected TF-IDF as reference (nDCG@10 0.5580). Calibration triggered the conservative fixed-reference fallback. Test TF-IDF scored 0.5360 nDCG@10 at 47.31 ms/query. Since the policy chose TF-IDF for all queries, it matched the baseline exactly and showed no quality or cost improvement. The train-adapted MiniLM projection scored 0.2887 nDCG@10.
+- **Independent-benchmark blocker:** NFCorpus grouping joined 3,214 of 3,237 queries into one component, leaving zero test queries. No NFCorpus metric was calculated; ArguAna was selected under a separate frozen protocol.
+- **Interpretation:** this is a completed negative external retrieval experiment, not proof that adaptive routing cannot work. ArguAna qrels informed its group construction, and the GPU timings are hardware-specific. Keep BM25 as product default; the benchmark's best measured fixed action, TF-IDF, is only an offline study reference.
+
+### Additional evidence-backed resume bullet
+
+- Evaluated seven sparse, dense, hybrid and reranking actions on a 140-group BEIR ArguAna partition with CUDA neural inference; reported that calibration fell back to TF-IDF (nDCG@10 0.5360) with no routing gain, and documented the qrels-based retrospective grouping limitation.
