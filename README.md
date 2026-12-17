@@ -2,9 +2,9 @@
 
 A research assistant for discovering academic publications, organizing evidence, reading PDFs, and building source-backed research conversations and reviews. The React frontend runs on GitHub Pages; a FastAPI backend preserves PDF processing, Gemini, retrieval, equation, code, citation, GitHub, and briefing tools.
 
-**Live application:** [Open Scientia](https://pruthvi226.github.io/AI_Research_Assistant/). The GitHub Pages frontend is connected to the [free Render backend](https://scientia-research-api.onrender.com), with Gemini configured server-side. Live browser verification passed on 20 October 2026 for source-backed AI research chat, follow-up questions, PDF summaries, document QA and literature reviews from real DOI sources. No page errors occurred.
+**Live application:** [Open Scientia](https://pruthvi226.github.io/AI_Research_Assistant/). The GitHub Pages frontend is connected to the [free Render backend](https://scientia-research-api.onrender.com). Live browser verification on 17 December 2026 confirmed Crossref paper search, disposable registration/sign-in/logout, PDF upload and processing, cited document Q&A, and the briefing PDF endpoint. The current backend readiness response reports Gemini cloud mode and BM25, but also SQLite and the development-default `SECRET_KEY`; PostgreSQL and durable storage are not configured. Treat the service as a disposable demo.
 
-**Free backend:** The previously deployed Render **Free** service has no persistent disk. [Service dashboard](https://dashboard.render.com/web/srv-dbb69tgm7kps73c96rq0). Account, PDF, chat, generated-file, and job data can reset on restarts, redeploys, and idle spin-down. Treat this as a demo only; do not upload sensitive or irreplaceable files. [`render.yaml`](render.yaml) remains a free/demo configuration. Provider credentials remain server-side.
+**Free backend:** The Render **Free** service has no persistent disk. [Service dashboard](https://dashboard.render.com/web/srv-dbb69tgm7kps73c96rq0). Account, PDF, chat, generated-file, and job data can reset on restarts, redeploys, and idle spin-down. Do not upload sensitive or irreplaceable files. [`render.yaml`](render.yaml) is the intended free/demo configuration; the live service environment still needs to be reconciled in the authenticated Render dashboard. Provider credentials remain server-side.
 
 ![Scientia desktop workspace](docs/screenshots/desktop.png)
 
@@ -75,7 +75,7 @@ flowchart LR
 
 All application data endpoints require an authenticated account. Documents, chat history, jobs, generated outputs, and logs are filtered by owner in the persistence layer. Existing database records without an owner stay inaccessible rather than being assigned to the first account. Passwords are hashed and bearer sessions expire after seven days. The native account flow does not yet include email verification, password reset, MFA, or account recovery; add those controls or an approved identity provider before production identity use.
 
-The current Render free service still uses ephemeral SQLite/files and in-memory jobs. Authentication does not make ephemeral storage durable; see [PRODUCTION.md](PRODUCTION.md) for the approved release prerequisites and GitHub Pages + Render configuration.
+The current Render free service still reports ephemeral SQLite/files and in-memory jobs. Authentication does not make ephemeral storage durable; see [PRODUCTION.md](PRODUCTION.md) and [the Scientia 5 release verification](docs/SCIENTIA_5_PRODUCTION_RELEASE.md) for the remaining production gates and deployment configuration.
 
 ## Local development
 
