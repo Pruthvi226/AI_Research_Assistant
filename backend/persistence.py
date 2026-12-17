@@ -20,7 +20,7 @@ def postgres_url(location):
 
 @lru_cache(maxsize=4)
 def postgres_engine(location):
-    from sqlalchemy import create_engine
+    from sqlalchemy import create_engine, event
     from sqlalchemy.engine import make_url
 
     url = make_url(postgres_url(location))
@@ -29,7 +29,7 @@ def postgres_engine(location):
         if host not in {"localhost", "127.0.0.1", "::1", "postgres"} and not host.startswith("/"):
             if url.query.get("sslmode") not in {"require", "verify-ca", "verify-full"}:
                 raise ValueError("Hosted PostgreSQL requires explicit TLS in DATABASE_URL.")
-    return create_engine(
+    engine = create_engine(
         url, pool_pre_ping=True, hide_parameters=True,
         pool_size=max(1, int(os.environ.get("DATABASE_POOL_SIZE", "3"))),
         max_overflow=max(0, int(os.environ.get("DATABASE_MAX_OVERFLOW", "0"))),
@@ -37,9 +37,15 @@ def postgres_engine(location):
         connect_args={
             "connect_timeout": 5,
             "prepare_threshold": None,
-            "options": f"-c statement_timeout={int(os.environ.get('DATABASE_STATEMENT_TIMEOUT_MS', '10000'))}",
         },
     )
+    statement_timeout_ms = int(os.environ.get("DATABASE_STATEMENT_TIMEOUT_MS", "10000"))
+
+    def set_transaction_statement_timeout(connection):
+        connection.exec_driver_sql(f"SET LOCAL statement_timeout = {statement_timeout_ms}")
+
+    event.listen(engine, "begin", set_transaction_statement_timeout)
+    return engine
 
 
 class ResultRow(Mapping):
