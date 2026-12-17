@@ -9,6 +9,7 @@ services:
     autoDeploy: true
     dockerfilePath: ./backend/Dockerfile
     dockerContext: ./backend
+    dockerCommand: /bin/sh -c "python -m alembic -c alembic.ini upgrade head && python start.py"
     healthCheckPath: /api/system/readiness
     envVars:
       - key: ENVIRONMENT

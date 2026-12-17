@@ -8,6 +8,7 @@
 - Research source branch: `upgrade/scientia-5-gpu-scientific-research`
 - Source tip: `1b31df27dd22b9c6493f9c888e2deff53a8d44bf`
 - Production merge: `50d928a601b3c583025a63792e2ade2f19159827`
+- Last Render deployment verified in the authenticated dashboard: `84a332edd2cb9546edb50c8b5942a30d4eafab64` from `main` (Free service, Singapore).
 
 The public Pages site and backend were independently reached on 17 December 2026. Pages returned HTTP 200; `/api/system/readiness` returned `ready: true`. This confirms a live demo, not durable production readiness.
 
@@ -20,6 +21,7 @@ The public Pages site and backend were independently reached on 17 December 2026
 - A separate account's library showed zero documents after another account uploaded a paper. CORS preflight allowed the Pages origin and did not grant `https://evil.example`.
 - Twelve live readiness probes: client-observed median 309 ms, p95 858 ms, max 858 ms. These include network and hosting latency; they are not application-only latency percentiles.
 - Hosted memory was not observable. The local Docker smoke container used about 68 MiB of a 512 MiB limit; this is not a hosted measurement.
+- The authenticated Render dashboard shows the existing service on `main` at the commit above. Its live readiness confirms SQLite and warns that the development-default secret is active. A separate Free PostgreSQL database has been provisioned in another Render workspace; its backend deployment and frontend cutover are pending.
 
 These checks do not establish PostgreSQL persistence, restart recovery, durable file storage, a full comparison workflow, or production secret hygiene.
 
@@ -41,15 +43,15 @@ The current public profile is a disposable FastAPI/Render demo:
 
 GitHub Pages deploys from `main` through `.github/workflows/pages.yml`. Set the repository variable `REACT_APP_API_URL` to the verified Render HTTPS origin. Keep API keys and database credentials only in Render secret settings.
 
-GitHub Pages is live and the repository variable `REACT_APP_API_URL` is set to the verified backend origin. The Render dashboard is not authenticated in this session, so the existing service has not been reconfigured. Current readiness reports Gemini cloud mode, but also SQLite and the development-default `SECRET_KEY`. Do not upload confidential or irreplaceable documents.
+GitHub Pages is live and the repository variable `REACT_APP_API_URL` is set to the verified backend origin. The authenticated Render dashboard confirms the service is on `main`, deployed at `84a332edd2cb9546edb50c8b5942a30d4eafab64`, and located in Singapore. Current readiness reports Gemini cloud mode, but also SQLite and the development-default `SECRET_KEY`. Do not upload confidential or irreplaceable documents.
 
-To finish the hosted database and secret setup, sign in at the [Render service dashboard](https://dashboard.render.com/web/srv-dbb69tgm7kps73c96rq0). Verify the service deploys `main`, set a fresh strong `SECRET_KEY` directly in Render (never in chat or source), and attach a free PostgreSQL database in the same region. Render Free PostgreSQL is limited and expires after 30 days; it is not durable production storage. Set `DATABASE_URL` to its internal connection URL and `DATABASE_REQUIRED=postgresql`, apply the existing Alembic migrations using [DATABASE_MIGRATION.md](./upgrade/DATABASE_MIGRATION.md), and redeploy. Confirm readiness reports `engine: postgresql` and no development-secret warning before considering that gate passed. Back up and validate existing SQLite records/files before migration.
+The alternate Render workspace has a dedicated Free PostgreSQL database, `scientia-pg-free`, and the public-repository Blueprint is configured but not deployed. Enter its internal `DATABASE_URL` and `GEMINI_API_KEY` directly in Render; the Blueprint generates `SECRET_KEY`. The Docker command applies Alembic migrations before application startup. Existing SQLite records/files are not automatically migrated. Confirm readiness reports PostgreSQL with no development-secret warning before considering the gate passed. A Render Free database expires after 30 days and is not durable production storage.
 
 ## Object Storage Assessment
 
 [Cloudflare R2 Standard](https://developers.cloudflare.com/r2/pricing/) is a candidate free-tier object store: the published allowance includes 10 GB-month storage, 1 million Class A requests and 10 million Class B requests monthly, with no egress fees. Use beyond included quotas can incur charges. [R2 supports an S3-compatible API](https://developers.cloudflare.com/r2/api/s3/).
 
-The backend currently writes uploaded PDFs and generated files to local paths; no S3/R2 adapter or S3 client dependency is present. No Cloudflare account, bucket or access keys were available or configured. R2 is therefore an option to evaluate, not active durable storage. Integration would require a private bucket, least-privilege credentials held in Render secrets, owner-scoped object keys, bounded upload/download access, lifecycle/deletion handling and restart-persistence tests. Until then, the current ephemeral-file warning must remain.
+The backend currently writes uploaded PDFs and generated files to local paths; no S3/R2 adapter or S3 client dependency is present. No bucket or access keys are configured. R2 is therefore an option to evaluate, not active durable storage; creating an empty bucket would not make application files persistent. Integration would require a private bucket, least-privilege credentials held in Render secrets, owner-scoped object keys, bounded upload/download access, lifecycle/deletion handling and restart-persistence tests. Until then, the current ephemeral-file warning must remain.
 
 ## Validation
 
