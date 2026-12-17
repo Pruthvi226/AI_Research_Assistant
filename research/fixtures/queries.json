@@ -1,0 +1,4 @@
+[
+  {"query_id":"lexical-query","text":"BM25 scientific evidence retrieval","judgments":{"lexical":1}},
+  {"query_id":"vision-query","text":"microscopy images cells","judgments":{"vision":1}}
+]

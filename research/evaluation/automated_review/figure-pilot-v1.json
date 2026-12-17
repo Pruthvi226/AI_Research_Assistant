@@ -1,0 +1,144 @@
+{
+  "AI-M3-R01": {
+    "phases": {
+      "phase-1": {
+        "input_sha256": "e3614e9e00876fca76a6c66def894738263e3b7e9d04c4a5cb7967da41f330c0",
+        "output_modified_utc": "2026-11-29T14:11:44.016117+00:00",
+        "output_sha256": "83d8eb5b766033c5855b9a24476ba72422e9dceb70a2adafd5289d6c88578e4f",
+        "rows": 16
+      },
+      "phase-2": {
+        "input_sha256": "f286cb7356508a304ac2e87f389dcf86832cddccd2d8608340f53f8c9927578e",
+        "output_modified_utc": "2026-11-29T14:12:09.108061+00:00",
+        "output_sha256": "5872ee97d7bacefe42081ce4b725f4a95ee3b0a7a4973b3e2aa7a9c5bbb6c6a3",
+        "rows": 12
+      }
+    },
+    "rubric_sha256": "3e5195e64fd8c1f6beb0cd8c818ffa0e3134edab44e613752915e1c0a086a469"
+  },
+  "AI-M3-R02": {
+    "phases": {
+      "phase-1": {
+        "input_sha256": "4987690f7128bb0e89dd9064ad5c4078eb7316f97c8d665347d77499f404e95f",
+        "output_modified_utc": "2026-11-29T14:11:53.181458+00:00",
+        "output_sha256": "fe211cd77281660bb3177e6ecd2df5a27ef3126a48d77bc1f66316b2b8acbf7b",
+        "rows": 16
+      },
+      "phase-2": {
+        "input_sha256": "2d0504973fb18b9cec966643512c77f675b1b5cc8b2ffebaace7ad7197349974",
+        "output_modified_utc": "2026-11-29T14:12:15.341970+00:00",
+        "output_sha256": "40053536cf3a135ad2b4fc63d44bd4c746d510c3559f4e0d111a186735d02826",
+        "rows": 12
+      }
+    },
+    "rubric_sha256": "3e5195e64fd8c1f6beb0cd8c818ffa0e3134edab44e613752915e1c0a086a469"
+  },
+  "adjudication": {
+    "agent": "AI-M3-ADJ01",
+    "decisions": [
+      {
+        "count": 1,
+        "label": "unclear",
+        "task": "factual_consistency"
+      },
+      {
+        "count": 1,
+        "label": "1",
+        "task": "relevance"
+      },
+      {
+        "count": 1,
+        "label": "2",
+        "task": "relevance"
+      },
+      {
+        "count": 1,
+        "label": "3",
+        "task": "relevance"
+      }
+    ],
+    "output_modified_utc": "2026-11-29T14:13:08.404017+00:00",
+    "output_sha256": "3e3c676de71c9e4cdb49e663c89de5fb1011ac2ecba1967b20f8b8acbb0f17c5"
+  },
+  "adjudication_input_sha256": "d878b3718bdcc75b382a0b9a523ef0f2285163ef4c10e15addaf905effba1d84",
+  "comparison": {
+    "caption_correctness": {
+      "exact_agreements": 4,
+      "jointly_judged": 4,
+      "reviewer_1_label_counts": {
+        "correct": 3,
+        "minor_error": 1
+      },
+      "reviewer_2_label_counts": {
+        "correct": 3,
+        "minor_error": 1
+      },
+      "rows": 4,
+      "unweighted_cohen_kappa_jointly_judged": 1.0
+    },
+    "caption_link": {
+      "exact_agreements": 4,
+      "jointly_judged": 4,
+      "reviewer_1_label_counts": {
+        "correct": 4
+      },
+      "reviewer_2_label_counts": {
+        "correct": 4
+      },
+      "rows": 4,
+      "unweighted_cohen_kappa_jointly_judged": null
+    },
+    "factual_consistency": {
+      "exact_agreements": 3,
+      "jointly_judged": 4,
+      "reviewer_1_label_counts": {
+        "consistent": 1,
+        "unclear": 3
+      },
+      "reviewer_2_label_counts": {
+        "consistent": 2,
+        "unclear": 2
+      },
+      "rows": 4,
+      "unweighted_cohen_kappa_jointly_judged": 0.5
+    },
+    "relevance": {
+      "exact_agreements": 13,
+      "jointly_judged": 16,
+      "reviewer_1_label_counts": {
+        "0": 4,
+        "1": 6,
+        "2": 2,
+        "3": 4
+      },
+      "reviewer_2_label_counts": {
+        "0": 3,
+        "1": 6,
+        "2": 2,
+        "3": 5
+      },
+      "rows": 16,
+      "unweighted_cohen_kappa_jointly_judged": 0.7391304347826086
+    }
+  },
+  "disagreements": 4,
+  "execution": {
+    "context": "Three isolated automated orchestration sessions with no inherited conversation history",
+    "model_identifier": null,
+    "model_independence": "Model-family diversity was unverified. Shared-model errors may be correlated.",
+    "model_metadata_status": "The orchestration interface did not expose immutable model metadata to this run.",
+    "model_version": null,
+    "reference_scope": "No independent graded human reference, OCR reference transcription, frozen QA candidate text or three-class claim review packet was available for this pilot.",
+    "review_scope": "Four rights-reviewed figures from one paper. Four caption-informed queries crossed with four figures. Three caption/figure checks per figure.",
+    "rubric_version": "figure-pilot-v1"
+  },
+  "ocr_coverage_rerun": {
+    "empty_outputs": 0,
+    "engine": "tesseract 5.3.4",
+    "figures": 4,
+    "language": "eng",
+    "nonempty_outputs": 4,
+    "page_segmentation_mode": 11
+  },
+  "validated_at_utc": "2026-11-29T14:12:27.441829+00:00"
+}

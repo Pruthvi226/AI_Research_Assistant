@@ -1,0 +1,9 @@
+{
+  "pairs":".codex-test/research/scifact/training-pairs.json",
+  "steps":1,
+  "seed":42,
+  "hard_negatives":true,
+  "kind":"checkpoint_hard_negative_validation",
+  "checkpoint_output":".codex-test/research/biencoder-checkpoint-v1",
+  "output":"research/reports/m2-checkpoint-step1.json"
+}

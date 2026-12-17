@@ -1,7 +1,8 @@
+import logging
 import json
 import time
 from concurrent.futures import ThreadPoolExecutor
-from flask import jsonify, request
+from http_transport import jsonify, request
 from services.research_service import paper_by_doi, search_papers
 from gemini_engine import GeminiProviderError
 
@@ -25,7 +26,7 @@ def register_research_routes(app, engine_provider):
         except GeminiProviderError as exc:
             return jsonify(error=str(exc), code=exc.code), exc.status
         except Exception:
-            app.logger.warning("Research generation failed")
+            logging.getLogger(__name__).warning("Research generation failed")
             return jsonify(error="The AI provider could not complete this request. Please retry or check server configuration."), 502
 
     @app.post('/api/research/answer')

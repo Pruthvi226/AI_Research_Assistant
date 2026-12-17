@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "device": "<CUDA Device 0>",
+  "gpu_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "method": "central finite difference epsilon=0.002 against CuPy analytic RankNet gradients",
+  "probes": [
+    {
+      "parameter": "w1[11,31]",
+      "numeric": -0.016316771507263184,
+      "analytic": -0.016309678554534912,
+      "absolute_error": 7.092952728271484e-06,
+      "relative_error": 0.00043470319634703194
+    },
+    {
+      "parameter": "w2[14,9]",
+      "numeric": -0.011518597602844238,
+      "analytic": -0.011518843472003937,
+      "absolute_error": 2.4586915969848633e-07,
+      "relative_error": 2.1344951886537997e-05
+    },
+    {
+      "parameter": "w3[13,0]",
+      "numeric": 0.04400312900543213,
+      "analytic": 0.04402164742350578,
+      "absolute_error": 1.8518418073654175e-05,
+      "relative_error": 0.0004206661757907335
+    }
+  ]
+}

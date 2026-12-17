@@ -1,0 +1,98 @@
+[
+  {
+    "doi": "10.1371/journal.pcbi.1003833",
+    "figures": [
+      {
+        "asset": "PMC4161295/pcbi.1003833.g003.jpg",
+        "figure_id": "pcbi-1003833-g003",
+        "rights_basis": "Author-generated simulation plots.",
+        "sha256": "f42cfe1a56a975e6e2f8f606608cbae6f265865ca25afbe5e2ec855df62db0da",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4161295.1/pcbi.1003833.g003.jpg"
+      },
+      {
+        "asset": "PMC4161295/pcbi.1003833.g004.jpg",
+        "figure_id": "pcbi-1003833-g004",
+        "rights_basis": "Author-generated sine and cosine plots.",
+        "sha256": "21f3e61443f2a4c53c08776582dc2f454e91e07a215168f537a02b6aedfb2c13",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4161295.1/pcbi.1003833.g004.jpg"
+      },
+      {
+        "asset": "PMC4161295/pcbi.1003833.g006.jpg",
+        "figure_id": "pcbi-1003833-g006",
+        "rights_basis": "Author-generated charts from illustrative values.",
+        "sha256": "28943ce7af0b013bc0ea129bf852e060e87ae04774c7383d246ecc640d09c69b",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4161295.1/pcbi.1003833.g006.jpg"
+      },
+      {
+        "asset": "PMC4161295/pcbi.1003833.g007.jpg",
+        "figure_id": "pcbi-1003833-g007",
+        "rights_basis": "Author-generated illustrative time series.",
+        "sha256": "3bffaf70ddf0677dbe96021ac94721d0fcb438568b578aa3e86feacdaf8db2b0",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4161295.1/pcbi.1003833.g007.jpg"
+      }
+    ],
+    "jats_sha256": "8186fffda68d3162aa965acc2f0d3cf2ed1e32354e1e040537597caa1c8365d0",
+    "jats_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4161295.1/PMC4161295.1.xml",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "metadata_sha256": "e3747d728f69a4f4342ff6aa14d4a7075a9e0073d0b32bf15a0722bbeccd6f9e",
+    "metadata_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4161295.1/PMC4161295.1.json",
+    "version": "PMC4161295.1"
+  },
+  {
+    "doi": "10.1371/journal.pcbi.1007434",
+    "figures": [
+      {
+        "asset": "PMC6922315/pcbi.1007434.g002.jpg",
+        "figure_id": "pcbi.1007434.g002",
+        "rights_basis": "Caption and article identify an author-generated synthetic network.",
+        "sha256": "691c94bccc67b89c1c683d0cbd21a23120870bb48fcea637c50602fd9d9828a4",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6922315.1/pcbi.1007434.g002.jpg"
+      }
+    ],
+    "jats_sha256": "47898e38d6bb53ce0cd3d3beac56b058d18a009993ad556b5bec874e24ea8747",
+    "jats_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6922315.1/PMC6922315.1.xml",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "metadata_sha256": "f196d1b322b0385b2a114073e99b60edc45c4aac5e86b22562db13ed648f8523",
+    "metadata_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6922315.1/PMC6922315.1.json",
+    "version": "PMC6922315.1"
+  },
+  {
+    "doi": null,
+    "figures": [
+      {
+        "asset": "PMC12306815/nihpp-2506.15860v1-f0001.jpg",
+        "figure_id": "F1",
+        "rights_basis": "Original method illustration.",
+        "sha256": "dd3fcb125d5dd15d61834c2cee6a521b6a814f525846e8caba55452e90fe20ed",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12306815.1/nihpp-2506.15860v1-f0001.jpg"
+      },
+      {
+        "asset": "PMC12306815/nihpp-2506.15860v1-f0002.jpg",
+        "figure_id": "F2",
+        "rights_basis": "Original method overview.",
+        "sha256": "a8d1635a042342c089f8d1ee209b2407bb8f4e3dce20e246b5f7a82808f8be23",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12306815.1/nihpp-2506.15860v1-f0002.jpg"
+      },
+      {
+        "asset": "PMC12306815/nihpp-2506.15860v1-f0003.jpg",
+        "figure_id": "F3",
+        "rights_basis": "Original sketch and extracted polyline demonstration.",
+        "sha256": "322d9564a68f07f02916b0a1adfbadd88d0257e6ac740bef6a5efd79a3f9bee9",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12306815.1/nihpp-2506.15860v1-f0003.jpg"
+      },
+      {
+        "asset": "PMC12306815/nihpp-2506.15860v1-f0005.jpg",
+        "figure_id": "F5",
+        "rights_basis": "Original incremental-layout demonstration.",
+        "sha256": "b83568a9b16f1cd3e5b9b8414a955d41af2876091a909dd079fff162472ef959",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12306815.1/nihpp-2506.15860v1-f0005.jpg"
+      }
+    ],
+    "jats_sha256": "6157a6fdc850b262d08a77986f61b1af80496a1bfebb5859baf44b14c99f85b6",
+    "jats_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12306815.1/PMC12306815.1.xml",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "metadata_sha256": "79d19e5b831373a6a90e894c8eda3a034fb552b6b7acaa54cb2eb2a3422d9906",
+    "metadata_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12306815.1/PMC12306815.1.json",
+    "version": "PMC12306815.1"
+  }
+]

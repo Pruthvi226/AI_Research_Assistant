@@ -1,0 +1,4 @@
+# Verified Windows figure-rendering environment (CPython 3.13.7).
+numpy==2.4.6
+Pillow==13.0.0
+reportlab==5.1.3

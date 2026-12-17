@@ -1,0 +1,82 @@
+{
+  "engine": "tesseract 5.3.4",
+  "language": "eng",
+  "page_segmentation_mode": 11,
+  "scope": "rights-reviewed PMC acquisition seed; no retrieval or transcription ground truth",
+  "figure_count": 9,
+  "nonempty": 8,
+  "figures": [
+    {
+      "figure_id": "PMC4161295/pcbi-1003833-g003",
+      "split": "train",
+      "asset_sha256": "f42cfe1a56a975e6e2f8f606608cbae6f265865ca25afbe5e2ec855df62db0da",
+      "text_sha256": "441b7f8e0fc02a835344730ee582bf69dac6326610a18c56b9562475ab01f8c0",
+      "characters": 71,
+      "elapsed_ms": 230.36693800008834
+    },
+    {
+      "figure_id": "PMC4161295/pcbi-1003833-g004",
+      "split": "train",
+      "asset_sha256": "21f3e61443f2a4c53c08776582dc2f454e91e07a215168f537a02b6aedfb2c13",
+      "text_sha256": "d051c8f3953de8832a3b4e13c04aa05667c62e1ab0475496a493745bdb1c9410",
+      "characters": 44,
+      "elapsed_ms": 178.48137500004668
+    },
+    {
+      "figure_id": "PMC4161295/pcbi-1003833-g006",
+      "split": "train",
+      "asset_sha256": "28943ce7af0b013bc0ea129bf852e060e87ae04774c7383d246ecc640d09c69b",
+      "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "characters": 0,
+      "elapsed_ms": 127.54261999998562
+    },
+    {
+      "figure_id": "PMC4161295/pcbi-1003833-g007",
+      "split": "train",
+      "asset_sha256": "3bffaf70ddf0677dbe96021ac94721d0fcb438568b578aa3e86feacdaf8db2b0",
+      "text_sha256": "55dc24e7fb1503e6e8ca9e068faeb2b1d98dafc8f913e89f2cd681853fe47a0a",
+      "characters": 141,
+      "elapsed_ms": 319.2343240000355
+    },
+    {
+      "figure_id": "PMC6922315/pcbi.1007434.g002",
+      "split": "validation",
+      "asset_sha256": "691c94bccc67b89c1c683d0cbd21a23120870bb48fcea637c50602fd9d9828a4",
+      "text_sha256": "438eaae13c191533c174e722d4332280825f3aca349671d1069df8af2a55cd2a",
+      "characters": 62,
+      "elapsed_ms": 222.4810279999474
+    },
+    {
+      "figure_id": "PMC12306815/F1",
+      "split": "test",
+      "asset_sha256": "dd3fcb125d5dd15d61834c2cee6a521b6a814f525846e8caba55452e90fe20ed",
+      "text_sha256": "eed7a5b2f59f44119148dc75b823f55f04de4bc6d54759c3a85a34fc9ba2b509",
+      "characters": 139,
+      "elapsed_ms": 362.44719699993766
+    },
+    {
+      "figure_id": "PMC12306815/F2",
+      "split": "test",
+      "asset_sha256": "a8d1635a042342c089f8d1ee209b2407bb8f4e3dce20e246b5f7a82808f8be23",
+      "text_sha256": "a3150807208c28225a5100dd7010178d7466e9f31124bb672f3795280af250e9",
+      "characters": 130,
+      "elapsed_ms": 313.61978499990073
+    },
+    {
+      "figure_id": "PMC12306815/F3",
+      "split": "test",
+      "asset_sha256": "322d9564a68f07f02916b0a1adfbadd88d0257e6ac740bef6a5efd79a3f9bee9",
+      "text_sha256": "c0a8fd2f7b0ec7bac5fb55a3c3be308f34f737603a174d65d43953511538265c",
+      "characters": 8,
+      "elapsed_ms": 170.27972200003205
+    },
+    {
+      "figure_id": "PMC12306815/F5",
+      "split": "test",
+      "asset_sha256": "b83568a9b16f1cd3e5b9b8414a955d41af2876091a909dd079fff162472ef959",
+      "text_sha256": "8405ae6de3ebde2abffb2531d437a163a31dc42a109c7369b66b93258c7e1d67",
+      "characters": 2,
+      "elapsed_ms": 134.62701200000993
+    }
+  ]
+}

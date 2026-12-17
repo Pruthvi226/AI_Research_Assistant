@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "branch": "upgrade/scientia-3-foundation",
+  "latest_verified_source_commit_at_audit": "4a77f350b3526cdc8e233e89a1ee0634d74ba680",
+  "active_milestone": "Level A closed",
+  "last_completed_task": "Verified Level A closure with hosted CPU Compose CI, career portfolio and private artifact readback",
+  "next_pending_task": null,
+  "dataset_locations": {
+    "synthetic": "research/fixtures",
+    "source_manifests": "research/data_cards",
+    "figure_source_protocol": "research/data_cards/PMC_FIGURE_CORPUS.md",
+    "pmc_figure_pilot": {
+      "manifest": "research/corpora/pmc-figure-pilot/frozen.json",
+      "private_snapshot": "corpora/pmc-figure-pilot",
+      "figures": 9,
+      "papers": 3
+    },
+    "mulms_diagnostic": "research/corpora/mulms-annotations/diagnostic-freeze.json",
+    "pmc_blinded_packets": {
+      "private_snapshot": "corpora/pmc-review-v1",
+      "reviewers": [
+        "M3-R01",
+        "M3-R02"
+      ],
+      "adjudicator": "M3-ADJ01",
+      "status": "awaiting_human_review"
+    },
+    "release_matrix": "docs/upgrade/FINAL_ACCEPTANCE_MATRIX.md"
+  },
+  "checkpoint_locations": [
+    {
+      "dataset": "pandugapruthviraj/scientia-ai-checkpoints",
+      "verified_version": 10,
+      "checkpoint": "training/step2",
+      "verified_files": 86
+    }
+  ],
+  "artifact_checksums": {
+    "training/step2/model.safetensors": "5de0788cdd624e8470f90cf3c7ba2357f50600f3e9037ef7130c86da07350143",
+    "training/step2/optimizer.safetensors": "5a8aea731813b85ee3f4481d4a6174f09b467da338ba3958337781a639b366fb",
+    "training/step2/training-manifest.json": "38235a5c7fe44e861aad537a00cfa4d1140a6696784cd0d4322df6a03e763f6c",
+    "version_3_archive": "7c73184f4f68d0a24c2fddcde322d05c1b347dff0ea2e49146316e5899abd2ef",
+    "version_4_archive": "b1524e379933e82d8f0b19d72f948a49db194f1a6dbc15b692bf56f37a444c30",
+    "independent_restore_report": "1183ac92bf749ce42f18a34d43db6b479473b9ef120b290efe35118ddad130e0",
+    "version_5_archive": "f81f7b0734b1d156dd9cb6a7c6718493b5a43096a98279c2063de82b8eebdf97",
+    "pmc_pilot_manifest": "755841aea7fc469b62563d2b25f32e7c868f704fbf0becb2893b646ff550c275",
+    "version_6_archive": "28deaaf5bd07e64b22957053dd2e5e37a3458d77e4bc8a692cc8dfd15f051412",
+    "m4_replay_report": "65688c449c761158e6e82ade88c05d18398af5bdbf700897824e772771aed474",
+    "version_7_archive": "dbb52d1fd0b8134a0f5161312c4ea8e52508e2c07c31c949f975d5f743847ef8",
+    "mulms_diagnostic_report": "eb947f9ccefff37a4528da1ceed3d9833224ee0fad967154f17894225c59d45b",
+    "version_8_archive": "f7dcb15217ff053ea7775705ca796d4be8b69b796633c64ff56d5c85fa209c25",
+    "m3-pmc-ocr-smoke": "dbf57589d39379ed02e424c7f8a3b0f92454b7016327fd286643cb10d97d9887",
+    "m3-mulms-dense-caption": "fca741738ff185581be2223911cea3c9736707e7c16439760b0b0dc303b885bd",
+    "m4-live-inference-smoke": "33596aacc76812538365d054e8a40792017cf38004523780ed8baff7aadca317",
+    "version_9_archive": "4d5852315bb3f75f56f768926770182620b9299272feb598693cc696a42e9f03",
+    "m4-startup-on-demand": "cc385917b6d0dd25b8b6368c36bc51ed3d0e6875c73011a8a373042abc70ae41",
+    "m4-startup-warmup-load": "3dad3d4f92fadf40373c9f4911d853596422b673a538e1c08ca19086a32a13ee",
+    "m4-startup-warmup-uncached": "11f46460a16737fbf3b78b980f077a1c51c59a1a5f874369c295e2e38ff3b430",
+    "version_10_archive": "63026061851a54ee65fb877fedd0566f9fd8f44738f9a45e01979e9c65f4ed13",
+    "snapshot_closure_report": "e8229c6c552edee949bdeaea5c00fb3921fe0eed413a70f3fae7b6cff0365bd3",
+    "snapshot_portfolio_case_study": "1c6c14d83f3c13cf9d0ab707125f6881e6d68a30093339d603874f9af0651d47"
+  },
+  "experiment_configurations": "configs/",
+  "tracked_reports": "research/reports/",
+  "environment": {
+    "python": "3.13.16",
+    "node": "22.23.4",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2",
+    "datasets": "4.8.5",
+    "gpu": "2 x Tesla T4"
+  },
+  "outstanding_blockers": [
+    "Matched figure rights and independent relevance, factual and extractive judgments",
+    "Missing historical DeBERTa, QA and million-record artifacts",
+    "Authorized staging, production workload, security and rollback verification"
+  ],
+  "resume_commands": [
+    "git fetch origin",
+    "git switch upgrade/scientia-3-foundation",
+    "git merge --ff-only origin/upgrade/scientia-3-foundation",
+    "python scripts/upgrade_baseline.py verify"
+  ],
+  "separate_session_restore": "research/reports/kaggle-restore-smoke.json",
+  "closure_report": "FINAL_PROJECT_REPORT.md",
+  "continuation_recovery": {
+    "branch": "continuation/scientia-level-b-c",
+    "preserved_level_a": "4b06a09e",
+    "source_commit_recorded_in_checkpoint": "c057c0f7a360fec91488dbf3343ff1a6490936df",
+    "replayed_flask_checkout": "322b2b09",
+    "patch": "continuation-neural/source.patch.txt",
+    "verified_checkpoint_version": 13,
+    "verified_files": 163,
+    "git_remote": "https://github.com/Pruthvi226/AI_Research_Assistant",
+    "push_status": "BLOCKED_EXTERNAL"
+  },
+  "verified_release_snapshot": {
+    "dataset": "pandugapruthviraj/scientia-ai-checkpoints",
+    "verified_version": 14,
+    "verified_files": 211,
+    "release_source_commit": "f14c7ce491b716414460ff9bad038c30c13967d6",
+    "snapshot_manifest_sha256": "926cee0115ea835be5570d9f4d4780c93a7f8fec8bc6d152d1cdb6195f1502af",
+    "archive_sha256": "0444e6f2c6f7875017bbe31185b0a388a641e760c98838360702deae99cfb169",
+    "source_patch": "fastapi-postgres-release/source.patch.txt",
+    "source_patch_sha256": "634d0f48272a2d22f200439adb30a214929466665b0e9a08609c1d23e8bb6437",
+    "version_13_manifest_preserved": true
+  }
+}

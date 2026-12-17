@@ -146,12 +146,16 @@ test("hash navigation, browser back, theme and keyboard access work", async ({
   await page.getByRole("button", { name: "Switch to dark theme" }).click();
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  await page.keyboard.press("Tab");
-  await expect(
-    page.getByRole("link", { name: "Skip to content" }),
-  ).toBeFocused();
-  await page.keyboard.press("Enter");
-  await expect(page.locator("main")).toBeFocused();
+  // A new navigation starts a keyboard traversal without reload-restored focus.
+  const keyboardPage = await page.context().newPage();
+  await authenticateTestUser(keyboardPage);
+  await keyboardPage.goto("./#library");
+  await expect(keyboardPage.getByRole("heading", { name: "My library" })).toBeVisible();
+  await keyboardPage.keyboard.press("Tab");
+  await expect(keyboardPage.getByRole("link", { name: "Skip to content" })).toBeFocused();
+  await keyboardPage.keyboard.press("Enter");
+  await expect(keyboardPage.locator("main")).toBeFocused();
+  await keyboardPage.close();
 });
 test("unauthenticated static deployment shows sign-in without calling a missing API", async ({
   page,

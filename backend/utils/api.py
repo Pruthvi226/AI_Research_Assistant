@@ -1,9 +1,8 @@
-﻿import threading
+import threading
 import time
-from functools import wraps
 from typing import Any, Dict, Tuple
 
-from flask import jsonify, request
+from http_transport import jsonify
 
 
 def api_error(message: str, status: int = 400, code: str = "bad_request", details: Dict[str, Any] | None = None):
@@ -74,16 +73,3 @@ class SlidingWindowRateLimiter:
                 stale.append(key)
         for key in stale:
             self._hits.pop(key, None)
-
-
-def rate_limited(limiter: SlidingWindowRateLimiter):
-    def decorator(fn):
-        @wraps(fn)
-        def wrapper(*args, **kwargs):
-            key = request.headers.get("X-Forwarded-For", request.remote_addr or "local")
-            key = key.split(",", 1)[0].strip()
-            if not limiter.check(key):
-                return api_error("Too many requests. Please wait a moment and retry.", 429, "rate_limited")
-            return fn(*args, **kwargs)
-        return wrapper
-    return decorator

@@ -1,0 +1,225 @@
+{
+  "scope": "QASPER development only; confidence target is reference answer token F1 >= 0.5, not human factuality",
+  "input_sha256": "56253f823761568bef99e8de1a41ff919df230776eda9dd40c65cd2de88b1039",
+  "question_count": 1005,
+  "target_positive_count": 149,
+  "target_prevalence": 0.1482587064676617,
+  "brier": 0.12627726413031348,
+  "ece_10_equal_width_bins": 0.027031351855093616,
+  "calibration_bins": [
+    {
+      "lower": 0.0,
+      "upper": 0.1,
+      "count": 327,
+      "accuracy": 0.10397553516819572,
+      "mean_confidence": 0.07659464736498366
+    },
+    {
+      "lower": 0.1,
+      "upper": 0.2,
+      "count": 448,
+      "accuracy": 0.15401785714285715,
+      "mean_confidence": 0.14218937142234908
+    },
+    {
+      "lower": 0.2,
+      "upper": 0.30000000000000004,
+      "count": 196,
+      "accuracy": 0.1989795918367347,
+      "mean_confidence": 0.2372522029208051
+    },
+    {
+      "lower": 0.30000000000000004,
+      "upper": 0.4,
+      "count": 25,
+      "accuracy": 0.2,
+      "mean_confidence": 0.3363196999636224
+    },
+    {
+      "lower": 0.4,
+      "upper": 0.5,
+      "count": 8,
+      "accuracy": 0.25,
+      "mean_confidence": 0.4307057572295362
+    },
+    {
+      "lower": 0.5,
+      "upper": 0.6000000000000001,
+      "count": 1,
+      "accuracy": 0.0,
+      "mean_confidence": 0.5587263705264777
+    }
+  ],
+  "thresholds": [
+    {
+      "threshold": 0.0,
+      "coverage": 1.0,
+      "selective_accuracy": 0.1482587064676617,
+      "selective_risk": 0.8517412935323383,
+      "answer_f1": 0.17924427315683097
+    },
+    {
+      "threshold": 0.1,
+      "coverage": 0.6746268656716418,
+      "selective_accuracy": 0.1696165191740413,
+      "selective_risk": 0.8303834808259587,
+      "answer_f1": 0.19069437811737033
+    },
+    {
+      "threshold": 0.25,
+      "coverage": 0.08855721393034825,
+      "selective_accuracy": 0.20224719101123595,
+      "selective_risk": 0.797752808988764,
+      "answer_f1": 0.22812424124703962
+    },
+    {
+      "threshold": 0.5,
+      "coverage": 0.0009950248756218905,
+      "selective_accuracy": 0.0,
+      "selective_risk": 1.0,
+      "answer_f1": 0.0
+    },
+    {
+      "threshold": 0.75,
+      "coverage": 0.0,
+      "selective_accuracy": null,
+      "selective_risk": null,
+      "answer_f1": null
+    },
+    {
+      "threshold": 0.9,
+      "coverage": 0.0,
+      "selective_accuracy": null,
+      "selective_risk": null,
+      "answer_f1": null
+    }
+  ],
+  "risk_coverage": [
+    {
+      "coverage": 0.050746268656716415,
+      "selective_accuracy": 0.21568627450980393,
+      "selective_risk": 0.7843137254901961,
+      "mean_confidence": 0.3404562323631171
+    },
+    {
+      "coverage": 0.10049751243781095,
+      "selective_accuracy": 0.18811881188118812,
+      "selective_risk": 0.8118811881188119,
+      "mean_confidence": 0.3002321567763895
+    },
+    {
+      "coverage": 0.15024875621890546,
+      "selective_accuracy": 0.2185430463576159,
+      "selective_risk": 0.7814569536423841,
+      "mean_confidence": 0.2787879326986338
+    },
+    {
+      "coverage": 0.2,
+      "selective_accuracy": 0.21890547263681592,
+      "selective_risk": 0.7810945273631841,
+      "mean_confidence": 0.26350383016586343
+    },
+    {
+      "coverage": 0.2507462686567164,
+      "selective_accuracy": 0.19444444444444445,
+      "selective_risk": 0.8055555555555556,
+      "mean_confidence": 0.25091452720655805
+    },
+    {
+      "coverage": 0.3004975124378109,
+      "selective_accuracy": 0.19536423841059603,
+      "selective_risk": 0.804635761589404,
+      "mean_confidence": 0.23999366904009564
+    },
+    {
+      "coverage": 0.3502487562189055,
+      "selective_accuracy": 0.19318181818181818,
+      "selective_risk": 0.8068181818181819,
+      "mean_confidence": 0.23006791983127817
+    },
+    {
+      "coverage": 0.4,
+      "selective_accuracy": 0.1865671641791045,
+      "selective_risk": 0.8134328358208955,
+      "mean_confidence": 0.22096181241143362
+    },
+    {
+      "coverage": 0.4507462686567164,
+      "selective_accuracy": 0.18322295805739514,
+      "selective_risk": 0.8167770419426048,
+      "mean_confidence": 0.21235321273382612
+    },
+    {
+      "coverage": 0.5004975124378109,
+      "selective_accuracy": 0.17892644135188868,
+      "selective_risk": 0.8210735586481113,
+      "mean_confidence": 0.20443461595626622
+    },
+    {
+      "coverage": 0.5502487562189055,
+      "selective_accuracy": 0.17540687160940324,
+      "selective_risk": 0.8245931283905967,
+      "mean_confidence": 0.19707732091137312
+    },
+    {
+      "coverage": 0.6,
+      "selective_accuracy": 0.17081260364842454,
+      "selective_risk": 0.8291873963515755,
+      "mean_confidence": 0.19024707718834952
+    },
+    {
+      "coverage": 0.6507462686567164,
+      "selective_accuracy": 0.1712538226299694,
+      "selective_risk": 0.8287461773700306,
+      "mean_confidence": 0.18376379203110343
+    },
+    {
+      "coverage": 0.700497512437811,
+      "selective_accuracy": 0.17045454545454544,
+      "selective_risk": 0.8295454545454546,
+      "mean_confidence": 0.17780040730633984
+    },
+    {
+      "coverage": 0.7502487562189055,
+      "selective_accuracy": 0.16578249336870027,
+      "selective_risk": 0.8342175066312998,
+      "mean_confidence": 0.1721662982045463
+    },
+    {
+      "coverage": 0.8,
+      "selective_accuracy": 0.16169154228855723,
+      "selective_risk": 0.8383084577114428,
+      "mean_confidence": 0.1667640005625542
+    },
+    {
+      "coverage": 0.8507462686567164,
+      "selective_accuracy": 0.1567251461988304,
+      "selective_risk": 0.8432748538011696,
+      "mean_confidence": 0.16150826495387238
+    },
+    {
+      "coverage": 0.900497512437811,
+      "selective_accuracy": 0.15359116022099448,
+      "selective_risk": 0.8464088397790055,
+      "mean_confidence": 0.15652381028043147
+    },
+    {
+      "coverage": 0.9502487562189055,
+      "selective_accuracy": 0.14973821989528796,
+      "selective_risk": 0.8502617801047121,
+      "mean_confidence": 0.1517105391920277
+    },
+    {
+      "coverage": 1.0,
+      "selective_accuracy": 0.1482587064676617,
+      "selective_risk": 0.8517412935323383,
+      "mean_confidence": 0.14692645252287878
+    }
+  ],
+  "risk_coverage_area_trapezoid": 0.7786497749828284,
+  "limitations": [
+    "Development records reuse prior observed QASPER data and do not create a new held-out test.",
+    "Answer F1 is a lexical reference-overlap proxy; no human factuality labels were available.",
+    "Confidence may be a model score rather than calibrated probability."
+  ]
+}

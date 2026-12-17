@@ -1,0 +1,268 @@
+{
+  "manifest_version": 1,
+  "project": "Scientia AI 5.0 research continuation",
+  "branch": "upgrade/scientia-5-gpu-scientific-research",
+  "base_commit": "9946061d369a85fa9a13de3bf7f06de0f0dfb20f",
+  "generated_by": "scripts/build_scientia5_manifest.py",
+  "artifacts": [
+    {
+      "path": "research/AUTONOMOUS_PROGRESS.md",
+      "bytes": 9701,
+      "sha256": "da2a941b04ac54b99545297a6c5cfb43e55f46018f8b727d1a760c6dd21ed977"
+    },
+    {
+      "path": "research/DATASET_INTEGRITY_AUDIT_V1.md",
+      "bytes": 5260,
+      "sha256": "127c062b5ed3d37a8a29eea55d37617c34597c4e0bebf0340823408b8c57e4e1"
+    },
+    {
+      "path": "research/EXPERIMENT_REGISTRY.json",
+      "bytes": 14186,
+      "sha256": "c331c42a078939ff7570015f72e35da9b2c0cd4b20f8194992d03bec73a381dc"
+    },
+    {
+      "path": "research/FINAL_TASK_LEDGER.json",
+      "bytes": 18049,
+      "sha256": "093f2c4f3977e2f27db107de0f9d429dcfa7de6288a82d8051ba6cb33195f633"
+    },
+    {
+      "path": "research/FINAL_SCIENTIFIC_ACCEPTANCE.md",
+      "bytes": 8897,
+      "sha256": "227f6d9aaf735116d2f51924113252ff7a40afe896fdedfb5c76e550d3db2386"
+    },
+    {
+      "path": "research/GPU_ENVIRONMENT_AUDIT_2026-12-15.md",
+      "bytes": 7844,
+      "sha256": "bf1f74cf1ebe9d96c806f88a4ed5e3d5e74652b72918b0881cc36196a89b920c"
+    },
+    {
+      "path": "research/SCIENTIA_RETRIEVAL_PRIOR_ART_V1.md",
+      "bytes": 8622,
+      "sha256": "1ade941b879235278d16743aa02222ee257d6180e408feb0b921478a17055fb1"
+    },
+    {
+      "path": "research/model_cards/SCIENTIA_NFCORPUS_TRANSFORMER_CUPY_V1.md",
+      "bytes": 4632,
+      "sha256": "c3079b2842bb4b3aa9a9cfef8674d6a676f81c49ae7b6cebfb6455c0180edb31"
+    },
+    {
+      "path": "research/model_cards/SCIENTIA_NFCORPUS_FROZEN_BASELINES_V1.md",
+      "bytes": 4454,
+      "sha256": "02334ddea4ccfff8dd889c3e0d6ab32d0e5c39d63680911d92bcc2c4dbb5f675"
+    },
+    {
+      "path": "research/reports/nfcorpus-transformer-cupy-v1.json",
+      "bytes": 6012,
+      "sha256": "609a076a59979a6fd9c8aee62962f6b3abcebaa1f181c44157887184dec56370"
+    },
+    {
+      "path": "research/reports/nfcorpus-transformer-diagnostics-v1.json",
+      "bytes": 9706,
+      "sha256": "8e35e47b3dedf4f72a4250269eb919d2c71f0ce00b49a1d9abbb8373a956b204"
+    },
+    {
+      "path": "research/reports/nfcorpus-transformer-gradient-check-v1.json",
+      "bytes": 2584,
+      "sha256": "e4085c9699ce6e5da92dc8c2cc47ee4deda77d60789f79936e45d4fd26b2ec61"
+    },
+    {
+      "path": "research/SCIENTIA_5_INITIAL_AUDIT.md",
+      "bytes": 3071,
+      "sha256": "cd4fd7036cc878dfb20432f65f5087851937d39b8d1be4de8638fb31144e6371"
+    },
+    {
+      "path": "research/SCIENTIA_5_ACCEPTANCE_MATRIX.md",
+      "bytes": 6395,
+      "sha256": "5e7521d997bb1cddba40f0d449154c7d259b64f46560c7ed6bde66522f6851bf"
+    },
+    {
+      "path": "research/model_cards/SCIENTIA_EAR_ARGUANA_DEV_V1.md",
+      "bytes": 3436,
+      "sha256": "03c57f3d9b3825c2e63acf5136fee5b3ff8fce611a41add2be39a11af1458edc"
+    },
+    {
+      "path": "research/reports/arguana-development-oracle-v1.json",
+      "bytes": 11551,
+      "sha256": "cb8a99bd43e0f04dc00f47794acac35cd07d4584760fe048feb2dd4dabeaac1a"
+    },
+    {
+      "path": "research/reports/scientia-ear-arguana-development-eval-v1.json",
+      "bytes": 9589,
+      "sha256": "d57ab9b635dbd7e5e8d458c7fa9e1a8ee3b71c8813e8d15d3da8db878d52d4cf"
+    },
+    {
+      "path": "research/reports/scientia-ear-arguana-negfloor50-eval-v1.json",
+      "bytes": 9614,
+      "sha256": "218de1f7fa5fda7a4d43cad92075b38002bcdc4fc517e22abf70a7e711269eeb"
+    },
+    {
+      "path": "research/reports/scientia-ear-gradient-check-v1.json",
+      "bytes": 909,
+      "sha256": "c953472ed778a15d39d577a5b244341121f1f7e7064cece81174341d9aa36280"
+    },
+    {
+      "path": "scripts/analyze_arguana_oracle.py",
+      "bytes": 9252,
+      "sha256": "1b468341fd634f9f80b16ea9791c0359f4f2212c4a865bee727a6d835d43255c"
+    },
+    {
+      "path": "scripts/train_scientia_ear_cupy.py",
+      "bytes": 26764,
+      "sha256": "88467ff3a041a2af606ab87fa6080089e8cdb91ef3ef610035aa788a7f2fbb4f"
+    },
+    {
+      "path": "scripts/evaluate_scientia_ear_development.py",
+      "bytes": 8415,
+      "sha256": "afcf18ce13f3c77c0408052e6b0777cd33cff993e172bb465939b193d5e9291f"
+    },
+    {
+      "path": "scripts/validate_scientia_ear_gradients.py",
+      "bytes": 2816,
+      "sha256": "2c0d8fbdf68402d13f0d449e363f7803bb04b8db4e8fa3c92eef63f97c386372"
+    },
+    {
+      "path": "scripts/build_scientia5_manifest.py",
+      "bytes": 3909,
+      "sha256": "74233f60ba344ac9217232cac31b748bc435e106149fae4010bc9eb49c488f27"
+    },
+    {
+      "path": "scripts/train_nfcorpus_transformer_cupy.py",
+      "bytes": 25360,
+      "sha256": "a7e26db4f8fc6f31bdfa0ec606885b93c4ef5bac7d7d81ac874c20b1a5a5bdb3"
+    },
+    {
+      "path": "scripts/diagnose_nfcorpus_transformer.py",
+      "bytes": 19991,
+      "sha256": "3859fad5ef0a0ee9ae7a31907511ddafbd818425f5635c60574f10b9095d2825"
+    },
+    {
+      "path": "scripts/validate_nfcorpus_transformer_gradients.py",
+      "bytes": 4065,
+      "sha256": "98b21dc926cc955a68c8ef1a5b1f66a0886ff849c979aa739afd287436f87218"
+    },
+    {
+      "path": "research/manuscript/SCIENTIA_AI.md",
+      "bytes": 48301,
+      "sha256": "532f7d320e4213fb4f7996a50a21fa6abb5faef77d7646c7021d997323b3d36e"
+    },
+    {
+      "path": "research/manuscript/SCIENTIA_AI.pdf",
+      "bytes": 116269,
+      "sha256": "208c3eca70311efe2bf67672029ec677e8ba9137f70d5203c878e6e2557ded20"
+    },
+    {
+      "path": "research/manuscript/figures/scientia-ear-development.svg",
+      "bytes": 2498,
+      "sha256": "b54bdeebf7dbb0f994d625294347d3a5647de5fdcfbc0e35a374c0f340cbc37d"
+    },
+    {
+      "path": "docs/SCIENTIA_5_TECHNICAL_PRESENTATION.md",
+      "bytes": 7247,
+      "sha256": "38dcde06e85a6f15e57d849a239e5e97dec2b540e5b5c7426e736c5bf7294c79"
+    },
+    {
+      "path": "docs/SCIENTIA_5_INTERVIEW_PREPARATION.md",
+      "bytes": 9255,
+      "sha256": "b985b566d0ed55663c7fda6b49cf8a55693d383b6e69bfb2f3ccc77083955131"
+    },
+    {
+      "path": "docs/SCIENTIA_AI_FINAL_INTERVIEW_PREPARATION.md",
+      "bytes": 47617,
+      "sha256": "a14d101b44b8e231befef3d026da46b9c9c5445f330c1de63afaa02ba046088c"
+    },
+    {
+      "path": "scripts/build_final_interview_guide.py",
+      "bytes": 13149,
+      "sha256": "56ad1d29eb27a1d554c8154a7f7e0ef94ba4afbeee57e6201e80a5ed08955318"
+    }
+  ],
+  "local_only_checkpoints_and_run_reports": [
+    {
+      "path": "research/checkpoints/scientia-ear-arguana-v1/scientia-ear-arguana-development-v1.json",
+      "bytes": 99444,
+      "sha256": "805791472ba2934a7a673f3752f2da9d3eb6163d7eaf1d167b23e76458ae8ed5"
+    },
+    {
+      "path": "research/checkpoints/scientia-ear-arguana-v1/scientia-ear-arguana-direct_learned_fusion-seed13.npz",
+      "bytes": 5478,
+      "sha256": "e0809b8f553a008d3f0ba7e3e590df1bc6e2e8861448afa6e0474c9242544f96"
+    },
+    {
+      "path": "research/checkpoints/scientia-ear-arguana-v1/scientia-ear-arguana-direct_learned_fusion-seed29.npz",
+      "bytes": 5480,
+      "sha256": "454dfdf721611df212ad25297894c2066e5980bde947894e7333e5091948c47f"
+    },
+    {
+      "path": "research/checkpoints/scientia-ear-arguana-v1/scientia-ear-arguana-direct_learned_fusion-seed41.npz",
+      "bytes": 5475,
+      "sha256": "aecf5432b75ee55ed3f2048b7587218227f259c7f1b69cc84f19ccbf1ecab9c2"
+    },
+    {
+      "path": "research/checkpoints/scientia-ear-arguana-v1/scientia-ear-arguana-residual-seed13.npz",
+      "bytes": 5484,
+      "sha256": "ba69182fb87d9324b44b8217444c7378fe9d6ae6b7a8d4b775fdfe160b8d4be4"
+    },
+    {
+      "path": "research/checkpoints/scientia-ear-arguana-v1/scientia-ear-arguana-residual-seed29.npz",
+      "bytes": 5480,
+      "sha256": "77cacf8c92fa91b841ce054153792ee7bfddc0d93542e3014444a6925b0b463d"
+    },
+    {
+      "path": "research/checkpoints/scientia-ear-arguana-v1/scientia-ear-arguana-residual-seed41.npz",
+      "bytes": 5472,
+      "sha256": "6f0a86dd2768932d4d7d7b849998d2727c148fd2d1d4df1dd91fbfb18919bf6b"
+    },
+    {
+      "path": "research/checkpoints/scientia-ear-arguana-negfloor50-v1/scientia-ear-arguana-development-v1.json",
+      "bytes": 108860,
+      "sha256": "49f3f0f661b6f371ed5f16399162497f58f5eec881224e840de9b7f5911158cc"
+    },
+    {
+      "path": "research/checkpoints/scientia-ear-arguana-negfloor50-v1/scientia-ear-arguana-direct_learned_fusion-seed13.npz",
+      "bytes": 5478,
+      "sha256": "6323ea0025d9f2297704a56343193007be4c0fea023de9c63f297d37a85d45c4"
+    },
+    {
+      "path": "research/checkpoints/scientia-ear-arguana-negfloor50-v1/scientia-ear-arguana-direct_learned_fusion-seed29.npz",
+      "bytes": 5478,
+      "sha256": "cf03490d2eb1911b46ea6ab5402eaf8f8e27f9a85f4c7df6d6801b0408dafb82"
+    },
+    {
+      "path": "research/checkpoints/scientia-ear-arguana-negfloor50-v1/scientia-ear-arguana-direct_learned_fusion-seed41.npz",
+      "bytes": 5475,
+      "sha256": "5b911710e558bf44c816c6d2e6c17d5cec7134573e01cb6e5c24b62bdbcdb28c"
+    },
+    {
+      "path": "research/checkpoints/scientia-ear-arguana-negfloor50-v1/scientia-ear-arguana-residual-seed13.npz",
+      "bytes": 5473,
+      "sha256": "ffe0d317cb8e2021a73c4e303c0df8e1d3bb6f840a0e0925289d1a2fd48aea30"
+    },
+    {
+      "path": "research/checkpoints/scientia-ear-arguana-negfloor50-v1/scientia-ear-arguana-residual-seed29.npz",
+      "bytes": 5470,
+      "sha256": "2f7eef0e5f0271a962e6cc1642abe7e00ecc7bcf67f25457773dbe6445af88eb"
+    },
+    {
+      "path": "research/checkpoints/scientia-ear-arguana-negfloor50-v1/scientia-ear-arguana-residual-seed41.npz",
+      "bytes": 5479,
+      "sha256": "2b48e68202ce7a82d6a85c946843c673bbe0e9c9597ba785713a02967573f9c4"
+    },
+    {
+      "path": "research/checkpoints/nfcorpus-transformer-cupy-v1/model_best.npz",
+      "bytes": 15775368,
+      "sha256": "b6bbefc26f2df0a248ce47ffb5245aef7eef978fafb7da1722aacb22ca2d57b1"
+    },
+    {
+      "path": "research/checkpoints/nfcorpus-transformer-cupy-v1/model_config.json",
+      "bytes": 347,
+      "sha256": "94e0bbc59ba1258a08553ef0ebc4e799b870f9729ea6b51e182834b01cce52e8"
+    }
+  ],
+  "private_inputs": [
+    "ignored .codex-test ArguAna corpus, queries, qrels, and ranking archive; not copied into public artifact inventory"
+  ],
+  "limitations": [
+    "SHA-256 values establish artifact identity, not scientific validity.",
+    "The manifest does not include itself or machine-local private inputs."
+  ]
+}

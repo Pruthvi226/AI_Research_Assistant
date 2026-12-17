@@ -1,0 +1,103 @@
+{
+  "scope": "authenticated loopback Flask, authored documents",
+  "records": 80,
+  "profiles": {
+    "gpu": {
+      "cold_http_ms": 11722.121035999407,
+      "warm_http_ms": [
+        180.8466969996516,
+        173.8521329998548,
+        154.83643500010658,
+        149.32745700025407,
+        143.66434600015054
+      ],
+      "concurrent_http_ms": [
+        227.11450699989655,
+        80.58256100048311,
+        99.80880700004491,
+        76.73507399977098
+      ],
+      "concurrent_modes": [
+        "experimental_dense",
+        "legacy_bm25",
+        "legacy_bm25",
+        "legacy_bm25"
+      ],
+      "first_http_mode": "experimental_dense",
+      "model": {
+        "id": "minilm-gpu",
+        "manifest_sha256": "38235a5c7fe44e861aad537a00cfa4d1140a6696784cd0d4322df6a03e763f6c",
+        "profile": "gpu",
+        "version": "step2"
+      }
+    },
+    "cpu": {
+      "cold_http_ms": 2564.0682430002926,
+      "warm_http_ms": [
+        1816.1523150001813,
+        1768.955279999318,
+        1721.0507270001472,
+        1798.2760620006957,
+        1681.4128790001632
+      ],
+      "concurrent_http_ms": [
+        61.924536999867996,
+        1809.8825760007458,
+        98.94513900053425,
+        74.4064239997897
+      ],
+      "concurrent_modes": [
+        "legacy_bm25",
+        "experimental_dense",
+        "legacy_bm25",
+        "legacy_bm25"
+      ],
+      "first_http_mode": "experimental_dense",
+      "model": {
+        "id": "minilm-cpu",
+        "manifest_sha256": "38235a5c7fe44e861aad537a00cfa4d1140a6696784cd0d4322df6a03e763f6c",
+        "profile": "cpu",
+        "version": "step2"
+      }
+    },
+    "rollback_gpu": {
+      "cold_http_ms": 1106.1681979999776,
+      "warm_http_ms": [
+        186.36527199942066,
+        165.73528299977625,
+        151.6798809998363,
+        172.40540100010548,
+        144.7227369999382
+      ],
+      "concurrent_http_ms": [
+        239.8505830005888,
+        118.13078900013352,
+        74.24322699989716,
+        116.1132439992798
+      ],
+      "concurrent_modes": [
+        "experimental_dense",
+        "legacy_bm25",
+        "legacy_bm25",
+        "legacy_bm25"
+      ],
+      "first_http_mode": "experimental_dense",
+      "model": {
+        "id": "minilm-gpu",
+        "manifest_sha256": "38235a5c7fe44e861aad537a00cfa4d1140a6696784cd0d4322df6a03e763f6c",
+        "profile": "gpu",
+        "version": "step2"
+      }
+    }
+  },
+  "load": {},
+  "startup_warmup": false,
+  "first_startup_request": null,
+  "readiness_observed_ms": null,
+  "ready_model": null,
+  "anonymous_denied": true,
+  "other_owner_denied": true,
+  "disabled_denied": true,
+  "invalid_input_denied": true,
+  "fallback": "model_unavailable"
+}

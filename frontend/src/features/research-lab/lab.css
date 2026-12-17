@@ -1,0 +1,22 @@
+.lab-page { max-width: 1180px; padding: 36px; margin: 0 auto; }
+.lab-page h1 { font-size: 32px; margin: 12px 0; }
+.lab-page h2 { font-size: 20px; margin: 0 0 16px; }
+.lab-page h3 { font-size: 16px; }
+.lab-page p { line-height: 1.65; overflow-wrap: anywhere; }
+.lab-columns { display: grid; grid-template-columns: minmax(240px, 1fr) minmax(0, 2fr); gap: 20px; }
+.lab-panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 24px; margin: 20px 0; min-width: 0; }
+.lab-page label { display: block; font-size: 13px; font-weight: 600; margin: 18px 0 8px; }
+.lab-page input:not([type="checkbox"]), .lab-page select { width: 100%; min-width: 0; padding: 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--text); font: inherit; }
+.lab-page button { padding: 10px 16px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--text); margin: 12px 8px 0 0; cursor: pointer; }
+.lab-page button:disabled { opacity: .55; cursor: default; }
+.lab-page .primary-button { background: #2f674c; color: white; }
+.lab-page .lab-checkbox { display: flex; align-items: flex-start; gap: 10px; line-height: 1.6; }
+.lab-checkbox input { margin-top: 4px; }
+.lab-note { padding: 14px; border-left: 3px solid var(--accent); }
+.lab-table { overflow-x: auto; }
+.lab-page table { width: 100%; border-collapse: collapse; }
+.lab-page th, .lab-page td { text-align: left; border-bottom: 1px solid var(--line); padding: 10px; }
+.lab-page caption { text-align: left; margin: 12px 0; }
+.lab-hit, .lab-run { padding: 20px 0; border-top: 1px solid var(--line); }
+.lab-hit small { line-height: 1.7; }
+@media (max-width: 800px) { .lab-columns { grid-template-columns: minmax(0, 1fr); gap: 0; } .lab-page { padding: 22px 16px; } .lab-panel { padding: 18px; } }

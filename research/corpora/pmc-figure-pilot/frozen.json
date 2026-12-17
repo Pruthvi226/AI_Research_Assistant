@@ -1,0 +1,115 @@
+{
+  "figure_counts": {
+    "test": 4,
+    "train": 4,
+    "validation": 1
+  },
+  "figures": [
+    {
+      "article_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "asset_sha256": "dd3fcb125d5dd15d61834c2cee6a521b6a814f525846e8caba55452e90fe20ed",
+      "attribution": "Hasan Balci and Augustin Luna, User-Guided Force-Directed Graph Layout",
+      "caption_sha256": "b7e608d6dc464d667ec92518caf130aa7ae2d382d91b4907c6bc6f51478d2105",
+      "figure_id": "F1",
+      "figure_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "paper_id": "PMC12306815",
+      "rights_evidence": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12306815/#F1",
+      "split": "test"
+    },
+    {
+      "article_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "asset_sha256": "a8d1635a042342c089f8d1ee209b2407bb8f4e3dce20e246b5f7a82808f8be23",
+      "attribution": "Hasan Balci and Augustin Luna, User-Guided Force-Directed Graph Layout",
+      "caption_sha256": "caa255511ae1615dc0d1b87e7531b150f3388ccb5d1c3aa21cd0f4a2412311aa",
+      "figure_id": "F2",
+      "figure_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "paper_id": "PMC12306815",
+      "rights_evidence": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12306815/#F2",
+      "split": "test"
+    },
+    {
+      "article_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "asset_sha256": "322d9564a68f07f02916b0a1adfbadd88d0257e6ac740bef6a5efd79a3f9bee9",
+      "attribution": "Hasan Balci and Augustin Luna, User-Guided Force-Directed Graph Layout",
+      "caption_sha256": "8b533ddc547f046772a9b6e0d987473073869e93e367eddc90949f3feef51b91",
+      "figure_id": "F3",
+      "figure_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "paper_id": "PMC12306815",
+      "rights_evidence": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12306815/#F3",
+      "split": "test"
+    },
+    {
+      "article_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "asset_sha256": "b83568a9b16f1cd3e5b9b8414a955d41af2876091a909dd079fff162472ef959",
+      "attribution": "Hasan Balci and Augustin Luna, User-Guided Force-Directed Graph Layout",
+      "caption_sha256": "07735dfe77f9f02111df9dcc775dc69fb3a85a89457bac5076929e406f9bb328",
+      "figure_id": "F5",
+      "figure_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "paper_id": "PMC12306815",
+      "rights_evidence": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12306815/#F5",
+      "split": "test"
+    },
+    {
+      "article_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "asset_sha256": "f42cfe1a56a975e6e2f8f606608cbae6f265865ca25afbe5e2ec855df62db0da",
+      "attribution": "Nicolas P. Rougier, Michael Droettboom and Philip E. Bourne, Ten Simple Rules for Better Figures",
+      "caption_sha256": "bb7001cdf0005c31dbb4f97373f1badfa790450a85c187bcb849db88f9fa3378",
+      "figure_id": "pcbi-1003833-g003",
+      "figure_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "paper_id": "PMC4161295",
+      "rights_evidence": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4161295/#pcbi-1003833-g003",
+      "split": "train"
+    },
+    {
+      "article_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "asset_sha256": "21f3e61443f2a4c53c08776582dc2f454e91e07a215168f537a02b6aedfb2c13",
+      "attribution": "Nicolas P. Rougier, Michael Droettboom and Philip E. Bourne, Ten Simple Rules for Better Figures",
+      "caption_sha256": "76348ec50f1b9633e5affab65f14e47a7305fa3d3c46bfb6eebb201b08c3b7ec",
+      "figure_id": "pcbi-1003833-g004",
+      "figure_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "paper_id": "PMC4161295",
+      "rights_evidence": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4161295/#pcbi-1003833-g004",
+      "split": "train"
+    },
+    {
+      "article_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "asset_sha256": "28943ce7af0b013bc0ea129bf852e060e87ae04774c7383d246ecc640d09c69b",
+      "attribution": "Nicolas P. Rougier, Michael Droettboom and Philip E. Bourne, Ten Simple Rules for Better Figures",
+      "caption_sha256": "4fc896a170a924f1899e334a5345b109b136db0f2a879c8b2afb7435dc7847dd",
+      "figure_id": "pcbi-1003833-g006",
+      "figure_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "paper_id": "PMC4161295",
+      "rights_evidence": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4161295/#pcbi-1003833-g006",
+      "split": "train"
+    },
+    {
+      "article_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "asset_sha256": "3bffaf70ddf0677dbe96021ac94721d0fcb438568b578aa3e86feacdaf8db2b0",
+      "attribution": "Nicolas P. Rougier, Michael Droettboom and Philip E. Bourne, Ten Simple Rules for Better Figures",
+      "caption_sha256": "1e3daea95b4232cd11ea422329ee9927ff1360d875caa8fb6f474a0e1646f5c5",
+      "figure_id": "pcbi-1003833-g007",
+      "figure_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "paper_id": "PMC4161295",
+      "rights_evidence": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4161295/#pcbi-1003833-g007",
+      "split": "train"
+    },
+    {
+      "article_license": "https://creativecommons.org/licenses/by/4.0/",
+      "asset_sha256": "691c94bccc67b89c1c683d0cbd21a23120870bb48fcea637c50602fd9d9828a4",
+      "attribution": "Vincent Miele, Catherine Matias, Stéphane Robin and Stéphane Dray, Nine quick tips for analyzing network data",
+      "caption_sha256": "1130081a5bdd2ac7becd3be9da1d6de72f939b16df6a610c29fd6f1026809f7d",
+      "figure_id": "pcbi.1007434.g002",
+      "figure_license": "https://creativecommons.org/licenses/by/4.0/",
+      "paper_id": "PMC6922315",
+      "rights_evidence": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6922315/#pcbi.1007434.g002",
+      "split": "validation"
+    }
+  ],
+  "paper_counts": {
+    "test": 1,
+    "train": 1,
+    "validation": 1
+  },
+  "schema_version": 1,
+  "source_index_sha256": "a45bec4e662b8985b6407a170a57611b2646cadc654e968f0c8f786e7449a494"
+}

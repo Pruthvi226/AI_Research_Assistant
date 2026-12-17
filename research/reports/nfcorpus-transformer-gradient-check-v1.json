@@ -1,0 +1,100 @@
+{
+  "experiment": "nfcorpus-transformer-cupy-gradient-check-v1",
+  "seed": 20261215,
+  "finite_difference_epsilon": 0.01,
+  "gradient_magnitude_floor": 0.005,
+  "relative_error_limit": 0.02,
+  "checks": [
+    {
+      "parameter": "layer0.qkv.W",
+      "index": [
+        63,
+        360
+      ],
+      "analytic": -0.0827607735991478,
+      "finite_difference": -0.08276700973510742,
+      "relative_error": 3.7674255245914986e-05
+    },
+    {
+      "parameter": "layer1.qkv.W",
+      "index": [
+        64,
+        281
+      ],
+      "analytic": -0.04743276536464691,
+      "finite_difference": -0.04743635654449463,
+      "relative_error": 3.785404329088916e-05
+    },
+    {
+      "parameter": "layer0.attn_out.W",
+      "index": [
+        64,
+        26
+      ],
+      "analytic": 0.14497143030166626,
+      "finite_difference": 0.14497041702270508,
+      "relative_error": 3.4947661765017265e-06
+    },
+    {
+      "parameter": "layer1.attn_out.W",
+      "index": [
+        63,
+        83
+      ],
+      "analytic": 0.040800899267196655,
+      "finite_difference": 0.040787458419799805,
+      "relative_error": 0.00016473977143178586
+    },
+    {
+      "parameter": "layer0.ff1.W",
+      "index": [
+        64,
+        120
+      ],
+      "analytic": 0.016465861350297928,
+      "finite_difference": 0.01646280288696289,
+      "relative_error": 9.288148808588449e-05
+    },
+    {
+      "parameter": "layer1.ff2.W",
+      "index": [
+        189,
+        32
+      ],
+      "analytic": -0.026876147836446762,
+      "finite_difference": -0.026866793632507324,
+      "relative_error": 0.0001740545583058856
+    },
+    {
+      "parameter": "layer0.ln2.gamma",
+      "index": [
+        63
+      ],
+      "analytic": -0.008447302505373955,
+      "finite_difference": -0.008437037467956543,
+      "relative_error": 0.0006079620188663489
+    },
+    {
+      "parameter": "layer1.ln1.gamma",
+      "index": [
+        60
+      ],
+      "analytic": -0.014225462451577187,
+      "finite_difference": -0.0141829252243042,
+      "relative_error": 0.001497347465062275
+    },
+    {
+      "parameter": "token_embedding",
+      "index": [
+        14,
+        4
+      ],
+      "analytic": -0.28761836886405945,
+      "finite_difference": -0.28772950172424316,
+      "relative_error": 0.00019315768053522237
+    }
+  ],
+  "max_relative_error": 0.001497347465062275,
+  "status": "PASS",
+  "note": "Low-magnitude entries are excluded because float32 symmetric finite differences are resolution-limited."
+}

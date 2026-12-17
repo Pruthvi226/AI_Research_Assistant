@@ -1,0 +1,3 @@
+{"record_id":"lexical","title":"Lexical evidence retrieval","text":"A lexical index retrieves scientific evidence with BM25 term frequencies.","license":"synthetic","source_type":"synthetic","split":"dev"}
+{"record_id":"vision","title":"Microscopy image analysis","text":"A convolutional neural network analyzes microscopy images of cells.","license":"synthetic","source_type":"synthetic","split":"dev"}
+{"record_id":"ethics","title":"Dataset consent","text":"Research datasets require consent, licensing and privacy review.","license":"synthetic","source_type":"synthetic","split":"dev"}

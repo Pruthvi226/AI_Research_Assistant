@@ -1,3 +1,4 @@
+from fastapi.testclient import TestClient
 import gc
 import tempfile
 import time
@@ -25,7 +26,7 @@ class AppSecurityTest(unittest.TestCase):
         app_module.orchestrator_agent.db = self.db
         with app_module.auth_rate_limiter._lock:
             app_module.auth_rate_limiter._hits.clear()
-        self.client = app_module.app.test_client()
+        self.client = TestClient(app_module.app)
         self.owner = self.create_account("owner@example.test")
         self.owner_client = self.authorized_client(self.owner["token"])
 
@@ -44,13 +45,13 @@ class AppSecurityTest(unittest.TestCase):
             "/api/auth/register",
             json={"email": email, "password": "research-password-42"},
         )
-        self.assertEqual(201, response.status_code, response.get_json())
-        return response.get_json()
+        self.assertEqual(201, response.status_code, response.json())
+        return response.json()
 
     @staticmethod
     def authorized_client(token):
-        client = app_module.app.test_client()
-        client.environ_base["HTTP_AUTHORIZATION"] = f"Bearer {token}"
+        client = TestClient(app_module.app)
+        client.headers["Authorization"] = f"Bearer {token}"
         return client
 
     def test_security_headers_are_attached_to_public_health_responses(self):
@@ -63,7 +64,7 @@ class AppSecurityTest(unittest.TestCase):
         for path in ("/api/documents", "/api/history", "/api/generated-outputs", "/api/jobs", "/api/settings"):
             anonymous = self.client.get(path)
             self.assertEqual(401, anonymous.status_code, path)
-            self.assertEqual("authentication_required", anonymous.get_json()["code"])
+            self.assertEqual("authentication_required", anonymous.json()["code"])
 
         admin_only = self.client.get("/api/documents", headers={"X-Admin-Key": "legacy-shared-key"})
         self.assertEqual(401, admin_only.status_code)
@@ -72,7 +73,7 @@ class AppSecurityTest(unittest.TestCase):
             "/api/settings", json={"gemini_api_key": "must-not-be-saved"}
         )
         self.assertEqual(403, denied_setting_change.status_code)
-        self.assertNotIn("must-not-be-saved", denied_setting_change.get_data(as_text=True))
+        self.assertNotIn("must-not-be-saved", denied_setting_change.text)
 
     def test_user_ownership_is_enforced_for_documents_chats_outputs_and_jobs(self):
         other = self.create_account("other@example.test")
@@ -107,20 +108,29 @@ class AppSecurityTest(unittest.TestCase):
                 break
             time.sleep(0.01)
 
+        event_path = f"/api/jobs/{job_id}/events"
+        self.assertEqual(401, self.client.get(event_path).status_code)
+        self.assertEqual(404, other_client.get(event_path).status_code)
+        events = self.owner_client.get(event_path)
+        self.assertEqual(200, events.status_code)
+        self.assertTrue(events.headers["content-type"].startswith("text/event-stream"))
+        self.assertIn("event: status", events.text)
+        self.assertIn(job_id, events.text)
+
         self.assertEqual(200, self.owner_client.get("/api/documents").status_code)
         self.assertEqual(
             doc_id,
-            self.owner_client.get(f"/api/documents/{doc_id}").get_json()["session_id"],
+            self.owner_client.get(f"/api/documents/{doc_id}").json()["session_id"],
         )
         self.assertEqual(1, len(self.owner_client.get(
-            "/api/history", query_string={"session_id": doc_id}
-        ).get_json()["history"]))
+            "/api/history", params={"session_id": doc_id}
+        ).json()["history"]))
         self.assertEqual(200, self.owner_client.get(
             f"/api/generated-outputs/{output_id}/download"
         ).status_code)
         self.assertEqual(200, self.owner_client.get(f"/api/jobs/{job_id}").status_code)
 
-        self.assertEqual([], other_client.get("/api/documents").get_json()["documents"])
+        self.assertEqual([], other_client.get("/api/documents").json()["documents"])
         self.assertEqual(404, other_client.get(f"/api/documents/{doc_id}").status_code)
         self.assertEqual(404, other_client.get(f"/api/documents/{doc_id}/file").status_code)
         self.assertEqual(404, other_client.get(
@@ -131,11 +141,11 @@ class AppSecurityTest(unittest.TestCase):
             "/api/chat", json={"question": "private?", "session_id": doc_id}
         ).status_code)
         self.assertEqual([], other_client.get(
-            "/api/history", query_string={"session_id": doc_id}
-        ).get_json()["history"])
+            "/api/history", params={"session_id": doc_id}
+        ).json()["history"])
         self.assertEqual([], other_client.get(
             "/api/generated-outputs"
-        ).get_json()["generated_outputs"])
+        ).json()["generated_outputs"])
         self.assertEqual(404, other_client.get(
             f"/api/generated-outputs/{output_id}"
         ).status_code)
@@ -144,7 +154,7 @@ class AppSecurityTest(unittest.TestCase):
         ).status_code)
         self.assertNotIn(job_id, [job["id"] for job in other_client.get(
             "/api/jobs"
-        ).get_json()["jobs"]])
+        ).json()["jobs"]])
         self.assertEqual(404, other_client.get(f"/api/jobs/{job_id}").status_code)
 
     def test_registration_validation_login_and_logout(self):
@@ -163,8 +173,8 @@ class AppSecurityTest(unittest.TestCase):
             json={"email": "OWNER@example.test", "password": "research-password-42"},
         )
         self.assertEqual(200, login.status_code)
-        self.assertNotIn("password_hash", login.get_json())
-        session = self.authorized_client(login.get_json()["token"])
+        self.assertNotIn("password_hash", login.json())
+        session = self.authorized_client(login.json()["token"])
         self.assertEqual(200, session.get("/api/auth/me").status_code)
         self.assertEqual(200, session.post("/api/auth/logout").status_code)
         self.assertEqual(401, session.get("/api/auth/me").status_code)

@@ -1,0 +1,124 @@
+{
+  "scope": "authored software smoke, three synthetic texts and two queries",
+  "cpu": {
+    "schema_version": 1,
+    "mode": "offline_replay",
+    "model": "minilm-cpu",
+    "version": "step2",
+    "corpus_sha256": "38c639b3dd93030b81a990a7e9234b14c77a023a9d933f48288a462cacfa0bb6",
+    "queries_sha256": "b4b2073974989dcbe4561000b2470c32a18e601153347a57b63fb5c8ba2dd513",
+    "queries": [
+      {
+        "id": "q1",
+        "lexical": [
+          "chart",
+          "graph",
+          "table"
+        ],
+        "lexical_ms": 0.08634999994683312,
+        "dense": [
+          "chart",
+          "graph",
+          "table"
+        ],
+        "dense_ms": 67.51281900005779
+      },
+      {
+        "id": "q2",
+        "lexical": [
+          "graph",
+          "chart",
+          "table"
+        ],
+        "lexical_ms": 0.06282200001805904,
+        "dense": [
+          "graph",
+          "chart",
+          "table"
+        ],
+        "dense_ms": 13.836331999755203
+      }
+    ],
+    "load_ms": 212.13557299961394,
+    "indexing_ms": 636.7873189997226,
+    "peak_gpu_bytes": null,
+    "experimental_state": "completed",
+    "profile": "cpu",
+    "training_manifest_sha256": "38235a5c7fe44e861aad537a00cfa4d1140a6696784cd0d4322df6a03e763f6c"
+  },
+  "gpu": {
+    "schema_version": 1,
+    "mode": "offline_replay",
+    "model": "minilm-gpu",
+    "version": "step2",
+    "corpus_sha256": "38c639b3dd93030b81a990a7e9234b14c77a023a9d933f48288a462cacfa0bb6",
+    "queries_sha256": "b4b2073974989dcbe4561000b2470c32a18e601153347a57b63fb5c8ba2dd513",
+    "queries": [
+      {
+        "id": "q1",
+        "lexical": [
+          "chart",
+          "graph",
+          "table"
+        ],
+        "lexical_ms": 0.09082799988391344,
+        "dense": [
+          "chart",
+          "graph",
+          "table"
+        ],
+        "dense_ms": 36.096920000090904
+      },
+      {
+        "id": "q2",
+        "lexical": [
+          "graph",
+          "chart",
+          "table"
+        ],
+        "lexical_ms": 0.06348100032482762,
+        "dense": [
+          "graph",
+          "chart",
+          "table"
+        ],
+        "dense_ms": 6.995587000346859
+      }
+    ],
+    "load_ms": 469.78971799990177,
+    "indexing_ms": 1485.5215040001895,
+    "peak_gpu_bytes": 100938240,
+    "experimental_state": "completed",
+    "profile": "gpu",
+    "training_manifest_sha256": "38235a5c7fe44e861aad537a00cfa4d1140a6696784cd0d4322df6a03e763f6c"
+  },
+  "fallback": {
+    "schema_version": 1,
+    "mode": "offline_replay",
+    "model": "missing",
+    "version": "step2",
+    "corpus_sha256": "38c639b3dd93030b81a990a7e9234b14c77a023a9d933f48288a462cacfa0bb6",
+    "queries_sha256": "b4b2073974989dcbe4561000b2470c32a18e601153347a57b63fb5c8ba2dd513",
+    "queries": [
+      {
+        "id": "q1",
+        "lexical": [
+          "chart",
+          "graph",
+          "table"
+        ],
+        "lexical_ms": 0.09356900000057067
+      },
+      {
+        "id": "q2",
+        "lexical": [
+          "graph",
+          "chart",
+          "table"
+        ],
+        "lexical_ms": 0.05887099996471079
+      }
+    ],
+    "experimental_state": "lexical_fallback"
+  }
+}

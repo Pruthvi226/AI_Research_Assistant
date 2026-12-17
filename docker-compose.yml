@@ -1,12 +1,15 @@
 services:
   backend:
+    # Existing volumes were initialized by the prior root-owned image.
+    user: "${SCIENTIA_VOLUME_USER:-0:0}"
+    image: scientia-api:local
     build:
       context: ./backend
     container_name: scientia-backend
     init: true
     restart: unless-stopped
     ports:
-      - "5000:5000"
+      - "${SCIENTIA_BACKEND_BIND:-0.0.0.0}:5000:5000"
     env_file:
       - .env
     volumes:
@@ -20,6 +23,24 @@ services:
     networks:
       - scientia-network
 
+  worker:
+    # Existing volumes were initialized by the prior root-owned image.
+    user: "${SCIENTIA_VOLUME_USER:-0:0}"
+    image: scientia-api:local
+    pull_policy: never
+    init: true
+    restart: unless-stopped
+    command: ["python", "-m", "research_lab.worker"]
+    env_file:
+      - .env
+    volumes:
+      - scientia-data:/app/data
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - scientia-network
+
   frontend:
     build:
       context: ./frontend
@@ -29,7 +50,7 @@ services:
     init: true
     restart: unless-stopped
     ports:
-      - "3000:3000"
+      - "${SCIENTIA_FRONTEND_BIND:-0.0.0.0}:3000:3000"
     depends_on:
       backend:
         condition: service_healthy
@@ -41,6 +62,16 @@ services:
       start_period: 10s
     networks:
       - scientia-network
+
+  research:
+    profiles: ["research"]
+    image: scientia-research:cpu
+    build:
+      context: .
+      dockerfile: Dockerfile.research
+    init: true
+    volumes:
+      - ${SCIENTIA_RESEARCH_DIR:-./.codex-test/research}:/workspace/.codex-test/research
 
 volumes:
   scientia-data:

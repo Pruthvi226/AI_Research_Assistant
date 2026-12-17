@@ -1,0 +1,14 @@
+{
+  "database": ".codex-test/research/scifact/lab.db",
+  "owner": "local-public-benchmark",
+  "dataset_manifest": ".codex-test/research/scifact/dataset-manifest.json",
+  "queries": ".codex-test/research/scifact/queries.json",
+  "outputs": {
+    "index": ".codex-test/research/scifact/index-manifest.json",
+    "evaluate": "research/reports/m1-scifact-pilot.json"
+  },
+  "split": "train",
+  "kind": "pilot",
+  "hypothesis": "Measure unchanged expanded BM25 on a declared SciFact training-partition subset before comparing any candidate.",
+  "idempotency_key": "scifact-m1-baseline-v1"
+}

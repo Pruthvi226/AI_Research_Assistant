@@ -1,0 +1,215 @@
+{
+  "experiment": "nfcorpus-transformer-diagnostic-and-cached-frozen-baselines-v1",
+  "scope": "development only; no official test qrels opened",
+  "dataset": {
+    "corpus_documents": 3633,
+    "train_query_count": 2590,
+    "dev_query_count": 324,
+    "train_dev_query_overlap": 0,
+    "shared_corpus_standard_fixed_corpus": true,
+    "test_qrels_read": false
+  },
+  "input_sha256": {
+    ".codex-test\\research\\nfcorpus\\nfcorpus\\corpus.jsonl": "10cc83ef1826b1425e6a87090b5140b39b27755d5a27e48215a88611c899991f",
+    ".codex-test\\research\\nfcorpus\\nfcorpus\\queries.jsonl": "d024e6621b84925d485ae473d316a0c3af31c62c8068a59fb29d22f7613aef2a",
+    ".codex-test\\research\\nfcorpus\\nfcorpus\\qrels\\train.tsv": "6336b80f9bffc4f063f3aa450047ad35c0b7c534efe4a6ba35e16dbace047f6a",
+    ".codex-test\\research\\nfcorpus\\nfcorpus\\qrels\\dev.tsv": "b1d38b5e8f78c4a5820bce2b7ec2db54911d7690dc601e76811846b211180bd8",
+    ".codex-test\\models\\all-MiniLM-L6-v2\\model_quantized.onnx": "afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1",
+    ".codex-test\\models\\all-MiniLM-L6-v2\\tokenizer.json": "da0e79933b9ed51798a3ae27893d3c5fa4a201126cef75586296df9b4d2c62a0",
+    ".codex-test\\models\\ms-marco-MiniLM-L-6-v2\\model_quantized.onnx": "e9d8ebf845c413e981c175bfe49a3bfa9b3dcce2a3ba54875ee5df5a58639fbe",
+    ".codex-test\\models\\ms-marco-MiniLM-L-6-v2\\tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+    "research\\checkpoints\\nfcorpus-transformer-cupy-v1\\model_best.npz": "b6bbefc26f2df0a248ce47ffb5245aef7eef978fafb7da1722aacb22ca2d57b1"
+  },
+  "baselines": {
+    "BM25_full_corpus": {
+      "nDCG@10": 0.26815715834794374,
+      "Recall@100": 0.20276889712993348,
+      "query_count": 324
+    },
+    "TFIDF_full_corpus": {
+      "nDCG@10": 0.26622330342818473,
+      "Recall@100": 0.20699840453315113,
+      "query_count": 324
+    },
+    "cached_pretrained_all_MiniLM_L6_v2_quantized_ONNX_CPU": {
+      "nDCG@10": 0.3035763529534499,
+      "Recall@100": 0.3029663458008977,
+      "query_count": 324,
+      "model_parameters_frozen": true,
+      "provider": "CPUExecutionProvider",
+      "model_load_ms": 344.7832000092603,
+      "document_encode_seconds": 90.7894907000009,
+      "query_encode_seconds": 0.5141554999863729,
+      "dimension": 384,
+      "input_format": "plain query/document text; no E5-style prefix"
+    },
+    "dev_tuned_RRF_BM25_plus_frozen_MiniLM": {
+      "rrf_k_sweep": {
+        "10": {
+          "nDCG@10": 0.30991043352738745,
+          "Recall@100": 0.2870657253448021,
+          "query_count": 324
+        },
+        "30": {
+          "nDCG@10": 0.3040264802978604,
+          "Recall@100": 0.2870657253448021,
+          "query_count": 324
+        },
+        "60": {
+          "nDCG@10": 0.301509611952287,
+          "Recall@100": 0.2870657253448021,
+          "query_count": 324
+        },
+        "100": {
+          "nDCG@10": 0.3000320158605893,
+          "Recall@100": 0.2870657253448021,
+          "query_count": 324
+        }
+      },
+      "selected_k_on_dev": 10,
+      "selected_metrics": {
+        "nDCG@10": 0.30991043352738745,
+        "Recall@100": 0.2870657253448021,
+        "query_count": 324
+      },
+      "selection_status": "exploratory; same dev set used to select k"
+    },
+    "BM25_top50_candidate_pool": {
+      "nDCG@10": 0.26815715834794374,
+      "Recall@100": 0.1789978853114209,
+      "query_count": 324
+    },
+    "cached_pretrained_ms_marco_MiniLM_crossencoder_quantized_ONNX_CPU": {
+      "nDCG@10": 0.29649595946866353,
+      "Recall@100": 0.1789978853114209,
+      "query_count": 324,
+      "candidate_depth": 50,
+      "provider": "CPUExecutionProvider",
+      "model_parameters_frozen": true,
+      "model_load_ms": 230.63020000699908,
+      "pair_inference_seconds": 398.5735956999997,
+      "mean_pair_inference_ms_per_query": 1230.1654188271596,
+      "candidate_recall_ceiling_recall100": 0.1789978853114209
+    },
+    "from_scratch_CuPy_Transformer": {
+      "nDCG@10": 0.02289593460739297,
+      "Recall@100": 0.06576703692979914,
+      "query_count": 324
+    }
+  },
+  "scratch_model_diagnostics": {
+    "training_curve": [
+      {
+        "epoch": 1,
+        "mean_pairwise_loss": 0.6263835537764761,
+        "mean_preclip_gradient_norm": 5.3109773121498245,
+        "dev_nDCG@10": 0.008775875794300317,
+        "dev_Recall@100": 0.03461169609956908,
+        "epoch_seconds": 26.414597499999218
+      },
+      {
+        "epoch": 2,
+        "mean_pairwise_loss": 0.5214914044848195,
+        "mean_preclip_gradient_norm": 4.191354930400848,
+        "dev_nDCG@10": 0.013990652044242668,
+        "dev_Recall@100": 0.045221487303657486,
+        "epoch_seconds": 7.540482900018105
+      },
+      {
+        "epoch": 3,
+        "mean_pairwise_loss": 0.4964865302598035,
+        "mean_preclip_gradient_norm": 3.4454843997955322,
+        "dev_nDCG@10": 0.013690474760647588,
+        "dev_Recall@100": 0.05622989601522823,
+        "epoch_seconds": 7.56232060000184
+      },
+      {
+        "epoch": 4,
+        "mean_pairwise_loss": 0.46192733432959626,
+        "mean_preclip_gradient_norm": 2.759064205266811,
+        "dev_nDCG@10": 0.02289593460739297,
+        "dev_Recall@100": 0.06576703692979914,
+        "epoch_seconds": 7.206249200011371
+      },
+      {
+        "epoch": 5,
+        "mean_pairwise_loss": 0.46468447493734183,
+        "mean_preclip_gradient_norm": 2.864462435245514,
+        "dev_nDCG@10": 0.022018596919640136,
+        "dev_Recall@100": 0.0680361381880889,
+        "epoch_seconds": 7.3034124999830965
+      }
+    ],
+    "attention_mask_review": "key-padding mask is applied to attention logits; padded outputs are excluded from masked-mean pooling",
+    "query_padding_mask": "padded query positions are not used in pooled outputs; they can attend to valid keys but cannot influence valid token positions",
+    "tokenization": {
+      "tokenizer_vocab_size": 30522,
+      "unk_token_id": 100,
+      "unknown_token_fraction": 3.623601421961591e-05,
+      "documents_truncated_at_96": 0.9903660886319846,
+      "queries_truncated_at_96": 0.0,
+      "document_token_length_median": 358.0,
+      "query_token_length_median": 6.0,
+      "document_token_length_p95_untruncated": 559.0,
+      "query_token_length_p95_untruncated": 13.0,
+      "measurement_note": "Lengths and unknown-token rate computed with tokenizer truncation/padding disabled; truncation counts use strict raw length > 96."
+    },
+    "pooling_and_normalization": "masked mean pooling followed by L2 normalization; output norms verified by representation statistics",
+    "representation_statistics": {
+      "vector_norm_mean": 1.0,
+      "random_distinct_doc_pair_cosine_mean": 0.9873842597007751,
+      "random_distinct_doc_pair_cosine_std": 0.020159421488642693,
+      "embedding_coordinate_std_mean": 0.008092736825346947,
+      "embedding_coordinate_std_min": 0.0015195899177342653,
+      "coordinates_std_below_1e-3": 0
+    },
+    "positive_vs_hard_unjudged_cosine": {
+      "judged_relevant_query_document_pairs": {
+        "count": 11385,
+        "mean": 0.726226375724173,
+        "std": 0.12494140254584865,
+        "p05": 0.5247095584869385,
+        "median": 0.7193108797073364,
+        "p95": 0.9372241497039794
+      },
+      "top20_BM25_unjudged_per_query": {
+        "count": 6480,
+        "mean": 0.6358024773061459,
+        "std": 0.23337905813388563,
+        "p05": 0.20883015841245653,
+        "median": 0.6975008547306061,
+        "p95": 0.9275718986988067
+      }
+    },
+    "training_pair_construction": {
+      "positive_judgments_available": 110575,
+      "train_queries": 2590,
+      "positive_draw_slots": 12950,
+      "draws_per_query_per_epoch": 1,
+      "negative": "random one of BM25 top-100 not judged positive for that train query",
+      "known_positive_exclusion": true,
+      "unjudged_false_negative_status": "unmeasured; plausible risk"
+    },
+    "interpretation": [
+      "Optimization reduced pairwise loss and finite-difference gradients passed, so the main failure is not explained by a detected backward-propagation error.",
+      "The scratch encoder starts from random word embeddings and has only 12,950 positive draw slots across 110,575 available positive qrels; limited training signal and absent pretrained representations are the leading explanations.",
+      "The 96-token cap truncates long documents and can remove evidence; the measured truncation rate is reported above.",
+      "BM25 unjudged hard negatives can be false negatives; their rate cannot be identified from positive-only qrels.",
+      "Mean cosine 0.987 across random distinct document pairs indicates a strongly anisotropic/collapsed embedding space; this is a direct representation-level failure consistent with the weak retrieval ranking."
+    ]
+  },
+  "cost_notes": {
+    "inference_device": "CPUExecutionProvider for cached ONNX models; local CUDA EP dependencies are missing",
+    "not_measured": [
+      "HTTP/API overhead",
+      "index build/hosted serving",
+      "GPU latency for trained scratch checkpoint"
+    ]
+  },
+  "limitations": [
+    "Dev was used for epoch and RRF-k selection; results are exploratory.",
+    "Frozen ONNX files are quantized inference exports, not trainable checkpoints.",
+    "Model pretraining/source overlap with NFCorpus cannot be fully ruled out; MiniLM model card reports broad sentence-pair pretraining including S2ORC citation pairs.",
+    "No official test qrels were read; no confirmatory claim is made."
+  ]
+}

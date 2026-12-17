@@ -1,0 +1,27 @@
+{
+  "url": "https://huggingface.co/datasets/BeIR/scifact",
+  "revision": "b3b5335604bf5ee3c4447671af975ea25143d4f5",
+  "qrels_revision": "2938d17dc3b09882fdb8c12bbbe2e2dc0e75a029",
+  "license": "CC-BY-SA-4.0",
+  "retrieved_at": "2026-11-28",
+  "license_source": "https://huggingface.co/datasets/BeIR/scifact",
+  "selection": "first_1000_mirror_corpus_records_first_30_numeric_train_queries_all_positives_present",
+  "original_train_queries": 809,
+  "eligible_train_queries": 184,
+  "selected_queries": 30,
+  "selected_records": 1000,
+  "files": {
+    "corpus.parquet": {
+      "url": "https://huggingface.co/datasets/BeIR/scifact/resolve/b3b5335604bf5ee3c4447671af975ea25143d4f5/corpus/corpus-00000-of-00001.parquet",
+      "sha256": "243324b35f03d82bd6d98a5f575966876e86cad7ce16e5333a35b1b793dc4f45"
+    },
+    "queries.parquet": {
+      "url": "https://huggingface.co/datasets/BeIR/scifact/resolve/b3b5335604bf5ee3c4447671af975ea25143d4f5/queries/queries-00000-of-00001.parquet",
+      "sha256": "1c37956c5dc8b810b60302323c24d1a9e79e26411ba8f5ad9d0888642e2a9034"
+    },
+    "train.tsv": {
+      "url": "https://huggingface.co/datasets/BeIR/scifact-qrels/resolve/2938d17dc3b09882fdb8c12bbbe2e2dc0e75a029/train.tsv",
+      "sha256": "a53f2114831916c096b6c37d9e54da68cef4efdcdbd5ed46533601af972acf1d"
+    }
+  }
+}

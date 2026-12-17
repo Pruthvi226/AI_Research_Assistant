@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="780" viewBox="0 0 1200 780">
+<title>BEIR SciFact held-out retrieval quality and latency</title>
+<desc>Held-out SciFact retrieval results with labeled axes, measured latency, and uncertainty intervals.</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="600.00" y="46.00" font-family="Arial,sans-serif" font-size="26" fill="#111827" text-anchor="middle">BEIR SciFact held-out retrieval quality and latency</text>
+<line x1="125.00" y1="105.00" x2="125.00" y2="650.00" stroke="#e5e7eb" stroke-width="1"/>
+<text x="125.00" y="680.00" font-family="Arial,sans-serif" font-size="14" fill="#4b5563" text-anchor="middle">0</text>
+<line x1="265.71" y1="105.00" x2="265.71" y2="650.00" stroke="#e5e7eb" stroke-width="1"/>
+<text x="265.71" y="680.00" font-family="Arial,sans-serif" font-size="14" fill="#4b5563" text-anchor="middle">40</text>
+<line x1="406.43" y1="105.00" x2="406.43" y2="650.00" stroke="#e5e7eb" stroke-width="1"/>
+<text x="406.43" y="680.00" font-family="Arial,sans-serif" font-size="14" fill="#4b5563" text-anchor="middle">80</text>
+<line x1="547.14" y1="105.00" x2="547.14" y2="650.00" stroke="#e5e7eb" stroke-width="1"/>
+<text x="547.14" y="680.00" font-family="Arial,sans-serif" font-size="14" fill="#4b5563" text-anchor="middle">120</text>
+<line x1="687.86" y1="105.00" x2="687.86" y2="650.00" stroke="#e5e7eb" stroke-width="1"/>
+<text x="687.86" y="680.00" font-family="Arial,sans-serif" font-size="14" fill="#4b5563" text-anchor="middle">160</text>
+<line x1="828.57" y1="105.00" x2="828.57" y2="650.00" stroke="#e5e7eb" stroke-width="1"/>
+<text x="828.57" y="680.00" font-family="Arial,sans-serif" font-size="14" fill="#4b5563" text-anchor="middle">200</text>
+<line x1="969.29" y1="105.00" x2="969.29" y2="650.00" stroke="#e5e7eb" stroke-width="1"/>
+<text x="969.29" y="680.00" font-family="Arial,sans-serif" font-size="14" fill="#4b5563" text-anchor="middle">240</text>
+<line x1="1110.00" y1="105.00" x2="1110.00" y2="650.00" stroke="#e5e7eb" stroke-width="1"/>
+<text x="1110.00" y="680.00" font-family="Arial,sans-serif" font-size="14" fill="#4b5563" text-anchor="middle">280</text>
+<line x1="125.00" y1="650.00" x2="1110.00" y2="650.00" stroke="#e5e7eb" stroke-width="1"/>
+<text x="108.00" y="655.00" font-family="Arial,sans-serif" font-size="14" fill="#4b5563" text-anchor="end">0.60</text>
+<line x1="125.00" y1="559.17" x2="1110.00" y2="559.17" stroke="#e5e7eb" stroke-width="1"/>
+<text x="108.00" y="564.17" font-family="Arial,sans-serif" font-size="14" fill="#4b5563" text-anchor="end">0.61</text>
+<line x1="125.00" y1="468.33" x2="1110.00" y2="468.33" stroke="#e5e7eb" stroke-width="1"/>
+<text x="108.00" y="473.33" font-family="Arial,sans-serif" font-size="14" fill="#4b5563" text-anchor="end">0.62</text>
+<line x1="125.00" y1="377.50" x2="1110.00" y2="377.50" stroke="#e5e7eb" stroke-width="1"/>
+<text x="108.00" y="382.50" font-family="Arial,sans-serif" font-size="14" fill="#4b5563" text-anchor="end">0.63</text>
+<line x1="125.00" y1="286.67" x2="1110.00" y2="286.67" stroke="#e5e7eb" stroke-width="1"/>
+<text x="108.00" y="291.67" font-family="Arial,sans-serif" font-size="14" fill="#4b5563" text-anchor="end">0.64</text>
+<line x1="125.00" y1="195.83" x2="1110.00" y2="195.83" stroke="#e5e7eb" stroke-width="1"/>
+<text x="108.00" y="200.83" font-family="Arial,sans-serif" font-size="14" fill="#4b5563" text-anchor="end">0.65</text>
+<line x1="125.00" y1="105.00" x2="1110.00" y2="105.00" stroke="#e5e7eb" stroke-width="1"/>
+<text x="108.00" y="110.00" font-family="Arial,sans-serif" font-size="14" fill="#4b5563" text-anchor="end">0.66</text>
+<line x1="125.00" y1="105.00" x2="125.00" y2="650.00" stroke="#374151" stroke-width="2"/>
+<line x1="125.00" y1="650.00" x2="1110.00" y2="650.00" stroke="#374151" stroke-width="2"/>
+<text x="617.50" y="710.00" font-family="Arial,sans-serif" font-size="17" fill="#111827" text-anchor="middle">Mean per-query retrieval latency (ms; feature extraction included)</text>
+<text x="32.00" y="92.00" font-family="Arial,sans-serif" font-size="16" fill="#111827" text-anchor="start">nDCG@10</text>
+<circle cx="1012.54" cy="245.27" r="8" fill="#1f4e79"/>
+<title>BM25: 0.6446 nDCG@10, 252.3 ms</title>
+<text x="1020.54" y="235.27" font-family="Arial,sans-serif" font-size="14" fill="#1f4e79" text-anchor="start">BM25</text>
+<circle cx="148.59" cy="478.28" r="8" fill="#528b8b"/>
+<title>TF-IDF: 0.6189 nDCG@10, 6.7 ms</title>
+<text x="156.59" y="470.28" font-family="Arial,sans-serif" font-size="14" fill="#528b8b" text-anchor="start">TF-IDF</text>
+<circle cx="1035.55" cy="326.96" r="8" fill="#9a6b2f"/>
+<title>RRF: 0.6356 nDCG@10, 258.8 ms</title>
+<text x="1025.55" y="308.96" font-family="Arial,sans-serif" font-size="14" fill="#9a6b2f" text-anchor="start">RRF</text>
+<circle cx="1018.24" cy="476.95" r="8" fill="#8e5c7b"/>
+<title>BM25→TF-IDF rerank: 0.6191 nDCG@10, 253.9 ms</title>
+<text x="1026.24" y="489.95" font-family="Arial,sans-serif" font-size="14" fill="#8e5c7b" text-anchor="start">BM25→TF-IDF rerank</text>
+<circle cx="582.13" cy="333.20" r="8" fill="#167d67"/>
+<title>Direct utility (50% budget): 0.6349 nDCG@10, 129.9 ms</title>
+<text x="590.13" y="317.20" font-family="Arial,sans-serif" font-size="14" fill="#167d67" text-anchor="start">Direct utility (50% budget)</text>
+<circle cx="1012.56" cy="246.20" r="8" fill="#6554a4"/>
+<title>Marginal uncertainty: 0.6445 nDCG@10, 252.3 ms</title>
+<text x="1020.56" y="264.20" font-family="Arial,sans-serif" font-size="14" fill="#6554a4" text-anchor="start">Marginal uncertainty</text>
+<circle cx="582.05" cy="386.99" r="8" fill="#7c8798"/>
+<title>Random, frequency/cost matched: 0.6290 nDCG@10, 129.9 ms</title>
+<text x="590.05" y="404.99" font-family="Arial,sans-serif" font-size="14" fill="#7c8798" text-anchor="start">Random, frequency/cost matched</text>
+<text x="125.00" y="755.00" font-family="Arial,sans-serif" font-size="14" fill="#4b5563" text-anchor="start">300 queries • 247 within-test groups • cross-partition paper overlap found</text>
+</svg>

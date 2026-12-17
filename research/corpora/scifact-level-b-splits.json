@@ -1,0 +1,5536 @@
+{
+  "archive_sha256": "11c621288d41ac144d29b13b0f8503b3820b7d6e8b1f6ff24dff335c196d76be",
+  "excluded_train_claims": 272,
+  "splits": {
+    "calibration": [
+      {
+        "claim_ids": [
+          14
+        ],
+        "group": "a79b4a3edf990502d5cd7f3c29890595b48a3756a3a262ff53550be0b9c4238d",
+        "paper_ids": [
+          "641786"
+        ]
+      },
+      {
+        "claim_ids": [
+          43
+        ],
+        "group": "982259caaadb2d21466d7abdce6e03c4ba7776e647578bf286405f510b4345fa",
+        "paper_ids": [
+          "7224723"
+        ]
+      },
+      {
+        "claim_ids": [
+          81
+        ],
+        "group": "4e68ad3c29be8bebad49acb7ebdef0718cc3f953b0214c89f76d5d95092d8f24",
+        "paper_ids": [
+          "1797622"
+        ]
+      },
+      {
+        "claim_ids": [
+          82
+        ],
+        "group": "f932d9e33aba469a5e29b07796cb486b5fba17bb5c3d3f5ba172479a40eab29a",
+        "paper_ids": [
+          "3619372"
+        ]
+      },
+      {
+        "claim_ids": [
+          90
+        ],
+        "group": "83195aff25d161a3028680cb480f15e16f9ad9b691076751ae88b91c74db2b26",
+        "paper_ids": [
+          "22406695"
+        ]
+      },
+      {
+        "claim_ids": [
+          109,
+          1169
+        ],
+        "group": "0d6ae81306d07be92cf363970d5dbaeb363b36a513daa03f99646fa61579a3e6",
+        "paper_ids": [
+          "4319174"
+        ]
+      },
+      {
+        "claim_ids": [
+          63,
+          64,
+          325,
+          326
+        ],
+        "group": "2277a97ca29f3cd80a9d4e774dbfdf8c57a9a9bfec6d8bd8753da8917954c7ab",
+        "paper_ids": [
+          "40349336"
+        ]
+      },
+      {
+        "claim_ids": [
+          149
+        ],
+        "group": "add703e10813c718de6eea1c6e99c620d5fcda5e3bfc2ea7a2401d92405b54ff",
+        "paper_ids": [
+          "6227220"
+        ]
+      },
+      {
+        "claim_ids": [
+          174,
+          175
+        ],
+        "group": "7eec420a995aac1b9e0df9b9122766527b5c62396e8ce930002c5520be8d76c6",
+        "paper_ids": [
+          "1710116"
+        ]
+      },
+      {
+        "claim_ids": [
+          227
+        ],
+        "group": "8c90565f40ac294f02a75d851247e165d13f34328f2ceb3698907cb16cf55592",
+        "paper_ids": [
+          "26973393"
+        ]
+      },
+      {
+        "claim_ids": [
+          201
+        ],
+        "group": "cb27162cc68c6b207da40a53a373e2f233223541f34bd2509cfc0f2614baf38e",
+        "paper_ids": [
+          "2462673"
+        ]
+      },
+      {
+        "claim_ids": [
+          243,
+          1342
+        ],
+        "group": "9762e04587dd5f5ea15fab782c7bc925ca2beebe7b65853eb08d94bcc4b22692",
+        "paper_ids": [
+          "8148122"
+        ]
+      },
+      {
+        "claim_ids": [
+          247,
+          949
+        ],
+        "group": "6dfe98d5183f123cb5b9f644125ce921f9553af516a5a378df83c6eb0ac450b7",
+        "paper_ids": [
+          "13578199"
+        ]
+      },
+      {
+        "claim_ids": [
+          340,
+          341
+        ],
+        "group": "0c0cf42b728a1f56971511c9da262d2c1b32aea42a8b21ae5997420baf20a2ce",
+        "paper_ids": [
+          "7098463"
+        ]
+      },
+      {
+        "claim_ids": [
+          406,
+          1138
+        ],
+        "group": "3b3343d224ff7d1104ede00f4bc1e9a1851e79aec1210c50a0c6b3320fa8bd15",
+        "paper_ids": [
+          "6796297"
+        ]
+      },
+      {
+        "claim_ids": [
+          483,
+          505
+        ],
+        "group": "715981284d21dd618a3f36d076ba344fe5a0ec472a5ce0962748e41bedbf121e",
+        "paper_ids": [
+          "22703082"
+        ]
+      },
+      {
+        "claim_ids": [
+          576
+        ],
+        "group": "4bb3e86b4591260879fef060861dac1ce720c2c849982eacd241b97505bd077d",
+        "paper_ids": [
+          "4468861"
+        ]
+      },
+      {
+        "claim_ids": [
+          632,
+          633
+        ],
+        "group": "90bba8b2915d489b09eec824448d2df6fc50dea49003c359c56a96a904c5a5c6",
+        "paper_ids": [
+          "5172048"
+        ]
+      },
+      {
+        "claim_ids": [
+          666
+        ],
+        "group": "3c3c648970aa44a6d7b58224455c28f75033515ada98cf80ad6edb39be2ba2e7",
+        "paper_ids": [
+          "4469125"
+        ]
+      },
+      {
+        "claim_ids": [
+          732,
+          733
+        ],
+        "group": "2f4a8c9402ef5215883e75fd0bac4a70855c05e7e26c15fda64b0e6d19de61bf",
+        "paper_ids": [
+          "34469966"
+        ]
+      },
+      {
+        "claim_ids": [
+          791
+        ],
+        "group": "2ccf268e3e059396847ede7cf9724436db96b08c1aca0a9b0bef4a9348c40de6",
+        "paper_ids": [
+          "15984735"
+        ]
+      },
+      {
+        "claim_ids": [
+          1393
+        ],
+        "group": "a4f741beb0ccd78e8c3fe1049ea302825254788fc56f0fa26d2ca075293c6c79",
+        "paper_ids": [
+          "12440953",
+          "2000038"
+        ]
+      },
+      {
+        "claim_ids": [
+          877
+        ],
+        "group": "ebc226c539a1d0496363c3f4d8ed952a403cb433ed16e9f52cd27ec02fc72ebe",
+        "paper_ids": [
+          "313394"
+        ]
+      },
+      {
+        "claim_ids": [
+          934,
+          1168
+        ],
+        "group": "a0bf13452293ec129d7419ceae23f932bf28e11b46017e7e3cb8e8c3dbc0c0bd",
+        "paper_ids": [
+          "8563659"
+        ]
+      },
+      {
+        "claim_ids": [
+          952,
+          953,
+          954
+        ],
+        "group": "6c300a840dbf791a2c9143846b3f9e750aad102e861ec816c9013330613c7044",
+        "paper_ids": [
+          "3355397"
+        ]
+      },
+      {
+        "claim_ids": [
+          916
+        ],
+        "group": "cf136a0ce965f961a6c6e427ed4239db8aaf5275ad9fb84350bd8cb6fc8c961e",
+        "paper_ids": [
+          "18037805"
+        ]
+      },
+      {
+        "claim_ids": [
+          1081,
+          1084,
+          1085
+        ],
+        "group": "16577277ab8c05136e7d4c5557a6870ee32192e2c6394201afdc9d3b19ff4424",
+        "paper_ids": [
+          "5691302"
+        ]
+      },
+      {
+        "claim_ids": [
+          1091
+        ],
+        "group": "23376e3df16b4b5159d3a190618cf440cb07d558b0f0cab3c7208c014625a10f",
+        "paper_ids": [
+          "2603304"
+        ]
+      },
+      {
+        "claim_ids": [
+          1125,
+          1126
+        ],
+        "group": "5e22d64e84ea3aa59031e7e4bb4510153840b0e102a056e7adba85e244212c86",
+        "paper_ids": [
+          "21009874"
+        ]
+      },
+      {
+        "claim_ids": [
+          1195
+        ],
+        "group": "4f7a6fd0c39229024f00c5a3abc71b1425b45bddd23d3d9916cc0dd08dcfc646",
+        "paper_ids": [
+          "26283293"
+        ]
+      },
+      {
+        "claim_ids": [
+          1208
+        ],
+        "group": "4446ee5340a8afe2dba831ac6579cf2a22f90ea0289250f1d18198c51987cef3",
+        "paper_ids": [
+          "10284593"
+        ]
+      },
+      {
+        "claim_ids": [
+          1182
+        ],
+        "group": "78e424e3723090378423eb9815c41ed9dcce3d7669debe09f42af199cca41553",
+        "paper_ids": [
+          "14541844"
+        ]
+      },
+      {
+        "claim_ids": [
+          1310
+        ],
+        "group": "2abc61f08cc1b9b90b829473d492ff286e2a2a47d81a75b08f1172732fe910d0",
+        "paper_ids": [
+          "8042158"
+        ]
+      },
+      {
+        "claim_ids": [
+          1314,
+          1315
+        ],
+        "group": "47dbc95b262cc667d9f46b79db35e43ce85793f16c35597d2ee5690f2dff92cc",
+        "paper_ids": [
+          "13072112",
+          "16237005"
+        ]
+      },
+      {
+        "claim_ids": [
+          1346
+        ],
+        "group": "dc7577e6628cf872e1e50ea67f9af7cb7999ba984c19f29185671c2d66a95fd0",
+        "paper_ids": [
+          "9505402"
+        ]
+      },
+      {
+        "claim_ids": [
+          1349,
+          1350
+        ],
+        "group": "a430b882c8e3f39ac97ad7f328cafbff1a5438e08c7df4f44a67e7e0de857709",
+        "paper_ids": [
+          "5377642"
+        ]
+      }
+    ],
+    "retrospective_dev": [
+      {
+        "claim_ids": [
+          1
+        ],
+        "group": "73cecf396d8822d77a17efc025de368b9c7d21c4b7f7314b61161575f0da2d66",
+        "paper_ids": [
+          "31715818"
+        ]
+      },
+      {
+        "claim_ids": [
+          3
+        ],
+        "group": "d91ddc86bd409f9e9e34f89a0faf6bdd4da9b7545ecb64400fe0a361f1c541d9",
+        "paper_ids": [
+          "14717500"
+        ]
+      },
+      {
+        "claim_ids": [
+          5,
+          48
+        ],
+        "group": "51f4b997006aa2a36a1a11a69aafadd12915c23f4c845ae2a77b65c93b68037c",
+        "paper_ids": [
+          "13734012"
+        ]
+      },
+      {
+        "claim_ids": [
+          13
+        ],
+        "group": "4cd0d230fc0d96c4cc5aeb26c348fadb16e4fec38ed3e740ef809a0a7584924c",
+        "paper_ids": [
+          "1606628"
+        ]
+      },
+      {
+        "claim_ids": [
+          36
+        ],
+        "group": "e65820fe409d69c31e8402516589298be0244df46a1bd640d0b9fd51e4b2dde1",
+        "paper_ids": [
+          "11705328",
+          "5152028"
+        ]
+      },
+      {
+        "claim_ids": [
+          42
+        ],
+        "group": "fb8ba3dd520852172f8b11ab39da9475424f5f13f41f4594787685fe8c42f251",
+        "paper_ids": [
+          "18174210"
+        ]
+      },
+      {
+        "claim_ids": [
+          70
+        ],
+        "group": "229e41f0a0e66388635475d22b0b24826994a984ed649b968ecaa377290e2d84",
+        "paper_ids": [
+          "4414547",
+          "5956380"
+        ]
+      },
+      {
+        "claim_ids": [
+          72
+        ],
+        "group": "3f0b064b86417b2dfac3237ef60a3eaca5e2afea2e733f94b00e2ec54c485786",
+        "paper_ids": [
+          "6076903"
+        ]
+      },
+      {
+        "claim_ids": [
+          75,
+          1280,
+          1281
+        ],
+        "group": "82e3aad5347caacb76bddc67b45d3820d5ed498cb4e48775d768e0a39d0afee8",
+        "paper_ids": [
+          "4387784"
+        ]
+      },
+      {
+        "claim_ids": [
+          49
+        ],
+        "group": "fc4cfd901cdb81af83f1b34bf14f979e4ba893cb97a9ef93c5a1ce9585a369b1",
+        "paper_ids": [
+          "5953485"
+        ]
+      },
+      {
+        "claim_ids": [
+          50
+        ],
+        "group": "774b773f876c2fb96c94929f0e732589eae99e2a06242ab92d8d537aebe73ed0",
+        "paper_ids": [
+          "12580014"
+        ]
+      },
+      {
+        "claim_ids": [
+          94,
+          659,
+          660
+        ],
+        "group": "ac1d313b11ebabeb0e8bf5b2a9f582b2965a62f6bf1c98b21a8f21ad44efa107",
+        "paper_ids": [
+          "1215116"
+        ]
+      },
+      {
+        "claim_ids": [
+          51,
+          53
+        ],
+        "group": "e989a66aa7bf682962e6fb64b935671ebc23492086a389d7bf1bb7b8bfdc8e30",
+        "paper_ids": [
+          "45638119"
+        ]
+      },
+      {
+        "claim_ids": [
+          99
+        ],
+        "group": "5d5d332e92b40065103819c619b40ff917711b200ab20a6af222afd2858e377f",
+        "paper_ids": [
+          "18810195"
+        ]
+      },
+      {
+        "claim_ids": [
+          100
+        ],
+        "group": "bb869738934a94b00f77dd10f323f1827b81f87965ed19c0613358b2e0ba66cd",
+        "paper_ids": [
+          "4381486"
+        ]
+      },
+      {
+        "claim_ids": [
+          54
+        ],
+        "group": "4fa7848126b891f3f184ad3b44eaafecd80892cd8c6a97659d78ad582d563f5c",
+        "paper_ids": [
+          "49556906"
+        ]
+      },
+      {
+        "claim_ids": [
+          113
+        ],
+        "group": "19f038f23dcd32b0ac3d7062bf76ee0d041c4f5620aa7df25d030e79e9adab6c",
+        "paper_ids": [
+          "6157837"
+        ]
+      },
+      {
+        "claim_ids": [
+          115
+        ],
+        "group": "2f7d64f80bd78351ce728f6e247897f4a1b613716201917da486ae0e25b399e6",
+        "paper_ids": [
+          "33872649"
+        ]
+      },
+      {
+        "claim_ids": [
+          118
+        ],
+        "group": "3578d7240f524b4c902b8ced903a016b8d3419b51cfb915ec414ff5d63dc3c07",
+        "paper_ids": [
+          "6372244"
+        ]
+      },
+      {
+        "claim_ids": [
+          124
+        ],
+        "group": "40914796c791946abdf786983b27dd8e8361408135368a91b46308a07cf5d700",
+        "paper_ids": [
+          "4883040"
+        ]
+      },
+      {
+        "claim_ids": [
+          1382
+        ],
+        "group": "cc312b1195d0d378fd3f6df2d7a75c2797a975471fef1a1bb2346a64f6653373",
+        "paper_ids": [
+          "17755060"
+        ]
+      },
+      {
+        "claim_ids": [
+          56,
+          57
+        ],
+        "group": "ba44aea3d6d203884d2d164bba9f9803d997054df8feb02ecf5fb20b3244293f",
+        "paper_ids": [
+          "4709641"
+        ]
+      },
+      {
+        "claim_ids": [
+          127
+        ],
+        "group": "4a137151ac762c11d1c35cda143d4f30b62707c24a78e4fd0a93efa148fbb35e",
+        "paper_ids": [
+          "21598000"
+        ]
+      },
+      {
+        "claim_ids": [
+          128,
+          1362,
+          1363
+        ],
+        "group": "11ab56487299ecc2788dcdcb07d113ab9c4551ef037d02a4b2b0d69c9da1c073",
+        "paper_ids": [
+          "8290953"
+        ]
+      },
+      {
+        "claim_ids": [
+          129,
+          130
+        ],
+        "group": "de9098425b2fd47de86cb9a406c4612a528a692698acb27b1116683158e7da1d",
+        "paper_ids": [
+          "27768226"
+        ]
+      },
+      {
+        "claim_ids": [
+          132
+        ],
+        "group": "4ec3e99d815319ca522fb21a4b6a1e8a2d693d95e1012ec30bb6a8422ddff925",
+        "paper_ids": [
+          "7975937"
+        ]
+      },
+      {
+        "claim_ids": [
+          133
+        ],
+        "group": "03cc31cdac7bd3649da67989c6ed521b605d8fe326ae4b65af61ad74bb7f5c26",
+        "paper_ids": [
+          "12640810",
+          "16280642",
+          "17934082",
+          "38485364",
+          "6969753"
+        ]
+      },
+      {
+        "claim_ids": [
+          137
+        ],
+        "group": "04fd36e54b8a81add529d2f298cff592f70d2f43957f1e5675ce87ff921a83a8",
+        "paper_ids": [
+          "26016929"
+        ]
+      },
+      {
+        "claim_ids": [
+          141
+        ],
+        "group": "dbcf9be5d3f32eee3a7a53961c8b4887a60f10a14795ec16752ec53fc6dcc96d",
+        "paper_ids": [
+          "14437255",
+          "6955746"
+        ]
+      },
+      {
+        "claim_ids": [
+          142,
+          143,
+          146
+        ],
+        "group": "10b6add4e8c67dda3a348021a0a13f0baf1edf8339c0d92707e2f5a5c72b4e86",
+        "paper_ids": [
+          "10582939"
+        ]
+      },
+      {
+        "claim_ids": [
+          148
+        ],
+        "group": "9a011611a2c5406a62bda2d8e35cf8100091f0c8a2c36acb988b13cd4e713c99",
+        "paper_ids": [
+          "1084345"
+        ]
+      },
+      {
+        "claim_ids": [
+          163
+        ],
+        "group": "eb44904fb5f467762571b5d056c00aa63edd60954323419cf8dffd38cbc85032",
+        "paper_ids": [
+          "18872233"
+        ]
+      },
+      {
+        "claim_ids": [
+          171
+        ],
+        "group": "f57b406bc41f0d1f6064b6bef4d203575e472fe3242298f8a6d19516f5c3600b",
+        "paper_ids": [
+          "12670680"
+        ]
+      },
+      {
+        "claim_ids": [
+          179,
+          1379
+        ],
+        "group": "e918ac151dbcc706451811e0c1988ce702f79f5a5218831b6965ad596ea820d6",
+        "paper_ids": [
+          "16322674",
+          "17450673",
+          "23557241",
+          "27123743"
+        ]
+      },
+      {
+        "claim_ids": [
+          180
+        ],
+        "group": "5e40d4572b73324de79b0439a2ab46bff4b86dc4127e29008c0de3e3d6ae53e1",
+        "paper_ids": [
+          "16966326"
+        ]
+      },
+      {
+        "claim_ids": [
+          183
+        ],
+        "group": "b6d6f4b556f17126ceb22bef8daf96fbee9dca7208280d6913bf1f7d87104bfa",
+        "paper_ids": [
+          "12827098"
+        ]
+      },
+      {
+        "claim_ids": [
+          185
+        ],
+        "group": "250ca7fa75c0cb2a90a03546c789e17ceb489cd5860f4b0d24d9493058cbca01",
+        "paper_ids": [
+          "18340282"
+        ]
+      },
+      {
+        "claim_ids": [
+          230
+        ],
+        "group": "2151857bc638ea8f52b9a611e06f59aef529f52fd73d4934796c590ec70b3342",
+        "paper_ids": [
+          "3067015"
+        ]
+      },
+      {
+        "claim_ids": [
+          232
+        ],
+        "group": "cd59a2c76a775511e0e72c3ef1d14f678cad200c245336c16db2993e370f529c",
+        "paper_ids": [
+          "10536636"
+        ]
+      },
+      {
+        "claim_ids": [
+          198
+        ],
+        "group": "7309306998be6b4ffa396dd56ea7325617c1ebb80c472e63e780885c2104c3e9",
+        "paper_ids": [
+          "2177022"
+        ]
+      },
+      {
+        "claim_ids": [
+          233,
+          236,
+          303
+        ],
+        "group": "f02efd72187329bc470b74773ad70f1a03d5ec2d2015db63da6b59211424df24",
+        "paper_ids": [
+          "4388470"
+        ]
+      },
+      {
+        "claim_ids": [
+          237,
+          684
+        ],
+        "group": "4e5c489ed5a86f317952f03973a4f898553f09a241893d032f35d2b89a0e46dc",
+        "paper_ids": [
+          "4942718"
+        ]
+      },
+      {
+        "claim_ids": [
+          238
+        ],
+        "group": "f5685adc37c9303e0dd5c63945361ca2313f2ec9034afb6c5cbfb7e4228468bd",
+        "paper_ids": [
+          "2251426"
+        ]
+      },
+      {
+        "claim_ids": [
+          239
+        ],
+        "group": "abc4dfb5e06c899b83a6fef86394fab6e50419c897373c5ecab6f1122e972c60",
+        "paper_ids": [
+          "14079881"
+        ]
+      },
+      {
+        "claim_ids": [
+          208
+        ],
+        "group": "c0e594f79c9b8571a280bbc71f4aadea26d1b0a135b78944dea104ba41ca8f7e",
+        "paper_ids": [
+          "13519661"
+        ]
+      },
+      {
+        "claim_ids": [
+          248,
+          249
+        ],
+        "group": "75e251d9f556c49711107956564d5a954f4e46bef98c48b4ad8961df0ec044e9",
+        "paper_ids": [
+          "1568684"
+        ]
+      },
+      {
+        "claim_ids": [
+          261
+        ],
+        "group": "e2f2fd747c8520452bcd5cb6704440f25084bc30244c0e665a87ca8293fbb35e",
+        "paper_ids": [
+          "10697096",
+          "1122279"
+        ]
+      },
+      {
+        "claim_ids": [
+          268,
+          269
+        ],
+        "group": "93e8a1500a032077651a8cba87f83340aa983472a57724ce0f9f6b0f05a4202d",
+        "paper_ids": [
+          "970012"
+        ]
+      },
+      {
+        "claim_ids": [
+          274,
+          1359
+        ],
+        "group": "098740e6782e2038a141d54e9144b161c4dd74cb8f549cda948d1e3aae37a6fa",
+        "paper_ids": [
+          "11614737"
+        ]
+      },
+      {
+        "claim_ids": [
+          275
+        ],
+        "group": "bcf7c47b0c4f7da35bad3fe9ab0b4136df23f9e03e1cd85870ad002d2850570e",
+        "paper_ids": [
+          "14241418",
+          "14819804",
+          "4961038"
+        ]
+      },
+      {
+        "claim_ids": [
+          279
+        ],
+        "group": "4d7e010a22b8ceb0714c6c4b5afbca09f9585f34eeb03349dbb5c6f9125dbd1f",
+        "paper_ids": [
+          "14376683"
+        ]
+      },
+      {
+        "claim_ids": [
+          212
+        ],
+        "group": "2a0d70ece0680a629aa0fc07f82f64433716670082caa546ec13ca31a10092aa",
+        "paper_ids": [
+          "22038539"
+        ]
+      },
+      {
+        "claim_ids": [
+          294
+        ],
+        "group": "403a2b4987a59f8dbbe23cce3c9c07bf4f895f539c7bd29b94808f7fb2d3accd",
+        "paper_ids": [
+          "10874408"
+        ]
+      },
+      {
+        "claim_ids": [
+          295
+        ],
+        "group": "92e93881122279cd89e53b8816f77e049753b229d91b55ecb1965211ead2e4b9",
+        "paper_ids": [
+          "20310709"
+        ]
+      },
+      {
+        "claim_ids": [
+          213
+        ],
+        "group": "c8c6d9b2bca2104b95c6ce86a3a16c68d886553436b250d3e95f0514eac2205e",
+        "paper_ids": [
+          "13625993"
+        ]
+      },
+      {
+        "claim_ids": [
+          1385
+        ],
+        "group": "f3921d02fc28709fbcc2077dc5e33731bbafb5f6e0633e2afcb8cb886341a421",
+        "paper_ids": [
+          "306006"
+        ]
+      },
+      {
+        "claim_ids": [
+          216,
+          217,
+          218,
+          219
+        ],
+        "group": "e25c70de24f87ae301802af5e7c19203fde6f567c40a6954298d63c1c430df03",
+        "paper_ids": [
+          "21366394"
+        ]
+      },
+      {
+        "claim_ids": [
+          298
+        ],
+        "group": "cb65127875eab338fabd441973174c928d7db230535475409906b9fd2aeaed3c",
+        "paper_ids": [
+          "39381118"
+        ]
+      },
+      {
+        "claim_ids": [
+          300
+        ],
+        "group": "83fa276e4a061a851d33b2ce69af08dc3c0785b630b658ebe6ec791a4479ed18",
+        "paper_ids": [
+          "3553087"
+        ]
+      },
+      {
+        "claim_ids": [
+          312
+        ],
+        "group": "2fe5e0e7eb507b38f8dbfa97cf6a02fd16bafb6b98da8320d637f21a9aa23504",
+        "paper_ids": [
+          "6173523"
+        ]
+      },
+      {
+        "claim_ids": [
+          314
+        ],
+        "group": "3e175b4cd408b23a10de33ca7c2009e560a813f879d2eab4345a58839a3e9e45",
+        "paper_ids": [
+          "4347374"
+        ]
+      },
+      {
+        "claim_ids": [
+          324
+        ],
+        "group": "cd9ae560d3023acc83074477c5d2778afa570aa23b5ca42c6e51502ad62aac45",
+        "paper_ids": [
+          "2014909"
+        ]
+      },
+      {
+        "claim_ids": [
+          327,
+          1130
+        ],
+        "group": "c9c91444159cfe469b0ad60ee127e3e8ee8781e8de36571f3322d6b0084f9bca",
+        "paper_ids": [
+          "17997584"
+        ]
+      },
+      {
+        "claim_ids": [
+          338
+        ],
+        "group": "77f3ba0ec97eaa18bc1c3f855217209aae3f711008606424e89de42d2be90ce0",
+        "paper_ids": [
+          "23349986"
+        ]
+      },
+      {
+        "claim_ids": [
+          343
+        ],
+        "group": "3848805310dd53fe3dc05cb7f15ef4d3f7244f145dedc4e550352cb6edbdd3de",
+        "paper_ids": [
+          "5884524",
+          "7873737"
+        ]
+      },
+      {
+        "claim_ids": [
+          350
+        ],
+        "group": "911cdd51564d13c4372390bdaab0a69b9914c82e92ac4eeb901681e310ed1385",
+        "paper_ids": [
+          "16927286"
+        ]
+      },
+      {
+        "claim_ids": [
+          354
+        ],
+        "group": "1fe6ae1c1250f06acf9831053a448e21bb1c2fb90fb9b7d87c753313f070d52b",
+        "paper_ids": [
+          "8774475"
+        ]
+      },
+      {
+        "claim_ids": [
+          362
+        ],
+        "group": "059a5b28dce2e2d89a3b38a1c87dc5d45934ab77daf4daa8449fb38bc586c2df",
+        "paper_ids": [
+          "38587347"
+        ]
+      },
+      {
+        "claim_ids": [
+          380
+        ],
+        "group": "24c6d519a98542e0b668be5948bfffdb859fdee3236e2093dcef293c7ae3f6ff",
+        "paper_ids": [
+          "19005293"
+        ]
+      },
+      {
+        "claim_ids": [
+          384,
+          1110
+        ],
+        "group": "a7a07072f67cb5a97a6161a1c5072511ac62d625ca458f4780d4e60c066d5d56",
+        "paper_ids": [
+          "13770184"
+        ]
+      },
+      {
+        "claim_ids": [
+          385
+        ],
+        "group": "a07c25081013b16113318abec30c437c769d02c79c3f774244f4c5be1364b662",
+        "paper_ids": [
+          "9767444",
+          "9955779"
+        ]
+      },
+      {
+        "claim_ids": [
+          386
+        ],
+        "group": "62b24842877667fa053cc0c74081a8b3a22bb6708215bbbdfe6e7b04c2562c5f",
+        "paper_ids": [
+          "16495649"
+        ]
+      },
+      {
+        "claim_ids": [
+          388
+        ],
+        "group": "479efbff8315c1989e66217acc2fb2729da2ffd98d0c0bbcece1f09cc672f3c5",
+        "paper_ids": [
+          "1148122"
+        ]
+      },
+      {
+        "claim_ids": [
+          399
+        ],
+        "group": "45f30a039ee87465a11b6fa8ca400f649308918cbdf074ab9c3a9ab8ca9a9a7a",
+        "paper_ids": [
+          "791050"
+        ]
+      },
+      {
+        "claim_ids": [
+          410,
+          411
+        ],
+        "group": "48e7c0d8c42511e799f5f05a6e37a7ac9650dd29cae9da31ce7413120b5167dd",
+        "paper_ids": [
+          "14924526"
+        ]
+      },
+      {
+        "claim_ids": [
+          415
+        ],
+        "group": "9de186b2979486086f755022113e0f9a0f264abcd09352224acabb31199b5fce",
+        "paper_ids": [
+          "6309659"
+        ]
+      },
+      {
+        "claim_ids": [
+          421
+        ],
+        "group": "33230b2b572d07333225e45a259fcb3eb9c7d30ef42ecc34b151fea6f836c98f",
+        "paper_ids": [
+          "11172205"
+        ]
+      },
+      {
+        "claim_ids": [
+          431
+        ],
+        "group": "daa25dd4bdc1b076e326434a90981c57dd15ef4797a443e48ad965f305436187",
+        "paper_ids": [
+          "28937856"
+        ]
+      },
+      {
+        "claim_ids": [
+          436
+        ],
+        "group": "84c5dbe58ad250cbd51cc8097fa78e7e955316158f72fb88ad35e6a0794c152d",
+        "paper_ids": [
+          "14637235"
+        ]
+      },
+      {
+        "claim_ids": [
+          437
+        ],
+        "group": "72b4afc1638ef78594ad67705afcee2e2410f218f7262dcc85f136c0d1f1642c",
+        "paper_ids": [
+          "18399038"
+        ]
+      },
+      {
+        "claim_ids": [
+          439,
+          440
+        ],
+        "group": "224a7beed5619667a6c2ab4e6f1adf4257e0f818211a7e54378b757028f3392a",
+        "paper_ids": [
+          "4423559"
+        ]
+      },
+      {
+        "claim_ids": [
+          443
+        ],
+        "group": "6d4d85ca8b84c52ae3d47502942c39ee8af719a19d2a9c61a17c3231a65d6164",
+        "paper_ids": [
+          "10165258"
+        ]
+      },
+      {
+        "claim_ids": [
+          452
+        ],
+        "group": "3e066ec401b7e52a6a001e869d95ab1ae1f3437c89868ea12bbb97af00fe63c6",
+        "paper_ids": [
+          "12804937",
+          "464511"
+        ]
+      },
+      {
+        "claim_ids": [
+          475
+        ],
+        "group": "7a87f9d4a0d9a82b10efbaef8add5b766dde152ba68c031ed48699cbe8444f7c",
+        "paper_ids": [
+          "18678095"
+        ]
+      },
+      {
+        "claim_ids": [
+          478
+        ],
+        "group": "0249eb14775e149f758c2a4c5eff74c228b00d5f049404b746a549905c95c3c6",
+        "paper_ids": [
+          "14767844"
+        ]
+      },
+      {
+        "claim_ids": [
+          501
+        ],
+        "group": "23520cf735d21c7ddb0160323e2b1ec1465d3eeee1900061ff01b91122c3ff9c",
+        "paper_ids": [
+          "17930286"
+        ]
+      },
+      {
+        "claim_ids": [
+          502
+        ],
+        "group": "0f615d6640dc798dcfc2c5523cf56b7a44e6d17a7cc48e06e29492ddcd90b986",
+        "paper_ids": [
+          "13071728"
+        ]
+      },
+      {
+        "claim_ids": [
+          507
+        ],
+        "group": "2bb72c9b97a36640eea0ff853b9b29d996d70803d9b6a1e4c1fb008e3899e350",
+        "paper_ids": [
+          "30774694"
+        ]
+      },
+      {
+        "claim_ids": [
+          508
+        ],
+        "group": "8fff9d8e411b51c12bb0cb92f1261f829dd07594950d67d619d58de72d86d026",
+        "paper_ids": [
+          "13980338"
+        ]
+      },
+      {
+        "claim_ids": [
+          513
+        ],
+        "group": "6a5e18a37a73cc96a44a2959c8295c49606bc30a172e6a253131a7abe73fe1df",
+        "paper_ids": [
+          "13230773"
+        ]
+      },
+      {
+        "claim_ids": [
+          514
+        ],
+        "group": "57cd0a9e283bb04f71e2ab8a50f20766386337900a1a120d76d5370f094aa5f4",
+        "paper_ids": [
+          "16256507"
+        ]
+      },
+      {
+        "claim_ids": [
+          517
+        ],
+        "group": "86a97dfe625d2031f0d10591f09521b3dc129f7e4b8ee23fe4326ecb8728669c",
+        "paper_ids": [
+          "15663829"
+        ]
+      },
+      {
+        "claim_ids": [
+          516
+        ],
+        "group": "c39fbe2693b225af6fdc895bfb25db6fb75752b0fc287910bd68a5dd7b9323c9",
+        "paper_ids": [
+          "29564505"
+        ]
+      },
+      {
+        "claim_ids": [
+          521
+        ],
+        "group": "bb878c1805ad80929126107fc7ccae95ca1c4ede5f72c467529c2c24f0db09af",
+        "paper_ids": [
+          "34873974"
+        ]
+      },
+      {
+        "claim_ids": [
+          525
+        ],
+        "group": "9d38b4a21dfa6da872b6e94c9372253be6367bf9e0519f6b3f7d704cd4ed9332",
+        "paper_ids": [
+          "13639330"
+        ]
+      },
+      {
+        "claim_ids": [
+          491,
+          1292
+        ],
+        "group": "7b0ec4cdf805b41c15db0c7cfcefe08546c4eeb43ad7a833d5bbba6c54a614eb",
+        "paper_ids": [
+          "56893404"
+        ]
+      },
+      {
+        "claim_ids": [
+          527
+        ],
+        "group": "e509251ccb2757e11167757b0fa19fe363fec5f7f956bb5f12ea4bb4162d42e8",
+        "paper_ids": [
+          "3863543"
+        ]
+      },
+      {
+        "claim_ids": [
+          528
+        ],
+        "group": "ff6c7df0f8760160c2be2f51e69346db4e68aca4cd2d90645567be4322780923",
+        "paper_ids": [
+          "5476778"
+        ]
+      },
+      {
+        "claim_ids": [
+          532,
+          533
+        ],
+        "group": "88d54f913d524469fdf311860b46f07c89b9ebbbe9bf74abe67a19cf850d23a6",
+        "paper_ids": [
+          "12991445"
+        ]
+      },
+      {
+        "claim_ids": [
+          535
+        ],
+        "group": "f21ea87a4b8f1ad53ad61aa74e4a001853143bad906e4442d29e9d32f1be9459",
+        "paper_ids": [
+          "39368721"
+        ]
+      },
+      {
+        "claim_ids": [
+          536
+        ],
+        "group": "14ad51b07ac5ac71dbba58daffaa1d263db97684b8ef32be85cc371cbd3e30bd",
+        "paper_ids": [
+          "16056514"
+        ]
+      },
+      {
+        "claim_ids": [
+          539
+        ],
+        "group": "3a060f6bca0f9d9a789080f1c8b3c6b86748f931cd14297b42f881200c407c11",
+        "paper_ids": [
+          "13282296"
+        ]
+      },
+      {
+        "claim_ids": [
+          540
+        ],
+        "group": "b1fee654e0eecc31baaa62f4b0d530eb6262b5ee508a672962206af7d8501dac",
+        "paper_ids": [
+          "11886686",
+          "25007443"
+        ]
+      },
+      {
+        "claim_ids": [
+          544
+        ],
+        "group": "48ae4200c870962ff88deb30e8266a1407baad5eefd3ad61ce4b8b5ab897e3b9",
+        "paper_ids": [
+          "24221369"
+        ]
+      },
+      {
+        "claim_ids": [
+          552
+        ],
+        "group": "b9ef6f05e2c52dfeec93aa84ff6d1a1dec290008c68c1c806c679970d4d6acfe",
+        "paper_ids": [
+          "1471041"
+        ]
+      },
+      {
+        "claim_ids": [
+          554
+        ],
+        "group": "417ce44f41743c5927a1177aea16a5701f9a2b6ed880fbd4eed44e13f20ed8d3",
+        "paper_ids": [
+          "1049501"
+        ]
+      },
+      {
+        "claim_ids": [
+          560
+        ],
+        "group": "c2a1fe8d976f57c175a41a9d711b0379d794b976a0451f815569a307e5648ff1",
+        "paper_ids": [
+          "40096222"
+        ]
+      },
+      {
+        "claim_ids": [
+          569
+        ],
+        "group": "fef51b6cee0c1cad48b7b833da8f1d815204d94da5c837aeee5e574e3ea75c98",
+        "paper_ids": [
+          "23460562"
+        ]
+      },
+      {
+        "claim_ids": [
+          575
+        ],
+        "group": "707322634f8fb121eef5db2e2174d0642474907c1d2b6ab85f4eac057bb41100",
+        "paper_ids": [
+          "10300888"
+        ]
+      },
+      {
+        "claim_ids": [
+          577
+        ],
+        "group": "02cb65e339a04dab5b632187458c3ffb913a422d5cd307bb2b8b9329637f595b",
+        "paper_ids": [
+          "5289038"
+        ]
+      },
+      {
+        "claim_ids": [
+          578
+        ],
+        "group": "aa5027a35dc6631a27bbadad4f8b7e5e0bc73622127284e87be74fc719e4698b",
+        "paper_ids": [
+          "8764879"
+        ]
+      },
+      {
+        "claim_ids": [
+          587
+        ],
+        "group": "bb6dc4e5267fed03efd5d80a029f4306696918fcbb9ac8446364de5e34a4b5c7",
+        "paper_ids": [
+          "16999023"
+        ]
+      },
+      {
+        "claim_ids": [
+          589
+        ],
+        "group": "bedc4364de1596514e8c8bbf7b822fc3c4c5a5b91cdb00931eb3408ce07b9593",
+        "paper_ids": [
+          "10984005"
+        ]
+      },
+      {
+        "claim_ids": [
+          593
+        ],
+        "group": "923f26dd1f47916e8d774357b2e88ad0cf9792513bad78ac96afb8bc0312c293",
+        "paper_ids": [
+          "19675911"
+        ]
+      },
+      {
+        "claim_ids": [
+          597,
+          598
+        ],
+        "group": "e73835e9e5aa9a89065cd5d595b9fab15f1dfba0e25569193c8cd8829745709e",
+        "paper_ids": [
+          "12779444",
+          "25742130",
+          "36355784"
+        ]
+      },
+      {
+        "claim_ids": [
+          613
+        ],
+        "group": "41bae629f0071dbf6bf8955eabc9224aeeb54667d1ad22724b2ba298b137af6c",
+        "paper_ids": [
+          "9638032"
+        ]
+      },
+      {
+        "claim_ids": [
+          619
+        ],
+        "group": "ea6dd307774449eb6a82d8e7dd0474e37532fcb4d6758788ce00cf027fca3152",
+        "paper_ids": [
+          "20888849",
+          "2565138"
+        ]
+      },
+      {
+        "claim_ids": [
+          623
+        ],
+        "group": "dd524b114b16a18a3ea04a62d75d416984d0772f7982357796fc85ebe88069cb",
+        "paper_ids": [
+          "17000834"
+        ]
+      },
+      {
+        "claim_ids": [
+          628
+        ],
+        "group": "b1b00f0acff6c2a5c541052ef509a935d1495a10f55b4ce322b429b3538d50ec",
+        "paper_ids": [
+          "24512064"
+        ]
+      },
+      {
+        "claim_ids": [
+          636
+        ],
+        "group": "95e5be62b1e0a008b0fe4dbfed08a713149b495f7103e4fdea3c04e204701825",
+        "paper_ids": [
+          "24294572"
+        ]
+      },
+      {
+        "claim_ids": [
+          637,
+          1196,
+          1197
+        ],
+        "group": "c1ecd0a728d858107aa3a2f5d8dbdaaf3eaf24fd9b51f86d29c0049b951c4e1f",
+        "paper_ids": [
+          "25649714"
+        ]
+      },
+      {
+        "claim_ids": [
+          641
+        ],
+        "group": "a4f2abf069a8861804ffb83302a108103c014423c69d613d75725ced94bcb57f",
+        "paper_ids": [
+          "31554917",
+          "5912283"
+        ]
+      },
+      {
+        "claim_ids": [
+          644
+        ],
+        "group": "5b3c78f2ed086cb6f096a57831ae5ff530415a93b6aee33c53088ee060298749",
+        "paper_ids": [
+          "13619127"
+        ]
+      },
+      {
+        "claim_ids": [
+          649
+        ],
+        "group": "fc1c83bf2148fcfe346186f04708b49880ec9eece47ce526db7f7434cf7320e8",
+        "paper_ids": [
+          "12789595"
+        ]
+      },
+      {
+        "claim_ids": [
+          549,
+          1020,
+          1021
+        ],
+        "group": "8f60e0f3d481d5e57e3bb3474764f9b82cde330f8d992c94a9c4ec648e8a7fbb",
+        "paper_ids": [
+          "9433958"
+        ]
+      },
+      {
+        "claim_ids": [
+          551,
+          1132
+        ],
+        "group": "62099d921162c69aa6e93ef1aba68205d33d2ef4768bc7ff0c745388c0fef901",
+        "paper_ids": [
+          "33499189",
+          "9283422"
+        ]
+      },
+      {
+        "claim_ids": [
+          674
+        ],
+        "group": "66324c5ef729c36f40ddfc595914b4ae2549a2de41c765dd01f5e13f24df4912",
+        "paper_ids": [
+          "2095573"
+        ]
+      },
+      {
+        "claim_ids": [
+          690
+        ],
+        "group": "4ac1becb01ed8d2a28f9ca1bdfe7f9121ac4d5ebe82fd87fc3ec009ae7e957ef",
+        "paper_ids": [
+          "18750453"
+        ]
+      },
+      {
+        "claim_ids": [
+          691
+        ],
+        "group": "3f69948ae0d7b0054b2cd7ac65082c4897e4ce421964cf6755b87345d6b240ea",
+        "paper_ids": [
+          "10991183"
+        ]
+      },
+      {
+        "claim_ids": [
+          692,
+          693
+        ],
+        "group": "9bef0c06d78962a04b7f1739f58bcc562cae2a95586717b1ee9a29751bc2134c",
+        "paper_ids": [
+          "24088502"
+        ]
+      },
+      {
+        "claim_ids": [
+          700,
+          702
+        ],
+        "group": "38a04971b3b17ed9ece8fdfdd055b01ed81dfb7385a86c5ae703856b5b743090",
+        "paper_ids": [
+          "4350400"
+        ]
+      },
+      {
+        "claim_ids": [
+          715,
+          716
+        ],
+        "group": "c7eec278f2609af13718c2aa296b42ec90464fc916199ea701dd9c5b07152f88",
+        "paper_ids": [
+          "18421962"
+        ]
+      },
+      {
+        "claim_ids": [
+          718
+        ],
+        "group": "dc40425ffa0268466e61eddb7595ba46c6d734223b5f8e31d65be5888c65bc26",
+        "paper_ids": [
+          "17587795"
+        ]
+      },
+      {
+        "claim_ids": [
+          721
+        ],
+        "group": "551d3308f2ea64955bdb3a5845ba3fd32539579c3155624cc7228c8476a46575",
+        "paper_ids": [
+          "1834762"
+        ]
+      },
+      {
+        "claim_ids": [
+          723
+        ],
+        "group": "ed6c9d46de5704b6687233e9ca410789ea914040c8545fe4d97593f608d68451",
+        "paper_ids": [
+          "5531479"
+        ]
+      },
+      {
+        "claim_ids": [
+          727,
+          728
+        ],
+        "group": "02673f3a93a63db36d3b369b89f2ea55be6cc1898abb8942d23ff4f738d26273",
+        "paper_ids": [
+          "36444198",
+          "7521113"
+        ]
+      },
+      {
+        "claim_ids": [
+          729
+        ],
+        "group": "df5c0aeb02b50ecea05c6306869b502434390416f2985dc3d89fc92807dc019d",
+        "paper_ids": [
+          "26851674"
+        ]
+      },
+      {
+        "claim_ids": [
+          742,
+          743
+        ],
+        "group": "0ab12d7ae54a8b5363cb45484b7bb58b7ba9dafd5ab1d89593b07f376335566f",
+        "paper_ids": [
+          "32159283"
+        ]
+      },
+      {
+        "claim_ids": [
+          744
+        ],
+        "group": "dc00b83ccaeb64b6c07fb958571599c7987432cf4b5970708256186c25226410",
+        "paper_ids": [
+          "8460275"
+        ]
+      },
+      {
+        "claim_ids": [
+          756
+        ],
+        "group": "1abf9c137ef4c4e352feaa5f591bdf71fb9166f4ad5ec64c65300787f59ece10",
+        "paper_ids": [
+          "2831620"
+        ]
+      },
+      {
+        "claim_ids": [
+          759
+        ],
+        "group": "379e22de5665ce4147afc515ee1c5282e52b64cc998982b759a279ef31cce4df",
+        "paper_ids": [
+          "1805641"
+        ]
+      },
+      {
+        "claim_ids": [
+          768
+        ],
+        "group": "773586abbe6fc4efe33b682211ab1a411a384e00f20a9f7703bc0b6dcb6f51f3",
+        "paper_ids": [
+          "6421792"
+        ]
+      },
+      {
+        "claim_ids": [
+          770
+        ],
+        "group": "d2dc3ff845eaf150459a182540ae535b80f7ac9ed2802ed8c5b5dbac8ced7ec9",
+        "paper_ids": [
+          "15476777"
+        ]
+      },
+      {
+        "claim_ids": [
+          775
+        ],
+        "group": "6c5ef07627df5c62f1c65cce0f942715171c572e179e9d99112c9ffdaa4403a8",
+        "paper_ids": [
+          "32275758"
+        ]
+      },
+      {
+        "claim_ids": [
+          781
+        ],
+        "group": "5a41f161c68acfb41338028f7caac9b05adc60436e2a9b19abbe6107255f9da1",
+        "paper_ids": [
+          "24338780"
+        ]
+      },
+      {
+        "claim_ids": [
+          783
+        ],
+        "group": "7217c5271cad6210d77c1cd50caaa03298c19b0985df0fac3eaabb852e43520a",
+        "paper_ids": [
+          "40632104"
+        ]
+      },
+      {
+        "claim_ids": [
+          785
+        ],
+        "group": "2018f322ddcc63f71585c8885f2cd4a925bb92c04cf9e6219cfe7ff117b8cd5f",
+        "paper_ids": [
+          "12471115"
+        ]
+      },
+      {
+        "claim_ids": [
+          784
+        ],
+        "group": "6631f1b12fe9e992738aace27783c6e2a1e11c19025f8da82920f95562527d1e",
+        "paper_ids": [
+          "2356950"
+        ]
+      },
+      {
+        "claim_ids": [
+          793
+        ],
+        "group": "0c442bb44ada31aa58b8fd44c3f906c4c6938a256ddc7330dbc3bbf3b9d2cd8e",
+        "paper_ids": [
+          "8551160"
+        ]
+      },
+      {
+        "claim_ids": [
+          800
+        ],
+        "group": "8f3060abe1de8f27e21316bb643e0f66c95c201798c139c05e987ccc21ee1849",
+        "paper_ids": [
+          "22543403"
+        ]
+      },
+      {
+        "claim_ids": [
+          805
+        ],
+        "group": "b1c84d766462e99a007af7e5ff1ee6ad03e77ff5b1dd453831eb133b1b24e560",
+        "paper_ids": [
+          "22180793"
+        ]
+      },
+      {
+        "claim_ids": [
+          808
+        ],
+        "group": "5cb0aa13892b332101dcec3c982af1e05c6d646a600394f1abdae42ac37ca27f",
+        "paper_ids": [
+          "36606083"
+        ]
+      },
+      {
+        "claim_ids": [
+          1389
+        ],
+        "group": "2b8633a60d01a7b7d9f7afdee02534ec0764f7670f247112f629fd281ef7e7af",
+        "paper_ids": [
+          "23895668"
+        ]
+      },
+      {
+        "claim_ids": [
+          811
+        ],
+        "group": "294ab9161a075b4e52a171b51288e285a5f6df2a05b5fc7359f730dc8c356104",
+        "paper_ids": [
+          "19799455"
+        ]
+      },
+      {
+        "claim_ids": [
+          814
+        ],
+        "group": "621ec255e2f10f750e428a0cc4fec83ea9e40f125105783dde34de244084c50a",
+        "paper_ids": [
+          "33387953"
+        ]
+      },
+      {
+        "claim_ids": [
+          820,
+          821
+        ],
+        "group": "114f28f3f92ecd7cbb13e040fa175e800980cd54cea498a619708bd910e2ab2f",
+        "paper_ids": [
+          "8646760"
+        ]
+      },
+      {
+        "claim_ids": [
+          823
+        ],
+        "group": "08be40b47a1e47bd03e5a0f4298e862e6ca84989082ddbd93988e6e80a33001c",
+        "paper_ids": [
+          "15319019"
+        ]
+      },
+      {
+        "claim_ids": [
+          839
+        ],
+        "group": "d68239e9ff9c1dc6463f4b71570eebcda5a022d6c8733bc7858b88f361718922",
+        "paper_ids": [
+          "1469751"
+        ]
+      },
+      {
+        "claim_ids": [
+          845
+        ],
+        "group": "91f8dc5e9637d4a483b2e8c5578294b351622512d57a1c5177b1fe93e9a91fdd",
+        "paper_ids": [
+          "17741440"
+        ]
+      },
+      {
+        "claim_ids": [
+          847
+        ],
+        "group": "3fee3de00fff8848f04bf2466a37ea0378f8a35b16b014fa33b45a29d86baad3",
+        "paper_ids": [
+          "16787954"
+        ]
+      },
+      {
+        "claim_ids": [
+          830,
+          831
+        ],
+        "group": "440c41205b7d224a0821d38498c6242629efd8d5ac885ce04a982ce72f57aaa5",
+        "paper_ids": [
+          "1897324"
+        ]
+      },
+      {
+        "claim_ids": [
+          832
+        ],
+        "group": "7ead769d79800fc8010ea145036fadaafbe04e91d0b3aa118b2055c40748c185",
+        "paper_ids": [
+          "30303335"
+        ]
+      },
+      {
+        "claim_ids": [
+          852
+        ],
+        "group": "9d43b25836d802f1f593ea24240868f4fa0cf96233111df5a8c66c1dace5cc6a",
+        "paper_ids": [
+          "13843341"
+        ]
+      },
+      {
+        "claim_ids": [
+          859
+        ],
+        "group": "0082502a0d3b294b3ab09ab444e090b4bdb9301188088cf81afaf1308dbe6d0f",
+        "paper_ids": [
+          "1982286"
+        ]
+      },
+      {
+        "claim_ids": [
+          834,
+          936
+        ],
+        "group": "5fe12c5c236a01c73d6a768092b402d4903d7497bfef1f5226c6367472cd5ef9",
+        "paper_ids": [
+          "5483793"
+        ]
+      },
+      {
+        "claim_ids": [
+          837
+        ],
+        "group": "9d178f430aa7e20b57dcde98827e4af1177e65e95062f3b8e3512ba2d21b3a3d",
+        "paper_ids": [
+          "15928989"
+        ]
+      },
+      {
+        "claim_ids": [
+          870
+        ],
+        "group": "38739b38230f0a7164e63bbea3bcbbcca31875bfb2a772573b589b94f5ff8881",
+        "paper_ids": [
+          "195689316"
+        ]
+      },
+      {
+        "claim_ids": [
+          873
+        ],
+        "group": "48d60601f94f2a8c1890e472832739be85010eb7d292508beb00eafa46d0256c",
+        "paper_ids": [
+          "1180972",
+          "19307912",
+          "27393799",
+          "29025270",
+          "3315558"
+        ]
+      },
+      {
+        "claim_ids": [
+          879,
+          880
+        ],
+        "group": "11c32c10bca7be0e53d243731452994c1b9bd13efd12689a13954265934d0233",
+        "paper_ids": [
+          "8426046"
+        ]
+      },
+      {
+        "claim_ids": [
+          882
+        ],
+        "group": "66d47deb52072e0988a219497448aae2d9e3a63c4e0f13ca763c86f2485d5ad1",
+        "paper_ids": [
+          "14803797"
+        ]
+      },
+      {
+        "claim_ids": [
+          887
+        ],
+        "group": "737e8dc4272467ef75b3ba1101425370c5f2a121b44dd382f33318370582ccab",
+        "paper_ids": [
+          "18855191"
+        ]
+      },
+      {
+        "claim_ids": [
+          1395
+        ],
+        "group": "25dc7588fbaa2fa5b0a727ced693b44d869b0c4ca92e9b2786eee8bdfcf763e3",
+        "paper_ids": [
+          "17717391"
+        ]
+      },
+      {
+        "claim_ids": [
+          921
+        ],
+        "group": "46cc05dcc1ec402b5a7f050456617a6f15e8651c522bb2d70b568c40f1bb0dd5",
+        "paper_ids": [
+          "1642727"
+        ]
+      },
+      {
+        "claim_ids": [
+          922
+        ],
+        "group": "271a9a69305c3d4ff4d3aa0e9659edc62f907321402477f7d1c4bc519f32be7d",
+        "paper_ids": [
+          "17077004"
+        ]
+      },
+      {
+        "claim_ids": [
+          903
+        ],
+        "group": "60baf152f49e6e2346044adec27a13a407d60112e18021ab2d019ca473dda3e9",
+        "paper_ids": [
+          "10648422"
+        ]
+      },
+      {
+        "claim_ids": [
+          904
+        ],
+        "group": "d704cc7437390c3bdb1c932d0d8211668ec8723cc90d75621dbf5081f31b60a4",
+        "paper_ids": [
+          "7370282"
+        ]
+      },
+      {
+        "claim_ids": [
+          907
+        ],
+        "group": "a1bd9151bd0a2d5572b116a2d533746ea4844a7dfdf91ffcd688c3188d42ebb0",
+        "paper_ids": [
+          "6923961"
+        ]
+      },
+      {
+        "claim_ids": [
+          911
+        ],
+        "group": "8c579ccec1869fbfe6e8df32ff3ea78c4b1f2e83477cfb5a8055db7f25559b8f",
+        "paper_ids": [
+          "11254556"
+        ]
+      },
+      {
+        "claim_ids": [
+          956
+        ],
+        "group": "8be6c492f374c0a367fd69685fb6c259d070fad4190fe8c95520ab99c40054e0",
+        "paper_ids": [
+          "12956194"
+        ]
+      },
+      {
+        "claim_ids": [
+          957
+        ],
+        "group": "eb99d1f47ddcb40c1d140b546f1287c7e9ac6921dfac7d45dd67911669288a8b",
+        "paper_ids": [
+          "123859"
+        ]
+      },
+      {
+        "claim_ids": [
+          960
+        ],
+        "group": "667f8a7c80bfd84f9413fdf699d79a1a11fcf2bd8de876224f95822ebd6eb455",
+        "paper_ids": [
+          "8780599"
+        ]
+      },
+      {
+        "claim_ids": [
+          913,
+          914
+        ],
+        "group": "c97de9cc0a0acd91460ef3d766fc37d83dd0e7217c42a777608dafde6e7796d1",
+        "paper_ids": [
+          "3203590"
+        ]
+      },
+      {
+        "claim_ids": [
+          967
+        ],
+        "group": "c1bae636578c689f8d296c28cb50e542a4075814b7d1dfed31946606edd00f58",
+        "paper_ids": [
+          "2119889",
+          "8997410"
+        ]
+      },
+      {
+        "claim_ids": [
+          971
+        ],
+        "group": "4661f0dbaed903c46910f4ade60b941976f9819a7c6ef1f5012577248352faf3",
+        "paper_ids": [
+          "27873158",
+          "28617573",
+          "46695481",
+          "9764256"
+        ]
+      },
+      {
+        "claim_ids": [
+          975,
+          1332
+        ],
+        "group": "4deefe70c19dfa2053424307ebefd67d1a4950a6002693f551508abddc6f1a4c",
+        "paper_ids": [
+          "5304891"
+        ]
+      },
+      {
+        "claim_ids": [
+          982
+        ],
+        "group": "677111f5ceb4b77d7618324542c5959cefe02c02429f68c3aa24907328efb336",
+        "paper_ids": [
+          "2988714"
+        ]
+      },
+      {
+        "claim_ids": [
+          985
+        ],
+        "group": "0a211e7a832e10705649fb889837696227bfe3b28709bf5f18aaf994ae4408fb",
+        "paper_ids": [
+          "6828370"
+        ]
+      },
+      {
+        "claim_ids": [
+          993
+        ],
+        "group": "9fef2b31b81878379f8dd548d11ab615878f29b6056d77549c0204697575254b",
+        "paper_ids": [
+          "16472469"
+        ]
+      },
+      {
+        "claim_ids": [
+          1012
+        ],
+        "group": "b1c2e21e6c1a188378d130fb059b96c3bd1d206eec629c101c06216e944910e3",
+        "paper_ids": [
+          "9745001"
+        ]
+      },
+      {
+        "claim_ids": [
+          1014
+        ],
+        "group": "c4d2a30381d6d74516dcbfb651f3fd9d1f796586b1a74a6aeb625a1868666ead",
+        "paper_ids": [
+          "6277638"
+        ]
+      },
+      {
+        "claim_ids": [
+          1019
+        ],
+        "group": "b2fef6aeac4f888e8c0e43b47e2f513310b933f0f5db3821402117096a39b505",
+        "paper_ids": [
+          "11603066"
+        ]
+      },
+      {
+        "claim_ids": [
+          1024
+        ],
+        "group": "a68118434474d2032702eced93059b875da8afcc2ee10a691aced35e9ee246b0",
+        "paper_ids": [
+          "5373138"
+        ]
+      },
+      {
+        "claim_ids": [
+          1029
+        ],
+        "group": "043a80b6545a3c4c6af3d4d5dd2ea4bad8e4570619dbe297991448ce41a8a1a9",
+        "paper_ids": [
+          "11899391",
+          "13923140",
+          "13940200"
+        ]
+      },
+      {
+        "claim_ids": [
+          1041
+        ],
+        "group": "e7a910197c11ab88c191595436d1fa4cc4756e4fa98a7468b6a68981b628d77b",
+        "paper_ids": [
+          "16626264",
+          "25254425"
+        ]
+      },
+      {
+        "claim_ids": [
+          1049
+        ],
+        "group": "4bab703c2f6b89b199e100d066dd0a8ca20becfb97c98e13c55598c09bfc4d4c",
+        "paper_ids": [
+          "12486491"
+        ]
+      },
+      {
+        "claim_ids": [
+          1062
+        ],
+        "group": "b337805e2aa89e2c8d278bdb2f381ec4b7c770c8a973cc6ecb786ef7381d0353",
+        "paper_ids": [
+          "20381484"
+        ]
+      },
+      {
+        "claim_ids": [
+          1086
+        ],
+        "group": "56e30d1d31293473681167b3bbd4aa3c0e5c254fa536a1124464ab9a0649dd32",
+        "paper_ids": [
+          "39281140"
+        ]
+      },
+      {
+        "claim_ids": [
+          1088
+        ],
+        "group": "04b163a70236b496f1b80d491a71825d4a3aef1ef55c710d9d1a7ea96d72ef01",
+        "paper_ids": [
+          "37549932"
+        ]
+      },
+      {
+        "claim_ids": [
+          1089
+        ],
+        "group": "4d0e91128c023fe199894692d941b09a3c8c0f42d7aaffd9186b7bb4bda726c5",
+        "paper_ids": [
+          "17628888"
+        ]
+      },
+      {
+        "claim_ids": [
+          1099,
+          1100
+        ],
+        "group": "ebce6af732b4df2f1175b261d3b40f2f7dd797bdc43f65e14c5df034c7acacf6",
+        "paper_ids": [
+          "7662206"
+        ]
+      },
+      {
+        "claim_ids": [
+          1104
+        ],
+        "group": "b4bd0721367e54447337ecad0a2d25a957fb35090114b039a4ef863ec50e8467",
+        "paper_ids": [
+          "3898784"
+        ]
+      },
+      {
+        "claim_ids": [
+          1107
+        ],
+        "group": "81791dd1ee9deea74d7186de6a06b74600099d92e3934986aead15d9ffe09ccd",
+        "paper_ids": [
+          "20532591"
+        ]
+      },
+      {
+        "claim_ids": [
+          1121
+        ],
+        "group": "c84dd259e8afd9cfbd55cf3a49889624ad714f3386b508b8ed203c922e7df2f2",
+        "paper_ids": [
+          "4456756"
+        ]
+      },
+      {
+        "claim_ids": [
+          1140
+        ],
+        "group": "2660596e1bb803f0e2593c306154f9965e53b175220fbcae9420ccbeb94cf1a7",
+        "paper_ids": [
+          "12009265"
+        ]
+      },
+      {
+        "claim_ids": [
+          1144
+        ],
+        "group": "696884f740e8e6230b32d48111039550d85f027f6a39e552c111608e82259e97",
+        "paper_ids": [
+          "10071552"
+        ]
+      },
+      {
+        "claim_ids": [
+          1146
+        ],
+        "group": "2b5269d1ec9db4c0c96952056accaaa453b158312e359d6f920dbbdf285d2801",
+        "paper_ids": [
+          "13906581"
+        ]
+      },
+      {
+        "claim_ids": [
+          1150
+        ],
+        "group": "aa6d76bccad86a25c1502777a59cbec3aa16f06ef1b3f5ea74a47a875c6f692f",
+        "paper_ids": [
+          "11369420"
+        ]
+      },
+      {
+        "claim_ids": [
+          1191
+        ],
+        "group": "563e5103f3530a9da4979a2ed67c52692b59aef4e14d696dde3de0daf564ed74",
+        "paper_ids": [
+          "30655442"
+        ]
+      },
+      {
+        "claim_ids": [
+          1194
+        ],
+        "group": "455010557762780176dd250560e4dc50d63a85c6077f321c7cd1136676981b7c",
+        "paper_ids": [
+          "11419230"
+        ]
+      },
+      {
+        "claim_ids": [
+          1199
+        ],
+        "group": "b1eb43e74a9061d1fefa72bb64d33e2f6302141211cf83fce471ac790e947a5b",
+        "paper_ids": [
+          "16760369"
+        ]
+      },
+      {
+        "claim_ids": [
+          1200
+        ],
+        "group": "6f76c3f01f1a24ca0bab8b5ae3b615de466150130b298ade87b1b48094f80243",
+        "paper_ids": [
+          "3441524"
+        ]
+      },
+      {
+        "claim_ids": [
+          1202
+        ],
+        "group": "0b9314b9dcb7a9c7bc0f028bdd8f31a696665db151089e15f20ab01006d5e58d",
+        "paper_ids": [
+          "3475317"
+        ]
+      },
+      {
+        "claim_ids": [
+          1204
+        ],
+        "group": "010f9ede54ea2fedbf7c0c329653cdcdb12c31b8bf8d1cac6baf3e843ee2ed53",
+        "paper_ids": [
+          "31141365"
+        ]
+      },
+      {
+        "claim_ids": [
+          1207
+        ],
+        "group": "f6d622b0a359d4171f4491a7f01238f21ce63598d1ec4f4dd15254b9cbd77b7b",
+        "paper_ids": [
+          "18909530"
+        ]
+      },
+      {
+        "claim_ids": [
+          1163
+        ],
+        "group": "b6b6e6bf66ee0869ff7d309e235e3ea7efb16816f42ee65542f2a912d9e7d6ea",
+        "paper_ids": [
+          "15305881"
+        ]
+      },
+      {
+        "claim_ids": [
+          1213
+        ],
+        "group": "f0795877c28e8384aebfdd08ea98441c68d2b5f423a0c87cb974345fb8b84480",
+        "paper_ids": [
+          "14407673"
+        ]
+      },
+      {
+        "claim_ids": [
+          1216
+        ],
+        "group": "562d19ca15761aa892bd9573221dd9eb5b9e84f31d84da036bb742ee6215ca88",
+        "paper_ids": [
+          "24142891"
+        ]
+      },
+      {
+        "claim_ids": [
+          1221
+        ],
+        "group": "3dbf7f903d75cf37727e71ba5b02ee432aa646f167a42a401b6f0b7c965fe605",
+        "paper_ids": [
+          "19736671"
+        ]
+      },
+      {
+        "claim_ids": [
+          1225
+        ],
+        "group": "860e931f5db265e77d4416b754da883cc3d8e294fa97a47ca2498b2a167d9175",
+        "paper_ids": [
+          "9650982"
+        ]
+      },
+      {
+        "claim_ids": [
+          1226
+        ],
+        "group": "8f8a5f7f2ee0a2649e8ed59ccc4d444ef6605c40e56361135a92f0c80fd2b125",
+        "paper_ids": [
+          "13777138"
+        ]
+      },
+      {
+        "claim_ids": [
+          1232
+        ],
+        "group": "c3e2edd56fe59ea961b05dbf11ab0d67c6f6ab74b97272bb4a3c08ce93cab879",
+        "paper_ids": [
+          "13905670"
+        ]
+      },
+      {
+        "claim_ids": [
+          1241
+        ],
+        "group": "8bf3769ec7957e39b97ca8604913f940c33379c790a74675c6de138ee13dd455",
+        "paper_ids": [
+          "4427392"
+        ]
+      },
+      {
+        "claim_ids": [
+          1245
+        ],
+        "group": "e2645017a236119c8bcd19a0c9eff863c77b1c9d0badd08cc7a33bd1fca5db4d",
+        "paper_ids": [
+          "7662395"
+        ]
+      },
+      {
+        "claim_ids": [
+          1175,
+          1179,
+          1180
+        ],
+        "group": "d0bd74e41651f3d1c66b0751027446adf7425d47bbb1124199f1fc8b205d5499",
+        "paper_ids": [
+          "31272411"
+        ]
+      },
+      {
+        "claim_ids": [
+          1259
+        ],
+        "group": "121422dcf858dc41978450d50833dcef59750b0e1fa12916d1215e5614df3560",
+        "paper_ids": [
+          "24341590"
+        ]
+      },
+      {
+        "claim_ids": [
+          1262
+        ],
+        "group": "5c603a8963b921d193fa02264e695b402057365a7084062a700adcd9bb657d23",
+        "paper_ids": [
+          "44172171"
+        ]
+      },
+      {
+        "claim_ids": [
+          1266
+        ],
+        "group": "22aae20cbacf6073c24606536b4b860f3461d6ae4617c58e23b39ac55bd8148f",
+        "paper_ids": [
+          "37480103"
+        ]
+      },
+      {
+        "claim_ids": [
+          1270
+        ],
+        "group": "c4c7d883a51014574296a0150b4ee24b896e3d8ef6105910bf7f74e3fd16f3aa",
+        "paper_ids": [
+          "13900610"
+        ]
+      },
+      {
+        "claim_ids": [
+          1271
+        ],
+        "group": "9e1ca6a88c55fb805674916cda77131af581288f4b91936a921abd6bd09e912c",
+        "paper_ids": [
+          "13768432"
+        ]
+      },
+      {
+        "claim_ids": [
+          1272
+        ],
+        "group": "a68b4ed9397b2461e105ffdd62c738e8b5219bd3c852a898c3339741c3cecb63",
+        "paper_ids": [
+          "17081238"
+        ]
+      },
+      {
+        "claim_ids": [
+          1273
+        ],
+        "group": "148ff01c85225b8ed6a52742aa93a0e142bc14fbb0838e6abc75db827fabaefc",
+        "paper_ids": [
+          "11041152"
+        ]
+      },
+      {
+        "claim_ids": [
+          1274
+        ],
+        "group": "1dd9437ea21007e2c3fac536111a201b56d46ae91cae593e578336319e7b7d16",
+        "paper_ids": [
+          "12428814",
+          "27731651",
+          "4406819"
+        ]
+      },
+      {
+        "claim_ids": [
+          1278,
+          1279
+        ],
+        "group": "c025b49c9172da96171d4d928e4ad22f92f69b0fc8778f1ce0acfe3490b60b7a",
+        "paper_ids": [
+          "11335781"
+        ]
+      },
+      {
+        "claim_ids": [
+          1185
+        ],
+        "group": "99d0b510bd58d87cd4825055c9d35ed31fd274e5136f34b64138116795cbb80d",
+        "paper_ids": [
+          "16737210"
+        ]
+      },
+      {
+        "claim_ids": [
+          1187
+        ],
+        "group": "40584de568ea6932d032a620bba5d5c7d5ef4fa8df27ada26f2dccbb10402097",
+        "paper_ids": [
+          "52873726"
+        ]
+      },
+      {
+        "claim_ids": [
+          1282
+        ],
+        "group": "32e8a64fada030f420a7ff6104ebfa3a0a42e7b8d752b7d7e5074b6a3ed2f398",
+        "paper_ids": [
+          "23649163"
+        ]
+      },
+      {
+        "claim_ids": [
+          1290
+        ],
+        "group": "f0cfe2b1e57bd410357e9d420d4e24a300d3cb43b7413fcfcfaec1a08da45268",
+        "paper_ids": [
+          "4687948"
+        ]
+      },
+      {
+        "claim_ids": [
+          1298
+        ],
+        "group": "94d37282e3c6c5389931231aa1ce575c9365ed5fee27e105affc3bedaa3e94fc",
+        "paper_ids": [
+          "11718220"
+        ]
+      },
+      {
+        "claim_ids": [
+          1303
+        ],
+        "group": "8c1b9cfe6c0ccbf9ed08276cc150e393fd81c7a4e2cdc7c6b05f1a02962c6346",
+        "paper_ids": [
+          "12631697"
+        ]
+      },
+      {
+        "claim_ids": [
+          1137
+        ],
+        "group": "962b6a00f15076cfc26993a535617f6fd34d64e12b5961f99072639fb5912145",
+        "paper_ids": [
+          "33370"
+        ]
+      },
+      {
+        "claim_ids": [
+          1316,
+          1335,
+          1336
+        ],
+        "group": "9bd24980085897dc1aef9ff02389d400b8a44ac408992d341b6dc0b1be370eed",
+        "paper_ids": [
+          "27910499"
+        ]
+      },
+      {
+        "claim_ids": [
+          1319,
+          1320
+        ],
+        "group": "f916d295e8e5ad584327bf2ce0165147dddb01959e4eb1acfb33b8decf1d274d",
+        "paper_ids": [
+          "16284655"
+        ]
+      },
+      {
+        "claim_ids": [
+          1337
+        ],
+        "group": "58466f2c7ff6e4aa044a94680318424afffd816182dece638f03083327eb2d00",
+        "paper_ids": [
+          "20231138"
+        ]
+      },
+      {
+        "claim_ids": [
+          1339
+        ],
+        "group": "7819b13e41f0c439f2f1f420b5b3cb5f0f4c599d2e3f379689f678827519c4ef",
+        "paper_ids": [
+          "15482274"
+        ]
+      },
+      {
+        "claim_ids": [
+          1344
+        ],
+        "group": "9503168af6a5f19f878ca85327154d731e4f833c50b22fc26ca6c630b99b5ccd",
+        "paper_ids": [
+          "9559146"
+        ]
+      },
+      {
+        "claim_ids": [
+          1352
+        ],
+        "group": "5b5c87a3fcd940e45712f4f739d4251c70d172929b6f203ff3caf2f2efc3b762",
+        "paper_ids": [
+          "12885341"
+        ]
+      },
+      {
+        "claim_ids": [
+          1368,
+          1370
+        ],
+        "group": "2afdee3506325dc276c514595a6f8116f1569b6d3e47dc6238730c482362fa43",
+        "paper_ids": [
+          "2425364"
+        ]
+      }
+    ],
+    "train": [
+      {
+        "claim_ids": [
+          4,
+          18
+        ],
+        "group": "f9191a20cbf4caafbaaa30502bc50cd1f522364fdfb2ad3f1803c6a9485e1e78",
+        "paper_ids": [
+          "22942787"
+        ]
+      },
+      {
+        "claim_ids": [
+          6,
+          25
+        ],
+        "group": "a46297374b22ac1042fb8d3ebec000e2df0126e6e4f348d0ff4677e1329c8d04",
+        "paper_ids": [
+          "2613775"
+        ]
+      },
+      {
+        "claim_ids": [
+          9
+        ],
+        "group": "1110efec0ad27e42ac57cb811e40b2b09ef41e7e1c0db56d81f857b3132f23c8",
+        "paper_ids": [
+          "44265107"
+        ]
+      },
+      {
+        "claim_ids": [
+          10,
+          11,
+          62,
+          176,
+          209
+        ],
+        "group": "5a6f124e1b5c19ca064152e8af9ce4970ae9ba2f49c0bc09f2657dc25950c0a9",
+        "paper_ids": [
+          "32587939"
+        ]
+      },
+      {
+        "claim_ids": [
+          12
+        ],
+        "group": "e51b5c12f187f1ad7f1a535499bdc1a5ee12cc78e62ad00a2ea874810dd158bd",
+        "paper_ids": [
+          "33409100"
+        ]
+      },
+      {
+        "claim_ids": [
+          15,
+          139,
+          258,
+          663,
+          689
+        ],
+        "group": "38d34cc1dca907ad943e223df4d06988fd1515f45d30a06db5baa55cf2f3549f",
+        "paper_ids": [
+          "22080671"
+        ]
+      },
+      {
+        "claim_ids": [
+          19,
+          20
+        ],
+        "group": "d0bd85b1579cc408b5f2baada6872e578eb629be1b40d19ff130e7a160506da7",
+        "paper_ids": [
+          "3202143"
+        ]
+      },
+      {
+        "claim_ids": [
+          21
+        ],
+        "group": "02100c3ec72b1946ee01f2e1631322999a6e1bf7b6e38ef74113dede923e4c14",
+        "paper_ids": [
+          "41493639"
+        ]
+      },
+      {
+        "claim_ids": [
+          22
+        ],
+        "group": "f2f016cce09416a848a5a4d49c78c13f1f4836793e100611166763e8c84eb2f8",
+        "paper_ids": [
+          "6490571"
+        ]
+      },
+      {
+        "claim_ids": [
+          24
+        ],
+        "group": "6d736dcbba8495ad42a0a7c6891796bd1931fc59c6c3098379ddf3da607d3006",
+        "paper_ids": [
+          "3471191"
+        ]
+      },
+      {
+        "claim_ids": [
+          26,
+          27
+        ],
+        "group": "6d2fc1d30a8fe82bae15b80d82f197671d6b1f1f67e2552792780559b2e38444",
+        "paper_ids": [
+          "32390525"
+        ]
+      },
+      {
+        "claim_ids": [
+          32
+        ],
+        "group": "58c159cd3253a5ab5f84fb06b2e8958d07befcc2557c0664aa9b70a32d97caa2",
+        "paper_ids": [
+          "12428497"
+        ]
+      },
+      {
+        "claim_ids": [
+          39,
+          40,
+          349
+        ],
+        "group": "7d10b06aebf508b7d77fdb7ac28415760bf873191d76ad5d269646a80beebd2d",
+        "paper_ids": [
+          "13497630"
+        ]
+      },
+      {
+        "claim_ids": [
+          46
+        ],
+        "group": "d5b9b2e5d8afd5d3e32d5e8f5c4ac24c1a2201afce576c877cc3db8bd64112e1",
+        "paper_ids": [
+          "380526"
+        ]
+      },
+      {
+        "claim_ids": [
+          47
+        ],
+        "group": "95099c9ec9895bcc8a840a36e69c97aff218b94d66ae422276c818b25ae630e1",
+        "paper_ids": [
+          "26996935",
+          "3512154"
+        ]
+      },
+      {
+        "claim_ids": [
+          67,
+          68
+        ],
+        "group": "fc7b40cf3cdc1de4d3bd632d112c09bd51f6a5330b896c0812ecc6d1d7947e53",
+        "paper_ids": [
+          "21295300"
+        ]
+      },
+      {
+        "claim_ids": [
+          71
+        ],
+        "group": "5e71dd06831d480fa40838b7dbd732b207dd512987d55bba3fd765cb27ff38fc",
+        "paper_ids": [
+          "1127562"
+        ]
+      },
+      {
+        "claim_ids": [
+          78,
+          79
+        ],
+        "group": "531ece0ae95da54a1aaaa7cb76ecae2379ac3da0eeffe38e50b16d83415b4f20",
+        "paper_ids": [
+          "5099266"
+        ]
+      },
+      {
+        "claim_ids": [
+          80
+        ],
+        "group": "c962529fc646f3a7e1dac6fca3498731b1197d1fa51f461ac9bf956b0c6b81c8",
+        "paper_ids": [
+          "4920376"
+        ]
+      },
+      {
+        "claim_ids": [
+          93
+        ],
+        "group": "f920667927163b12260b66c9b94d3197c0add66bc42a123b05478f12b6d88007",
+        "paper_ids": [
+          "2692522"
+        ]
+      },
+      {
+        "claim_ids": [
+          96,
+          848
+        ],
+        "group": "8d111194a95cd519bd32df09e744291331e06994f472ef9dcff9644e6c5354f1",
+        "paper_ids": [
+          "14500725"
+        ]
+      },
+      {
+        "claim_ids": [
+          106
+        ],
+        "group": "8af3ec3b8831aad1a6b2175f84190c27ccc5886d148242e2924c7d49b6f8ca17",
+        "paper_ids": [
+          "25515907",
+          "5151024"
+        ]
+      },
+      {
+        "claim_ids": [
+          108
+        ],
+        "group": "515cebf5ffdaf43c622a6e39c83ab4597943646da2cf8adaa856050de3ce3f35",
+        "paper_ids": [
+          "22995579",
+          "23865182",
+          "6191684"
+        ]
+      },
+      {
+        "claim_ids": [
+          111,
+          810
+        ],
+        "group": "dbdec33d73fb83ab7f0384c82de3d49bcf42b87c57324f2ab55c6bfd3d5a5a63",
+        "paper_ids": [
+          "13513790"
+        ]
+      },
+      {
+        "claim_ids": [
+          119,
+          120
+        ],
+        "group": "a70fd2e3d5bc8717587eee3600482f5d74fcfa6f0ae647a1f9c1972b073db61e",
+        "paper_ids": [
+          "14606752"
+        ]
+      },
+      {
+        "claim_ids": [
+          121,
+          122
+        ],
+        "group": "a5c3fa575b6866f3f31f27289b6ebfb455bdb4ba559feff7f945e8bb97111602",
+        "paper_ids": [
+          "31460499"
+        ]
+      },
+      {
+        "claim_ids": [
+          60,
+          61
+        ],
+        "group": "129a642f298e41032251044780a8b6e096c28a930823d04a9fa47ddc3512c8fa",
+        "paper_ids": [
+          "13899137",
+          "13901073"
+        ]
+      },
+      {
+        "claim_ids": [
+          134,
+          762
+        ],
+        "group": "02b39b474ac6362bd75f0af2ce3c68688be29a6801c220076182f0c122d0778e",
+        "paper_ids": [
+          "4695046"
+        ]
+      },
+      {
+        "claim_ids": [
+          66
+        ],
+        "group": "4159980fe032624f3b591bc6994a4ccb6e52a274be8e6011286416eaf887d8db",
+        "paper_ids": [
+          "14806256"
+        ]
+      },
+      {
+        "claim_ids": [
+          152,
+          1361
+        ],
+        "group": "53108400d62e386680388f846aa8f3a20029e47952ec468328ebd3341527d1f1",
+        "paper_ids": [
+          "15058155",
+          "15488881"
+        ]
+      },
+      {
+        "claim_ids": [
+          153,
+          154
+        ],
+        "group": "8b5e170aa9eb214b92f6f93579ba104ddfbd8cd7255e9dffd21283fe68cf074b",
+        "paper_ids": [
+          "4702639"
+        ]
+      },
+      {
+        "claim_ids": [
+          160
+        ],
+        "group": "32b3e89e6b5fd5f03ac94be751acd7b3d79f90c485dae0ef1671b929ba676357",
+        "paper_ids": [
+          "52874170"
+        ]
+      },
+      {
+        "claim_ids": [
+          161
+        ],
+        "group": "b926623222ce9c48c9bc71b9c0a7f55418c7f2e2aa877cbbda430ffc2d999e31",
+        "paper_ids": [
+          "6903077"
+        ]
+      },
+      {
+        "claim_ids": [
+          164,
+          165,
+          168,
+          169
+        ],
+        "group": "a09d93de0c9f3d541152131c2a392050515ef09bfa17753496996b89c5164ae1",
+        "paper_ids": [
+          "5824985"
+        ]
+      },
+      {
+        "claim_ids": [
+          173,
+          1402
+        ],
+        "group": "b04a8138b2b5beb567831606ebc41eadbc6140245d87fa4cd218a305735e1963",
+        "paper_ids": [
+          "8126244"
+        ]
+      },
+      {
+        "claim_ids": [
+          177,
+          1387
+        ],
+        "group": "4cbe01d483d2faaaf9206fc0c0cfb5b23517f866d0d90470ab693b5fe5280cad",
+        "paper_ids": [
+          "9669099"
+        ]
+      },
+      {
+        "claim_ids": [
+          157
+        ],
+        "group": "60e39077bf304c5b7fd3a934a311302cd1c13d3779745083fb93c2c44c2035f6",
+        "paper_ids": [
+          "13439128"
+        ]
+      },
+      {
+        "claim_ids": [
+          159
+        ],
+        "group": "d1b8624541476dba865959532007d05aab7226e365d24548e46e2bea52ec39a8",
+        "paper_ids": [
+          "9394119"
+        ]
+      },
+      {
+        "claim_ids": [
+          186,
+          187
+        ],
+        "group": "7e0d166f425443bfbff4998646e823b99aa46022cd8bced1fe11903358f445f5",
+        "paper_ids": [
+          "16855829"
+        ]
+      },
+      {
+        "claim_ids": [
+          189
+        ],
+        "group": "4691f1af3e54f82a826a6475795bf440f2d58acefcb0175debcae07007c44596",
+        "paper_ids": [
+          "4421578"
+        ]
+      },
+      {
+        "claim_ids": [
+          196
+        ],
+        "group": "0bf95e858da99d1528d153fa16bf88051ff3937fe534aa2445a0d3fe5bc49412",
+        "paper_ids": [
+          "19313533"
+        ]
+      },
+      {
+        "claim_ids": [
+          220,
+          221,
+          222
+        ],
+        "group": "79e21af77ca87205727406b0e1c0ef1221041c1ee3d7b2d1ff5533ec305ce281",
+        "paper_ids": [
+          "19205437"
+        ]
+      },
+      {
+        "claim_ids": [
+          224,
+          225,
+          226
+        ],
+        "group": "e4ecbdfb99bc86226481dad59759e4c970f003ac95562346e37c13a8de151b1b",
+        "paper_ids": [
+          "6944800"
+        ]
+      },
+      {
+        "claim_ids": [
+          228
+        ],
+        "group": "8d99849da4be06754080b4bf867e95acb88ce4d68a1614b1cbd97c43349f1854",
+        "paper_ids": [
+          "4928057"
+        ]
+      },
+      {
+        "claim_ids": [
+          200,
+          1307,
+          1308,
+          1309
+        ],
+        "group": "8f63d0aae92337b7a5db42920e4a761f995988aed51109d1b77e271b7455566a",
+        "paper_ids": [
+          "18231807"
+        ]
+      },
+      {
+        "claim_ids": [
+          203
+        ],
+        "group": "752c47e2efaf882d6faf8618d529b19fa088e9dbbd75e6335b47b1d874567958",
+        "paper_ids": [
+          "9558539"
+        ]
+      },
+      {
+        "claim_ids": [
+          204,
+          205
+        ],
+        "group": "6842eb900ef5d2b7b14a9e024768914a750901cebceddff5fb111d838bd56a18",
+        "paper_ids": [
+          "470625",
+          "7898952"
+        ]
+      },
+      {
+        "claim_ids": [
+          245,
+          246,
+          449
+        ],
+        "group": "13d12190c902643ccab70cb2fbcfe12d144b824c4bf3199d1cfef6724a95fb66",
+        "paper_ids": [
+          "12209494",
+          "3430789",
+          "8447873"
+        ]
+      },
+      {
+        "claim_ids": [
+          253,
+          254
+        ],
+        "group": "aaf0b9d7298c9c8deb80a14d8a1d8a1d9b8faa9b50e4ac9f42918d333cad85fe",
+        "paper_ids": [
+          "37424881"
+        ]
+      },
+      {
+        "claim_ids": [
+          255,
+          256
+        ],
+        "group": "14aa1ac0e356df643a7b8118ec01f6f6658860267e1761211aacab8a834875ed",
+        "paper_ids": [
+          "5850219"
+        ]
+      },
+      {
+        "claim_ids": [
+          259,
+          398
+        ],
+        "group": "55a8ebb7df099dae4d24730f44e50f5c824b89a2e8e7a108f3ff44eeeeb2b13e",
+        "paper_ids": [
+          "8883846"
+        ]
+      },
+      {
+        "claim_ids": [
+          262
+        ],
+        "group": "6010bd9b7fbefb7d8ba62722dab451030ec6f865d443a1587d59a9b044e8f355",
+        "paper_ids": [
+          "14610165"
+        ]
+      },
+      {
+        "claim_ids": [
+          263,
+          264
+        ],
+        "group": "60bf4ab653040640f7908d14ad1a2eee4ad10a920ed6fcfa3ebbeebd13e1d0a1",
+        "paper_ids": [
+          "11328820",
+          "14853989",
+          "30041340"
+        ]
+      },
+      {
+        "claim_ids": [
+          265
+        ],
+        "group": "927d1273cd2a5f494f8dbdb77881622a407d65fe26afca9534af449c2fa32d06",
+        "paper_ids": [
+          "2033917"
+        ]
+      },
+      {
+        "claim_ids": [
+          266
+        ],
+        "group": "5001b022cf04570feacd0ec400a9cb4dd7a8b76654ccc184d18d50f172fe927e",
+        "paper_ids": [
+          "22405338"
+        ]
+      },
+      {
+        "claim_ids": [
+          280
+        ],
+        "group": "21e3a690c47900b7d2437fa712ad4ea4563791a9aaa07f67b8592d772a8cce20",
+        "paper_ids": [
+          "25001628"
+        ]
+      },
+      {
+        "claim_ids": [
+          281
+        ],
+        "group": "3c43988032589ac6628a775eacd2db6959807f7f732819d863aa9c3998f1df92",
+        "paper_ids": [
+          "4632921"
+        ]
+      },
+      {
+        "claim_ids": [
+          283
+        ],
+        "group": "0aacf1bd9c6b2cd22e2e03325e18beb64bd7ccf658902cc19a214b6fe0e97039",
+        "paper_ids": [
+          "1974176"
+        ]
+      },
+      {
+        "claim_ids": [
+          285
+        ],
+        "group": "0f9d754466fa90097849caa56c41eb4394cf114c42dd899472b55fc779fe027a",
+        "paper_ids": [
+          "5548081"
+        ]
+      },
+      {
+        "claim_ids": [
+          210,
+          211
+        ],
+        "group": "975516a52cf48908bf707511c8a2f60b8778b414dfc89378b748f4739097d28e",
+        "paper_ids": [
+          "13794374"
+        ]
+      },
+      {
+        "claim_ids": [
+          296
+        ],
+        "group": "df6e7958f3e71480e477a19cd3e40032a3a665475d924af2045f39c28088acd4",
+        "paper_ids": [
+          "4398832"
+        ]
+      },
+      {
+        "claim_ids": [
+          315,
+          602
+        ],
+        "group": "cb0626ce028bb0375c87a73fe0bf5975de65fcf238fa0ef7c045b1f8478191c3",
+        "paper_ids": [
+          "3701541"
+        ]
+      },
+      {
+        "claim_ids": [
+          316,
+          606
+        ],
+        "group": "1cf2fd86f630b332fea13c7f1a7a9b40002b0cbf3f955f9d7f3f972b62a55d9b",
+        "paper_ids": [
+          "712078"
+        ]
+      },
+      {
+        "claim_ids": [
+          317,
+          607
+        ],
+        "group": "08153378e9c2090c2ba955aef7ca740efd89ce1578ffe50a3f6ede619c3c3f84",
+        "paper_ids": [
+          "4506414"
+        ]
+      },
+      {
+        "claim_ids": [
+          330,
+          331
+        ],
+        "group": "57d32bff1295ddca46aa51bda6523eb00ba4a34400ec5345bb29b3877c4a4f6e",
+        "paper_ids": [
+          "9505448"
+        ]
+      },
+      {
+        "claim_ids": [
+          334
+        ],
+        "group": "b4557fd1bfbe485f4cb35e64cbaa28a384bb630c976eaf3d71bbbbffcd9033e7",
+        "paper_ids": [
+          "25079962"
+        ]
+      },
+      {
+        "claim_ids": [
+          332,
+          333
+        ],
+        "group": "c06cbe5f6c06b7520f353628d5e0c352d2ae057b28633082aceb7886bd4d0e27",
+        "paper_ids": [
+          "29023309"
+        ]
+      },
+      {
+        "claim_ids": [
+          335,
+          488
+        ],
+        "group": "ca1890fdb58944e72f2ceee48624df5d5a6ff1feed56c248de7653c380379283",
+        "paper_ids": [
+          "1780819"
+        ]
+      },
+      {
+        "claim_ids": [
+          336,
+          337,
+          890,
+          891
+        ],
+        "group": "e42a20cd4fc02e51f3035b88d9d88e0abd8601fbf00e71215f92a88b5d81354c",
+        "paper_ids": [
+          "2097256"
+        ]
+      },
+      {
+        "claim_ids": [
+          345,
+          1188
+        ],
+        "group": "6b30d21aa33383952a35bb3ec94df0cc2e972a6071acf7615db105308929a829",
+        "paper_ids": [
+          "4394817"
+        ]
+      },
+      {
+        "claim_ids": [
+          346,
+          347
+        ],
+        "group": "84862a362eee73cb280438d03ec20b6b6a4efb127f858af1fcff8d6a8711dc6d",
+        "paper_ids": [
+          "11902109"
+        ]
+      },
+      {
+        "claim_ids": [
+          351,
+          352,
+          704,
+          1074,
+          1075
+        ],
+        "group": "09be74a163ecb90e0428ab572ae9ee65d3d7f0c5f3a8bbd0f9ae66fb2338f1d6",
+        "paper_ids": [
+          "14658685"
+        ]
+      },
+      {
+        "claim_ids": [
+          304,
+          305
+        ],
+        "group": "56f4d8811ea8b697e828add7cca9764ecc6a6edb3783a28f07e36fc6e95bd664",
+        "paper_ids": [
+          "14797520"
+        ]
+      },
+      {
+        "claim_ids": [
+          355
+        ],
+        "group": "13f38300a982f60f25dac20b8addf0d375e25513b279f4187038ff66d2b23296",
+        "paper_ids": [
+          "12800122",
+          "38380061"
+        ]
+      },
+      {
+        "claim_ids": [
+          356
+        ],
+        "group": "a0ab0e4b8364a52164cc83d2965fa45ac15485ed024adc71e92864eb865fd794",
+        "paper_ids": [
+          "6144337"
+        ]
+      },
+      {
+        "claim_ids": [
+          357,
+          358
+        ],
+        "group": "02440f339fd3b09ff146d21bc64dfe0dda5838c6f2d481f476aeba034772537d",
+        "paper_ids": [
+          "18111172"
+        ]
+      },
+      {
+        "claim_ids": [
+          306,
+          308,
+          309
+        ],
+        "group": "f9fd4b8b1ed81b8a830b727c3dfe0213190fac70f7cc1541c81e93d792639646",
+        "paper_ids": [
+          "7821634"
+        ]
+      },
+      {
+        "claim_ids": [
+          367,
+          368
+        ],
+        "group": "eae1a8c2865b108e3f1cbb92428369055ff2841c110e042faff400b37fd159fa",
+        "paper_ids": [
+          "27099731"
+        ]
+      },
+      {
+        "claim_ids": [
+          369
+        ],
+        "group": "8bc8d83394f6289f32202bc53e6cadbc12aaf4eb14f6582509581dad954acdec",
+        "paper_ids": [
+          "6826100"
+        ]
+      },
+      {
+        "claim_ids": [
+          363
+        ],
+        "group": "bfdf7d219c271110d693f117da789f770f558060354eb5f799908106b0985dc9",
+        "paper_ids": [
+          "5386514"
+        ]
+      },
+      {
+        "claim_ids": [
+          364,
+          370,
+          371
+        ],
+        "group": "00aa215088bdacfed0283de9007a460cfe2c754b9ab42d11c94b1266d61d9c1b",
+        "paper_ids": [
+          "1550937"
+        ]
+      },
+      {
+        "claim_ids": [
+          372,
+          772,
+          853
+        ],
+        "group": "074fcd525718b2e7305aa5b0dccd2b1ae185eacf09f7baf31b670b58a17c89fd",
+        "paper_ids": [
+          "24922825"
+        ]
+      },
+      {
+        "claim_ids": [
+          375
+        ],
+        "group": "f7ca48466c39879e00bc28800b959d85ee17ddfbec5f9b077a6e42ebfb0d614e",
+        "paper_ids": [
+          "1522647"
+        ]
+      },
+      {
+        "claim_ids": [
+          382,
+          979
+        ],
+        "group": "d5fe5a3c35c6afbd3339540fee517d4f82ea40c8efd35eae8db605fe488329c4",
+        "paper_ids": [
+          "11659421"
+        ]
+      },
+      {
+        "claim_ids": [
+          365
+        ],
+        "group": "34ec643d4bf13cd65367b3496e57258562b5c7b91245bd5bb9ee61c249c27d7a",
+        "paper_ids": [
+          "600437"
+        ]
+      },
+      {
+        "claim_ids": [
+          366
+        ],
+        "group": "e640d35993fd90a7aad5de805a1d3b4515e328c363426b3ac7e59fe9c048fcb0",
+        "paper_ids": [
+          "13956305"
+        ]
+      },
+      {
+        "claim_ids": [
+          394
+        ],
+        "group": "81cfb4a3e84f778668187b072a09c8013356f12de6e79735bc6652c7a191135e",
+        "paper_ids": [
+          "11360768"
+        ]
+      },
+      {
+        "claim_ids": [
+          401
+        ],
+        "group": "8127086fec67129412735d2ea4dd7c6d29ddc0d2d9c3cc29fc0f6385a352b55a",
+        "paper_ids": [
+          "5633876"
+        ]
+      },
+      {
+        "claim_ids": [
+          403,
+          404
+        ],
+        "group": "3452687c1d71626bad862eb27e538ce491dd671c45c5ad41006a0dc12be5961f",
+        "paper_ids": [
+          "1921218"
+        ]
+      },
+      {
+        "claim_ids": [
+          407,
+          1166
+        ],
+        "group": "929caea2c1ebe53e5d4751e9071378953555aa475198127a3a0788f1b1926c9c",
+        "paper_ids": [
+          "9889151"
+        ]
+      },
+      {
+        "claim_ids": [
+          420,
+          680,
+          681,
+          682,
+          683
+        ],
+        "group": "3608d70f0f79ee936114796d7dea94c25dfaafaab6e8a4b8d585aefedc3cb02d",
+        "paper_ids": [
+          "9315213"
+        ]
+      },
+      {
+        "claim_ids": [
+          418
+        ],
+        "group": "6ada5fcab53035d3508fe8d86efe22fc3adba4de440d90129cd66e78213c3c48",
+        "paper_ids": [
+          "16660256"
+        ]
+      },
+      {
+        "claim_ids": [
+          423
+        ],
+        "group": "920fa006da8c2f2528cb3a4a72dff99ccae0f292520b5b93f620b612dcbbfc60",
+        "paper_ids": [
+          "8595678"
+        ]
+      },
+      {
+        "claim_ids": [
+          425
+        ],
+        "group": "9e48e9e69e1edbee0cdcd1807666491af96e833b4cfa30c224ad471d780ae4da",
+        "paper_ids": [
+          "33257464"
+        ]
+      },
+      {
+        "claim_ids": [
+          426,
+          428
+        ],
+        "group": "fe92a308a5891b3b94195dde92cbd7945efd61d85eb9ec94c27ea9b12bb1983c",
+        "paper_ids": [
+          "16728949"
+        ]
+      },
+      {
+        "claim_ids": [
+          429
+        ],
+        "group": "80b6479aebec8feb84ba75c95135d5c8ef8fd39f57833a219e9870db1ccb7996",
+        "paper_ids": [
+          "36540079"
+        ]
+      },
+      {
+        "claim_ids": [
+          434,
+          435
+        ],
+        "group": "d0b12a3d6973c3ce288704e7d35974076dcee3302a1829296791e5cc878696be",
+        "paper_ids": [
+          "9500590"
+        ]
+      },
+      {
+        "claim_ids": [
+          447,
+          448
+        ],
+        "group": "36a6c6bebdc75b597b1a9f9d25ba806cae2c0cf1f4c600c26e5aa2d2242a749c",
+        "paper_ids": [
+          "2052720"
+        ]
+      },
+      {
+        "claim_ids": [
+          453,
+          454,
+          1056,
+          1069
+        ],
+        "group": "68f969e9701be07e8ede819bf0cd9452fb84e64df9553d73e566da6a0035674d",
+        "paper_ids": [
+          "4200695"
+        ]
+      },
+      {
+        "claim_ids": [
+          455
+        ],
+        "group": "ef3f0b3c154cf7ea29f341693e35e0e0e8f753fc4c4e037a2d451d8bcad54504",
+        "paper_ids": [
+          "12643937"
+        ]
+      },
+      {
+        "claim_ids": [
+          456,
+          955,
+          1294
+        ],
+        "group": "87ec7ecb5eb4924c171c1cfb4147b440bb925089effea8d13ec953f5c6a2d43f",
+        "paper_ids": [
+          "2078658",
+          "30507607"
+        ]
+      },
+      {
+        "claim_ids": [
+          458
+        ],
+        "group": "9062a62454bfbccecb8613552432b10080d9de56733c080b85720ac15ff49934",
+        "paper_ids": [
+          "597790"
+        ]
+      },
+      {
+        "claim_ids": [
+          466,
+          698
+        ],
+        "group": "88b80c3595b655200cf7e236e56d7bc1cfb4d711e91282455485baed3b4a422c",
+        "paper_ids": [
+          "22544171"
+        ]
+      },
+      {
+        "claim_ids": [
+          469
+        ],
+        "group": "be2ac7376f64d19d107e73266aebaaa644aa1f3adce8a0c3f83a8a8396ec7b56",
+        "paper_ids": [
+          "1410197"
+        ]
+      },
+      {
+        "claim_ids": [
+          472
+        ],
+        "group": "0c54288f3856506fd33f0e418affc0a28a0ecfe3c07cfbce741a558767814f54",
+        "paper_ids": [
+          "26330861",
+          "4414481",
+          "7185591"
+        ]
+      },
+      {
+        "claim_ids": [
+          473,
+          474
+        ],
+        "group": "0451a372e5a7fdcc36a3d58a97ca4d5962499cf91058bce302fb7ee1d569f4ae",
+        "paper_ids": [
+          "4373433"
+        ]
+      },
+      {
+        "claim_ids": [
+          479,
+          480
+        ],
+        "group": "95ace152302944181447a481d8337292fd8ae2c399e7dd10dd998ad5dc167cec",
+        "paper_ids": [
+          "6325527"
+        ]
+      },
+      {
+        "claim_ids": [
+          499
+        ],
+        "group": "0a6cc2f6a8e85a4352b98133ceceb046f1005c2960dc97254aafdd556ac14891",
+        "paper_ids": [
+          "26064662"
+        ]
+      },
+      {
+        "claim_ids": [
+          504
+        ],
+        "group": "d4b7712c83e316fc1ca683b34a6fc0afcc6ac9df2fd5b8714963cce28295871f",
+        "paper_ids": [
+          "10883736"
+        ]
+      },
+      {
+        "claim_ids": [
+          506
+        ],
+        "group": "c67937b133bef4e88eb894048e0d67d0fa9d084d4d0a5743730f8576804a34d5",
+        "paper_ids": [
+          "7433668"
+        ]
+      },
+      {
+        "claim_ids": [
+          489
+        ],
+        "group": "95cf55c983b9c7125fa3e2febbe40063f4a4dd0b2733cf7b81cb534c190cc0f4",
+        "paper_ids": [
+          "6625693"
+        ]
+      },
+      {
+        "claim_ids": [
+          492,
+          493
+        ],
+        "group": "df3659fddf03562a3b7fbac65cd6d8c674075e93d1ad43fa59df7e2a26808e40",
+        "paper_ids": [
+          "19583924"
+        ]
+      },
+      {
+        "claim_ids": [
+          529,
+          530,
+          531
+        ],
+        "group": "09d050757d586a735bd74bc659bec4dea51c01f53919c09db90c106b7badc957",
+        "paper_ids": [
+          "10546779",
+          "25413327",
+          "36651210",
+          "87610599"
+        ]
+      },
+      {
+        "claim_ids": [
+          542
+        ],
+        "group": "ba693ee31c61566e00761fb7f157f8bd1c291c73a0a5c111ec13824dc7313c89",
+        "paper_ids": [
+          "19688024"
+        ]
+      },
+      {
+        "claim_ids": [
+          548
+        ],
+        "group": "d81f6d42a830eb1ab433e5a4f1347bcb4ac21bd7bb7435de1d64e27802a75e75",
+        "paper_ids": [
+          "18199839"
+        ]
+      },
+      {
+        "claim_ids": [
+          562
+        ],
+        "group": "efc7ed8c2ea187b7b3ab9a27b845a83de5d4bb9c65850800880323f8d8a377d6",
+        "paper_ids": [
+          "20101846"
+        ]
+      },
+      {
+        "claim_ids": [
+          568
+        ],
+        "group": "4a715cd4ca5c1def8ed30522df1c0d540711fa0e09f180d0f66d31d3f703ee27",
+        "paper_ids": [
+          "23418635"
+        ]
+      },
+      {
+        "claim_ids": [
+          570,
+          571
+        ],
+        "group": "2a715e0a36981d75e25432230877ae11199191057a23e5f140d2bd44f8cad286",
+        "paper_ids": [
+          "20333864"
+        ]
+      },
+      {
+        "claim_ids": [
+          563,
+          564
+        ],
+        "group": "abd936b0dc3427f1f6fb5a318f6dbf3ff7d710069007131c372bdda167dec058",
+        "paper_ids": [
+          "2867345"
+        ]
+      },
+      {
+        "claim_ids": [
+          579
+        ],
+        "group": "36364cbf2036a6bfaa2fb894fab7bce5b524b1510b942bc8409ded8692600d66",
+        "paper_ids": [
+          "34139429"
+        ]
+      },
+      {
+        "claim_ids": [
+          582,
+          584
+        ],
+        "group": "2529be734f64f0a5e435e4a064e5c3a21bc35b58c561aed502a45975045c2ea3",
+        "paper_ids": [
+          "14260013"
+        ]
+      },
+      {
+        "claim_ids": [
+          565,
+          566
+        ],
+        "group": "10943dc513b9388913ed77702700e454b65113dd119f72b0e995390347d830c4",
+        "paper_ids": [
+          "16120395"
+        ]
+      },
+      {
+        "claim_ids": [
+          585
+        ],
+        "group": "dadb792d2c1a197ed21dc2669495b4b526626cfba879493ad7140fe999ff05d8",
+        "paper_ids": [
+          "42291761"
+        ]
+      },
+      {
+        "claim_ids": [
+          591,
+          592
+        ],
+        "group": "74988d88e5573f84c72c91f0f1270ca45a6fcd3cb7729f2c9b5e495cdd656532",
+        "paper_ids": [
+          "14682243"
+        ]
+      },
+      {
+        "claim_ids": [
+          595,
+          1072,
+          1073
+        ],
+        "group": "ed0270358e3db24d518d686ea79fa21db9886c1dac94ecf9ab81fdb25ea3aba2",
+        "paper_ids": [
+          "4824840"
+        ]
+      },
+      {
+        "claim_ids": [
+          600,
+          601,
+          940,
+          941
+        ],
+        "group": "4e58f016112fd3895f848b9b3095323a301ca5b4d00a42914c100474ba9fe79f",
+        "paper_ids": [
+          "12258338"
+        ]
+      },
+      {
+        "claim_ids": [
+          611,
+          1025
+        ],
+        "group": "172162ef1b37b85017ed4de86e3e8771b5ddaf3c9258e7c2342791dcfaa0d81a",
+        "paper_ids": [
+          "32408470"
+        ]
+      },
+      {
+        "claim_ids": [
+          616,
+          617
+        ],
+        "group": "337f84f9784cbd4ef25fec9c6259bf72a1a40e0564acc12601a5a8faf1a6fe78",
+        "paper_ids": [
+          "18670"
+        ]
+      },
+      {
+        "claim_ids": [
+          618,
+          1032,
+          1033
+        ],
+        "group": "01a23155ef2093b91b72ef47dab5c84393f6f8956a6c72b84973b05a2953d56b",
+        "paper_ids": [
+          "6836086"
+        ]
+      },
+      {
+        "claim_ids": [
+          624,
+          625
+        ],
+        "group": "1f09a6fd169974207061246b1b4f691c677ace86515c9a38c8ec66f11a4dc4cb",
+        "paper_ids": [
+          "20033112"
+        ]
+      },
+      {
+        "claim_ids": [
+          626,
+          696,
+          1215
+        ],
+        "group": "41a4d61a5d92dc22bc9ab84dac86b0bb8fcd5702ac4979cba6febb5fe8c82a53",
+        "paper_ids": [
+          "16355392"
+        ]
+      },
+      {
+        "claim_ids": [
+          635
+        ],
+        "group": "6ae6147566058c8ced20bd46edeb520e0b38cfd231906b41df13830bd07b97c2",
+        "paper_ids": [
+          "1686997"
+        ]
+      },
+      {
+        "claim_ids": [
+          631
+        ],
+        "group": "dee6aa398de84d6385043ce09b15317508e95f7dcd14021dc78a0f633dac92d7",
+        "paper_ids": [
+          "5468807"
+        ]
+      },
+      {
+        "claim_ids": [
+          640
+        ],
+        "group": "792a6562d0c89fbfa076abf2a4a173509117c9f62eaed178f283a3cfea60811e",
+        "paper_ids": [
+          "6503185"
+        ]
+      },
+      {
+        "claim_ids": [
+          643
+        ],
+        "group": "c627d625e6721be40e548f3da1f5b5df172a348fd902f065a9430b4281e029d4",
+        "paper_ids": [
+          "15535511"
+        ]
+      },
+      {
+        "claim_ids": [
+          645,
+          646
+        ],
+        "group": "74c405be45d1db70713bbe014b80b77a1f129c269a60efed44f719f0db69d5bc",
+        "paper_ids": [
+          "12810152"
+        ]
+      },
+      {
+        "claim_ids": [
+          647,
+          648
+        ],
+        "group": "19988ac21d88bba377bf3aed2a7da8598e60649269b44c3bc3db88ee378371fe",
+        "paper_ids": [
+          "15041758"
+        ]
+      },
+      {
+        "claim_ids": [
+          653
+        ],
+        "group": "7d75e905429314a536f9a9441864328bd1da52c0b5d71fffd62858b475bf5aea",
+        "paper_ids": [
+          "24384587"
+        ]
+      },
+      {
+        "claim_ids": [
+          654,
+          655
+        ],
+        "group": "bbded99ada092c0424e7ca44fb7243f27a1bda7b9d947732797398b925e5e84c",
+        "paper_ids": [
+          "57574395"
+        ]
+      },
+      {
+        "claim_ids": [
+          657
+        ],
+        "group": "66918f2a0ca183089152ffd385297420a5f2ce3b833bd4517bce4f2f4a97bd4c",
+        "paper_ids": [
+          "8533245"
+        ]
+      },
+      {
+        "claim_ids": [
+          658,
+          799
+        ],
+        "group": "e649310120800a15690da39d3d0177eaeb69d336d4c24cbeb4562f64306b8662",
+        "paper_ids": [
+          "5293024"
+        ]
+      },
+      {
+        "claim_ids": [
+          661,
+          662
+        ],
+        "group": "6caea672e08b0ea5d85429967196a64a233b1d7083b669baeeac024e5ea1403a",
+        "paper_ids": [
+          "37204802"
+        ]
+      },
+      {
+        "claim_ids": [
+          667,
+          668,
+          669,
+          1212
+        ],
+        "group": "fdd663023131ddd9f28efcd1a3f4248a083c2eeca9fb8fa2038456123ac0d4f9",
+        "paper_ids": [
+          "25148216",
+          "44724517",
+          "6493422"
+        ]
+      },
+      {
+        "claim_ids": [
+          672,
+          1218
+        ],
+        "group": "9059b8b2425105b0a9132360433a6eee48e83e107f2f2f0a0c1dc28d131340fb",
+        "paper_ids": [
+          "15635366"
+        ]
+      },
+      {
+        "claim_ids": [
+          685,
+          686,
+          687,
+          688
+        ],
+        "group": "bccda39925d8c4c94282ab4af98c5992a4acce67b54fe1be90141194bba0dc9a",
+        "paper_ids": [
+          "4452659"
+        ]
+      },
+      {
+        "claim_ids": [
+          694
+        ],
+        "group": "64f203b632ff478f015f9e87c64afbe2d42457b1439e2e32ea30f376589f0534",
+        "paper_ids": [
+          "1071991"
+        ]
+      },
+      {
+        "claim_ids": [
+          705,
+          709,
+          710
+        ],
+        "group": "cd87714f4bbede3fd7c8ae9d511a418c817ff86bcb3a452588acdd06d7260425",
+        "paper_ids": [
+          "22442133"
+        ]
+      },
+      {
+        "claim_ids": [
+          730
+        ],
+        "group": "f172d514a909c69ba9b02edc718141c5a71322d88bb7fa6fcba7f7d5f8290838",
+        "paper_ids": [
+          "13400643"
+        ]
+      },
+      {
+        "claim_ids": [
+          745,
+          746,
+          747,
+          748
+        ],
+        "group": "7e6214c2be0baaaf3410bfbfef6dc40c27c613457d526c486dc49b0526e2a859",
+        "paper_ids": [
+          "11291348"
+        ]
+      },
+      {
+        "claim_ids": [
+          749
+        ],
+        "group": "7ccf8d47f6bb928e37e0e1383510ae6c806f03edc9ff9ca2f14b582da45765aa",
+        "paper_ids": [
+          "13868795"
+        ]
+      },
+      {
+        "claim_ids": [
+          751,
+          752
+        ],
+        "group": "12005e0a57002829d51206b4216c730d5ab2b6ee03c6f95745ad5763eb9ad120",
+        "paper_ids": [
+          "19800147"
+        ]
+      },
+      {
+        "claim_ids": [
+          753
+        ],
+        "group": "6b70fe8423d25a2d03b5efabfb2a2ead4b34f2ce7563565794cfb8ccb0638150",
+        "paper_ids": [
+          "1173667"
+        ]
+      },
+      {
+        "claim_ids": [
+          755
+        ],
+        "group": "60776d4ac2d40e8c6f637895107b4afcd6fe4509245ba81af5bd116a91393557",
+        "paper_ids": [
+          "17844478"
+        ]
+      },
+      {
+        "claim_ids": [
+          758
+        ],
+        "group": "feefc2cf16be54fcfc51bef2f70e370842d068719de1ca5c96a64329577cb62b",
+        "paper_ids": [
+          "14195528"
+        ]
+      },
+      {
+        "claim_ids": [
+          1390
+        ],
+        "group": "8a7ac72c1cc5f89fe2d1066f7f3701d4af7b1d6cc24ab28980546b3bdc79b339",
+        "paper_ids": [
+          "2890952"
+        ]
+      },
+      {
+        "claim_ids": [
+          761
+        ],
+        "group": "b15da5ef0fe87db901d5620e53611fb58be2d697817b8358b00b732c2be06bb4",
+        "paper_ids": [
+          "10009203"
+        ]
+      },
+      {
+        "claim_ids": [
+          764,
+          765,
+          766
+        ],
+        "group": "8590ffd1e72f6f406088906a957834e6f94afc9251feacc07d9d136aa6b527cc",
+        "paper_ids": [
+          "7552215"
+        ]
+      },
+      {
+        "claim_ids": [
+          736
+        ],
+        "group": "1465f51c68a15b64c418e3f1dbc32d41fb8d1c06d324d038039487a87532b07e",
+        "paper_ids": [
+          "5389095"
+        ]
+      },
+      {
+        "claim_ids": [
+          737,
+          738
+        ],
+        "group": "b77b3058e3d6ed1bc121c5f8057dfbe634696264eadd4c1cfae6a167c2a582e8",
+        "paper_ids": [
+          "16562534",
+          "33912020",
+          "6609935"
+        ]
+      },
+      {
+        "claim_ids": [
+          778,
+          779
+        ],
+        "group": "f2fb45945d07c98647b21e745cfd9969b8ec896a5ecbd2ca7741d05eb03b156c",
+        "paper_ids": [
+          "13001323"
+        ]
+      },
+      {
+        "claim_ids": [
+          782
+        ],
+        "group": "294737bf8743f70e43198a437fe5e3aaa048290485ea4d199cd997f11b5bc8cd",
+        "paper_ids": [
+          "8246922"
+        ]
+      },
+      {
+        "claim_ids": [
+          789,
+          790
+        ],
+        "group": "4c6df52c499c31393a7cb6bbdb37d79930cf9c8e69e94d3622a45f5b8a242b18",
+        "paper_ids": [
+          "15493354"
+        ]
+      },
+      {
+        "claim_ids": [
+          1391,
+          1392
+        ],
+        "group": "7bb622aa8cf6b4247b9a097ae20a573475ed8be12c193d314bb2da45113ca3ba",
+        "paper_ids": [
+          "6766459"
+        ]
+      },
+      {
+        "claim_ids": [
+          792
+        ],
+        "group": "8a21c0d94fe2c1c3a63466ade56f1304199e4e44da7097514d92084861a467e4",
+        "paper_ids": [
+          "3610080"
+        ]
+      },
+      {
+        "claim_ids": [
+          739
+        ],
+        "group": "35936d97ae19fa4160f2f581a3d92960c603794e54b7409192bfd783b0cac752",
+        "paper_ids": [
+          "4446814"
+        ]
+      },
+      {
+        "claim_ids": [
+          740
+        ],
+        "group": "1b7411b2cec2981cae96de0398e98617177f1d49032c6d22d9225e144f5db9e1",
+        "paper_ids": [
+          "23078022"
+        ]
+      },
+      {
+        "claim_ids": [
+          817,
+          818
+        ],
+        "group": "228c24473f7220a1c26158e74c4b0b022a0d72d4c241a7b393d82d90276520f9",
+        "paper_ids": [
+          "17814815"
+        ]
+      },
+      {
+        "claim_ids": [
+          826,
+          828
+        ],
+        "group": "15af8430d0e66e1081acfa07a6b12eab69c1a6015653478e44de1a369a4b5b8b",
+        "paper_ids": [
+          "4678846"
+        ]
+      },
+      {
+        "claim_ids": [
+          854
+        ],
+        "group": "9b8ff5a8d91afc0a0c5ebbe518eff6d35e07011cb572ff17a9ece2cb74c0e4b2",
+        "paper_ids": [
+          "12206390"
+        ]
+      },
+      {
+        "claim_ids": [
+          855
+        ],
+        "group": "5740816bf1be43a48eee5a7f6f104da293ba0fa5e1306c5cb5a30ab4117c3c8c",
+        "paper_ids": [
+          "8190282"
+        ]
+      },
+      {
+        "claim_ids": [
+          856,
+          857
+        ],
+        "group": "d51307063db5197b43b600386d4015c36d94549a09e401838298d186c4407d1e",
+        "paper_ids": [
+          "43334921"
+        ]
+      },
+      {
+        "claim_ids": [
+          860,
+          861
+        ],
+        "group": "428dc506cc188b4c53b73ea0fc8c7d487e7001463fad349aacfa2210e8c09647",
+        "paper_ids": [
+          "16066726"
+        ]
+      },
+      {
+        "claim_ids": [
+          863
+        ],
+        "group": "35f7e391609aabd57485329c213dc6e4af675962006ec0eeb0dbe1e807a50209",
+        "paper_ids": [
+          "16361581",
+          "20568364"
+        ]
+      },
+      {
+        "claim_ids": [
+          866
+        ],
+        "group": "722445085b94a3d8e9785c5526b778797c2cf09baa0e6a6520e2d1a56c590d06",
+        "paper_ids": [
+          "37822406"
+        ]
+      },
+      {
+        "claim_ids": [
+          867
+        ],
+        "group": "9672cc697bdc47ca5ab671e21567de5a8700a74e006ba8d4de725f0081631932",
+        "paper_ids": [
+          "14340571"
+        ]
+      },
+      {
+        "claim_ids": [
+          885,
+          886
+        ],
+        "group": "7d43932457826011ac891b4d47f1a5fe4a42bc3611b77d3e95379b110e7f1c5c",
+        "paper_ids": [
+          "6477536"
+        ]
+      },
+      {
+        "claim_ids": [
+          893
+        ],
+        "group": "0d54032f2b928d453df1497ec3a5781f8b99df32c580493a7999030659671252",
+        "paper_ids": [
+          "13509809"
+        ]
+      },
+      {
+        "claim_ids": [
+          896,
+          897
+        ],
+        "group": "9b3ed9152300f7f3108bfed206d35927e12908a1d581b64a8558df3470164209",
+        "paper_ids": [
+          "14338915"
+        ]
+      },
+      {
+        "claim_ids": [
+          898,
+          899
+        ],
+        "group": "a71330a085fb249bcdd930d216a62cea231d99244e6cd5099ea7ff652a885f5d",
+        "paper_ids": [
+          "13106686",
+          "5572127"
+        ]
+      },
+      {
+        "claim_ids": [
+          919
+        ],
+        "group": "7c97473259ef78ea955563a4f3f0c562137f4c01f6cfe03863ba1d8d25de3754",
+        "paper_ids": [
+          "16422880"
+        ]
+      },
+      {
+        "claim_ids": [
+          926,
+          927
+        ],
+        "group": "fc805de890f1a476b4f7c83ab3a522fa5546e816e0c390acfae6a5a416d66c0a",
+        "paper_ids": [
+          "16390264"
+        ]
+      },
+      {
+        "claim_ids": [
+          933
+        ],
+        "group": "b44436e83c99199024c2fd506b87c34cc0aec215c2019c2d8270e13dd74f80f6",
+        "paper_ids": [
+          "14711483"
+        ]
+      },
+      {
+        "claim_ids": [
+          938,
+          939
+        ],
+        "group": "c66b47adcc91e474d7c7d2be1dfd5a18e740e55cc72b761c7893fe1f6d9451e1",
+        "paper_ids": [
+          "26231129"
+        ]
+      },
+      {
+        "claim_ids": [
+          942
+        ],
+        "group": "c89cb654b2c7f663f7f5462d697007f00d1e024856040f9593bf908e45f5322d",
+        "paper_ids": [
+          "11527199"
+        ]
+      },
+      {
+        "claim_ids": [
+          945,
+          946
+        ],
+        "group": "3085594b59868792a4864480f27f4ca88088cf02f57a799e8a6d165614edcc31",
+        "paper_ids": [
+          "13083189",
+          "26112696",
+          "4463588",
+          "8428935"
+        ]
+      },
+      {
+        "claim_ids": [
+          951
+        ],
+        "group": "c7d56f75ceaf7cb481a8245632745232e27e648a706a1c6923077a7cd2a0fa20",
+        "paper_ids": [
+          "21414718"
+        ]
+      },
+      {
+        "claim_ids": [
+          962
+        ],
+        "group": "c4fe34bd2759e987d00b9fac802b8bce3d3cd04eed8d34ce4c8fc946c26991a8",
+        "paper_ids": [
+          "13931771",
+          "4306711",
+          "935538"
+        ]
+      },
+      {
+        "claim_ids": [
+          963,
+          964
+        ],
+        "group": "cf5e2f43b8e6d2c8518fd2c7cc9bc1dca1981750c336895052869de3ae107c02",
+        "paper_ids": [
+          "29828242",
+          "4162857"
+        ]
+      },
+      {
+        "claim_ids": [
+          965
+        ],
+        "group": "d1afa60413107ca48de70fe3de2b35e187bcab2ef00a1df251353239521278e9",
+        "paper_ids": [
+          "40817021"
+        ]
+      },
+      {
+        "claim_ids": [
+          969,
+          970
+        ],
+        "group": "f7d724486989ea0b94c72ee800829ae8a636e8218091d9345920e6cf818514b3",
+        "paper_ids": [
+          "17368516",
+          "19356271"
+        ]
+      },
+      {
+        "claim_ids": [
+          977,
+          978,
+          1330,
+          1331
+        ],
+        "group": "6214d70166fe169db0de9235a4b94ff17802c892425fb3985d1e0a9ecf261e49",
+        "paper_ids": [
+          "14075252",
+          "39264456"
+        ]
+      },
+      {
+        "claim_ids": [
+          980
+        ],
+        "group": "81366c7fc07f9751bf68243a095b2dcc002c148819005c2f56cea838b9d77f55",
+        "paper_ids": [
+          "20128547"
+        ]
+      },
+      {
+        "claim_ids": [
+          988
+        ],
+        "group": "4157c95c83fb29211e1902597d6245b4840cb19063ac5bee8ef1f4d91e8fcf4a",
+        "paper_ids": [
+          "3033830"
+        ]
+      },
+      {
+        "claim_ids": [
+          917
+        ],
+        "group": "8c454dbdbeaa4e6b6372ffc726b71bb20079458ed0fe0a3a4f4f421e94adbf86",
+        "paper_ids": [
+          "34071621"
+        ]
+      },
+      {
+        "claim_ids": [
+          989
+        ],
+        "group": "f0b9b4fe78f4fe0e88a3f81eb14de3fce3356c784684e01d99bdfd4b712eb832",
+        "paper_ids": [
+          "9988425"
+        ]
+      },
+      {
+        "claim_ids": [
+          1401
+        ],
+        "group": "1d34ad55075deacab7f0ebe464d0e5f7e08de13d6666e26b89d1097ae2af7ca7",
+        "paper_ids": [
+          "5185871"
+        ]
+      },
+      {
+        "claim_ids": [
+          1001
+        ],
+        "group": "77b0634b5c2ed588fd3e67644a1f537da38b35c673784d80fd61e6057d71ad0a",
+        "paper_ids": [
+          "5702790"
+        ]
+      },
+      {
+        "claim_ids": [
+          1003
+        ],
+        "group": "f518b0e7e794807b5427ae12bd05fdc45796d9f8897a09a1c4e590456a98b043",
+        "paper_ids": [
+          "14332945",
+          "4319844",
+          "4899981"
+        ]
+      },
+      {
+        "claim_ids": [
+          1004,
+          1005,
+          1181
+        ],
+        "group": "f6469092e2672386dcd406f5137ed4a790f703a8636f40b9abb8e45b18bcb636",
+        "paper_ids": [
+          "2734421",
+          "301838",
+          "39128592",
+          "3952288"
+        ]
+      },
+      {
+        "claim_ids": [
+          1026,
+          1027
+        ],
+        "group": "4a4c112f9997a005a56962ec1d0fa645505dfef24b6ed1e42dad77a90138d688",
+        "paper_ids": [
+          "3113630"
+        ]
+      },
+      {
+        "claim_ids": [
+          1030
+        ],
+        "group": "80d2950a73062e520c862decfb5b2426ac69b372491bea6860253fd6778f974e",
+        "paper_ids": [
+          "6441369"
+        ]
+      },
+      {
+        "claim_ids": [
+          1034,
+          1035,
+          1036
+        ],
+        "group": "02a9d6ff460e9f9a0854d3f2dce8df53dabb5aeebedbadd46162847975ab4fb9",
+        "paper_ids": [
+          "4547102"
+        ]
+      },
+      {
+        "claim_ids": [
+          1037,
+          1038
+        ],
+        "group": "18154d662f2c4df021d06bd0e9c899b109cccf5b95b7de5fca485c7561ec0303",
+        "paper_ids": [
+          "16287725"
+        ]
+      },
+      {
+        "claim_ids": [
+          1043
+        ],
+        "group": "b38e995a6b9a0f330a91d9bbb6dba6f94a661b11c7f2f5b380ad3f2278216977",
+        "paper_ids": [
+          "17671145"
+        ]
+      },
+      {
+        "claim_ids": [
+          1044,
+          1045
+        ],
+        "group": "ab336e568ea4c74c35226efd95c5474b28f855b0add135c79d3b814501d555a2",
+        "paper_ids": [
+          "22500262"
+        ]
+      },
+      {
+        "claim_ids": [
+          1046
+        ],
+        "group": "94b19ca97e29733901ef01c126785f10be5362d50d1b2f27649569b8431d1ade",
+        "paper_ids": [
+          "16712164",
+          "418246",
+          "4324278"
+        ]
+      },
+      {
+        "claim_ids": [
+          1050
+        ],
+        "group": "52b128e275d916db38c937f4c17c16810e78c98420a03b6c185438c10af38647",
+        "paper_ids": [
+          "19878070"
+        ]
+      },
+      {
+        "claim_ids": [
+          1052,
+          1053,
+          1353
+        ],
+        "group": "38cf3b649b1a81602d20de1a8a751c185a22ceef87d165300b961d05d114a659",
+        "paper_ids": [
+          "18816720"
+        ]
+      },
+      {
+        "claim_ids": [
+          1054
+        ],
+        "group": "044985e0896fca719a1f80a5877fd093c37987e34d23c1d99a946b574aab1504",
+        "paper_ids": [
+          "10072941"
+        ]
+      },
+      {
+        "claim_ids": [
+          1058
+        ],
+        "group": "82c35f6ae40696f87ca19914d29872808a1f180c2a8984b0abc8cb730125c91f",
+        "paper_ids": [
+          "13027590"
+        ]
+      },
+      {
+        "claim_ids": [
+          1006
+        ],
+        "group": "6df8684191eb0f9354cab8c1d3409de688acd1bda5029f62a18253cbedf84310",
+        "paper_ids": [
+          "4926049"
+        ]
+      },
+      {
+        "claim_ids": [
+          1008
+        ],
+        "group": "e08c4864056c037e76c4b6bc6c3e1c410d55efb77b09c8dcbe11c4165025d345",
+        "paper_ids": [
+          "2547636"
+        ]
+      },
+      {
+        "claim_ids": [
+          1065
+        ],
+        "group": "2cbdfd8365515bdd0707202f093d36f090b6b5a92b4f8462c97203b3863dc571",
+        "paper_ids": [
+          "20418809"
+        ]
+      },
+      {
+        "claim_ids": [
+          1067,
+          1068
+        ],
+        "group": "ad2c81a54a5d3d2750047781a7d3770b7c02dc9b91bd3670cde44dba9edc0cf7",
+        "paper_ids": [
+          "4429668"
+        ]
+      },
+      {
+        "claim_ids": [
+          1096
+        ],
+        "group": "1753fc11e1c2312be1e7894346db9738f1788bf2059ed8460691e421cfd590b9",
+        "paper_ids": [
+          "29638116"
+        ]
+      },
+      {
+        "claim_ids": [
+          1105,
+          1106
+        ],
+        "group": "e736d9ccc4efebed649e109eb57d1eda92cb91b4ae8c2b778580c4c8bbfc207c",
+        "paper_ids": [
+          "6710713"
+        ]
+      },
+      {
+        "claim_ids": [
+          1111,
+          1112
+        ],
+        "group": "fc3fbd9e3d3abc7725c96ea35c2f88e4a7dd6c94cc7fece6f8bff9f30ab50ac3",
+        "paper_ids": [
+          "1686881"
+        ]
+      },
+      {
+        "claim_ids": [
+          1114
+        ],
+        "group": "cc7edafa466436f647e5accf38e5d873870203b6401e1d4d8098c442d713bbb9",
+        "paper_ids": [
+          "12824568"
+        ]
+      },
+      {
+        "claim_ids": [
+          1115
+        ],
+        "group": "2105931ccbfbdce4f459bc8b8dc8f5367d00fd9e8f8a8ed0a5e66a0d60567c72",
+        "paper_ids": [
+          "44048701"
+        ]
+      },
+      {
+        "claim_ids": [
+          1118
+        ],
+        "group": "a011c5aa2bfea18c33b2f7c71c662b995b90207efd4b8c2d92f4c011c024d0c5",
+        "paper_ids": [
+          "23351136"
+        ]
+      },
+      {
+        "claim_ids": [
+          1119,
+          1120
+        ],
+        "group": "53d562b3cdfe419d15677e07f57d94e84f53ef0f241b671df2c2660177c874c9",
+        "paper_ids": [
+          "13907928",
+          "18997216",
+          "5323845"
+        ]
+      },
+      {
+        "claim_ids": [
+          1127
+        ],
+        "group": "ec8129fe6b63c7498048d53fc288663f31fa5bf39a70400dc4d2da6e37c3cf74",
+        "paper_ids": [
+          "27466734"
+        ]
+      },
+      {
+        "claim_ids": [
+          1405
+        ],
+        "group": "1eb4633450578268e877618d120bab1c65777b1b9db2a2c80e3ff904cad310ee",
+        "paper_ids": [
+          "10504681"
+        ]
+      },
+      {
+        "claim_ids": [
+          1142
+        ],
+        "group": "8957c1a3896824f537d82ae49c7cd99ab4cbed7ae671d21f6cb4ff7901da4d6c",
+        "paper_ids": [
+          "5260382"
+        ]
+      },
+      {
+        "claim_ids": [
+          1148
+        ],
+        "group": "0f8906aa84a4ae2431282bdd3f45575de2d2cc359748730837b414ce356d9570",
+        "paper_ids": [
+          "4828631"
+        ]
+      },
+      {
+        "claim_ids": [
+          1210,
+          1211
+        ],
+        "group": "c5de4ca6bb1c071cd4c23e3f79979ef3364a60cc311b190fdb480aaabc8dd6a0",
+        "paper_ids": [
+          "4928282"
+        ]
+      },
+      {
+        "claim_ids": [
+          1156,
+          1157,
+          1158,
+          1159
+        ],
+        "group": "9b7a71a22b9f2ade23e955ecf898537f66835a19a89ffb938f326601d943e1e8",
+        "paper_ids": [
+          "12584053"
+        ]
+      },
+      {
+        "claim_ids": [
+          1161
+        ],
+        "group": "c2d976fb7a3c694bf17677f2114e85c37dcd9741e520c4e8d89b1025176fa57e",
+        "paper_ids": [
+          "13048272"
+        ]
+      },
+      {
+        "claim_ids": [
+          1164,
+          1165
+        ],
+        "group": "e6b607c72b7d1fe7578cc17b123c509eabad2cf69f590175f32c28e5e57d166f",
+        "paper_ids": [
+          "4455466"
+        ]
+      },
+      {
+        "claim_ids": [
+          1219
+        ],
+        "group": "eb4b1f3a16c02bce25334c1c7c9fdda9a4332110e5bb7b7593bb2185b2adb3f6",
+        "paper_ids": [
+          "14864285",
+          "9393969"
+        ]
+      },
+      {
+        "claim_ids": [
+          1220,
+          1261
+        ],
+        "group": "1a373e57f98d94424111d96ed687db689ba47b78a409170642eca27dacec7db4",
+        "paper_ids": [
+          "13023410"
+        ]
+      },
+      {
+        "claim_ids": [
+          1224
+        ],
+        "group": "8ea411e3dd382ebd10da002dd651de30114bd394e84efb04a9b5cd40258e9deb",
+        "paper_ids": [
+          "21932050",
+          "34016987"
+        ]
+      },
+      {
+        "claim_ids": [
+          1227,
+          1228
+        ],
+        "group": "aab40f688c24a466303d7b5d13318eb5040862b329f903d7adbc6cb9976544a1",
+        "paper_ids": [
+          "25641414"
+        ]
+      },
+      {
+        "claim_ids": [
+          1229
+        ],
+        "group": "c9c48c8985594ed8296906ecd192fd981b5a50718486e80a86287dc4a513d50c",
+        "paper_ids": [
+          "1676568"
+        ]
+      },
+      {
+        "claim_ids": [
+          1235,
+          1236
+        ],
+        "group": "d16a6240873c2b71bf06730d6dbbd05577138fff9c13752b69ecc82047485181",
+        "paper_ids": [
+          "17973161"
+        ]
+      },
+      {
+        "claim_ids": [
+          1237,
+          1238
+        ],
+        "group": "2bc5b54532107b50fe975c3e1569422672038ab091243d4a0aefa70473966f55",
+        "paper_ids": [
+          "3654468"
+        ]
+      },
+      {
+        "claim_ids": [
+          1170,
+          1171
+        ],
+        "group": "06b7c08a35d56c5a9ff889be759a37509788e5645ee4751a05eed3cb80f0704b",
+        "paper_ids": [
+          "18956141"
+        ]
+      },
+      {
+        "claim_ids": [
+          1244
+        ],
+        "group": "a011d83d7dab84f8b294885cc9991046b04237f64383aa74d1248b36c9cd3f88",
+        "paper_ids": [
+          "18949516"
+        ]
+      },
+      {
+        "claim_ids": [
+          1247
+        ],
+        "group": "708dd057c319c6dfa172c905bc5fbb370b971404c156fa851b9e98cd30a3f821",
+        "paper_ids": [
+          "5114282"
+        ]
+      },
+      {
+        "claim_ids": [
+          1248,
+          1249
+        ],
+        "group": "8508a2922f7baefab5cfdaf9b02475e4f2eb756436a3fcb41577e9d11664720a",
+        "paper_ids": [
+          "7209559"
+        ]
+      },
+      {
+        "claim_ids": [
+          1176,
+          1177
+        ],
+        "group": "0e93d54d0f845c854e5b22a88ab459cbb1bdedb72b68e7d1d526f25b4a3de98c",
+        "paper_ids": [
+          "13910150"
+        ]
+      },
+      {
+        "claim_ids": [
+          1253
+        ],
+        "group": "55afbda8f4b962a2e93bceac94ba64e0642728c717d6c805f2b753562ebbe027",
+        "paper_ids": [
+          "3321943"
+        ]
+      },
+      {
+        "claim_ids": [
+          1254,
+          1255
+        ],
+        "group": "dcc49c6d162b050a7397a650ba30d2d2d695e28bc9bedcfb26e70f53629e3cab",
+        "paper_ids": [
+          "16939583"
+        ]
+      },
+      {
+        "claim_ids": [
+          1257
+        ],
+        "group": "03ebfb618d7c2a267bb5aca3a7a23bbc673635420d6a08e1bcee483044398802",
+        "paper_ids": [
+          "581832"
+        ]
+      },
+      {
+        "claim_ids": [
+          1258
+        ],
+        "group": "401f6effac10e36a570534222e15a8fec4fd5d115052dae95c67c91ab7e17eff",
+        "paper_ids": [
+          "12040627"
+        ]
+      },
+      {
+        "claim_ids": [
+          1263
+        ],
+        "group": "13963e8b84f786be0d101f7137c28ec2b9136cb8c50fedf9aaaf0e7daa3bb965",
+        "paper_ids": [
+          "3981729"
+        ]
+      },
+      {
+        "claim_ids": [
+          1268
+        ],
+        "group": "7708a70973285b5bbc95bbaf6ada43321fc448adc0c651b4911e8966671c65c3",
+        "paper_ids": [
+          "52072815"
+        ]
+      },
+      {
+        "claim_ids": [
+          1186
+        ],
+        "group": "0423bf357a83d654cbc95e7dc8ed08db4d7bb1c770565b3f62d5aa4de6069cfe",
+        "paper_ids": [
+          "7485455"
+        ]
+      },
+      {
+        "claim_ids": [
+          1284
+        ],
+        "group": "3ddd498703ffa1c08b843d7528ca7536d7557a2f51b3399e6cd0cf07e25e010b",
+        "paper_ids": [
+          "3578380"
+        ]
+      },
+      {
+        "claim_ids": [
+          1293
+        ],
+        "group": "5cedbab4dbbac57c99573f41b92267a74e1271cf49bc3e5fd6306855e68763ef",
+        "paper_ids": [
+          "43329366"
+        ]
+      },
+      {
+        "claim_ids": [
+          1297
+        ],
+        "group": "1458bf634778fe4daddf30d10272ad2ba3f092570f1578ac51db5d69724e3331",
+        "paper_ids": [
+          "9167230"
+        ]
+      },
+      {
+        "claim_ids": [
+          1306
+        ],
+        "group": "c3ef6432c133502c5cb2c0fb330f9fd7b6373623866222a91f1e051922289e32",
+        "paper_ids": [
+          "5836",
+          "6000423"
+        ]
+      },
+      {
+        "claim_ids": [
+          1311
+        ],
+        "group": "445b14470b929c353648065ead6d41540c784fb89ad6b3d510035ea97cc5820e",
+        "paper_ids": [
+          "13763195"
+        ]
+      },
+      {
+        "claim_ids": [
+          1312
+        ],
+        "group": "c13ba4d4b797df2390d50d0ea17b6f9d4c1e6a158de29f447b1fa2fe70abc99c",
+        "paper_ids": [
+          "24177706"
+        ]
+      },
+      {
+        "claim_ids": [
+          1323,
+          1324
+        ],
+        "group": "5240e86b944269c932cd4eb1948e44d7dc20e3769403d2ce4835442e8950648a",
+        "paper_ids": [
+          "19912367"
+        ]
+      },
+      {
+        "claim_ids": [
+          1325
+        ],
+        "group": "4460fabed259954830e2770db82f1516b89b9dda3780667d8fa2e0645dd12635",
+        "paper_ids": [
+          "40476126"
+        ]
+      },
+      {
+        "claim_ids": [
+          1327
+        ],
+        "group": "8c5cb62c092dad4822969f310849ee62c25b47af6b1e98b2ca6668ae3957e0a1",
+        "paper_ids": [
+          "22194407",
+          "24241932"
+        ]
+      },
+      {
+        "claim_ids": [
+          1333
+        ],
+        "group": "aa03cf25a2121ad2cda6f7c4088ca5b2125e514532dc5a82e0bd854d83757ca1",
+        "paper_ids": [
+          "1649738"
+        ]
+      },
+      {
+        "claim_ids": [
+          1351
+        ],
+        "group": "4df17ac75d36c9ded76f523147073f7230cbdd93bf44fb4629222c5b0635d3d8",
+        "paper_ids": [
+          "28369117"
+        ]
+      },
+      {
+        "claim_ids": [
+          1355
+        ],
+        "group": "220fc557a46a7c71ab6132af8318eeb3f6f6d15f5d708c6a03b25f43413c0e44",
+        "paper_ids": [
+          "5256564"
+        ]
+      },
+      {
+        "claim_ids": [
+          1356
+        ],
+        "group": "e045089b14f47f113678a6213490e1f9e1389539e1d0cc3b905353a4866f8e65",
+        "paper_ids": [
+          "13764090"
+        ]
+      },
+      {
+        "claim_ids": [
+          1372,
+          1373
+        ],
+        "group": "2ac13f4d649f32f6accc9c29a9c419a44f3f784888a5ac4f607fad7e00195c60",
+        "paper_ids": [
+          "21003930"
+        ]
+      },
+      {
+        "claim_ids": [
+          1374,
+          1375
+        ],
+        "group": "8108e286f6028949d9238180978eaa54eb976744c0b61c181133931e5ad8acfa",
+        "paper_ids": [
+          "21993510"
+        ]
+      },
+      {
+        "claim_ids": [
+          1381
+        ],
+        "group": "f450e530fe3a5db681c793fb9850f3b2771ba64544e8db6498ec6164d2c3ce34",
+        "paper_ids": [
+          "13481880"
+        ]
+      },
+      {
+        "claim_ids": [
+          1406
+        ],
+        "group": "9e88820c59046d81af42e580277bfebc08f667153b8f36e1471e5fb5c56540dd",
+        "paper_ids": [
+          "2617858"
+        ]
+      },
+      {
+        "claim_ids": [
+          1407
+        ],
+        "group": "64769f425934cb7433778ed51a7197d469f9e5d4fe061c30617a87d927c19186",
+        "paper_ids": [
+          "29863668",
+          "8087082"
+        ]
+      }
+    ],
+    "validation": [
+      {
+        "claim_ids": [
+          98,
+          603,
+          901
+        ],
+        "group": "0239215d9f423ccd1d29bf36155e0dde1df7ebdad0945eefcff5cbb01058b2b8",
+        "paper_ids": [
+          "6540064"
+        ]
+      },
+      {
+        "claim_ids": [
+          104
+        ],
+        "group": "cd45aa00db627b7cdb61742dc73d32849d0b9a8576140c9339c9b429cc9e4855",
+        "paper_ids": [
+          "40164383"
+        ]
+      },
+      {
+        "claim_ids": [
+          241,
+          242
+        ],
+        "group": "0f79e44223c875f31c66d358954d559d5f920c65c2def462cc5b288e43de7e5d",
+        "paper_ids": [
+          "10608822",
+          "2212067"
+        ]
+      },
+      {
+        "claim_ids": [
+          244
+        ],
+        "group": "25c619931113ca8bf9dd129e4b4467d4dffb429eae1bf80f11167f99674c1099",
+        "paper_ids": [
+          "21498497"
+        ]
+      },
+      {
+        "claim_ids": [
+          290,
+          292
+        ],
+        "group": "696eaa8029103ebde208e2888c9fdb5d9644a93498dddd57b1388418f5ae8584",
+        "paper_ids": [
+          "15048300"
+        ]
+      },
+      {
+        "claim_ids": [
+          376
+        ],
+        "group": "ce5016135e53c7449ca53fd8b534ca2ea8480d17c212d9e3f9de92ce2e9fb60f",
+        "paper_ids": [
+          "22401061"
+        ]
+      },
+      {
+        "claim_ids": [
+          396,
+          397
+        ],
+        "group": "33f527a306e925e7bfb907aa05321a0e66bd0c2bf4b71ca3064a202c639b966c",
+        "paper_ids": [
+          "1456068"
+        ]
+      },
+      {
+        "claim_ids": [
+          432
+        ],
+        "group": "e54afbb9cdc077569632f94028dc86392226f42188fa4b1e8a657a856817b754",
+        "paper_ids": [
+          "8002887"
+        ]
+      },
+      {
+        "claim_ids": [
+          470
+        ],
+        "group": "1b4c137d7ebcdbb8ece8a17fc05ba9b2cfdd55b71094c30ea67e1e6941f12fae",
+        "paper_ids": [
+          "12685434"
+        ]
+      },
+      {
+        "claim_ids": [
+          481,
+          1047,
+          1400
+        ],
+        "group": "5523c7764bdb750010034e25d9dc14d6b5fabd656d4235429203138fea9576cd",
+        "paper_ids": [
+          "14706752"
+        ]
+      },
+      {
+        "claim_ids": [
+          572
+        ],
+        "group": "47834f33ed36243e905a3939c73ea3a9c37aa8b3ec95ccb268a2325a166302c3",
+        "paper_ids": [
+          "4447055"
+        ]
+      },
+      {
+        "claim_ids": [
+          670,
+          671
+        ],
+        "group": "eafa19191f51ba19d372db002f49090bf3d20016dce8c385f2df8d0ed02a2888",
+        "paper_ids": [
+          "5573975"
+        ]
+      },
+      {
+        "claim_ids": [
+          676,
+          677
+        ],
+        "group": "0c91bb8e4e3f958b232a370a821bbbaa9303c4f6c207592603724e359a664460",
+        "paper_ids": [
+          "857189"
+        ]
+      },
+      {
+        "claim_ids": [
+          757
+        ],
+        "group": "ac699c21b7ff5a36dcb039f7f0291a0df6bad903f29413319feea36c9008a2b4",
+        "paper_ids": [
+          "17123657"
+        ]
+      },
+      {
+        "claim_ids": [
+          767,
+          1378
+        ],
+        "group": "479bf7c0147266b7b85dad49565d1a3ca4a9b1eb79fd86cb8c11a37961311da5",
+        "paper_ids": [
+          "2488880"
+        ]
+      },
+      {
+        "claim_ids": [
+          787,
+          788
+        ],
+        "group": "e21a4551566eb16d2ff838fae10c8b6711647ce9c636923fffc47510b59f9c48",
+        "paper_ids": [
+          "4740447"
+        ]
+      },
+      {
+        "claim_ids": [
+          815,
+          816
+        ],
+        "group": "1389d4a2851ed430699aa944b39fd70e551d704a2a42f25a275d217809fe762c",
+        "paper_ids": [
+          "8148304"
+        ]
+      },
+      {
+        "claim_ids": [
+          846
+        ],
+        "group": "8eb8649a64e14e70fc224142318e77547579493263daa65c972a84c4c7ebfd6f",
+        "paper_ids": [
+          "22696649"
+        ]
+      },
+      {
+        "claim_ids": [
+          894
+        ],
+        "group": "45af8f4637e7439c84dfb4f6d6c08a8acf9900567545a3663f8ab9e52a2a9362",
+        "paper_ids": [
+          "14724693"
+        ]
+      },
+      {
+        "claim_ids": [
+          1042
+        ],
+        "group": "accf4c9bf1a894abe8438716a33eb64744508f5d7a3e793eabf8cf09c7e2b0f9",
+        "paper_ids": [
+          "17421851"
+        ]
+      },
+      {
+        "claim_ids": [
+          1098
+        ],
+        "group": "f10b7ccb40d2dd288f78debd50e5ae9e48107b8da4df5e50035606bb2a36d0c0",
+        "paper_ids": [
+          "13552682"
+        ]
+      },
+      {
+        "claim_ids": [
+          1101,
+          1102
+        ],
+        "group": "eafe666d58dea866e30d8daf1f712eeb905693c0ca96ec5bd5f9085a1de3a1e0",
+        "paper_ids": [
+          "3874000"
+        ]
+      },
+      {
+        "claim_ids": [
+          1205
+        ],
+        "group": "91c106d07b7c76322ff2f19dd10e99be7dd8fd4678de003c496905b251ff4c8d",
+        "paper_ids": [
+          "5558754"
+        ]
+      },
+      {
+        "claim_ids": [
+          1183
+        ],
+        "group": "ef35a01414e8ab4b508f28ea85ca3e73f930c6e4132a73ab9009c5721e96801f",
+        "paper_ids": [
+          "1967017"
+        ]
+      },
+      {
+        "claim_ids": [
+          1289,
+          1295
+        ],
+        "group": "1def361f13e976ea5721ffb38fa5cc88660c906776665a4a94052886eaabd269",
+        "paper_ids": [
+          "21239672"
+        ]
+      },
+      {
+        "claim_ids": [
+          1376
+        ],
+        "group": "b0510595e9f2c68c24fa7127eebc08a828b9be4333f4c4e9269ebdce6fb341a9",
+        "paper_ids": [
+          "3944632"
+        ]
+      }
+    ]
+  }
+}

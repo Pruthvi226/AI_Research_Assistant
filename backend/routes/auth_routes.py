@@ -1,17 +1,29 @@
-from flask import g, jsonify, request
+from pydantic import BaseModel, StrictStr, ValidationError
+
+from http_transport import g, jsonify, request
 
 from auth_service import AuthService
-from config import FlaskConfig
+from config import RuntimeConfig
+
+
+class Credentials(BaseModel):
+    email: StrictStr
+    password: StrictStr
 
 
 def register_auth_routes(app, database):
-    service = AuthService(database, FlaskConfig.AUTH_SESSION_TTL_SECONDS)
+    service = AuthService(database, RuntimeConfig.AUTH_SESSION_TTL_SECONDS)
 
     def credentials():
         payload = request.get_json(silent=True)
         if not isinstance(payload, dict):
             raise ValueError("Provide an email and password.")
-        return payload.get("email"), payload.get("password")
+        try:
+            validated = Credentials.model_validate(payload)
+        except ValidationError:
+            # The service provides its established field-specific error messages.
+            return payload.get("email"), payload.get("password")
+        return validated.email, validated.password
 
     @app.post("/api/auth/register")
     def register():

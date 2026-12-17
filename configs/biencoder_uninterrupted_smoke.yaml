@@ -1,0 +1,9 @@
+{
+  "pairs":".codex-test/research/scifact/training-pairs.json",
+  "steps":2,
+  "seed":42,
+  "hard_negatives":true,
+  "kind":"checkpoint_uninterrupted_reference",
+  "checkpoint_output":".codex-test/research/biencoder-uninterrupted-v1",
+  "output":"research/reports/m2-uninterrupted-reference.json"
+}

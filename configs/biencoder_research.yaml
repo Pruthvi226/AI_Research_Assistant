@@ -1,0 +1,8 @@
+{
+  "pairs":".codex-test/research/scifact/training-pairs.json",
+  "steps":4,
+  "seed":42,
+  "kind":"scifact_disjoint_train_pilot",
+  "checkpoint_output":".codex-test/research/biencoder-research-v1",
+  "output":"research/reports/m2-training-pilot.json"
+}

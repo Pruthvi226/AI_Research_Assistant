@@ -1,0 +1,152 @@
+{
+  "scope": "authenticated loopback Flask, authored documents",
+  "records": 80,
+  "profiles": {
+    "gpu": {
+      "cold_http_ms": 265.2271179995296,
+      "warm_http_ms": [
+        182.58304800019687,
+        172.45463900053437,
+        151.14342300057615,
+        148.8100240003405,
+        143.84798299943213
+      ],
+      "concurrent_http_ms": [
+        226.66050200041354,
+        66.85942700005398,
+        104.44588999962434,
+        81.43529699918872
+      ],
+      "concurrent_modes": [
+        "experimental_dense",
+        "legacy_bm25",
+        "legacy_bm25",
+        "legacy_bm25"
+      ],
+      "first_http_mode": "experimental_dense",
+      "model": {
+        "id": "minilm-gpu",
+        "manifest_sha256": "38235a5c7fe44e861aad537a00cfa4d1140a6696784cd0d4322df6a03e763f6c",
+        "profile": "gpu",
+        "version": "step2"
+      }
+    },
+    "cpu": {
+      "cold_http_ms": 2535.1492210002107,
+      "warm_http_ms": [
+        1521.4535869999963,
+        3344.9149600000965,
+        2496.252569999342,
+        2557.9980359998444,
+        2177.4817949999488
+      ],
+      "concurrent_http_ms": [
+        54.59413200060226,
+        2607.256814999346,
+        113.16890000034618,
+        77.50925300024392
+      ],
+      "concurrent_modes": [
+        "legacy_bm25",
+        "experimental_dense",
+        "legacy_bm25",
+        "legacy_bm25"
+      ],
+      "first_http_mode": "experimental_dense",
+      "model": {
+        "id": "minilm-cpu",
+        "manifest_sha256": "38235a5c7fe44e861aad537a00cfa4d1140a6696784cd0d4322df6a03e763f6c",
+        "profile": "cpu",
+        "version": "step2"
+      }
+    },
+    "rollback_gpu": {
+      "cold_http_ms": 1142.3086630002217,
+      "warm_http_ms": [
+        176.8947400005345,
+        157.234955999229,
+        148.14203300011286,
+        143.50374799960264,
+        139.32144499995047
+      ],
+      "concurrent_http_ms": [
+        110.3472269996928,
+        231.3399139993635,
+        64.46611399951507,
+        86.03260400013824
+      ],
+      "concurrent_modes": [
+        "legacy_bm25",
+        "experimental_dense",
+        "legacy_bm25",
+        "legacy_bm25"
+      ],
+      "first_http_mode": "experimental_dense",
+      "model": {
+        "id": "minilm-gpu",
+        "manifest_sha256": "38235a5c7fe44e861aad537a00cfa4d1140a6696784cd0d4322df6a03e763f6c",
+        "profile": "gpu",
+        "version": "step2"
+      }
+    }
+  },
+  "load": {
+    "1": {
+      "p50_ms": 144.73738000015146,
+      "p95_ms": 161.7989819997092,
+      "p99_ms": 171.83847300020716,
+      "requests": 100,
+      "requests_per_second": 6.821407388259217,
+      "http_errors": 0,
+      "lexical_fallbacks": 0,
+      "timeouts": 0
+    },
+    "4": {
+      "p50_ms": 83.6927909995211,
+      "p95_ms": 118.64298000000417,
+      "p99_ms": 1024.5688760005578,
+      "requests": 100,
+      "requests_per_second": 35.074847481484035,
+      "http_errors": 0,
+      "lexical_fallbacks": 97,
+      "timeouts": 0
+    },
+    "8": {
+      "p50_ms": 195.87213799968595,
+      "p95_ms": 242.47540199939976,
+      "p99_ms": 524.516290000065,
+      "requests": 100,
+      "requests_per_second": 33.130022293546396,
+      "http_errors": 0,
+      "lexical_fallbacks": 98,
+      "timeouts": 0
+    }
+  },
+  "startup_warmup": true,
+  "first_startup_request": {
+    "model_or_fallback": "legacy_bm25",
+    "reason": "model_warming",
+    "http_ms": 21.53709300000628
+  },
+  "readiness_observed_ms": 12552.970075000303,
+  "ready_model": {
+    "initialization_ms": {
+      "artifact_verification_ms": 867.4642830001176,
+      "first_embedding_ms": 283.7117489998491,
+      "runtime_import_ms": 10062.782880000668,
+      "tokenizer_model_device_ms": 825.5856739997398
+    },
+    "model": {
+      "id": "minilm-gpu",
+      "manifest_sha256": "38235a5c7fe44e861aad537a00cfa4d1140a6696784cd0d4322df6a03e763f6c",
+      "profile": "gpu",
+      "version": "step2"
+    },
+    "state": "ready"
+  },
+  "anonymous_denied": true,
+  "other_owner_denied": true,
+  "disabled_denied": true,
+  "invalid_input_denied": true,
+  "fallback": "model_unavailable"
+}

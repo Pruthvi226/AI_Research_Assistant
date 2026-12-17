@@ -1,0 +1,279 @@
+{
+  "claim_protocol": "Replay of the retrospective SciFact cited-document scores, on 339 pairs with 130 constructed cited-document neutral examples; held-out SciFact-Open neutral recall remains unverified.",
+  "claim_readback": {
+    "frozen": {
+      "calibration": {
+        "label_counts": {
+          "0": 7,
+          "1": 19,
+          "2": 33
+        },
+        "temperature_scaling": {
+          "brier": 0.5908307459429282,
+          "ece": 0.09770055115222931,
+          "nll": 0.9844608902931213
+        },
+        "uncalibrated": {
+          "brier": 0.8323823781313625,
+          "ece": 0.4013154208660126,
+          "nll": 2.2486696243286133
+        }
+      },
+      "retrospective_dev": {
+        "confusion_matrix": [
+          [
+            39,
+            1,
+            31
+          ],
+          [
+            14,
+            39,
+            85
+          ],
+          [
+            23,
+            2,
+            105
+          ]
+        ],
+        "label_counts": {
+          "0": 71,
+          "1": 138,
+          "2": 130
+        },
+        "macro_f1": 0.5207453921739637,
+        "macro_f1_ci95": [
+          0.46095598382780806,
+          0.572037737064222
+        ],
+        "micro_f1": 0.5398230088495575
+      }
+    },
+    "seed-13": {
+      "calibration": {
+        "label_counts": {
+          "0": 7,
+          "1": 19,
+          "2": 33
+        },
+        "temperature_scaling": {
+          "brier": 0.39823549067193165,
+          "ece": 0.041972339153289795,
+          "nll": 0.6933291554450989
+        },
+        "uncalibrated": {
+          "brier": 0.479372115374721,
+          "ece": 0.21645748615264893,
+          "nll": 1.1286089420318604
+        }
+      },
+      "retrospective_dev": {
+        "confusion_matrix": [
+          [
+            36,
+            17,
+            18
+          ],
+          [
+            10,
+            113,
+            15
+          ],
+          [
+            8,
+            27,
+            95
+          ]
+        ],
+        "label_counts": {
+          "0": 71,
+          "1": 138,
+          "2": 130
+        },
+        "macro_f1": 0.6928452678141287,
+        "macro_f1_ci95": [
+          0.6312943881168409,
+          0.7448546361401676
+        ],
+        "micro_f1": 0.7197640117994101
+      }
+    },
+    "seed-29": {
+      "calibration": {
+        "label_counts": {
+          "0": 7,
+          "1": 19,
+          "2": 33
+        },
+        "temperature_scaling": {
+          "brier": 0.4241117135876664,
+          "ece": 0.05812091752886772,
+          "nll": 0.7323452830314636
+        },
+        "uncalibrated": {
+          "brier": 0.5433815036241355,
+          "ece": 0.26368844509124756,
+          "nll": 1.3727514743804932
+        }
+      },
+      "retrospective_dev": {
+        "confusion_matrix": [
+          [
+            39,
+            14,
+            18
+          ],
+          [
+            14,
+            103,
+            21
+          ],
+          [
+            16,
+            21,
+            93
+          ]
+        ],
+        "label_counts": {
+          "0": 71,
+          "1": 138,
+          "2": 130
+        },
+        "macro_f1": 0.6711477776197325,
+        "macro_f1_ci95": [
+          0.60645764541464,
+          0.7265085449009224
+        ],
+        "micro_f1": 0.6932153392330384
+      }
+    },
+    "seed-41": {
+      "calibration": {
+        "label_counts": {
+          "0": 7,
+          "1": 19,
+          "2": 33
+        },
+        "temperature_scaling": {
+          "brier": 0.406587322461323,
+          "ece": 0.040006425231695175,
+          "nll": 0.7057069540023804
+        },
+        "uncalibrated": {
+          "brier": 0.5090139370762125,
+          "ece": 0.24195821583271027,
+          "nll": 1.349157691001892
+        }
+      },
+      "retrospective_dev": {
+        "confusion_matrix": [
+          [
+            36,
+            16,
+            19
+          ],
+          [
+            14,
+            110,
+            14
+          ],
+          [
+            13,
+            22,
+            95
+          ]
+        ],
+        "label_counts": {
+          "0": 71,
+          "1": 138,
+          "2": 130
+        },
+        "macro_f1": 0.6809927701979074,
+        "macro_f1_ci95": [
+          0.619989825479798,
+          0.7342901192996025
+        ],
+        "micro_f1": 0.7109144542772862
+      }
+    }
+  },
+  "claim_score_hashes": {
+    "frozen": "a3b2d28110891b790579d7d3ade3387f85aee7083129d0d1f8d5237c9c778414",
+    "seed-13": "da3a39139b1e2a770511f9decd7c98d12df3666cd09f3ce0d5d4b683487f166e",
+    "seed-29": "d83f876d682376300c1b60f826d6d3921e554c2c2c7045a8189cd62423b8b3ce",
+    "seed-41": "dfc4b703a42c5251f416b36d0c3b58dc68c34ba3901fab88b3b22b11f43c5104"
+  },
+  "claim_split_verified": "No repeated claim ID or paper ID between frozen splits. Near-duplicate text was not newly audited.",
+  "figure_metrics_recomputed_from_ranks": {
+    "caption_bm25": {
+      "hit_at_1": 0.9230769230769231,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "mrr": 0.9615384615384616
+    },
+    "dense_captions": {
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "mrr": 1.0
+    },
+    "equal_rrf": {
+      "hit_at_1": 0.7692307692307693,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "mrr": 0.8846153846153846
+    },
+    "ocr_bm25": {
+      "hit_at_1": 0.3076923076923077,
+      "hit_at_3": 0.38461538461538464,
+      "hit_at_5": 0.38461538461538464,
+      "mrr": 0.4169977458438997
+    },
+    "visual_clip": {
+      "hit_at_1": 0.6153846153846154,
+      "hit_at_3": 0.8461538461538461,
+      "hit_at_5": 1.0,
+      "mrr": 0.7525641025641026
+    }
+  },
+  "held_out_claim_lexical": 0.37662337662337664,
+  "held_out_claim_report_summary": {
+    "base": 0.45279255319148937,
+    "seed-13": 0.7125,
+    "seed-29": 0.7408088235294117,
+    "seed-41": 0.7246376811594203
+  },
+  "qasper_readback": {
+    "automated_nli_support": {
+      "answered": 1295,
+      "no_passage_above_half_entailment": 339
+    },
+    "nli_threshold_chosen_on_calibration": 0.0,
+    "papers": 416,
+    "questions": 1451
+  },
+  "qasper_reference_metrics": {
+    "extraction": {
+      "Answer F1": 0.11460236297284365,
+      "Evidence F1": 0.19377524476168223,
+      "Missing predictions": 0,
+      "citation_precision_reference_overlap": 0.22026741731175228,
+      "coverage": 0.9793246037215714
+    },
+    "generation": {
+      "Answer F1": 0.2326205104141692,
+      "Evidence F1": 0.2895449145830008,
+      "Missing predictions": 0,
+      "citation_precision_reference_overlap": 0.23243243243243245,
+      "coverage": 0.892487939352171
+    },
+    "nli_aligned_generation": {
+      "Answer F1": 0.2326205104141692,
+      "Evidence F1": 0.2895449145830008,
+      "Missing predictions": 0,
+      "citation_precision_reference_overlap": 0.23243243243243245,
+      "coverage": 0.892487939352171
+    }
+  }
+}

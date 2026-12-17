@@ -1,2 +1,2 @@
-# The production application is Flask. The unused FastAPI scaffold is not the runtime.
+# Lightweight ASGI production dependencies.
 -r requirements_docker.txt

@@ -1,15 +1,18 @@
-"""Start the hosted API with a per-instance Flask secret when none was provisioned."""
+"""Run the Scientia ASGI application with one worker per instance."""
 import os
-import secrets
+
+import uvicorn
 
 
 def main():
-    if not os.environ.get('SECRET_KEY'):
-        os.environ['SECRET_KEY'] = secrets.token_urlsafe(32)
-    from waitress import serve
-    from app import app
-    serve(app, host='0.0.0.0', port=int(os.environ.get('PORT', '5000')))
+    uvicorn.run(
+        "app:app",
+        host="0.0.0.0",
+        port=int(os.environ.get("PORT", "5000")),
+        workers=1,
+        timeout_graceful_shutdown=30,
+    )
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

@@ -1,0 +1,9 @@
+{
+  "resumed_total_steps": 2,
+  "uninterrupted_steps": 2,
+  "max_abs_weight_difference": 0.0,
+  "tolerance": 1e-07,
+  "equivalent": true,
+  "device": "cpu",
+  "serialization": "safetensors"
+}

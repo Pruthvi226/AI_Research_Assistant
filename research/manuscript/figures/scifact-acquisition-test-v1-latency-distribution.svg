@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="780" viewBox="0 0 1200 780">
+<title>Held-out per-query latency distribution</title>
+<desc>Held-out SciFact retrieval results with labeled axes, measured latency, and uncertainty intervals.</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="600.00" y="46.00" font-family="Arial,sans-serif" font-size="26" fill="#111827" text-anchor="middle">Held-out per-query latency distribution</text>
+<line x1="240.00" y1="120.00" x2="240.00" y2="650.00" stroke="#e5e7eb" stroke-width="1"/>
+<text x="240.00" y="680.00" font-family="Arial,sans-serif" font-size="14" fill="#4b5563" text-anchor="middle">0</text>
+<line x1="402.00" y1="120.00" x2="402.00" y2="650.00" stroke="#e5e7eb" stroke-width="1"/>
+<text x="402.00" y="680.00" font-family="Arial,sans-serif" font-size="14" fill="#4b5563" text-anchor="middle">100</text>
+<line x1="564.00" y1="120.00" x2="564.00" y2="650.00" stroke="#e5e7eb" stroke-width="1"/>
+<text x="564.00" y="680.00" font-family="Arial,sans-serif" font-size="14" fill="#4b5563" text-anchor="middle">200</text>
+<line x1="726.00" y1="120.00" x2="726.00" y2="650.00" stroke="#e5e7eb" stroke-width="1"/>
+<text x="726.00" y="680.00" font-family="Arial,sans-serif" font-size="14" fill="#4b5563" text-anchor="middle">300</text>
+<line x1="888.00" y1="120.00" x2="888.00" y2="650.00" stroke="#e5e7eb" stroke-width="1"/>
+<text x="888.00" y="680.00" font-family="Arial,sans-serif" font-size="14" fill="#4b5563" text-anchor="middle">400</text>
+<line x1="1050.00" y1="120.00" x2="1050.00" y2="650.00" stroke="#e5e7eb" stroke-width="1"/>
+<text x="1050.00" y="680.00" font-family="Arial,sans-serif" font-size="14" fill="#4b5563" text-anchor="middle">500</text>
+<line x1="240.00" y1="650.00" x2="1050.00" y2="650.00" stroke="#374151" stroke-width="2"/>
+<text x="220.00" y="190.00" font-family="Arial,sans-serif" font-size="16" fill="#111827" text-anchor="end">BM25</text>
+<line x1="333.51" y1="185.00" x2="961.43" y2="185.00" stroke="#1f4e79" stroke-width="3"/>
+<line x1="333.51" y1="174.00" x2="333.51" y2="196.00" stroke="#1f4e79" stroke-width="2"/>
+<line x1="961.43" y1="174.00" x2="961.43" y2="196.00" stroke="#1f4e79" stroke-width="2"/>
+<rect x="484.402191000263" y="167" width="304.6646925105597" height="36" fill="#1f4e79"/>
+<line x1="662.47" y1="166.00" x2="662.47" y2="204.00" stroke="#111827" stroke-width="3"/>
+<text x="969.43" y="161.00" font-family="Arial,sans-serif" font-size="13" fill="#1f4e79" text-anchor="start">p50 260.8 ms</text>
+<text x="220.00" y="315.00" font-family="Arial,sans-serif" font-size="16" fill="#111827" text-anchor="end">TF-IDF</text>
+<line x1="247.81" y1="310.00" x2="254.41" y2="310.00" stroke="#528b8b" stroke-width="3"/>
+<line x1="247.81" y1="299.00" x2="247.81" y2="321.00" stroke="#528b8b" stroke-width="2"/>
+<line x1="254.41" y1="299.00" x2="254.41" y2="321.00" stroke="#528b8b" stroke-width="2"/>
+<rect x="249.40794751273643" y="292" width="2.653519502200652" height="36" fill="#528b8b"/>
+<line x1="250.71" y1="291.00" x2="250.71" y2="329.00" stroke="#111827" stroke-width="3"/>
+<text x="262.41" y="286.00" font-family="Arial,sans-serif" font-size="13" fill="#528b8b" text-anchor="start">p50 6.6 ms</text>
+<text x="220.00" y="440.00" font-family="Arial,sans-serif" font-size="16" fill="#111827" text-anchor="end">RRF</text>
+<line x1="341.07" y1="435.00" x2="975.10" y2="435.00" stroke="#9a6b2f" stroke-width="3"/>
+<line x1="341.07" y1="424.00" x2="341.07" y2="446.00" stroke="#9a6b2f" stroke-width="2"/>
+<line x1="975.10" y1="424.00" x2="975.10" y2="446.00" stroke="#9a6b2f" stroke-width="2"/>
+<rect x="493.34122952575854" y="417" width="307.54817097804334" height="36" fill="#9a6b2f"/>
+<line x1="673.62" y1="416.00" x2="673.62" y2="454.00" stroke="#111827" stroke-width="3"/>
+<text x="983.10" y="411.00" font-family="Arial,sans-serif" font-size="13" fill="#9a6b2f" text-anchor="start">p50 267.7 ms</text>
+<text x="220.00" y="565.00" font-family="Arial,sans-serif" font-size="16" fill="#111827" text-anchor="end">BM25 + rerank</text>
+<line x1="335.94" y1="560.00" x2="964.15" y2="560.00" stroke="#8e5c7b" stroke-width="3"/>
+<line x1="335.94" y1="549.00" x2="335.94" y2="571.00" stroke="#8e5c7b" stroke-width="2"/>
+<line x1="964.15" y1="549.00" x2="964.15" y2="571.00" stroke="#8e5c7b" stroke-width="2"/>
+<rect x="486.9581460021436" y="542" width="304.70875651015376" height="36" fill="#8e5c7b"/>
+<line x1="665.38" y1="541.00" x2="665.38" y2="579.00" stroke="#111827" stroke-width="3"/>
+<text x="972.15" y="536.00" font-family="Arial,sans-serif" font-size="13" fill="#8e5c7b" text-anchor="start">p50 262.6 ms</text>
+<text x="645.00" y="710.00" font-family="Arial,sans-serif" font-size="16" fill="#111827" text-anchor="middle">Observed per-query latency including stage-zero feature extraction (ms)</text>
+<text x="240.00" y="755.00" font-family="Arial,sans-serif" font-size="14" fill="#4b5563" text-anchor="start">Boxes: interquartile range • whiskers: 5th–95th percentiles • n=300</text>
+</svg>

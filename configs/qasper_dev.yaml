@@ -1,0 +1,9 @@
+{
+  "task":"qasper",
+  "output":"research/reports/m2-qasper-full-dev.json",
+  "selection":"all_official_dev_questions_without_method_or_threshold_changes",
+  "max_questions":2000,
+  "generator":"keyless_exact_sentence_extraction",
+  "distance_threshold":0.78,
+  "overlap_threshold":0.2
+}

@@ -1,0 +1,11 @@
+{
+  "database": ".codex-test/research/fixture/lab.db",
+  "owner": "local-synthetic-fixture",
+  "dataset_manifest": ".codex-test/research/fixture/dataset-manifest.json",
+  "queries": "research/fixtures/queries.json",
+  "outputs": {"index":".codex-test/research/fixture/index-manifest.json","evaluate":"research/reports/m1-fixture.json"},
+  "split": "dev",
+  "kind": "fixture",
+  "hypothesis": "Verify software plumbing only; this is not a scientific quality benchmark.",
+  "idempotency_key": "fixture-baseline-v1"
+}

@@ -1,0 +1,148 @@
+{
+  "experiment": "nfcorpus-transformer-cupy-v1",
+  "status": "completed_development_training",
+  "hypothesis_outcome": "NOT_SUPPORTED",
+  "dataset": "NFCorpus local BEIR-format corpus; fixed-corpus query-disjoint train/dev evaluation",
+  "split_protocol": "official train.tsv queries for parameter updates; official dev.tsv queries for checkpoint selection/evaluation; full shared corpus; test.tsv was not opened",
+  "input_sha256": {
+    ".codex-test\\research\\nfcorpus\\nfcorpus\\corpus.jsonl": "10cc83ef1826b1425e6a87090b5140b39b27755d5a27e48215a88611c899991f",
+    ".codex-test\\research\\nfcorpus\\nfcorpus\\queries.jsonl": "d024e6621b84925d485ae473d316a0c3af31c62c8068a59fb29d22f7613aef2a",
+    ".codex-test\\research\\nfcorpus\\nfcorpus\\qrels\\train.tsv": "6336b80f9bffc4f063f3aa450047ad35c0b7c534efe4a6ba35e16dbace047f6a",
+    ".codex-test\\research\\nfcorpus\\nfcorpus\\qrels\\dev.tsv": "b1d38b5e8f78c4a5820bce2b7ec2db54911d7690dc601e76811846b211180bd8",
+    ".codex-test\\models\\all-MiniLM-L6-v2\\tokenizer.json": "da0e79933b9ed51798a3ae27893d3c5fa4a201126cef75586296df9b4d2c62a0"
+  },
+  "counts": {
+    "corpus_documents": 3633,
+    "train_queries": 2590,
+    "train_positive_qrels": 110575,
+    "dev_queries": 324,
+    "dev_positive_qrels": 11385,
+    "train_dev_query_overlap": 0
+  },
+  "method": {
+    "architecture": "2-layer pre-LN Transformer bi-encoder trained from random initialization",
+    "tokenizer": "locally cached all-MiniLM-L6-v2 WordPiece tokenizer only; no encoder weights reused",
+    "objective": "pairwise softplus(margin - cosine(q,pos)/T + cosine(q,unjudged_BM25_hard_negative)/T)",
+    "negative_sampling": "top-100 BM25 candidates not judged positive in train qrels; unjudged-as-negative risk",
+    "optimizer": "Adam, gradient clipping at global norm 1.0",
+    "seed": 20261215,
+    "batch_size": 24,
+    "epochs": 5,
+    "learning_rate": 0.0002,
+    "temperature": 0.08,
+    "margin": 0.1,
+    "selected_epoch": 4
+  },
+  "development_metrics": {
+    "BM25": {
+      "nDCG@10": 0.26815715834794374,
+      "Recall@100": 0.20276889712993348,
+      "query_count": 324
+    },
+    "transformer": {
+      "nDCG@10": 0.02289593460739297,
+      "Recall@100": 0.06576703692979914,
+      "query_count": 324
+    },
+    "paired_nDCG10_delta_transformer_minus_BM25": {
+      "mean_delta": -0.24526122374055076,
+      "percentile_95_ci": [
+        -0.27691892951851943,
+        -0.2144574246643828
+      ],
+      "resamples": 5000,
+      "unit": "query"
+    }
+  },
+  "training_epochs": [
+    {
+      "epoch": 1,
+      "train_pairs": 2590,
+      "mean_pairwise_loss": 0.6263835537764761,
+      "mean_preclip_gradient_norm": 5.3109773121498245,
+      "dev_nDCG@10": 0.008775875794300317,
+      "dev_Recall@100": 0.03461169609956908,
+      "epoch_seconds": 26.414597499999218,
+      "process_rss_bytes": 783400960,
+      "cupy_pool_reserved_bytes": 415228416,
+      "cupy_pool_used_bytes": 50998272
+    },
+    {
+      "epoch": 2,
+      "train_pairs": 2590,
+      "mean_pairwise_loss": 0.5214914044848195,
+      "mean_preclip_gradient_norm": 4.191354930400848,
+      "dev_nDCG@10": 0.013990652044242668,
+      "dev_Recall@100": 0.045221487303657486,
+      "epoch_seconds": 7.540482900018105,
+      "process_rss_bytes": 783618048,
+      "cupy_pool_reserved_bytes": 415228416,
+      "cupy_pool_used_bytes": 50998272
+    },
+    {
+      "epoch": 3,
+      "train_pairs": 2590,
+      "mean_pairwise_loss": 0.4964865302598035,
+      "mean_preclip_gradient_norm": 3.4454843997955322,
+      "dev_nDCG@10": 0.013690474760647588,
+      "dev_Recall@100": 0.05622989601522823,
+      "epoch_seconds": 7.56232060000184,
+      "process_rss_bytes": 783568896,
+      "cupy_pool_reserved_bytes": 415228416,
+      "cupy_pool_used_bytes": 50998272
+    },
+    {
+      "epoch": 4,
+      "train_pairs": 2590,
+      "mean_pairwise_loss": 0.46192733432959626,
+      "mean_preclip_gradient_norm": 2.759064205266811,
+      "dev_nDCG@10": 0.02289593460739297,
+      "dev_Recall@100": 0.06576703692979914,
+      "epoch_seconds": 7.206249200011371,
+      "process_rss_bytes": 783568896,
+      "cupy_pool_reserved_bytes": 415228416,
+      "cupy_pool_used_bytes": 50998272
+    },
+    {
+      "epoch": 5,
+      "train_pairs": 2590,
+      "mean_pairwise_loss": 0.46468447493734183,
+      "mean_preclip_gradient_norm": 2.864462435245514,
+      "dev_nDCG@10": 0.022018596919640136,
+      "dev_Recall@100": 0.0680361381880889,
+      "epoch_seconds": 7.3034124999830965,
+      "process_rss_bytes": 783572992,
+      "cupy_pool_reserved_bytes": 415228416,
+      "cupy_pool_used_bytes": 50998272
+    }
+  ],
+  "resource_usage": {
+    "memory_cap_bytes": 21474836480,
+    "peak_process_rss_bytes": 783618048,
+    "gpu_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "gpu_total_bytes": 6441926656,
+    "cupy_peak_pool_reserved_bytes": 415228416,
+    "gpu_pool_limit_bytes": 5368709120,
+    "elapsed_training_seconds": 64.28892419999465
+  },
+  "integrity": {
+    "optimizer_updates": 540,
+    "selected_checkpoint": "research\\checkpoints\\nfcorpus-transformer-cupy-v1\\model_best.npz",
+    "checkpoint_sha256": "b6bbefc26f2df0a248ce47ffb5245aef7eef978fafb7da1722aacb22ca2d57b1",
+    "test_qrels_read": false,
+    "initial_embedding_checksum_full": 28.856868743896484,
+    "selected_checkpoint_embedding_checksum_full": 46.57246398925781,
+    "selected_checkpoint_embedding_delta_l2": 5.192788124084473,
+    "selected_checkpoint_total_parameter_delta_l2": 5.451453632388521,
+    "changed_parameter_tensor_count": 26,
+    "parameter_tensor_count": 26
+  },
+  "limitations": [
+    "From-scratch small Transformer; it is not a pretrained MiniLM fine-tune.",
+    "Only one seed and one frozen configuration were trained.",
+    "Dev set is used for checkpoint selection and is exploratory, not confirmatory.",
+    "Shared corpus permits standard fixed-corpus retrieval but does not establish paper-disjoint generalization.",
+    "Unjudged BM25 hard negatives may contain relevant documents.",
+    "No cross-encoder was trained."
+  ]
+}

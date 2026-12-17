@@ -1,0 +1,9 @@
+{
+  "database":".codex-test/research/scifact/lab.db",
+  "owner":"local-public-benchmark",
+  "dataset_manifest":".codex-test/research/scifact/dataset-manifest.json",
+  "queries":".codex-test/research/scifact/queries.json",
+  "split":"train",
+  "variants":["legacy_bm25","dense","rrf","rrf_rerank"],
+  "output":"research/reports/m2-retrieval-comparison.json"
+}

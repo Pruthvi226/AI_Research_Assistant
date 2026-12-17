@@ -1,0 +1,171 @@
+{
+  "status": "rankings_and_costs_only_no_qrels_read",
+  "dataset": "ArguAna",
+  "full_corpus_document_count": 8674,
+  "query_count": 1406,
+  "repeats": 3,
+  "seed": 20261214,
+  "query_id_document_masked": true,
+  "split_manifest_sha256": "4be7ccaa4636fb7784f5d69d7784683d6de04a695db3e338a8fbef68d38181e2",
+  "embedding_cache_sha256": "d515eaa6e58920d19bf88059c088835833df7560674840f99d1dc04423ac3140",
+  "corpus_sha256": "0627982cec4ee896df6dc98604ef6b499c83fd87a19eaaeb3f23b88bbef6cbce",
+  "queries_sha256": "f8b7c903f95d9a2d291de3915a8fac25085e9db679f19f59fea4145bfd1df618",
+  "output_sha256": "c7e26045388200569b0381cd0aaafe529c01aa67a07e391e1c736e180441c4d1",
+  "lexical_index_construction_ms": 6922.096199996304,
+  "dense_encoder_load_ms": 1000.7233000069391,
+  "crossencoder_load_ms": 300.53579999366775,
+  "dense_encoder_execution_provider": "CUDAExecutionProvider",
+  "crossencoder_execution_provider": "CUDAExecutionProvider",
+  "dense_vector_index_execution_provider": "cupy-cuda",
+  "dense_vector_index_construction_ms": 56.467000002157874,
+  "hardware": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU, 6144 MiB, 610.91",
+    "onnxruntime_providers": [
+      "TensorrtExecutionProvider",
+      "CUDAExecutionProvider",
+      "CPUExecutionProvider"
+    ]
+  },
+  "action_order": [
+    {
+      "repeat": 1,
+      "action": "okapi_bm25"
+    },
+    {
+      "repeat": 1,
+      "action": "bm25_minilm_rrf"
+    },
+    {
+      "repeat": 1,
+      "action": "frozen_minilm"
+    },
+    {
+      "repeat": 1,
+      "action": "train_adapted_minilm"
+    },
+    {
+      "repeat": 1,
+      "action": "msmarco_crossencoder_top100"
+    },
+    {
+      "repeat": 1,
+      "action": "tfidf_cosine"
+    },
+    {
+      "repeat": 1,
+      "action": "scientia_expanded_bm25"
+    },
+    {
+      "repeat": 2,
+      "action": "msmarco_crossencoder_top100"
+    },
+    {
+      "repeat": 2,
+      "action": "bm25_minilm_rrf"
+    },
+    {
+      "repeat": 2,
+      "action": "train_adapted_minilm"
+    },
+    {
+      "repeat": 2,
+      "action": "tfidf_cosine"
+    },
+    {
+      "repeat": 2,
+      "action": "scientia_expanded_bm25"
+    },
+    {
+      "repeat": 2,
+      "action": "okapi_bm25"
+    },
+    {
+      "repeat": 2,
+      "action": "frozen_minilm"
+    },
+    {
+      "repeat": 3,
+      "action": "okapi_bm25"
+    },
+    {
+      "repeat": 3,
+      "action": "train_adapted_minilm"
+    },
+    {
+      "repeat": 3,
+      "action": "bm25_minilm_rrf"
+    },
+    {
+      "repeat": 3,
+      "action": "frozen_minilm"
+    },
+    {
+      "repeat": 3,
+      "action": "scientia_expanded_bm25"
+    },
+    {
+      "repeat": 3,
+      "action": "tfidf_cosine"
+    },
+    {
+      "repeat": 3,
+      "action": "msmarco_crossencoder_top100"
+    }
+  ],
+  "latency": {
+    "scientia_expanded_bm25": {
+      "mean_ms": 169.24429468938771,
+      "p50_ms": 165.32664999976987,
+      "p95_ms": 216.9051150063751,
+      "p99_ms": 252.8693569979804,
+      "per_query_mean_ms": 169.24429468938771
+    },
+    "okapi_bm25": {
+      "mean_ms": 70.32709670462621,
+      "p50_ms": 67.29814999562223,
+      "p95_ms": 112.74057000046014,
+      "p99_ms": 137.005311998073,
+      "per_query_mean_ms": 70.32709670462621
+    },
+    "tfidf_cosine": {
+      "mean_ms": 47.23025357994041,
+      "p50_ms": 45.4040500044357,
+      "p95_ms": 72.62103000321075,
+      "p99_ms": 88.9660979923792,
+      "per_query_mean_ms": 47.23025357994041
+    },
+    "frozen_minilm": {
+      "mean_ms": 2.0613875768931296,
+      "p50_ms": 1.9738999981200323,
+      "p95_ms": 4.309295008715707,
+      "p99_ms": 5.4463610057428005,
+      "per_query_mean_ms": 2.0613875768931296
+    },
+    "bm25_minilm_rrf": {
+      "mean_ms": 76.76004838781218,
+      "p50_ms": 73.59379999252269,
+      "p95_ms": 119.78718499740351,
+      "p99_ms": 143.6050399983651,
+      "per_query_mean_ms": 76.76004838781218
+    },
+    "msmarco_crossencoder_top100": {
+      "mean_ms": 2550.9610867948127,
+      "p50_ms": 2522.878550000314,
+      "p95_ms": 2729.2673400006606,
+      "p99_ms": 2899.0644770007925,
+      "per_query_mean_ms": 2550.9610867948127
+    },
+    "train_adapted_minilm": {
+      "mean_ms": 2.0113708630442995,
+      "p50_ms": 2.0596000031218864,
+      "p95_ms": 3.945400002703535,
+      "p99_ms": 4.9889969991636445,
+      "per_query_mean_ms": 2.0113708630442995
+    }
+  },
+  "result_file": "research/artifacts/arguana-retrieval-rankings-gpu-v1.jsonl.gz",
+  "result_sha256": "c7e26045388200569b0381cd0aaafe529c01aa67a07e391e1c736e180441c4d1",
+  "result_bytes": 3605912
+}

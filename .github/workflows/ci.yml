@@ -1,10 +1,10 @@
-﻿name: CI
+name: CI
 
 on:
   push:
-    branches: [main, master]
+    branches: [main, master, 'upgrade/**', 'continuation/**', 'release/**']
   pull_request:
-    branches: [main, master]
+    branches: [main, master, 'upgrade/**', 'continuation/**', 'release/**']
 
 jobs:
   backend:
@@ -20,8 +20,33 @@ jobs:
           GEMINI_API_KEY: ''
           DATA_FOLDER: /tmp/scientia-ci
         run: |
-          pip install -r backend/requirements_docker.txt
+          pip install -r backend/requirements_docker.lock.txt -r backend/requirements_test.txt
           python scripts/verify_backend.py --smoke
+
+  postgres:
+    name: PostgreSQL migration and retrieval
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:0.8.1-pg16
+        env:
+          POSTGRES_DB: scientia_test
+          POSTGRES_USER: scientia
+          POSTGRES_PASSWORD: isolated-ci-only
+        ports: [5432:5432]
+        options: >-
+          --health-cmd "pg_isready -U scientia -d scientia_test"
+          --health-interval 5s --health-timeout 3s --health-retries 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -r backend/requirements_docker.lock.txt httpx pytest
+      - name: Exercise isolated backup migration and the PostgreSQL ASGI profile
+        env:
+          SCIENTIA_POSTGRES_TEST_URL: postgresql://scientia:isolated-ci-only@127.0.0.1:5432/scientia_test
+        run: python -m pytest -q backend/tests/test_postgres_profile.py
 
   frontend:
     name: Frontend production build
@@ -43,7 +68,7 @@ jobs:
       - name: Build React app
         env:
           CI: "true"
-          REACT_APP_API_URL: http://127.0.0.1:5000
+          REACT_APP_API_URL: http://127.0.0.1:5011
         run: npm run build
       - name: Frontend unit tests
         run: npm test
@@ -53,7 +78,147 @@ jobs:
         run: npm run lint
       - name: Install browser
         run: npx playwright install --with-deps chromium
-      - name: Production browser and accessibility checks
+      - name: Install OCR runtime for connected figure workflow
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes tesseract-ocr
+          tesseract --version
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install isolated API dependencies
+        run: python -m pip install -r ../backend/requirements_docker.lock.txt
+      - name: Connected production browser and accessibility checks
         env:
           CI: 'true'
-        run: npm run test:e2e
+          E2E_CONNECTED: 'true'
+          E2E_LAB: 'true'
+        run: |
+          python ../scripts/make_test_pdf.py
+          python ../scripts/upgrade_baseline.py serve > "$RUNNER_TEMP/scientia-ci-api.log" 2>&1 &
+          api_pid=$!
+          trap 'kill "$api_pid" 2>/dev/null || true' EXIT
+          curl --fail --silent --retry 20 --retry-all-errors --retry-delay 1 http://127.0.0.1:5011/api/system/readiness
+          npm run test:e2e
+
+  containers:
+    name: CPU Compose verification
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and start the keyless stack
+        run: |
+          cp .env.example .env
+          sed -i '/^SECRET_KEY=/d' .env
+          docker compose config --quiet
+          docker compose up --build --detach --wait --wait-timeout 120
+      - name: Verify the frontend and authenticated reverse proxy
+        run: |
+          curl --fail --silent --show-error http://127.0.0.1:3000/ -o /tmp/scientia-index.html
+          python - <<'PY'
+          import json
+          import secrets
+          import time
+          from urllib.error import HTTPError
+          from urllib.request import Request, urlopen
+
+          base = "http://127.0.0.1:3000"
+          def call(path, payload=None, token=None):
+              headers = {"Content-Type": "application/json"}
+              if token:
+                  headers["Authorization"] = "Bearer " + token
+              data = json.dumps(payload).encode() if payload is not None else None
+              try:
+                  response = urlopen(Request(base + path, data, headers), timeout=10)
+              except HTTPError as error:
+                  response = error
+              with response:
+                  return response.status, json.load(response)
+
+          assert call("/api/system/readiness")[0] == 200
+          assert call("/api/documents")[0] == 401
+          status, account = call("/api/auth/register", {"email": "compose-ci@example.test",
+                                                         "password": secrets.token_urlsafe(24)})
+          assert status == 201
+          token = account["token"]
+          assert call("/api/documents", token=token) == (200, {"documents": []})
+          status, capabilities = call("/api/v2/lab/capabilities", token=token)
+          assert status == 200 and capabilities["experimental_retrieval"] is False
+          prefix = "/api/v2/lab"
+          status, result = call(prefix + "/corpora", {"name": "Compose test corpus"}, token)
+          assert status == 201
+          corpus = result["corpus"]["id"]
+          status, result = call(f"{prefix}/corpora/{corpus}/imports", {
+              "records": [{"record_id": "compose-test", "title": "Fixture", "text": "The worker indexed fixture evidence.",
+                           "license": "synthetic", "source_type": "synthetic"}],
+              "source": {"url": "authored-fixture", "revision": "1", "license": "synthetic", "retrieved_at": "2026-11-28"},
+              "idempotency_key": "compose-smoke",
+          }, token)
+          assert status == 202
+
+          def await_job(job_id):
+              for _ in range(20):
+                  status, state = call(f"{prefix}/jobs/{job_id}", token=token)
+                  assert status == 200
+                  if state["job"]["status"] == "succeeded":
+                      return
+                  assert state["job"]["status"] != "failed", state["job"]["status"]
+                  time.sleep(0.5)
+              raise AssertionError("The separate worker did not finish")
+
+          await_job(result["job_id"])
+          version = result["dataset_version_id"]
+          assert call(f"{prefix}/corpora/{corpus}/versions/{version}/freeze", {}, token)[0] == 200
+          status, result = call(f"{prefix}/corpora/{corpus}/versions/{version}/index", {}, token)
+          assert status == 202
+          await_job(result["job_id"])
+          status, result = call(prefix + "/retrieve", {"dataset_version_id": version, "query": "fixture evidence"}, token)
+          assert status == 200 and result["hits"][0]["document_id"] == "compose-test"
+          print("CPU Compose, reverse-proxy authentication, and durable worker retrieval passed.")
+          PY
+      - name: Verify the lightweight image under Render free-instance limits
+        run: |
+          docker run -d --name scientia-render-smoke --cpus=0.1 --memory=512m \
+            -p 127.0.0.1:5012:5000 -e HOSTING_TIER=render-free -e STORAGE_MODE=ephemeral \
+            -e API_MAX_CONCURRENT_REQUESTS=2 -e JOB_WORKERS=1 scientia-api:local
+          trap 'docker logs scientia-render-smoke; docker rm -f scientia-render-smoke' EXIT
+          curl --fail --silent --show-error --retry 30 --retry-all-errors --retry-delay 2 \
+            http://127.0.0.1:5012/api/system/readiness
+          docker exec scientia-render-smoke python -c 'import importlib.util as u; assert not any(u.find_spec(p) for p in ("torch", "transformers", "flask", "waitress"))'
+          docker image inspect scientia-api:local --format '{{.Size}}'
+          docker stats --no-stream scientia-render-smoke
+      - name: Show container diagnostics on failure
+        if: failure()
+        run: docker compose ps --all
+      - name: Stop the isolated runner stack
+        if: always()
+        run: docker compose down --volumes
+
+
+  research-image:
+    name: Research container verification
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate CPU and GPU Compose profiles
+        run: |
+          cp .env.example .env
+          docker compose --profile research config --quiet
+          docker compose -f docker-compose.yml -f compose.research.yml --profile research config --quiet
+          docker compose -f docker-compose.yml -f compose.research.yml -f compose.gpu.yml --profile research config --quiet
+      - name: Build and verify the CPU research image
+        run: |
+          docker compose --profile research build research
+          docker compose run --rm --no-deps research
+          docker compose run --rm --no-deps research python -c 'import torch, sentence_transformers, faiss, matplotlib; assert torch.version.cuda is None'
+          docker compose run --rm --no-deps research tesseract --version
+          docker compose run --rm --no-deps research python -c 'from importlib.metadata import version; assert version("kaggle") == "2.0.2"'
+      - name: Verify experimental CPU API and worker configuration
+        run: |
+          docker compose -f docker-compose.yml -f compose.research.yml up --no-build --detach --wait --wait-timeout 120 backend worker
+          curl --fail --silent --show-error http://127.0.0.1:5000/api/system/readiness
+      - name: Stop the isolated research stack
+        if: always()
+        run: docker compose -f docker-compose.yml -f compose.research.yml down --volumes

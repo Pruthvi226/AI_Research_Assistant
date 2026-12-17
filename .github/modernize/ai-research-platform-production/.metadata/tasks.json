@@ -1,0 +1,197 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Sequenced implementation tasks for the confirmed private, multi-user AI research platform audit roadmap.",
+  "tasks": [
+    {
+      "type": "transform",
+      "id": "001-authentication-tenant-authorization",
+      "description": "Secure the platform for private multi-user use with authentication and tenant ownership enforcement across all data routes.",
+      "reason": "Private production use requires every user-owned resource and operation to be protected against unauthenticated access and cross-tenant disclosure or modification.",
+      "requirements": "Implement production-appropriate authentication boundaries and deny-by-default authorization for every API route that reads or changes user, document, research, job, citation, or generated-output data. Enforce ownership in the service/data access path rather than relying on frontend filtering. Add automated tests covering unauthenticated requests, authorized owner access, cross-user read/write/delete attempts, and route coverage. Do not introduce a fake production identity provider; make external identity configuration an explicit release prerequisite. Keep all test identities synthetic.",
+      "dependencies": [],
+      "successCriteria": {
+        "passBuild": "true",
+        "generateNewUnitTests": "true",
+        "passUnitTests": "true"
+      }
+    },
+    {
+      "type": "security",
+      "id": "002-npm-advisory-and-ci-audit",
+      "description": "Patch the high-severity npm dependency advisory and add a repeatable dependency audit to CI.",
+      "reason": "The confirmed audit identified a high npm dependency advisory; continuous checks reduce the chance of reintroducing known vulnerable frontend dependencies.",
+      "requirements": "Use the specific high-severity advisory identified by the supplied audit as the remediation target. Upgrade to a patched compatible version, update and verify the lockfile, address only necessary compatibility changes, and add an npm dependency audit check to the existing CI workflow with actionable failure behavior. Add or update tests/build checks for impacted behavior. Do not use blanket force upgrades or suppress the finding without documented justification. Do not access credentials or run deployment workflows.",
+      "dependencies": [
+        "001-authentication-tenant-authorization"
+      ],
+      "skills": [
+        {
+          "name": "cve-remediation",
+          "location": "builtin"
+        }
+      ],
+      "successCriteria": {
+        "passBuild": "true",
+        "generateNewUnitTests": "true",
+        "passUnitTests": "true"
+      }
+    },
+    {
+      "type": "transform",
+      "id": "003-durable-persistence-and-jobs",
+      "description": "Make user data and research jobs durable and restart-safe for the Render hosting target.",
+      "reason": "Production data and in-flight work must survive process restarts and must not be coupled to ephemeral application storage.",
+      "requirements": "Inspect and preserve existing behavior while implementing a durable persistence and job-processing design compatible with the selected Render deployment model. Define versioned schema changes, user ownership boundaries, durable job states, idempotent submission, bounded retries, failure recovery, and restart-safe processing. Keep provider configuration explicit and separate from code. Tests must cover migrations, job lifecycle/recovery, duplicate submissions, and tenant isolation. Do not provision a database or queue, assume external resources exist, or claim production durability until approved service configuration is supplied.",
+      "dependencies": [
+        "002-npm-advisory-and-ci-audit"
+      ],
+      "successCriteria": {
+        "passBuild": "true",
+        "generateNewUnitTests": "true",
+        "passUnitTests": "true"
+      }
+    },
+    {
+      "type": "transform",
+      "id": "004-semantic-document-rag",
+      "description": "Provide semantic retrieval and answers grounded in the correct individual research document, with evidence and safe abstention.",
+      "reason": "Research responses must be traceable to their source document and avoid unsupported claims or cross-document leakage.",
+      "requirements": "Implement per-document semantic retrieval with stable source references and evidence attached to generated answers. Enforce user/tenant boundaries in retrieval. When relevant evidence is absent, insufficient, or conflicting, abstain or clearly qualify the answer rather than inventing support. Add deterministic tests for relevant retrieval, document isolation, evidence alignment, empty results, and conflicting/insufficient evidence; do not require live model credentials for tests.",
+      "dependencies": [
+        "003-durable-persistence-and-jobs"
+      ],
+      "successCriteria": {
+        "passBuild": "true",
+        "generateNewUnitTests": "true",
+        "passUnitTests": "true"
+      }
+    },
+    {
+      "type": "transform",
+      "id": "005-layout-aware-pdf-and-ocr",
+      "description": "Improve PDF understanding for complex page layouts and scanned documents.",
+      "reason": "Layout and OCR failures can omit or misorder evidence needed by document-grounded research.",
+      "requirements": "Preserve page and source-location information while extracting text from multi-column, table, and other complex layouts. Support OCR for scanned pages through an explicit, configurable processing path, with clear handling of unsupported or failed extraction. Keep processing bounded and report page-level extraction status. Add representative synthetic/document fixtures and tests for reading order, OCR fallback, page references, and failure handling; do not send private documents to an unapproved external service.",
+      "dependencies": [
+        "004-semantic-document-rag"
+      ],
+      "successCriteria": {
+        "passBuild": "true",
+        "generateNewUnitTests": "true",
+        "passUnitTests": "true"
+      }
+    },
+    {
+      "type": "transform",
+      "id": "006-evidence-linked-briefings",
+      "description": "Generate research briefings whose substantive claims link back to supporting document evidence.",
+      "reason": "Users need to verify briefing conclusions against the underlying research rather than rely on unattributed summaries.",
+      "requirements": "Generate structured briefings from authorized user documents, attach traceable evidence to factual claims, and preserve source/page links through rendering. Handle unsupported claims using the RAG abstention behavior and clearly distinguish synthesis from source-backed facts. Test claim-to-evidence mapping, missing evidence, document ownership, and rendered links with deterministic fixtures.",
+      "dependencies": [
+        "005-layout-aware-pdf-and-ocr"
+      ],
+      "successCriteria": {
+        "passBuild": "true",
+        "generateNewUnitTests": "true",
+        "passUnitTests": "true"
+      }
+    },
+    {
+      "type": "transform",
+      "id": "007-citation-exploration",
+      "description": "Enable users to explore citations and navigate from research claims to their source evidence.",
+      "reason": "Citation exploration makes research provenance inspectable and supports verification of generated findings.",
+      "requirements": "Provide citation details and navigation between supported research claims and their source documents/locations. Respect tenant ownership on every citation lookup and avoid presenting unresolved references as verified sources. Cover valid, missing, malformed, and unauthorized citations with API/UI tests and stable fixtures; do not depend on live scholarly-provider credentials.",
+      "dependencies": [
+        "006-evidence-linked-briefings"
+      ],
+      "successCriteria": {
+        "passBuild": "true",
+        "generateNewUnitTests": "true",
+        "passUnitTests": "true"
+      }
+    },
+    {
+      "type": "transform",
+      "id": "008-contextual-equation-understanding",
+      "description": "Understand and render equations in the context of their surrounding research document.",
+      "reason": "Equations often depend on nearby definitions and formatting; isolated or broken rendering can misrepresent scientific material.",
+      "requirements": "Preserve equation content and its surrounding explanatory context through document processing and display. Render supported notation safely, provide a readable fallback for unsupported content, and keep source/page references available. Add tests for representative inline and block equations, missing definitions, malformed notation, and safe fallback behavior.",
+      "dependencies": [
+        "007-citation-exploration"
+      ],
+      "successCriteria": {
+        "passBuild": "true",
+        "generateNewUnitTests": "true",
+        "passUnitTests": "true"
+      }
+    },
+    {
+      "type": "transform",
+      "id": "009-evidence-based-github-discovery",
+      "description": "Improve GitHub research discovery while making the evidence and provenance of discovered projects clear.",
+      "reason": "Repository discovery should provide verifiable context instead of unsupported or opaque recommendations.",
+      "requirements": "Present discovered repositories with traceable public source details and distinguish retrieved facts from generated interpretation. Validate and bound external responses, handle rate limits and unavailable results, and keep any required credentials configurable outside source control. Use recorded fixtures in tests; do not call live GitHub services or claim account/API access is configured.",
+      "dependencies": [
+        "008-contextual-equation-understanding"
+      ],
+      "successCriteria": {
+        "passBuild": "true",
+        "generateNewUnitTests": "true",
+        "passUnitTests": "true"
+      }
+    },
+    {
+      "type": "transform",
+      "id": "010-reproducible-code-bundles",
+      "description": "Create reproducible code bundles for research outputs with clear provenance and safe handling.",
+      "reason": "Users need to reproduce supported research workflows and understand the sources and configuration behind generated code.",
+      "requirements": "Generate deterministic bundles containing the requested code and necessary non-secret provenance/usage documentation. Exclude credentials, environment files, private data not explicitly selected by the owner, and machine-specific artifacts. Include dependency/version and reproduction guidance where available; do not execute generated code automatically. Test deterministic output, ownership checks, secret/file exclusion, and bundle integrity.",
+      "dependencies": [
+        "009-evidence-based-github-discovery"
+      ],
+      "successCriteria": {
+        "passBuild": "true",
+        "generateNewUnitTests": "true",
+        "passUnitTests": "true"
+      }
+    },
+    {
+      "type": "transform",
+      "id": "011-research-discovery-ux",
+      "description": "Improve the user experience for discovering, starting, and revisiting research workflows.",
+      "reason": "A coherent discovery experience helps users find relevant capabilities and understand progress and outcomes.",
+      "requirements": "Refine the discovery entry points and research workflow states so users can understand available actions, progress, errors, and completed evidence-backed results. Preserve keyboard accessibility, responsive behavior, and clear empty/error states. Ensure all rendered data is obtained through the authenticated, tenant-scoped API. Add focused component and end-to-end coverage without changing unrelated screens.",
+      "dependencies": [
+        "010-reproducible-code-bundles"
+      ],
+      "successCriteria": {
+        "passBuild": "true",
+        "generateNewUnitTests": "true",
+        "passUnitTests": "true"
+      }
+    },
+    {
+      "type": "transform",
+      "id": "012-operations-and-observability",
+      "description": "Add production-oriented operational visibility for API and background research processing.",
+      "reason": "Operators need actionable health and failure signals while private research data and credentials remain protected.",
+      "requirements": "Provide operational health/readiness signals and structured diagnostics for API requests and job lifecycle, including bounded error context and correlation between a job and its outcome. Exclude secrets, document contents, prompts, and personally identifying data from telemetry by default. Document configuration and local verification; test health behavior, job failures, and redaction. Do not connect telemetry to an unapproved vendor, provision services, deploy, or enable public production access.",
+      "dependencies": [
+        "011-research-discovery-ux"
+      ],
+      "successCriteria": {
+        "passBuild": "true",
+        "generateNewUnitTests": "true",
+        "passUnitTests": "true"
+      }
+    }
+  ],
+  "metadata": {
+    "planName": "ai-research-platform-production",
+    "projectName": "AI Research Summarizer",
+    "language": "Python and JavaScript",
+    "createdAt": "2026-11-12T22:41:19+05:30",
+    "version": "1.0"
+  }
+}

@@ -32,6 +32,7 @@ backend/data/faiss_index/*
 backend/data/generated_audio/*
 backend/data/generated_code/*
 backend/data/generated_markdown/*
+backend/data/lab_figures/
 backend/data/*.db
 backend/data/*.sqlite
 backend/data/*.db-*

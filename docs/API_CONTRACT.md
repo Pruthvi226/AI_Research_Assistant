@@ -2,6 +2,55 @@
 
 Base URL in local development: `http://localhost:5000`.
 
+## Versioned Research Lab
+
+All `/api/v2/lab` routes use existing bearer authentication and request/error
+headers. Ownership always comes from the authenticated session. Client owner
+fields are rejected; inaccessible IDs return 404. Existing routes retain their
+contracts. Optional neural functions are not exposed as completed endpoints.
+
+| Path | M1 behavior |
+| --- | --- |
+| `GET /capabilities` | Actual CPU variant, worker/storage description and limits |
+| `GET/POST /corpora` | Paginated owner-scoped list / create `{name}` |
+| `POST /corpora/{id}/imports` | `{records,source:{url,revision,license,retrieved_at},idempotency_key}`; 202 with job/version IDs |
+| `GET /corpora/{id}/versions/{v}` | State, manifest, index readiness, import/job quality counts |
+| `POST /corpora/{id}/versions/{v}/freeze` | Freeze after successful nonempty import; repeat is idempotent |
+| `POST /corpora/{id}/versions/{v}/index` | 202 persisted CPU index-build job; frozen versions only |
+| `GET /jobs/{id}` | Persisted lab job status, progress counts, safe error and result |
+| `POST /jobs/{id}/cancel` | Idempotent cooperative cancellation |
+| `POST /retrieve` | `{dataset_version_id,query,top_k,variant:"legacy_bm25"}`; ranked evidence and index provenance. `variant:"adaptive"` opts into the experimental cost-aware policy and reports selected action, fallback, stage timings, and unvalidated evidence sufficiency. |
+| `GET/POST /runs` | Last 50 owned run summaries / queue labeled baseline evaluation |
+| `GET /runs/{id}` | Actual immutable result including per-query rankings |
+| `GET /runs/{id}/artifacts/result` | Owned JSON download, checksum header |
+
+Evaluation submission requires `dataset_version_id`, `queries` (each with
+`query_id`, `text`, `judgments` mapping document IDs to grades 0–5), `split`
+(train/dev/test), `kind` (fixture/pilot), `hypothesis`, and `idempotency_key`.
+Only existing labeled documents may be evaluated. Metrics include explicit
+denominators; uncomputed CIs are null. No submitted code is executed.
+
+Input is capped at 4 MiB, 1000 records/version and 100 queries/run. There are
+per-account corpus/version/queued-job quotas. Conflicting state/idempotency
+returns 409, saturation returns 429. A separate `scripts/lab.py worker` must be
+running with the same storage configuration. Queuing does not imply a hosted
+worker is available. The original `/api/jobs` facade is unchanged; lab job IDs
+use the versioned lab job routes. See `docs/upgrade/M1.md` for limitations.
+
+Optional M2 research mode (`LAB_RESEARCH_ENABLED=1` on API and worker) enables
+allowlisted dense/RRF/rerank comparison variants in `POST /runs` when dependencies
+and weights are present. Missing optional resources return 503. `GET /capabilities`
+reports actual local weight presence. Training remains an explicit offline CLI.
+`POST /qa` takes `{dataset_version_id,question}` and returns exact-source claims,
+checked evidence IDs and quotes, or abstention; scientific entailment is unverified.
+
+M3 adds `GET/POST /documents/{id}/figures`: GET reads the owned manifest or a
+not-extracted empty state; POST returns 202 with an existing `/api/jobs/{id}` job.
+`GET /documents/{id}/figures/{figure_id}/image` serves owned PNG regions with
+private/no-store caching. All paths are relative to `/api/v2/lab`. This extracts
+embedded image regions and heuristic native captions only; visual search, vector
+plot detection and structured table extraction are not implemented.
+
 ## Authentication And Ownership
 
 - `POST /api/auth/register`: JSON `{ "email": "...", "password": "..." }`.
@@ -242,3 +291,9 @@ does not claim to reproduce the paper.
 | `GET` | `/api/generated-outputs` | List generated code/audio/markdown/equation outputs. |
 | `GET` | `/api/generated-outputs/{id}` | Get generated output metadata and content. |
 | `GET` | `/api/generated-outputs/{id}/download` | Download saved artifact or content fallback. |
+
+## Experimental model readiness
+
+`GET /api/v2/lab/models/readiness` requires the normal bearer session. It reports `ready` or `disabled` with HTTP 200, or `cold`, `warming`, or `unavailable` with HTTP 503. The ready response includes the model version, profile and initialization timing components. The generic liveness and readiness endpoints continue to describe the base application.
+
+`POST /api/v2/lab/retrieve/experimental` accepts an owned frozen, indexed `dataset_version_id`, a nonempty `query` up to 2,000 characters and optional `top_k` from 1 through 10. With the staging flag enabled, an HTTP 200 response contains either experimental dense evidence and the model version, or lexical evidence and `fallback_reason`. Startup work can produce `model_warming`. Disabled access returns 503 and cross-owner access returns 404. [Operator configuration](upgrade/LIVE_INFERENCE.md)

@@ -1,0 +1,14 @@
+{
+  "scope": "Caption-informed replay queries written by the experimenter. One known source target per query.",
+  "queries": [
+    {"target":"PMC4161295/pcbi-1003833-g003","text":"Comparing different renderings of simulated trajectories for different display media"},
+    {"target":"PMC4161295/pcbi-1003833-g004","text":"Default Matplotlib styling compared with revised styling for sine and cosine plots"},
+    {"target":"PMC4161295/pcbi-1003833-g006","text":"How axis choices can mislead when showing four numeric values"},
+    {"target":"PMC4161295/pcbi-1003833-g007","text":"Simplifying a crowded illustration of seven equally important sample series"},
+    {"target":"PMC6922315/pcbi.1007434.g002","text":"Stochastic block model network with four communities and two hundred nodes"},
+    {"target":"PMC12306815/F1","text":"An input graph and a user's hand drawn shape guide the final graph layout"},
+    {"target":"PMC12306815/F2","text":"Pipeline mapping nodes to segments after skeletonization and line simplification"},
+    {"target":"PMC12306815/F3","text":"A sketch becomes three uniquely colored paths and corresponding straight segments"},
+    {"target":"PMC12306815/F5","text":"Incrementally adjusting a selected graph region horizontally based on a sketch"}
+  ]
+}

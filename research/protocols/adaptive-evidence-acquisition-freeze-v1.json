@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "status": "FROZEN_BEFORE_TEST_QRELS_ACCESS",
+  "freeze_date": "2026-12-14",
+  "test_qrels_accessed": false,
+  "development_raw_path": ".codex-test\\research\\scifact\\acquisition-dev-runs.jsonl.gz",
+  "development_raw_sha256": "1a81c216e5e126f56650e458500b1186d6657f47aa1161893008450598d40acf",
+  "split_manifest_sha256": "e00a4919ebd8deee839f5f835e2c09b9ba0ed12aba30b097499b556c06123bc6",
+  "training_query_count": 485,
+  "validation_query_count": 162,
+  "calibration_query_count": 162,
+  "selected_marginal_model": "gradient_boosting_huber",
+  "selected_marginal_beta_lambda": {
+    "beta": 0.5,
+    "lambda": 0.0
+  },
+  "primary_initial_policy": "direct utility ridge, 50% of always-BM25 validation mean latency budget",
+  "primary_direct_lambda": 0.01,
+  "primary_cost_action_counts": {
+    "bm25": 38,
+    "tfidf": 88,
+    "rrf": 36,
+    "bm25_tfidf_rerank100": 0
+  },
+  "frozen_files": {
+    "backend/embeddings_engine.py": "backend/embeddings_engine.py",
+    "research/data_cards/scifact-acquisition-splits-v1.json": "research/data_cards/scifact-acquisition-splits-v1.json",
+    "research/protocols/adaptive-evidence-acquisition-v2.md": "research/protocols/adaptive-evidence-acquisition-v2.md",
+    "research/requirements-adaptive.txt": "research/requirements-adaptive.txt",
+    "scripts/run_scifact_sparse_actions.py": "scripts/run_scifact_sparse_actions.py",
+    "scripts/evaluate_scifact_acquisition_policy.py": "scripts/evaluate_scifact_acquisition_policy.py",
+    "scripts/prepare_scifact_test_splits.py": "scripts/prepare_scifact_test_splits.py",
+    "scripts/evaluate_scifact_acquisition_test.py": "scripts/evaluate_scifact_acquisition_test.py",
+    "scripts/freeze_scifact_acquisition.py": "scripts/freeze_scifact_acquisition.py"
+  },
+  "sha256": {
+    "backend/embeddings_engine.py": "69ee3c8621a5e275abff3841c47fa51518989ef536692cc35fe5980cac149678",
+    "research/data_cards/scifact-acquisition-splits-v1.json": "c1d9618b193ae73eccf95ae7695977b3fafac65976b07902701460fca675673a",
+    "research/protocols/adaptive-evidence-acquisition-v2.md": "d1e910f32b68c7c19c0ab3bfcdfa56a7fe69eb5fb020f4af05481bc67f89c855",
+    "research/requirements-adaptive.txt": "3aa018ffd85c46a091b53e769987a0491c386b67e8b9ae9a335dca2c74173b89",
+    "scripts/run_scifact_sparse_actions.py": "9dba5acff188653b8137cb5514baffbd444cbfd365d070cec6b8848122a37baf",
+    "scripts/evaluate_scifact_acquisition_policy.py": "cb757fc5f49e97e694d351a35c193fca14c271e4f94701a1f803f92f1abcfc07",
+    "scripts/prepare_scifact_test_splits.py": "fa382b7161c13b70752d9c0c14a1eff3f38f4e8f082dc4b2fb9c9c24b8ab7a48",
+    "scripts/evaluate_scifact_acquisition_test.py": "bdaf021434c8334be57d273286dec69b02f99303a096d85c711cee686ca1c21e",
+    "scripts/freeze_scifact_acquisition.py": "f6a81d5ec0f55629d7a5fcf999ea120ad54a7a37bb422bcf681c51d08340184a",
+    "development_report": "5fd590c5275144637e8b166b928a81769006e3cd457bff24da481552482d71ad",
+    "trained_model": "c9448a52fecfbfbd0b553dfae5f9cd172429cc0e31e3b9a52de1a9cc570759c8"
+  }
+}
