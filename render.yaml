@@ -5,11 +5,11 @@ services:
     name: scientia-research-api
     runtime: docker
     plan: free
+    branch: main
+    autoDeploy: true
     dockerfilePath: ./backend/Dockerfile
     dockerContext: ./backend
     healthCheckPath: /api/system/readiness
-    branch: upgrade/scientia-4-applied-science-prototype
-    autoDeployTrigger: "off"
     envVars:
       - key: ENVIRONMENT
         value: production
@@ -17,6 +17,18 @@ services:
         generateValue: true
       - key: GEMINI_API_KEY
         sync: false
+      - key: AI_PROVIDER
+        value: gemini
+      - key: DATABASE_REQUIRED
+        value: postgresql
+      - key: DATABASE_URL
+        sync: false
+      - key: VECTOR_BACKEND
+        value: bm25
+      - key: USE_SEMANTIC_EMBEDDINGS
+        value: 'false'
+      - key: USE_TRANSFORMER_FALLBACK
+        value: 'false'
       - key: STORAGE_MODE
         value: ephemeral
       - key: HOSTING_TIER
@@ -27,10 +39,6 @@ services:
         value: '20'
       - key: API_MAX_CONCURRENT_REQUESTS
         value: '2'
-      - key: USE_SEMANTIC_EMBEDDINGS
-        value: 'false'
-      - key: USE_TRANSFORMER_FALLBACK
-        value: 'false'
       - key: JOB_WORKERS
         value: '1'
       - key: JOB_MAX_IN_FLIGHT
@@ -41,3 +49,15 @@ services:
         value: '10'
       - key: AUTH_SESSION_TTL_SECONDS
         value: '604800'
+      - key: DATABASE_POOL_SIZE
+        value: '3'
+      - key: DATABASE_MAX_OVERFLOW
+        value: '0'
+      - key: DATABASE_STATEMENT_TIMEOUT_MS
+        value: '10000'
+      - key: LAB_RESEARCH_ENABLED
+        value: '0'
+      - key: LAB_LIVE_INFERENCE
+        value: '0'
+      - key: LAB_LIVE_STARTUP_WARMUP
+        value: '0'

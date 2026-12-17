@@ -219,6 +219,7 @@ def attach_operational_headers(response):
         response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
         response.headers.setdefault("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
         docs_inline_script = " 'unsafe-inline'" if not production and request.path in {"/docs", "/docs/oauth2-redirect"} else ""
+        connect_sources = "connect-src 'self' https:;" if production else "connect-src 'self' http://localhost:5000 http://127.0.0.1:5000 https:;"
         response.headers.setdefault(
             "Content-Security-Policy",
             "default-src 'self'; "
@@ -227,7 +228,7 @@ def attach_operational_headers(response):
             "font-src 'self' https://fonts.gstatic.com; "
             "img-src 'self' data: blob:; "
             "media-src 'self' blob:; "
-            "connect-src 'self' http://localhost:5000 http://127.0.0.1:5000; "
+            f"{connect_sources} "
             "frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
         )
         if RuntimeConfig.ENVIRONMENT.lower() == "production":
