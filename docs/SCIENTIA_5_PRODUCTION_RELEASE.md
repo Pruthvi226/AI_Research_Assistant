@@ -45,6 +45,12 @@ GitHub Pages is live and the repository variable `REACT_APP_API_URL` is set to t
 
 To finish the hosted database and secret setup, sign in at the [Render service dashboard](https://dashboard.render.com/web/srv-dbb69tgm7kps73c96rq0). Verify the service deploys `main`, set a fresh strong `SECRET_KEY` directly in Render (never in chat or source), and attach a free PostgreSQL database in the same region. Render Free PostgreSQL is limited and expires after 30 days; it is not durable production storage. Set `DATABASE_URL` to its internal connection URL and `DATABASE_REQUIRED=postgresql`, apply the existing Alembic migrations using [DATABASE_MIGRATION.md](./upgrade/DATABASE_MIGRATION.md), and redeploy. Confirm readiness reports `engine: postgresql` and no development-secret warning before considering that gate passed. Back up and validate existing SQLite records/files before migration.
 
+## Object Storage Assessment
+
+[Cloudflare R2 Standard](https://developers.cloudflare.com/r2/pricing/) is a candidate free-tier object store: the published allowance includes 10 GB-month storage, 1 million Class A requests and 10 million Class B requests monthly, with no egress fees. Use beyond included quotas can incur charges. [R2 supports an S3-compatible API](https://developers.cloudflare.com/r2/api/s3/).
+
+The backend currently writes uploaded PDFs and generated files to local paths; no S3/R2 adapter or S3 client dependency is present. No Cloudflare account, bucket or access keys were available or configured. R2 is therefore an option to evaluate, not active durable storage. Integration would require a private bucket, least-privilege credentials held in Render secrets, owner-scoped object keys, bounded upload/download access, lifecycle/deletion handling and restart-persistence tests. Until then, the current ephemeral-file warning must remain.
+
 ## Validation
 
 Run:
