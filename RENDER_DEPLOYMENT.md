@@ -1,25 +1,35 @@
 # Render demonstration deployment
 
-Scientia uses the existing React static frontend and a separate Docker API. The Blueprint points to the FastAPI image in `backend/Dockerfile` on `main`. Uvicorn binds to Render's `PORT` with one worker. Readiness is checked at `/api/system/readiness`. The free profile permits two active requests and one workspace job worker. Neural models remain disabled by default. The separate Lab worker is available in local Compose and requires a separate authorized worker deployment for durable processing.
+Scientia uses the existing React static frontend and a separate Docker API. The Render Blueprint on `main` builds the FastAPI image from `backend/Dockerfile`; Uvicorn binds to Render's assigned `PORT` with one worker. `/api/system/readiness` is the health check. The free profile keeps BM25 retrieval as the production default and disables semantic embeddings, transformer fallbacks, and live neural inference.
 
-As checked 14 December 2026, Render lists 0.1 CPU and 512 MB of memory for its Free web service. Free services spin down after 15 minutes idle and use an ephemeral filesystem: uploads and local SQLite changes are lost on restart, redeploy, and spin-down. Free Postgres has 1 GB storage and expires 30 days after creation. Free web services cannot attach persistent disks. This profile is suitable only for disposable demo data and accounts. Paid persistent disks are single-instance and prevent zero-downtime deploys. See [Render free limits](https://render.com/docs/free), [compute plans](https://render.com/docs/compute-plans), and [persistent disk limits](https://render.com/docs/disks).
-Live checks on 17 December 2026 reached the Pages site and backend readiness endpoint. Twelve external readiness requests had a 309 ms median and 858 ms p95 client-observed latency. Hosted memory is not available from the public readiness endpoint. A local Docker smoke container used about 68 MiB out of a 512 MiB limit; that does not establish hosted memory consumption. The live readiness response reports SQLite and warns that `SECRET_KEY` uses the development default, so full production readiness is not met.
+## Verified live state — 17 December 2026
 
-## Dashboard setup
+- **Website:** [GitHub Pages](https://pruthvi226.github.io/AI_Research_Assistant/) returned HTTP 200. Its deployed JavaScript bundle contains the verified backend origin.
+- **Backend:** [Render API](https://scientia-research-api-e23l.onrender.com), service `srv-dchu0jugekts73bo0jog`, [service dashboard](https://dashboard.render.com/web/srv-dchu0jugekts73bo0jog).
+- **Deployment:** commit `c04ba132adeb98eec5bbd6ab240b3a47be82c408`, deployment `dep-dchu9e3tqb8s73dmjgbg`, live on the Free plan.
+- **Readiness:** HTTP 200, `ready: true`, database engine `postgresql`, database check 9.52 ms, LLM mode `cloud`, retrieval mode `hybrid_bm25`. The Pages-origin CORS preflight returned HTTP 200 and allowed `https://pruthvi226.github.io`.
+- **GitHub Actions:** [CI run 50065010844](https://github.com/Pruthvi226/AI_Research_Assistant/actions/runs/50065010844) and [Pages run 50067996866](https://github.com/Pruthvi226/AI_Research_Assistant/actions/runs/50067996866) passed. The Pages workflow runs frontend lint, tests, and production build.
+- **API response time:** Five client-observed readiness requests ranged from 280.9 to 686.5 ms (median 316.1 ms). This includes network and hosting time and is not an application-only percentile. The readiness database check reported 9.52 ms.
+- **Memory:** Hosted memory consumption was not measurable from the available Render dashboard view. Render documents the Free web instance as 0.1 CPU and 512 MB; do not treat that limit as a measured application footprint.
 
-1. The source branch is already merged. CI and Pages deployment passed for production commit `50d928a601b3c583025a63792e2ade2f19159827`; the latest checked [main CI](https://github.com/Pruthvi226/AI_Research_Assistant/actions/runs/50009180261) and [Pages workflow](https://github.com/Pruthvi226/AI_Research_Assistant/actions/runs/50009180246) also passed.
-2. The live backend is `https://scientia-research-api.onrender.com`; readiness returns healthy but reports SQLite and the development-default secret. The authenticated [Render service dashboard](https://dashboard.render.com/web/srv-dbb69tgm7kps73c96rq0) confirms branch `main`, deployed commit `84a332edd2cb9546edb50c8b5942a30d4eafab64`, and the Free service in Singapore.
-3. The alternate Render workspace now has a dedicated Free PostgreSQL database, `scientia-pg-free`, in Oregon. The public-repository Blueprint is configured for `main` but has not been deployed. Do not select a paid plan. Enter the database's internal `DATABASE_URL` and `GEMINI_API_KEY` directly in the Blueprint form; Render generates `SECRET_KEY`.
-4. The Blueprint sets `RUN_DB_MIGRATIONS=true`; `backend/start.py` runs Alembic as a checked subprocess before launching Uvicorn. A migration failure prevents startup. Verify deploy logs and `/api/system/readiness` reports PostgreSQL before declaring cutover complete. Render Free PostgreSQL expires after 30 days and is not durable production storage. Existing SQLite records are not automatically copied.
-5. Live readiness confirms Gemini cloud mode. Verify `GEMINI_API_KEY` remains present in Render secrets. CORS currently grants the Pages origin; keep the exact origin `https://pruthvi226.github.io`.
-6. CI used disposable registration, connected PDF, retrieval and browser workflows. Live verification exercised account registration/login/logout, Crossref search, PDF processing, cited question answering, briefing PDF response, and an empty library on a second account. PostgreSQL restart recovery and durable file persistence remain unverified.
+## Database and file retention
 
-Use the Render events and service logs for failed startup, and verify the expected Blueprint branch, port binding, health route and origin. Missing provider credentials surface through the existing feature availability controls. For rollback use the last verified image or deploy in the Render dashboard and repeat readiness and authenticated smoke checks. A free service's previous data cannot be recovered through image rollback.
+The API connects to the `scientia-research` Neon Free PostgreSQL project in Oregon. The deployed service requires PostgreSQL, and readiness verifies the migrated schema. No paid service was activated. PostgreSQL persistence across a backend restart has not been independently tested.
 
-A private deployment requires an authorized host, persistent storage and recovery drills. Local Compose currently supports SQLite and persistent managed files. Hosted PostgreSQL, private object storage, identity-provider configuration, monitoring and restart recovery remain production gates. Avoid pointing production at the free SQLite demo configuration.
+Render Free has an ephemeral filesystem and may spin down after inactivity. PDFs, generated reports, and other local files are not durable and may be lost after a restart, redeploy, or spin-down. No object-storage adapter or bucket is configured. The frontend labels this profile as a disposable demo; do not store confidential or irreplaceable files. Database connectivity alone does not provide durable file storage.
 
-[Render Docker](https://render.com/docs/docker) · [Blueprint reference](https://render.com/docs/blueprint-spec) · [Loopback measurements](research/benchmarks/FLASK_VS_FASTAPI.md)
+## Runtime configuration
 
-## PostgreSQL-backed profile
+`render.yaml` sets `DATABASE_REQUIRED=postgresql`, `VECTOR_BACKEND=bm25`, and `RUN_DB_MIGRATIONS=true`. The Docker command is the simple `python start.py`; `backend/start.py` runs Alembic as a checked subprocess before launching Uvicorn. PostgreSQL statement timeouts are applied transaction-locally to support Neon transaction pooling. Migration errors prevent the API from starting.
 
-The [database migration guide](docs/upgrade/DATABASE_MIGRATION.md) describes the PostgreSQL and pgvector profile, connection limits and migration commands. The Render Blueprint sets `DATABASE_REQUIRED=postgresql` and runs `alembic upgrade head` before the application starts. Keep `VECTOR_BACKEND=bm25` unless testing the explicit pgvector endpoints. Managed PostgreSQL alone leaves PDFs and generated files on Render's ephemeral filesystem. Use the local persistent Compose overlay to test the full relational and file lifecycle, and provision approved durable binary storage before hosting confidential data.
+Keep `DATABASE_URL`, `GEMINI_API_KEY`, and `SECRET_KEY` in Render's environment settings only. The Pages repository variable `REACT_APP_API_URL` is set to `https://scientia-research-api-e23l.onrender.com`; do not put credentials in the repository or chat.
+
+## Verification still required
+
+The public website, backend readiness, database connection, CORS, and Pages bundle origin were verified. Authenticated registration/login, PDF upload and processing, summaries, research Q&A, citations, downloads, workspace operations, account isolation, and logout were not re-tested against this new backend after the cutover. The browser was at sign-in after the old session token was rejected, and live workflow testing was stopped before creating new test data. CI integration tests do not substitute for those production browser checks.
+
+Database recovery after a Render restart and durable file retention remain unverified. Hosted memory measurement and an object-storage configuration are also outstanding. Until these are tested, treat Scientia as a disposable research demo rather than a production data store.
+
+For rollback, use the Render dashboard and then repeat readiness and browser checks. Free filesystem data cannot be recovered through image rollback.
+
+[Render Docker](https://render.com/docs/docker) · [Blueprint reference](https://render.com/docs/blueprint-spec) · [Neon pricing](https://neon.com/pricing) · [Loopback measurements](research/benchmarks/FLASK_VS_FASTAPI.md)

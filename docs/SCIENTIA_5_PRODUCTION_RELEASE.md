@@ -1,18 +1,25 @@
 # Scientia 5 Production Release
 
-## Release State
+## Current Deployment Update — 17 December 2026
 
-- Public website: https://pruthvi226.github.io/AI_Research_Assistant/
-- Live backend origin: https://scientia-research-api.onrender.com
+- Public site: https://pruthvi226.github.io/AI_Research_Assistant/
+- Backend: https://scientia-research-api-e23l.onrender.com
+- Render live deployment: `c04ba132adeb98eec5bbd6ab240b3a47be82c408` (`dep-dchu9e3tqb8s73dmjgbg`, Free plan).
+- GitHub Actions passed: [CI](https://github.com/Pruthvi226/AI_Research_Assistant/actions/runs/50065010844) and [Pages](https://github.com/Pruthvi226/AI_Research_Assistant/actions/runs/50067996866).
+- Pages serves the new Render API origin. Readiness reports PostgreSQL, Gemini cloud mode, and `hybrid_bm25`; the Pages CORS preflight succeeded.
+- The database is Neon Free in Oregon. PostgreSQL restart recovery has not been verified. Uploaded PDFs and generated artifacts remain on Render's ephemeral filesystem; no object storage is configured.
+- The public site and service readiness were verified, but authenticated production workflows were not re-tested after the cutover. Hosted memory usage was not measured. See [Render deployment evidence](../RENDER_DEPLOYMENT.md) for measurements and remaining gates.
+
+## Release Lineage
+
 - Deployment branch: `main`
 - Research source branch: `upgrade/scientia-5-gpu-scientific-research`
 - Source tip: `1b31df27dd22b9c6493f9c888e2deff53a8d44bf`
 - Production merge: `50d928a601b3c583025a63792e2ade2f19159827`
-- Last Render deployment verified in the authenticated dashboard: `84a332edd2cb9546edb50c8b5942a30d4eafab64` from `main` (Free service, Singapore).
 
-The public Pages site and backend were independently reached on 17 December 2026. Pages returned HTTP 200; `/api/system/readiness` returned `ready: true`. This confirms a live demo, not durable production readiness.
+The current live deployment is recorded in the update at the top of this document. The following verification is historical evidence from the earlier SQLite demo and is not a claim about the current PostgreSQL cutover.
 
-## Live Verification (17 December 2026)
+## Historical SQLite Demo Verification (17 December 2026; Before PostgreSQL Cutover)
 
 - CI and Pages deployment passed: [main CI](https://github.com/Pruthvi226/AI_Research_Assistant/actions/runs/50003936690) and [Pages workflow](https://github.com/Pruthvi226/AI_Research_Assistant/actions/runs/50003936756).
 - Live readiness reported SQLite, `hybrid_bm25`, no active index, Gemini cloud mode, one worker and five in-flight jobs. It warned that `SECRET_KEY` is the development default.
@@ -27,25 +34,18 @@ These checks do not establish PostgreSQL persistence, restart recovery, durable 
 
 ## Hosting Profile
 
-The current public profile is a disposable FastAPI/Render demo:
+The current public profile is a disposable FastAPI/Render demo connected to Neon Free PostgreSQL:
 
-- One lightweight CPU web instance.
-- Two concurrent API requests.
-- One bounded in-process job worker.
-- Lexical/BM25 retrieval as the default.
-- Semantic embeddings and Transformer fallbacks disabled.
-- SQLite only for local/demo use; hosted PostgreSQL requires `DATABASE_URL` and `DATABASE_REQUIRED=postgresql`.
-- Render filesystem storage is ephemeral.
-- No GPU checkpoints or training dependencies are installed in the API image.
-- Current live Render readiness still reports SQLite and the default development secret. Do not treat the PostgreSQL Blueprint variables as proof that the live service uses PostgreSQL.
+- One lightweight CPU web instance, two concurrent API requests, and one bounded in-process job worker.
+- BM25 retrieval remains the production default; semantic embeddings and transformer fallbacks are disabled.
+- `DATABASE_REQUIRED=postgresql`; startup applies Alembic migrations before serving requests.
+- Render filesystem storage is ephemeral. PDFs and generated files are not durable.
+- No GPU checkpoints or training dependencies are loaded into the free API instance.
+- PostgreSQL connectivity is verified, but restart recovery, durable file storage, hosted memory usage, and authenticated post-cutover workflows remain unverified. Do not upload confidential or irreplaceable documents.
 
 ## Deployment
 
-GitHub Pages deploys from `main` through `.github/workflows/pages.yml`. Set the repository variable `REACT_APP_API_URL` to the verified Render HTTPS origin. Keep API keys and database credentials only in Render secret settings.
-
-GitHub Pages is live and the repository variable `REACT_APP_API_URL` is set to the verified backend origin. The authenticated Render dashboard confirms the service is on `main`, deployed at `84a332edd2cb9546edb50c8b5942a30d4eafab64`, and located in Singapore. Current readiness reports Gemini cloud mode, but also SQLite and the development-default `SECRET_KEY`. Do not upload confidential or irreplaceable documents.
-
-The alternate Render workspace has a dedicated Free PostgreSQL database, `scientia-pg-free`, and the public-repository Blueprint is configured but not deployed. Enter its internal `DATABASE_URL` and `GEMINI_API_KEY` directly in Render; the Blueprint generates `SECRET_KEY`. The Docker command applies Alembic migrations before application startup. Existing SQLite records/files are not automatically migrated. Confirm readiness reports PostgreSQL with no development-secret warning before considering the gate passed. A Render Free database expires after 30 days and is not durable production storage.
+GitHub Pages deploys from `main` through `.github/workflows/pages.yml`. The repository variable `REACT_APP_API_URL` is set to `https://scientia-research-api-e23l.onrender.com`. The Render Blueprint uses `python start.py`; when `RUN_DB_MIGRATIONS=true`, startup runs Alembic before Uvicorn. Keep API keys and database credentials only in Render secret settings.
 
 ## Object Storage Assessment
 
