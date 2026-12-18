@@ -13,7 +13,8 @@ test('live Crossref discovery returns actual publication cards in the production
   expect((await response).status()).toBe(200);
   await expect(page.locator('.paper-card h3').first()).toBeVisible({ timeout: 30000 });
   expect(await page.locator('.paper-card').count()).toBeGreaterThan(0);
-  expect(await page.locator('.paper-card h3 a').first().getAttribute('href')).toMatch(/^https:\/\/doi.org\//);
+  expect(await page.locator('.paper-card h3 a').first().getAttribute('href')).toMatch(/^https:\/\/scholar\.google\.com\/scholar\?/);
+  await expect(page.locator('.paper-card').first().getByRole('link', { name: 'Publisher / DOI' })).toHaveAttribute('href', /^https:\/\/doi\.org\//);
   await page.screenshot({ path: '../docs/screenshots/search-results.png', fullPage: true });
   expect(errors).toEqual([]);
 });

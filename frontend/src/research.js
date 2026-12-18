@@ -12,6 +12,39 @@ export function plainText(value = "") {
     .replace(/\s+/g, " ")
     .trim();
 }
+// A DOI is an identifier, not evidence that its publisher landing page still works.
+export function doiUrl(value) {
+  if (typeof value !== "string") return "";
+  const doi = value.trim();
+  if (!/^10\.\d{4,9}\/\S+$/i.test(doi) ||
+    doi.split("/").some((segment) => segment === "." || segment === "..")) return "";
+  try {
+    return safeUrl(`https://doi.org/${doi
+      .split("/")
+      .map(encodeURIComponent)
+      .join("/")}`);
+  } catch {
+    return "";
+  }
+}
+export function paperSourceUrl(paper) {
+  return doiUrl(paper?.doi) || doiUrl(paper?.id) || safeUrl(paper?.url);
+}
+// Keep discovery independent of publisher redirects. A search is not a verified
+// full-text location, and users can still visit the original DOI separately.
+export function paperSearchUrl(paper, provider = "scholar") {
+  const title = typeof paper?.title === "string"
+    ? plainText(paper.title).replace(/["“”]/g, "").trim()
+    : "";
+  const doi = doiUrl(paper?.doi) ? paper.doi.trim() :
+    doiUrl(paper?.id) ? paper.id.trim() : "";
+  const query = title && !/^untitled(?: work)?$/i.test(title)
+    ? `"${title}"` : doi;
+  if (!query) return "";
+  const search = new URL(provider === "web" ? "https://www.google.com/search" : "https://scholar.google.com/scholar");
+  search.searchParams.set("q", query);
+  return search.href;
+}
 export function normalizeWork(work) {
   work = work && typeof work === "object" ? work : {};
   const dateParts =
@@ -35,7 +68,7 @@ export function normalizeWork(work) {
       plainText([a.given, a.family].filter(Boolean).join(" ") || a.name),
     )
     .filter(Boolean);
-  const doi = typeof work.DOI === "string" ? work.DOI : "";
+  const doi = doiUrl(work.DOI) ? work.DOI.trim() : "";
   return {
     id: doi || safeUrl(work.URL),
     doi,
@@ -52,7 +85,7 @@ export function normalizeWork(work) {
     citations: Number.isFinite(Number(work["is-referenced-by-count"]))
       ? Math.max(0, Number(work["is-referenced-by-count"]))
       : 0,
-    url: safeUrl(doi ? `https://doi.org/${doi}` : work.URL),
+    url: doiUrl(doi) || safeUrl(work.URL),
     pdf: safeUrl(
       (Array.isArray(work.link) ? work.link : []).find(
         (l) => l?.["content-type"] === "application/pdf",

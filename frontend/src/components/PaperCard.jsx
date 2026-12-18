@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { ArrowUpRight, Bookmark, Check, Copy, FileText } from "lucide-react";
-import { citation, safeUrl } from "../research";
+import { citation, doiUrl, paperSearchUrl, paperSourceUrl, safeUrl } from "../research";
 
 export default function PaperCard({
   paper,
@@ -11,6 +11,10 @@ export default function PaperCard({
   note,
   onNote,
 }) {
+  const searchUrl = paperSearchUrl(paper);
+  const sourceUrl = paperSourceUrl(paper);
+  const webSearchUrl = paperSearchUrl(paper, "web");
+  const primaryUrl = searchUrl || sourceUrl;
   const [style, setStyle] = useState("APA");
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState(false);
@@ -42,11 +46,39 @@ export default function PaperCard({
         )}
       </div>
       <h3>
-        <a href={safeUrl(paper.url)} target="_blank" rel="noreferrer">
-          {paper.title}
-          <ArrowUpRight size={17} />
-        </a>
+        {primaryUrl ? (
+          <a
+            href={primaryUrl}
+            target="_blank"
+            rel="noreferrer"
+            title={searchUrl ? "Find this work on Google Scholar" : "Open publisher source"}
+          >
+            {paper.title}
+            <ArrowUpRight size={17} />
+          </a>
+        ) : (
+          paper.title
+        )}
       </h3>
+      {(searchUrl || sourceUrl) && (
+        <p className="metadata-note">
+          {searchUrl && "Title opens Google Scholar"}
+          {webSearchUrl && (
+            <>
+              {" · "}
+              <a href={webSearchUrl} target="_blank" rel="noreferrer">
+                Search web
+              </a>
+            </>
+          )}
+          {searchUrl && sourceUrl && " · "}
+          {sourceUrl && (
+            <a href={sourceUrl} target="_blank" rel="noreferrer">
+              Publisher / DOI
+            </a>
+          )}
+        </p>
+      )}
       <p className="authors">
         {paper.authors?.slice(0, 4).join(", ") || "Authors unavailable"}
         {paper.authors?.length > 4 ? " et al." : ""}
@@ -58,7 +90,7 @@ export default function PaperCard({
         </details>
       ) : (
         <p className="metadata-note">
-          Abstract not provided by the publisher. Open the paper for full text.
+          Abstract not provided by the publisher. Search for the work or try its publisher link.
         </p>
       )}
       <details className="paper-details">
@@ -79,8 +111,8 @@ export default function PaperCard({
           <div>
             <dt>DOI</dt>
             <dd>
-              {paper.doi ? (
-                <a href={safeUrl(`https://doi.org/${paper.doi}`)} target="_blank" rel="noreferrer">
+              {doiUrl(paper.doi) ? (
+                <a href={doiUrl(paper.doi)} target="_blank" rel="noreferrer">
                   {paper.doi}
                 </a>
               ) : (
