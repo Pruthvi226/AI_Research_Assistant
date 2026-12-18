@@ -1,5 +1,5 @@
 import { vi } from "vitest";
-import { citation, discover, normalizeWork, safeUrl } from "./research";
+import { citation, discover, doiUrl, normalizeWork, paperSearchUrl, paperSourceUrl, safeUrl } from "./research";
 
 const work = {
   DOI: "10.1000/research",
@@ -97,4 +97,34 @@ test("rejects malformed upstream data and propagates non-success responses", asy
   await expect(discover("research")).rejects.toThrow("unexpected response");
   global.fetch.mockResolvedValue({ ok: false, status: 500 });
   await expect(discover("research")).rejects.toThrow("500");
+});
+
+test("paper discovery stays independent of stale publisher destinations", () => {
+  const paper = normalizeWork({
+    DOI: "10.1000/old",
+    title: ["Deep Learning in Python: Introduction to Deep Learning"],
+    URL: "https://publisher.example.test/deleted",
+  });
+  const search = new URL(paperSearchUrl(paper));
+  expect(search.origin).toBe("https://scholar.google.com");
+  expect(new URL(paperSearchUrl(paper, "web")).origin).toBe("https://www.google.com");
+  expect(search.searchParams.get("q")).toBe('"Deep Learning in Python: Introduction to Deep Learning"');
+  expect(paperSourceUrl(paper)).toBe("https://doi.org/10.1000/old");
+  expect(citation(paper)).toContain("https://doi.org/10.1000/old");
+});
+test("encodes DOI punctuation without changing its identifier", () => {
+  const link = new URL(doiUrl("10.1000/abc#def?x"));
+  expect(link.pathname).toBe("/10.1000/abc%23def%3Fx");
+  expect(link.search).toBe("");
+  expect(link.hash).toBe("");
+  expect(doiUrl("javascript:alert(1)")).toBe("");
+  expect(doiUrl("10.1000/with spaces")).toBe("");
+  expect(doiUrl("10.1000/abc/../x")).toBe("");
+});
+test("handles legacy bookmarks and records with missing source links", () => {
+  expect(paperSourceUrl({ id: "10.1000/legacy", url: "https://old.example.test" })).toBe("https://doi.org/10.1000/legacy");
+  expect(new URL(paperSearchUrl({ title: "Graphs & learning", url: "javascript:alert(1)" })).searchParams.get("q")).toBe('"Graphs & learning"');
+  expect(paperSourceUrl({ url: "javascript:alert(1)" })).toBe("");
+  expect(paperSearchUrl({ title: "Untitled work" })).toBe("");
+  expect(new URL(paperSearchUrl({ title: "Untitled work", doi: "10.1000/id" })).searchParams.get("q")).toBe("10.1000/id");
 });

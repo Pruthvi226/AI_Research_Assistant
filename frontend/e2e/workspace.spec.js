@@ -221,3 +221,21 @@ test("dark mode and search result cards pass accessibility checks", async ({
     .analyze();
   expect(audit.violations).toEqual([]);
 });
+
+test("paper title offers a search independent of a broken DOI landing page", async ({ page }) => {
+  await authenticateTestUser(page);
+  await page.goto("./");
+  await search(page);
+  const card = page.locator(".paper-card").first();
+  const title = card.locator("h3 a");
+  const href = new URL(await title.getAttribute("href"));
+  expect(href.origin).toBe("https://scholar.google.com");
+  expect(href.searchParams.get("q")).toBe('"Evidence-based retrieval study 1"');
+  await expect(title).toHaveAttribute("target", "_blank");
+  const webSearch = new URL(await card.getByRole("link", { name: "Search web" }).getAttribute("href"));
+  expect(webSearch.origin).toBe("https://www.google.com");
+  expect(webSearch.searchParams.get("q")).toBe(href.searchParams.get("q"));
+  await expect(card.getByRole("link", { name: "Publisher / DOI" })).toHaveAttribute("href", "https://doi.org/10.1000/test1");
+  await card.getByText("Paper details", { exact: true }).click();
+  await expect(card.getByRole("link", { name: "10.1000/test1" })).toHaveAttribute("href", "https://doi.org/10.1000/test1");
+});

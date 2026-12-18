@@ -43,7 +43,7 @@ import api, {
   signOut,
   uploadPaper,
 } from "./api";
-import { citation, discover, download, readLocal, safeUrl } from "./research";
+import { citation, discover, download, paperSearchUrl, paperSourceUrl, readLocal, safeUrl } from "./research";
 import PaperCard from "./components/PaperCard";
 const Markdown = lazy(() => import("./components/Markdown"));
 const CorpusView = lazy(() => import("./features/research-lab/CorpusView"));
@@ -1234,13 +1234,25 @@ export default function App() {
                         {selectedPapers.map((p) => (
                           <tr key={p.id}>
                             <td>
-                              <a
-                                href={safeUrl(p.url)}
-                                target="_blank"
-                                rel="noreferrer"
-                              >
-                                {p.title}
-                              </a>
+                              {paperSearchUrl(p) || paperSourceUrl(p) ? (
+                                <a
+                                  href={paperSearchUrl(p) || paperSourceUrl(p)}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  title="Find publication"
+                                >
+                                  {p.title}
+                                </a>
+                              ) : (
+                                p.title
+                              )}
+                              {paperSourceUrl(p) && (
+                                <div>
+                                  <a href={paperSourceUrl(p)} target="_blank" rel="noreferrer">
+                                    Publisher / DOI
+                                  </a>
+                                </div>
+                              )}
                             </td>
                             <td>
                               {p.authors.slice(0, 2).join(", ")} · {p.year}
