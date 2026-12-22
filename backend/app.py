@@ -794,6 +794,8 @@ def health():
         "mode": "advanced (Gemini)" if gemini.is_available else "offline (fast local fallback)",
         "retrieval": embedding_engine.mode,
         "transformer_fallback": bool(getattr(summarizer.config, "USE_TRANSFORMER_FALLBACK", False)),
+        "release": "portfolio-queue-v1",
+        "distributed": distributed.ENABLED,
         "storage_mode": os.environ.get('STORAGE_MODE', 'local'),
         "hosting_tier": os.environ.get('HOSTING_TIER', ''),
         "ai_model": gemini.model_name,

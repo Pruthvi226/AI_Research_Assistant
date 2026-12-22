@@ -48,7 +48,43 @@ def wait_for(fn, timeout=90):
     raise AssertionError('Timed out awaiting isolated service')
 
 
+def capture_spans(stack):
+    from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+    from threading import Thread
+    from opentelemetry.proto.collector.trace.v1.trace_service_pb2 import ExportTraceServiceRequest
+
+    spans = []
+
+    class Receiver(BaseHTTPRequestHandler):
+        def do_POST(self):
+            request = ExportTraceServiceRequest.FromString(self.rfile.read(int(self.headers['Content-Length'])))
+            for group in request.resource_spans:
+                for scope in group.scope_spans:
+                    spans.extend(scope.spans)
+            self.send_response(200)
+            self.send_header('Content-Type', 'application/x-protobuf')
+            self.end_headers()
+
+        def log_message(self, *args):
+            pass
+
+    server = ThreadingHTTPServer(('127.0.0.1', 0), Receiver)
+    stack.callback(server.server_close)
+    stack.callback(server.shutdown)
+    Thread(target=server.serve_forever, daemon=True).start()
+    os.environ['OTEL_EXPORTER_OTLP_ENDPOINT'] = f'http://127.0.0.1:{server.server_port}'
+    os.environ['OTEL_BSP_SCHEDULE_DELAY'] = '200'
+    return spans
+
+
+def linked(spans, trace_id):
+    selected = [s for s in spans if s.trace_id.hex() == trace_id]
+    requests = {s.span_id for s in selected if s.name == 'api.request'}
+    return any(s.name == 'document.process' and s.parent_span_id in requests for s in selected)
+
+
 def trial(stack):
+    spans = capture_spans(stack)
     assert '@127.0.0.1:5432/cluster_test' in os.environ['DATABASE_URL']
     assert not os.getenv('GEMINI_API_KEY') and not os.getenv('GOOGLE_API_KEY')
     ready = '/api/system/readiness' if SCI else '/health/live'
@@ -118,6 +154,8 @@ def trial(stack):
     # The provider-free FluentFlow environment must return a safe terminal failure.
     assert job['status'] == ('done' if SCI else 'failed'), job.get('error')
     assert all(worker.poll() is None for worker in workers)
+    wait_for(lambda: linked(spans, trace_id), 15)
+    print('PASS verified exported OTLP API and consumer span IDs')
     assert 'request' not in job
     if SCI:
         assert len(first.get(path).json()['documents']) == 1

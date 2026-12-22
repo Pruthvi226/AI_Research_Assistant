@@ -3,6 +3,10 @@ FROM python:3.11-slim-bookworm AS dependencies
 WORKDIR /build
 COPY requirements_docker.lock.txt .
 RUN python -m venv /opt/scientia && /opt/scientia/bin/pip install --no-cache-dir -r requirements_docker.lock.txt
+ARG ENABLE_OTLP=false
+COPY requirements-tracing.txt /tmp/trace.txt
+RUN if [ "$ENABLE_OTLP" = "true" ]; then /opt/scientia/bin/pip install --no-cache-dir -r /tmp/trace.txt; fi
+
 
 FROM python:3.11-slim-bookworm
 

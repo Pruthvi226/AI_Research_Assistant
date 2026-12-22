@@ -33,8 +33,7 @@ def setup():
         db.exec_driver_sql("""CREATE TABLE IF NOT EXISTS service_limits(
             identity_hash text PRIMARY KEY, expires timestamptz NOT NULL, hits integer NOT NULL)""")
         db.exec_driver_sql("CREATE INDEX IF NOT EXISTS limits_expiry ON service_limits(expires)")
-        if TABLE == 'pdf_jobs':
-            db.exec_driver_sql("""CREATE TABLE IF NOT EXISTS pdf_jobs(
+        db.exec_driver_sql("""CREATE TABLE IF NOT EXISTS pdf_jobs(
                 id text PRIMARY KEY, user_id text NOT NULL, kind text NOT NULL,
                 created_at timestamptz NOT NULL DEFAULT now(), data jsonb NOT NULL)""")
         db.exec_driver_sql(f"""CREATE INDEX IF NOT EXISTS {SERVICE}_queue_idx ON {TABLE}
@@ -180,8 +179,7 @@ async def execute(job, process):
             log.warning('job failed: %s', type(error).__name__)
             final = {'status': 'failed', 'error': 'Processing failed. Check input and provider.',
                      'progress': 100, 'message': 'Failed'}
-        if TABLE == 'pdf_jobs':
-            final.update(name='pdf_upload', created_at=data['created_at'], started_at=data['started_at'],
+        final.update(name='pdf_upload', created_at=data['created_at'], started_at=data['started_at'],
                          updated_at=time.time(), finished_at=time.time(), _session=data.get('_session'))
         await asyncio.to_thread(update, key, token, final, True)
 
@@ -196,8 +194,7 @@ async def work(process):
         if time.monotonic() >= cleanup:
             with engine().begin() as db:
                 db.exec_driver_sql('DELETE FROM service_limits WHERE expires < now()')
-                if TABLE == 'pdf_jobs':
-                    db.exec_driver_sql("""DELETE FROM pdf_jobs WHERE data->>'status' IN ('done','failed')
+                db.exec_driver_sql("""DELETE FROM pdf_jobs WHERE data->>'status' IN ('done','failed')
                                        AND created_at < now()-interval '7 days'""")
             cleanup = time.monotonic()+300
         job = await asyncio.to_thread(claim)

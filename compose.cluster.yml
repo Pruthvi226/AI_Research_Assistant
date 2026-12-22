@@ -1,0 +1,29 @@
+# Supply a private .env.cluster (never commit credentials).
+x-runtime: &runtime
+  image: scientia-cluster:local
+  build:
+    context: ./backend
+    args:
+      ENABLE_OTLP: "true"
+  env_file: .env.cluster
+  volumes: ["${SCIENTIA_DATA:?set the existing private volume path}:/app/data"]
+  environment:
+    DISTRIBUTED_MODE: postgres
+  restart: unless-stopped
+services:
+  api:
+    <<: *runtime
+    ports: ["127.0.0.1:5001:5000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:5000/api/system/readiness',timeout=5)"]
+      interval: 20s
+      timeout: 7s
+      retries: 5
+  worker:
+    <<: *runtime
+    depends_on:
+      api:
+        condition: service_healthy
+    command: ["python", "pdf_worker.py"]
+    healthcheck:
+      disable: true

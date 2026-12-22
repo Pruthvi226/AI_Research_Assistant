@@ -1,0 +1,19 @@
+name: Production readiness sample
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/check_release.py']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/check_release.py
+        env:
+          PAGES_API: ${{ vars.REACT_APP_API_URL }}

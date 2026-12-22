@@ -222,3 +222,5 @@ The ASGI entry point is `backend/start.py`. FastAPI autogenerates local OpenAPI 
 - Before private production use: configure durable database and file storage, a restart-safe queue, account verification/recovery or an approved identity provider, backups, shared rate limiting, retention policies, and telemetry.
 
 See the [implementation report](docs/IMPLEMENTATION_REPORT.md), [API contract](docs/API_CONTRACT.md), and [system design](docs/SYSTEM_DESIGN.md).
+
+[Distributed worker, quota and OpenTelemetry setup](docs/DISTRIBUTED.md)
