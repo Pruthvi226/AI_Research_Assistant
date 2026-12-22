@@ -58,6 +58,7 @@ from services.ocr_service import OCRService
 from services.audio_service import AudioService
 from services.github_service import GitHubService
 from services.system_health_service import SystemHealthService
+from services.operational_metrics import OperationalMetrics
 from services.job_service import JobManager, JobQueueFull
 from auth_service import AuthService
 from routes.auth_routes import register_auth_routes
@@ -467,6 +468,11 @@ def load_document_text_and_chunks(session_id: str, owner_id: str) -> tuple:
 def ensure_search_index(session_ids: list, owner_id: str) -> int:
     """Create a reusable index for one or more selected documents."""
     global _active_index_key
+    # Ownership must be checked even for a warm in-memory or on-disk index.
+    if not owner_id or not session_ids or any(
+        not db.get_document(key, owner_id) for key in session_ids
+    ):
+        raise ValueError("Document unavailable or not accessible.")
     index_key = ",".join(session_ids)
     if _active_index_key == index_key and embedding_engine.has_index:
         return len(embedding_engine._chunks)
@@ -863,47 +869,16 @@ def ask():
         return jsonify({"error": "No paper context selected. Please select or upload a document."}), 400
 
     started_at = time.perf_counter()
-    # Parse potential multiple session IDs
-    session_ids = [s.strip() for s in session_id.split(",") if s.strip()]
-
     try:
-        indexed_chunks = ensure_search_index(session_ids, g.user_id)
-    except Exception as e:
-        logger.error(f"Failed to prepare search index: {e}")
-        return jsonify({"error": str(e)}), 400
-
-
-    try:
-        relevant_chunks = qa_engine.get_relevant_chunks(question)
-    except Exception as e:
-        logger.error(f"Failed to retrieve chunks: {e}")
-        relevant_chunks = []
-
-    context = bounded_context(relevant_chunks)
-    history = db.get_chat_history(session_id, g.user_id)
-
-    # Use Gemini or local QA
-    gemini = get_active_gemini_engine()
-    if gemini.is_available:
-        logger.info("Answering using advanced Gemini cloud model")
-        try:
-            answer = gemini.answer_question(question, context, history)
-        except Exception as e:
-            logger.error(f"Gemini QA failed: {e}. Falling back to local pipeline.")
-            gemini_failed = True
-        else:
-            gemini_failed = False
-    else:
-        gemini_failed = True
-
-    # Fallback QA
-    if gemini_failed:
-        logger.info("Answering using fast local extractive model")
-        try:
-            answer, _ = qa_engine.answer(question)
-        except Exception as e:
-            logger.error(f"Local QA failed: {e}")
-            answer = "Sorry, failed to generate an answer using local model fallback."
+        result = rag_agent.run(question, session_id=session_id, user_id=g.user_id)
+    except (ValueError, FileNotFoundError):
+        return jsonify({"error": "Document unavailable or not accessible."}), 400
+    except Exception:
+        logger.exception("Failed to prepare the document answer")
+        return jsonify({"error": "Could not retrieve the requested evidence."}), 503
+    answer = result["response"]
+    relevant_chunks = result["sources"]
+    artifacts = result["artifacts"]
 
     # Save user/AI exchanges to SQLite
     try:
@@ -935,11 +910,12 @@ def ask():
         "selected_agent": "RAG Retrieval Agent",
         "intent": "source_grounded_qa",
         "relevant_sections": relevant_chunks[:3],
-        "sources": relevant_chunks[:3],
+        "sources": relevant_chunks,
+        "citations": artifacts["citations"],
         "session_id": session_id,
         "performance": {
-            "mode": "gemini" if gemini.is_available and not gemini_failed else "local_extractive",
-            "indexed_chunks": indexed_chunks,
+            "mode": artifacts["mode"],
+            "indexed_chunks": artifacts["indexed_chunks"],
             "retrieved_chunks": len(relevant_chunks),
             "total_ms": round((time.perf_counter() - started_at) * 1000),
         }
@@ -1940,6 +1916,13 @@ def job_events(job_id: str):
     return StreamingResponse(progress(), media_type="text/event-stream", headers={"Cache-Control": "no-store", "X-Accel-Buffering": "no"})
 
 
+def job_gauges():
+    stats = job_manager.stats()
+    return {"pdf_recovered_jobs": stats["recovered"], "jobs_in_flight": stats["in_flight"],
+            "jobs_rejected_total": stats["rejected"], "jobs_failed_total": stats["failed"]}
+
+
+app.add_middleware(OperationalMetrics, gauges=job_gauges)
 app.include_router(routes)
 app.add_middleware(
     CORSMiddleware,

@@ -31,6 +31,10 @@ if (!Number.isInteger(iterations) || iterations < 1 || !Number.isInteger(vus) ||
 }
 
 export const options = {
+  thresholds: {
+    scientia_workload_errors: ['rate<0.01'],
+    'http_req_duration{name:pdf_enqueue}': ['p(95)<500'],
+  },
   scenarios: {
     research: { executor: 'shared-iterations', vus: phase === 'cold' ? 1 : vus,
       iterations: phase === 'cold' ? 1 : iterations, maxDuration: '15m' },

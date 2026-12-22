@@ -54,7 +54,7 @@ class RAGRetrievalAgent:
             try:
                 answer = gemini.answer_question(query, context, history)
                 cited = re.findall(r"\[Source[^\]]+\]", answer or "")
-                if not cited or any(reference not in citations for reference in cited):
+                if not cited or any(reference not in citations or reference not in context for reference in cited):
                     answer, relevant_chunks = self.qa_engine.answer(query)
                     citations = self.qa_engine.source_citations(relevant_chunks)
                     mode = "local_extractive_unverified_ai_citations"
