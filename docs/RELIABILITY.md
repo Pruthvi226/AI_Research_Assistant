@@ -18,3 +18,27 @@ Run frontend tests with Node 22 and npm ci. Keep parse5 at 8.1.1 or above and ve
 Set a dedicated random METRICS_TOKEN of at least 32 characters in the server secret store. Restrict /internal/metrics to private monitoring traffic at the ingress. Configure Prometheus with an authorization credentials_file for that bearer token. The default without a token returns 404. Scrapes contain response classes, a latency histogram in seconds, concurrency and job counts only. Alert on increased 5xx rate, sustained rejections and failed jobs. The histogram covers complete requests including streamed responses.
 
 Run scripts/staging_load.js with k6 and the disposable authenticated workspace variables documented in the script. The acceptance thresholds are less than 1% workload errors and under 500 ms p95 asynchronous upload acceptance. Record retrieval and answer quality separately. /ask now uses the same source filter as the RAG agent. A source marker must appear in both retrieved evidence and the actual model context. This checks references, not semantic entailment.
+
+## Offline backup for a PostgreSQL installation
+
+Run Python 3.11+ on the host with the application stopped and no writers. Use a private directory outside the volume and a libpq service configured for the intended database. Use a restricted PostgreSQL password file. The commands assume all runtime file paths are under DATA_FOLDER. Collect external mounts separately if overridden.
+
+```sh
+umask 077
+pg_dump --format=custom --file="$PRIVATE_DIR/pg.dump" --dbname=service=scientia
+pg_restore --list "$PRIVATE_DIR/pg.dump" >/dev/null
+python scripts/private_snapshot.py create "$PRIVATE_DIR/snapshot" --dump "$PRIVATE_DIR/pg.dump" --data "$DATA_FOLDER"
+python scripts/private_snapshot.py verify "$PRIVATE_DIR/snapshot"
+python scripts/private_snapshot.py restore "$PRIVATE_DIR/snapshot" --destination "$PRIVATE_DIR/rehearsal"
+pg_restore --exit-on-error --no-owner --dbname=service=scientia_empty_rehearsal "$PRIVATE_DIR/rehearsal/postgres.dump"
+```
+
+Use a newly provisioned disposable database for the last command. Restore the rehearsal data directory at the original container paths in an isolated environment, test document access and verify account isolation. Never point the rehearsal at production. The manifest detects accidental changes. It does not authenticate an untrusted backup or validate database semantics.
+
+Optional off-host archival requires an existing private bucket with public access blocked, retention and access policies, a scoped instance role, and AWS CLI. Storage and requests may cost money. Only run the following when authorized.
+
+```sh
+python scripts/private_snapshot.py archive "$PRIVATE_DIR/snapshot" --s3 "$PRIVATE_S3_PREFIX"
+```
+
+Keep the returned prefix. Download it recursively into a new private directory for recovery. Verify the manifest locally before restoring. A missing manifest means the upload is incomplete. Archiving does not change the application's runtime storage.

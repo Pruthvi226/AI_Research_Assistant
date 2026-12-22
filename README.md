@@ -185,7 +185,7 @@ Workflow: [`.github/workflows/pages.yml`](.github/workflows/pages.yml). General 
 5. Deploy and verify `/api/system/readiness` returns HTTP 200. Set the resulting HTTPS service URL as the GitHub `REACT_APP_API_URL` repository variable, then rerun Pages deployment.
 6. Verify error handling, upload polling and source links. Verify cloud-backed generation after setting a Gemini key. Expect backend data to reset on restarts; download reports you want to keep.
 
-The Docker entry point honors `$PORT` and generates private runtime secrets if none are configured. Runtime files use `/app/data` on the ephemeral filesystem. In-process jobs do not survive restarts. Durable backend storage would require an explicit future hosting/storage change; this free deployment does not provide it.
+The Render entry point uses $PORT. Recovery requires the journal, uploads and indexes to survive together. The ephemeral Render profile cannot guarantee this across replacements. For a persistent installation see [the backup and restore procedure](docs/RELIABILITY.md).
 
 For local Docker, `docker compose up --build` serves Nginx on port 3000 and FastAPI on port 5000. Nginx permits the public Crossref API in its connection policy. Docker has not been executed in this environment.
 
