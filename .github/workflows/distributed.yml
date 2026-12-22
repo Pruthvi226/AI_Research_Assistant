@@ -1,0 +1,37 @@
+name: Distributed verification
+on:
+  push:
+    branches: [main, 'upgrade/portfolio-reliability']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cluster:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    services:
+      db:
+        image: pgvector/pgvector:0.8.1-pg16
+        env:
+          POSTGRES_DB: cluster_test
+          POSTGRES_PASSWORD: local-test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 3s --health-timeout 3s --health-retries 15
+    env:
+      DATABASE_URL: postgresql://postgres:local-test@127.0.0.1:5432/cluster_test
+      DISTRIBUTED_MODE: postgres
+      JWT_SECRET: synthetic-testing-only-1234567890123456789
+      SECRET_KEY: synthetic-testing-only-1234567890123456789
+      DATA_FOLDER: /tmp/cluster-files
+      RATE_LIMIT: '500'
+      RATE_LIMIT_PER_MINUTE: '500'
+      API_MAX_CONCURRENT_REQUESTS: '8'
+      PYTHONPATH: .:backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r backend/requirements_docker.lock.txt -r backend/requirements-tracing.txt httpx
+      - run: python scripts/cluster_trial.py

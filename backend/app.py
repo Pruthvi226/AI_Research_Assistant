@@ -59,6 +59,7 @@ from services.audio_service import AudioService
 from services.github_service import GitHubService
 from services.system_health_service import SystemHealthService
 from services.operational_metrics import OperationalMetrics
+from services import distributed
 from services.job_service import JobManager, JobQueueFull
 from auth_service import AuthService
 from routes.auth_routes import register_auth_routes
@@ -144,7 +145,11 @@ summarizer = PaperSummarizer()
 insights_engine = ResearchInsightsEngine()
 qa_engine = QAEngine(embedding_engine)
 def make_job_manager():
-    return JobManager(
+    manager = JobManager
+    if distributed.ENABLED:
+        from services.pdf_queue import PDFQueue
+        manager = PDFQueue
+    return manager(
         journal=DATA_FOLDER / "pdf-jobs",
         max_workers=RuntimeConfig.JOB_WORKERS,
         max_retained_jobs=RuntimeConfig.JOB_RETENTION_LIMIT,
@@ -177,7 +182,11 @@ def enforce_user_auth():
         return None
     path = request.path.rstrip("/") or "/"
     if path in {"/api/auth/register", "/api/auth/login"}:
-        if not auth_rate_limiter.check(request.remote_addr or "local"):
+        address = request.remote_addr or "local"
+        allowed = (distributed.allow("login", address, RuntimeConfig.AUTH_RATE_LIMIT_PER_MINUTE,
+                                     RuntimeConfig.RATE_LIMIT_WINDOW_SECONDS)
+                   if distributed.ENABLED else auth_rate_limiter.check(address))
+        if not allowed:
             return api_error("Too many sign-in attempts. Please wait before retrying.", 429, "auth_rate_limited")
         return None
     if path in PUBLIC_PATHS:
@@ -200,7 +209,10 @@ def enforce_api_rate_limit():
         return None
     if (request.path.startswith("/api/") or request.path in {'/upload', '/ask', '/synthesis', '/podcast', '/synthesize_code', '/citation'}) and request.path not in {"/api/health", "/api/system/health", "/api/system/metrics", "/api/system/readiness"}:
         key = request.remote_addr or "local"
-        if not rate_limiter.check(key):
+        allowed = (distributed.allow("api", getattr(g, "user_id", None) or key,
+                                     RuntimeConfig.RATE_LIMIT_PER_MINUTE, RuntimeConfig.RATE_LIMIT_WINDOW_SECONDS)
+                   if distributed.ENABLED else rate_limiter.check(key))
+        if not allowed:
             return api_error("Too many requests. Please wait a moment and retry.", 429, "rate_limited")
 
 
@@ -284,7 +296,7 @@ async def operational_request(raw: Request, call_next):
             acquired = True
         except WouldBlock:
             raise HTTPException(503, "Server is busy. Please retry.", headers={"Retry-After": "1"})
-        error = await to_thread.run_sync(enforce_user_auth) or enforce_api_rate_limit()
+        error = await to_thread.run_sync(enforce_user_auth) or await to_thread.run_sync(enforce_api_rate_limit)
         if error is None and raw.method in {"POST", "PUT", "PATCH"}:
             limit = RuntimeConfig.MAX_CONTENT_LENGTH
             if raw.url.path.startswith("/api/v2/lab/"):
@@ -1922,6 +1934,8 @@ def job_gauges():
             "jobs_rejected_total": stats["rejected"], "jobs_failed_total": stats["failed"]}
 
 
+if distributed.ENABLED or os.getenv("OTEL_EXPORTER_OTLP_ENDPOINT"):
+    app.add_middleware(distributed.TraceHTTP)
 app.add_middleware(OperationalMetrics, gauges=job_gauges)
 app.include_router(routes)
 app.add_middleware(
