@@ -11,3 +11,4 @@ Mount the entire private data directory, including UPLOAD_FOLDER if overridden. 
 3. Poll /api/jobs/{id} as the owner. Verify one document, an increment in checks.jobs.recovered and no duplicate history. Delete the document and verify the job is gone.
 4. Ask a question supported by a specific page, check its evidence and test a question absent from the paper. Record model, latency and errors. Do not enable experimental retrieval without a held-out evaluation.
 5. Drain jobs before rollback to the old image. Retain the journal and files. Do not run both images against one volume.
+Run frontend tests with Node 22 and npm ci. Keep parse5 at 8.1.1 or above and verify npm audit before building.
