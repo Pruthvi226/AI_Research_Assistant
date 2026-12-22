@@ -2,9 +2,9 @@
 
 A research assistant for discovering academic publications, organizing evidence, reading PDFs, and building source-backed research conversations and reviews. The React frontend runs on GitHub Pages; a FastAPI backend preserves PDF processing, Gemini, retrieval, equation, code, citation, GitHub, and briefing tools.
 
-**Live application:** [Open Scientia](https://pruthvi226.github.io/AI_Research_Assistant/). The GitHub Pages frontend is connected to the [Render backend](https://scientia-research-api-e23l.onrender.com). As verified on 17 December 2026, Render serves commit `c04ba132adeb98eec5bbd6ab240b3a47be82c408`; readiness reports PostgreSQL, Gemini cloud mode, and BM25 retrieval. The Pages bundle uses the new backend origin, and the expected CORS preflight succeeds. See [current deployment evidence](RENDER_DEPLOYMENT.md).
+[Open Scientia](https://pruthvi226.github.io/AI_Research_Assistant/) or choose the read-only example at sign-in. The December 18 Pages build targeted AWS via Caddy at `https://13.55.148.149/scientia-api`. Check the current Pages build variable REACT_APP_API_URL before troubleshooting. [Render](RENDER_DEPLOYMENT.md) is an alternative deployment with historical checks.
 
-**Free demo limitations:** The backend uses a Free Render instance and Neon Free PostgreSQL. Database connectivity is verified, but PostgreSQL restart recovery has not been tested. Uploaded PDFs and generated files remain on Render's ephemeral filesystem and may disappear on restart, redeploy, or idle spin-down; no object storage is configured. Hosted memory usage is not measured. Authenticated research workflows were not re-tested after the API cutover. Treat this as a disposable research demo; do not upload confidential or irreplaceable files. Enter provider credentials only in the hosting dashboard, never in chat or source. [`render.yaml`](render.yaml) is the demo configuration.
+**Storage and privacy.** The AWS setup used Neon PostgreSQL and local files. Persist the entire DATA_FOLDER including uploads, indexes and pdf-jobs on a private volume. Back up the database and volume together. Render without a persistent volume loses local files on replacement. Keep confidential documents out of the demo. [Operations and failure drills](docs/RELIABILITY.md).
 
 ![Scientia desktop workspace](docs/screenshots/desktop.png)
 
@@ -70,12 +70,12 @@ flowchart LR
     API --> Gemini[Gemini REST API]
     API --> PDF[PDF extraction and retrieval]
     API --> Jobs[Bounded in-process jobs]
-    PDF --> Storage[SQLite and persistent files]
+    PDF --> Storage[PostgreSQL or SQLite plus private files]
 ```
 
 All application data endpoints require an authenticated account. Documents, chat history, jobs, generated outputs, and logs are filtered by owner in the persistence layer. Existing database records without an owner stay inaccessible rather than being assigned to the first account. Passwords are hashed and bearer sessions expire after seven days. The native account flow does not yet include email verification, password reset, MFA, or account recovery; add those controls or an approved identity provider before production identity use.
 
-The current Render free service still reports ephemeral SQLite/files and in-memory jobs. Authentication does not make ephemeral storage durable; see [PRODUCTION.md](PRODUCTION.md) and [the Scientia 5 release verification](docs/SCIENTIA_5_PRODUCTION_RELEASE.md) for the remaining production gates and deployment configuration.
+Run a single API process per volume. Asynchronous PDF uploads have a persistent journal. Research Lab jobs remain process-local. See [production limits](PRODUCTION.md).
 
 ## Local development
 

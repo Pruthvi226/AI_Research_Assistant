@@ -27,6 +27,7 @@ from werkzeug.utils import secure_filename
 
 from config import (
     RuntimeConfig,
+    DATA_FOLDER,
     UPLOAD_FOLDER,
     AUDIO_FOLDER,
     GENERATED_CODE_FOLDER,
@@ -90,6 +91,7 @@ async def lifespan(application):
     system_health.job_manager = job_manager
     try:
         await to_thread.run_sync(db.verify_schema)
+        await to_thread.run_sync(job_manager.recover_pdfs, UPLOAD_FOLDER, process_saved_pdf)
         if os.environ.get("LAB_LIVE_STARTUP_WARMUP") == "1":
             await to_thread.run_sync(warm_lab_inference)
         yield
@@ -142,6 +144,7 @@ insights_engine = ResearchInsightsEngine()
 qa_engine = QAEngine(embedding_engine)
 def make_job_manager():
     return JobManager(
+        journal=DATA_FOLDER / "pdf-jobs",
         max_workers=RuntimeConfig.JOB_WORKERS,
         max_retained_jobs=RuntimeConfig.JOB_RETENTION_LIMIT,
         max_in_flight=RuntimeConfig.JOB_MAX_IN_FLIGHT,
@@ -559,6 +562,9 @@ def process_saved_pdf(filepath: Path, filename: str, save_name: str, owner_id: s
     session_id = Path(save_name).stem
 
     if job_id:
+        existing = db.get_document(session_id, owner_id)
+        if existing:
+            return existing
         job_manager.update(job_id, progress=10, message="Extracting PDF text and page-aware chunks")
 
     full_text, ref_map, chunks, chunk_records, extraction_report = build_page_chunk_records(filepath, filename)
@@ -796,7 +802,7 @@ def upload():
 
     try:
         filename = secure_filename(file.filename)
-        unique_id = str(uuid.uuid4())[:8]
+        unique_id = uuid.uuid4().hex
         base, ext = os.path.splitext(filename)
         save_name = f"{base}_{unique_id}{ext}"
         filepath = UPLOAD_FOLDER / save_name
@@ -983,6 +989,7 @@ def manage_document(doc_id):
                     return jsonify({"error": "Could not remove derived figures. Retry document deletion."}), 500
                 if not db.delete_document(doc_id, g.user_id):
                     return jsonify({"error": "Document not found"}), 404
+            job_manager.forget_pdf(g.user_id, doc_id)
             # If the deleted paper was the active one, clear FAISS index state
             if _active_index_key and doc_id in _active_index_key.split(","):
                 embedding_engine._index = None

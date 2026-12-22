@@ -105,9 +105,63 @@ function TextOutput({ value }) {
   );
 }
 
+const examples = [
+  {
+    title: "Attention Is All You Need",
+    source: "https://arxiv.org/abs/1706.03762",
+    question: "How does the Transformer process a sequence?",
+    answer: "Self-attention lets each token use information from other positions. Positional encodings supply order information.",
+    evidence: "Vaswani et al. · Sections 3.2 and 3.5",
+  },
+  {
+    title: "BERT",
+    source: "https://arxiv.org/abs/1810.04805",
+    question: "What does masked language modeling teach?",
+    answer: "The model predicts hidden tokens using context from both directions. This gives it representations that can transfer to downstream language tasks.",
+    evidence: "Devlin et al. · Section 3.1",
+  },
+  {
+    title: "Retrieval-Augmented Generation",
+    source: "https://arxiv.org/abs/2005.11401",
+    question: "Where does the generator get evidence?",
+    answer: "A retriever selects passages from an external collection. The generator conditions its answer on those passages and the question.",
+    evidence: "Lewis et al. · Section 2",
+  },
+];
+
+function ExampleWorkspace({ close }) {
+  const [index, choose] = useState(0);
+  const paper = examples[index];
+  return (
+    <main className="auth-page">
+      <section className="auth-card" aria-label="Sample workspace">
+        <p className="eyebrow">READ-ONLY DEMO · CURATED ANSWERS</p>
+        <h1>Explore the evidence</h1>
+        <label htmlFor="paper-demo">Choose a paper</label>
+        <select id="paper-demo" style={{ width: "100%", padding: 10 }}
+          value={index} onChange={(event) => choose(Number(event.target.value))}>
+          {examples.map((item, i) => <option key={item.source} value={i}>{item.title}</option>)}
+        </select>
+        <article aria-live="polite">
+          <h2 style={{ fontSize: "1.1rem", marginTop: 24 }}>{paper.question}</h2>
+          <p>{paper.answer}</p>
+          <a href={paper.source} target="_blank" rel="noreferrer">{paper.evidence} ↗</a>
+        </article>
+        <details style={{ margin: "24px 0" }}>
+          <summary>Compare all three papers</summary>
+          <p>The Transformer introduced attention-based sequence modeling. BERT used a Transformer encoder to learn from context. RAG adds an external document collection to generation. These techniques address different parts of a research assistant.</p>
+        </details>
+        <button className="auth-submit" type="button" onClick={close}>Back to sign in</button>
+      </section>
+    </main>
+  );
+}
+
 function AuthScreen({ mode, setMode, onSubmit, busy, error }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [demo, showDemo] = useState(false);
+  if (demo) return <ExampleWorkspace close={() => showDemo(false)} />;
   return (
     <main className="auth-page">
       <form
@@ -174,6 +228,9 @@ function AuthScreen({ mode, setMode, onSubmit, busy, error }) {
           {mode === "register"
             ? "Already have an account? Sign in"
             : "New to Scientia? Create an account"}
+        </button>
+        <button className="auth-switch" type="button" onClick={() => showDemo(true)}>
+          Try a read-only demo
         </button>
         <p className="auth-footnote">
           Sessions are kept in this browser tab and expire after seven days.
