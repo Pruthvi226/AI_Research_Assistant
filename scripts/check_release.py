@@ -38,6 +38,10 @@ def main():
         identity = check('/health/live')
     print('Identity confirmed. Release:', identity.get('release', 'unverified'),
           'distributed:', identity.get('distributed', 'unknown'))
+    if os.getenv('PREFLIGHT') == '1':
+        check('/api/system/readiness' if SCI else '/health/ready')
+        print('Existing endpoint responded to one readiness request')
+        return
     durations = []
     for _ in range(30):
         time.sleep(1)
@@ -55,6 +59,15 @@ if __name__ == '__main__':
     try:
         main()
     except urllib.error.HTTPError as exc:
+        if exc.code == 503:
+            try:
+                data = json.loads(exc.read(65536))
+                for label in ('database', 'storage', 'provider_configured'):
+                    state = data.get('checks', {}).get(label, {}).get('status', data.get(label))
+                    if state in ('ok', 'down', True, False):
+                        print(label, state)
+            except (ValueError, TypeError, AttributeError):
+                pass
         sys.exit(f'Stopped on HTTP {exc.code}')
     except Exception as exc:
         sys.exit('Stopped: ' + type(exc).__name__)

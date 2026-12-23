@@ -2,7 +2,7 @@ name: Production readiness sample
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: ['upgrade/portfolio-reliability']
     paths: ['scripts/check_release.py']
 permissions:
   contents: read
@@ -16,4 +16,5 @@ jobs:
           persist-credentials: false
       - run: python3 scripts/check_release.py
         env:
+          PREFLIGHT: ${{ github.event_name == 'push' && '1' || '0' }}
           PAGES_API: ${{ vars.REACT_APP_API_URL }}
