@@ -74,13 +74,26 @@ def capture_spans(stack):
     Thread(target=server.serve_forever, daemon=True).start()
     os.environ['OTEL_EXPORTER_OTLP_ENDPOINT'] = f'http://127.0.0.1:{server.server_port}'
     os.environ['OTEL_BSP_SCHEDULE_DELAY'] = '200'
+    os.environ['OTEL_TRACES_SAMPLER'] = 'always_on'
+    os.environ['OTEL_EXPORTER_OTLP_TRACES_ENDPOINT'] = os.environ['OTEL_EXPORTER_OTLP_ENDPOINT'] + '/v1/traces'
+    os.environ['OTEL_EXPORTER_OTLP_COMPRESSION'] = 'none'
     return spans
 
 
 def linked(spans, trace_id):
     selected = [s for s in spans if s.trace_id.hex() == trace_id]
-    requests = {s.span_id for s in selected if s.name == 'api.request'}
-    return any(s.name == 'document.process' and s.parent_span_id in requests for s in selected)
+    # Frameworks may insert handler spans between the ASGI span and enqueue.
+    by_id = {s.span_id: s for s in selected}
+    for item in selected:
+        if item.name != 'document.process':
+            continue
+        for _ in range(len(selected)):
+            item = by_id.get(item.parent_span_id)
+            if item is None:
+                break
+            if item.name == 'api.request':
+                return True
+    return False
 
 
 def trial(stack):
@@ -154,7 +167,11 @@ def trial(stack):
     # The provider-free FluentFlow environment must return a safe terminal failure.
     assert job['status'] == ('done' if SCI else 'failed'), job.get('error')
     assert all(worker.poll() is None for worker in workers)
-    wait_for(lambda: linked(spans, trace_id), 15)
+    try:
+        wait_for(lambda: linked(spans, trace_id), 15)
+    finally:
+        print('OTLP count', len(spans), 'matched', [(s.name, s.span_id.hex(), s.parent_span_id.hex())
+              for s in spans if s.trace_id.hex() == trace_id], 'job context', old[3]['_trace']['traceparent'])
     print('PASS verified exported OTLP API and consumer span IDs')
     assert 'request' not in job
     if SCI:
