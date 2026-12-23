@@ -1,0 +1,34 @@
+name: Review patched HTTP client lock
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/upgrade-review.yml']
+    branches: ['upgrade/portfolio-reliability']
+permissions:
+  contents: read
+jobs:
+  lock:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          cp package-lock.json ../before.json
+          npm update axios --package-lock-only --ignore-scripts
+          node - <<'JS'
+          const before = require('../before.json').packages;
+          const after = require('./package-lock.json').packages;
+          for (const k of new Set([...Object.keys(before), ...Object.keys(after)])) {
+            if (JSON.stringify(before[k]) !== JSON.stringify(after[k])) {
+              console.log('CHANGE ' + JSON.stringify([k, after[k] || null]));
+            }
+          }
+          JS
+          npm audit --audit-level=high
